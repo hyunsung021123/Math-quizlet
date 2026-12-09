@@ -1,0 +1,65 @@
+{
+  "target": "kim-gt/ch2",
+  "source": "kim-gt",
+  "unit": "ch2",
+  "sections": null,
+  "pdfs": [
+    "pipeline/sources/kim-gt/00__KimGT__notation.pdf",
+    "pipeline/sources/kim-gt/02__KimGT__2_a.pdf"
+  ],
+  "texts": [],
+  "sessions": {
+    "write": "79895b1f-9f6a-4099-91ed-626027fe437b"
+  },
+  "history": [
+    {
+      "stage": "analyze",
+      "label": "analyze",
+      "engine": "claude",
+      "model": "opus",
+      "at": "2026-12-09T11:43:52.592Z",
+      "ms": 132458,
+      "cost": 0.7462348
+    },
+    {
+      "stage": "design",
+      "label": "design",
+      "engine": "claude",
+      "model": "opus",
+      "at": "2026-12-09T11:45:26.888Z",
+      "ms": 94208,
+      "cost": 0.5683440000000001
+    },
+    {
+      "stage": "write",
+      "label": "write-w1",
+      "engine": "claude",
+      "model": "opus",
+      "at": "2026-12-09T11:50:49.603Z",
+      "ms": 322675,
+      "cost": 2.0685575999999997
+    },
+    {
+      "stage": "review",
+      "label": "review-1796817049951",
+      "engine": "claude",
+      "model": "opus",
+      "at": "2026-12-09T11:52:51.940Z",
+      "ms": 121988,
+      "cost": 1.3416233999999998
+    },
+    {
+      "stage": "revise",
+      "label": "revise-1796817171943",
+      "engine": "claude",
+      "model": "opus",
+      "at": "2026-12-09T11:57:47.081Z",
+      "ms": 295137,
+      "cost": 3.0137774000000004
+    }
+  ],
+  "createdAt": "2026-12-09T11:41:40.097Z",
+  "engineLabel": "claude:opus",
+  "publishedAt": "2026-12-09T11:58:28.959Z",
+  "publishedAs": "ch2"
+}

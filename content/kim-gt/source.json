@@ -25,6 +25,14 @@
       "status": "complete"
     },
     {
+      "id": "ch2-v1",
+      "title": "2. Basic concepts (V1)",
+      "file": "ch2-v1.json",
+      "status": "complete",
+      "keyAs": "ch2",
+      "archived": true
+    },
+    {
       "id": "ch3",
       "title": "3. Connections in graphs",
       "file": "ch3.json",
@@ -57,7 +65,7 @@
   ],
   "legacy": {
     "1_course_overview": "ch1",
-    "2_basic_concepts": "ch2",
+    "2_basic_concepts": "ch2-v1",
     "3_connections_in_graphs": "ch3",
     "4_graph_search_algorithms": "ch4",
     "5_matchings": "ch5",

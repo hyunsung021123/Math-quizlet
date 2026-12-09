@@ -10,7 +10,11 @@ node pipeline/run.mjs kim-gt/ch5 --stages review,revise --force   # 특정 단�
 node pipeline/run.mjs status kim-gt/ch5
 node pipeline/run.mjs check write kim-gt/ch5 --batch w2          # 산출물 검사만
 node pipeline/run.mjs publish kim-gt/ch5               # content/에 반영(+V1 단원은 ch5-v1로 보관) 후 전체 검증
+bash pipeline/batch.sh kim-gt ch3 ch4 ch5              # 여러 단원을 순서대로 생성 → 게시 → 커밋·푸시(한도에 걸리면 멈춤, 다시 실행하면 이어서)
 ```
+
+V1 이관 단원은 곧 재생성될 것이므로 새 단원이 참조할 수 없다(`context.json`의 referable에서 빠진다). 그래서 단원은 앞에서부터
+순서대로 만든다.
 
 ## 단계와 산출물 (`pipeline/work/<source>/<unit>/`)
 

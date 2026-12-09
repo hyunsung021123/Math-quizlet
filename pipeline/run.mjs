@@ -113,14 +113,17 @@ function buildContext(T) {
   const referable = {}, pages = {}, taken = new Set();
   if (s) for (const { unit } of s.units) {
     const replaced = unit.id === T.uid;
+    // V1-migrated units are due to be regenerated; when that happens their entity ids get a v1- prefix, so a new unit
+    // must not reference them (their ids stay taken).
+    const v1 = !!(unit.origin && unit.origin.kind === 'v1-migrated');
     for (const e of unit.entities || []) {
       if (replaced) continue;
-      referable[e.id] = { unit: unit.id, kind: e.kind, label: e.label || null, name: e.name || null };
+      if (!v1) referable[e.id] = { unit: unit.id, kind: e.kind, label: e.label || null, name: e.name || null };
       taken.add(e.id);
     }
     for (const part of unit.parts || []) {
       taken.add(part.id);
-      for (const pg of part.pages || []) { taken.add(pg.id); if (!replaced) pages[pg.id] = { unit: unit.id, title: pg.title }; }
+      for (const pg of part.pages || []) { taken.add(pg.id); if (!replaced && !v1) pages[pg.id] = { unit: unit.id, title: pg.title }; }
     }
   }
   const ctx = {
@@ -365,7 +368,7 @@ async function validateDraft(T, unit, analysis, { extraIds = [] } = {}) {
   const all = loadAll();
   const s = all.sources.get(T.sid);
   const other = new Map();
-  if (s) for (const { unit: u } of s.units) if (u.id !== T.uid) for (const e of u.entities || []) other.set(e.id, e);
+  if (s) for (const { unit: u } of s.units) if (u.id !== T.uid && !(u.origin && u.origin.kind === 'v1-migrated')) for (const e of u.entities || []) other.set(e.id, e);
   const entityOf = (id) => own.get(id) || other.get(id) || (later.has(id) && anal.has(id) ? Object.assign({ statement: anal.get(id).statement }, anal.get(id), { proof: undefined }) : null);
   const katex = await loadKatex();
   const tex = [];

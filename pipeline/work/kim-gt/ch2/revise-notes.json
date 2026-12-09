@@ -1,0 +1,14 @@
+{
+  "rejected": [],
+  "done": [
+    { "id": "r1", "note": "ch3–ch7에 맞춰 용어 통일: edge=모서리(변-끝→모서리 끝, 평행변→평행 모서리, 비변→모서리가 아닌 쌍, 무변 그래프→모서리 없는 그래프), clique=클리크(ch7), independent set=독립 집합(ch5). digraph=방향그래프(digraph)(ch6 def-6.18과 같음), oriented graph=유향 그래프(oriented graph)로 고정해 b3 표·def-2.10·def-ch2-orientation·prop-ch2-directed-degree-sum·문항을 함께 바꿨다. entity 진술은 번역어만 바뀌었고 수학 내용은 그대로다." },
+    { "id": "r2", "note": "p-ch2-isomorphism b2에 $C_n$ 한 줄 상기, b4 경로와 q1 서로소 합에 짧은 정의와 3장 정의 번호를 붙였다. ch1·ch3은 V1-migrated 단원이라 현재 context.json에서 참조할 수 없으므로(재생성 때 id가 v1-로 바뀜) [[id]] 대신 '3장 정의 3.1', '1장 쾨니히스베르크의 일곱 다리'처럼 글로 가리켰다." },
+    { "id": "r3", "note": "def-2.6 statement와 정칙 예시(b8,b9)를 p-ch2-degree-sum 맨 앞(b12,b13)으로 옮기고 about·제목·goal을 조정. 7꼭짓점 3-정칙 질문은 '먼저 생각해 보기' 박스로 이어진다. special-graphs의 K_{a,b} 그림 explains는 [[def-2.6]]을 참조." },
+    { "id": "r4", "note": "토너먼트 그림의 a*·u* 모서리 12개에 \"bend\": 0 명시(graph.js 129행: 명시한 bend가 autoBend보다 우선)." },
+    { "id": "r5", "note": "ch1(rem-ch1-s1-1)은 V1-migrated라 참조할 수 없고 analysis가 not-ch2-conventions를 요구하므로, 리뷰의 대안을 택했다: entity 진술을 Notation guide(p. vi)의 세 문장만으로 줄이고(원문과 대조함), 프라임 예시 α′, χ′, κ′는 기호표 뜻과 함께 페이지 본문 b8로 옮겼다." },
+    { "id": "r6", "note": "'오각성'·'별 모양 그래프'를 '오각별(pentagram)'로 통일." },
+    { "id": "r7", "note": "prop-ch2-directed-degree-sum s3을 E_v^-로 s1–s2와 대칭이 되게 다시 썼다(진술은 그대로이고 증명 문장만 고쳤다. category language: 원문 §2.4는 '모든 호는 꼬리와 머리를 하나씩 가진다'는 한 줄 근거만 주며, 새 서술은 그 근거를 그대로 풀어 쓴 것이다)." },
+    { "id": "r8", "note": "Notation guide 기호표(p. vi)에서 d_av(G)=2e(G)/|V(G)|, N_G(S)=S의 꼭짓점들의 이웃의 합집합임을 확인. degree-sum b11에 평균 차수와 δ≤d_av≤Δ 한 줄, multigraph b8에 N_G(S) 한 줄을 넣었다." },
+    { "id": "r9", "note": "q2에 a,b≥1 조건을 붙이고, 답에서 관찰을 H=Ḡ에 적용해 ω(Ḡ)=α(G)를 얻는 단계를 밝혔다." }
+  ]
+}

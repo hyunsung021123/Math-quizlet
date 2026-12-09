@@ -1,0 +1,78 @@
+{
+  "verdict": "revise",
+  "summary": "entity 진술은 원문(§2.1–§2.4, Notation guide)과 잘 맞고, 계산·예시·증명에서 수학 오류는 찾지 못했다. 고칠 것은 이 단원 밖과의 연결이다. 같은 source의 다른 단원(ch3–ch7)과 용어가 어긋나고(변/모서리, 특히 '방향 그래프'의 뜻), 이미 있는 ch1·ch3 entity를 참조하지 않으며, 특수 그래프 페이지는 정의가 너무 많이 몰려 있다. 토너먼트 그림은 숨긴 간선 때문에 호가 모두 휘어서 그려진다.",
+  "issues": [
+    {
+      "id": "r1",
+      "severity": "major",
+      "category": "language",
+      "where": { "page": "p-ch2-digraphs", "entity": "def-2.10" },
+      "problem": "같은 source의 다른 단원과 용어가 충돌한다. 이 단원은 digraph를 '유향 그래프', oriented graph를 '방향 그래프'로 옮겼다. 그런데 ch6의 def-6.18은 '방향그래프의 연결도'라는 이름으로 digraph를 가리키는 것으로 보인다. 그러면 학습자는 ch2의 '방향 그래프'(반대 호 쌍 금지)와 ch6의 '방향그래프'를 같은 것으로 오해한다. 또 ch2는 edge를 '변'으로 쓰지만 ch3–ch7은 '모서리'를 쓴다(def-3.9 '절단 모서리', prop-3.11 '모서리 하나 더하기', def-6.7 '모서리 세분' 등). ch7의 '클리크'와 이 단원의 '클릭', ch5의 '독립 집합'과 이 단원의 '독립집합'도 다르다.",
+      "fix": "ch3–ch7의 용어에 맞춘다. edge는 '모서리'로 쓰고 '변-끝'은 '모서리 끝'으로 바꾼다. clique 표기는 ch7과 같게 한다. digraph와 oriented graph는 혼동이 없는 쌍으로 고정한다(예: digraph='방향그래프(digraph)', oriented graph='유향 그래프(oriented graph)' 또는 원어를 병기한 '오리엔티드 그래프'). 어느 쪽을 고르든 b3 표와 def-2.10, def-ch2-orientation의 용어를 ch6과 함께 맞추고, 처음 나올 때 원어를 반드시 병기한다."
+    },
+    {
+      "id": "r2",
+      "severity": "major",
+      "category": "prerequisite",
+      "where": { "page": "p-ch2-isomorphism" },
+      "problem": "사이클·경로·서로소 합을 정의도 참조도 없이 쓴다. $C_5$(동형·여그래프·이분 논증의 주 예), $C_6$, '경로 $P=([3],\\{12,23\\})$', '서로소인 삼각형 두 개의 합', 이분 논증의 '사이클을 따라'가 모두 그렇다. 이 개념들은 ch3의 [[def-3.1]](걷기·경로·사이클)과 [[def-3.2]](서로소 합)에 있고 context에서 참조할 수 있다. 원문은 'five-cycle'을 비형식적으로만 쓰는데, 이 단원은 $C_n$ 기호를 정의된 것처럼 쓴다. 또 analysis.json은 '1장은 아직 이 저장소에 없다'고 했지만 ch1이 있다(ex-ch1-s1-7 쾨니히스베르크의 일곱 다리).",
+      "fix": "$C_5$를 처음 쓰는 곳(p-ch2-isomorphism b2 또는 b5)에서 '$C_n$: 꼭짓점 $n$개가 원형으로 이어진 사이클(정확한 정의는 [[def-3.1]])'처럼 한 줄로 상기시킨다. 서로소 합에는 [[def-3.2]]를 붙인다. p-ch2-multigraph b1의 '1장의 쾨니히스베르크 다리 문제(그림 1.1)'는 [[ex-ch1-s1-7]]로 참조한다."
+    },
+    {
+      "id": "r3",
+      "severity": "major",
+      "category": "load",
+      "where": { "page": "p-ch2-special-graphs" },
+      "problem": "한 페이지에 여그래프, $K_n$/$\\overline{K_n}$, 클릭·독립집합·$\\omega$·$\\alpha$, $r$-분할·이분·이분할·bigraph·$K_{a,b}$·별, 정칙·$\\Delta$·$\\delta$까지 정의 4블록(개념 15개 이상)이 들어 있다. 여기에 관찰 박스, $C_5$ 이분성 논증, 그림 2개, 질문 2개가 더 있다. 펼친 서술이 기준(500~1200자)을 크게 넘는다. 정칙·$\\Delta$·$\\delta$(def-2.6)는 이 페이지에서 거의 쓰이지 않고, 정작 쓰이는 곳은 다음 페이지의 '7꼭짓점 3-정칙' 질문이다.",
+      "fix": "def-2.6과 b9(정칙 예시)를 p-ch2-degree-sum 앞부분으로 옮긴다. '먼저 생각해 보기' 박스 직전에 두면 정의와 동기 질문이 한자리에 모인다. 그러면 특수 그래프 페이지는 '여그래프·클릭·독립집합·분할 그래프'라는 한 주제에 집중한다. 그래도 길면 b6의 '$r$-분할은 $(r+1)$-분할' 문단을 줄인다."
+    },
+    {
+      "id": "r4",
+      "severity": "minor",
+      "category": "viz",
+      "where": { "page": "p-ch2-digraphs", "block": "b6" },
+      "problem": "토너먼트 그림은 각 호 a12…a34와 숨긴 무향 간선 u12…u34를 같은 꼭짓점 쌍에 둔다. 그래프 렌더러(app/viz/kinds/graph.js 85–101행)는 숨김 여부와 상관없이 같은 쌍의 간선을 평행 간선으로 묶어 자동으로 휜다. 그래서 1·2번 프레임에서 호 6개가 모두 휘어 그려지고, 3번 프레임의 바탕 그래프 $K_4$도 휜 곡선으로 나와 평행변이 있는 것처럼 보인다. 이 단원은 바로 앞에서 평행변을 가르쳤으므로 오해를 부를 수 있다.",
+      "fix": "a*·u* 간선 12개에 모두 \"bend\": 0을 명시한다(명시한 bend가 autoBend보다 우선한다). 또는 3번 프레임을 없애고 바탕 그래프 설명은 explains에만 남긴다."
+    },
+    {
+      "id": "r5",
+      "severity": "minor",
+      "category": "flow",
+      "where": { "page": "p-ch2-multigraph", "block": "b8", "entity": "not-ch2-conventions" },
+      "problem": "Notation guide의 기본 규약은 이미 ch1에 [[rem-ch1-s1-1]](노트 전체의 표준 가정)과 [[def-ch1-s1-2]](기호 안내 1 — 그래프와 부분그래프)로 들어 있다. not-ch2-conventions는 그 내용을 새 entity로 중복한다. 게다가 예시 $\\beta'(G)$, $\\kappa'(G)$는 원문 문장에는 없고 기호표에서 고른 것인데, 원문 문장처럼 진술에 섞여 있다.",
+      "fix": "b8을 '[[rem-ch1-s1-1]] 참고: 따로 말하지 않으면 유한·단순…'처럼 ch1 참조로 바꾸고, not-ch2-conventions entity와 covers의 Notation guide 항목을 뺀다. entity를 남긴다면 진술은 원문의 세 문장만 두고, 프라임 예시는 페이지 본문으로 옮긴다."
+    },
+    {
+      "id": "r6",
+      "severity": "minor",
+      "category": "language",
+      "where": { "page": "p-ch2-isomorphism", "block": "b5" },
+      "problem": "'오각성'은 pentagram의 자연스러운 한국어가 아니다(b5 프레임 캡션, p-ch2-special-graphs b2 explains). '별 모양 그래프', '오각별'이 섞여 쓰인다.",
+      "fix": "'별 모양 오각형(pentagram)' 또는 '오각별'로 통일한다."
+    },
+    {
+      "id": "r7",
+      "severity": "minor",
+      "category": "language",
+      "where": { "entity": "prop-ch2-directed-degree-sum", "step": "s3" },
+      "problem": "'꼬리가 $u$인 호 $\\overrightarrow{uv}$를 머리 $v$별로 모으고'는 뜻이 꼬였다. 모으는 기준은 머리이고, 대응은 꼬리로 가는 것이다.",
+      "fix": "'머리가 $v$인 호들의 집합 $E_v^-$를 두면 $\\overrightarrow{uv}\\mapsto u$가 $E_v^-\\to N_D^-(v)$ 전단사이고, $E(D)$는 $E_v^-$들로 분할되므로 $|E(D)|=\\sum_v d_D^-(v)$'처럼 s1–s2와 대칭으로 쓴다."
+    },
+    {
+      "id": "r8",
+      "severity": "minor",
+      "category": "omission",
+      "where": { "page": "p-ch2-multigraph" },
+      "problem": "Notation guide 기호표의 그래프 기호 중 이 장의 개념에 바로 붙는 $d_{\\mathrm{av}}(G)=2e(G)/|V(G)|$(평균 차수)와 $N_G(S)$(집합의 이웃)가 어디에도 없다. 특히 평균 차수는 차수합 공식의 직접 귀결이다.",
+      "fix": "p-ch2-degree-sum b11에 '(2.1)에서 평균 차수 $d_{\\mathrm{av}}(G)=2e(G)/|G|$이고 $\\delta\\le d_{\\mathrm{av}}\\le\\Delta$' 한 줄을 넣는다(기호표 출처를 밝힌다). $N_G(S)$는 def-ch2-adjacency 뒤에 표기로 한 줄 덧붙이거나 ch1 참조로 처리한다."
+    },
+    {
+      "id": "r9",
+      "severity": "minor",
+      "category": "math",
+      "where": { "page": "p-ch2-special-graphs", "block": "q2" },
+      "problem": "답에서 $\\omega(\\overline{K_{a,b}})=\\max(a,b)$라고 하지만, $a=b=0$이면(정의 2.5는 음이 아닌 정수를 허용한다) 꼭짓점이 없어 값이 0이다. 또 관찰 박스는 $\\omega(G)=\\alpha(\\overline{G})$만 진술했는데, 답은 '관찰 $\\omega(\\overline{G})=\\alpha(G)$'를 인용한다. 이것은 $G$ 대신 $\\overline{G}$를 넣고 $\\overline{\\overline{G}}=G$를 쓴 것이므로 그 단계를 밝혀야 한다.",
+      "fix": "질문에 '$a,b\\ge1$'을 붙이고, 답에서 '관찰을 $\\overline{G}$에 적용하면($\\overline{\\overline{G}}=G$) $\\omega(\\overline{G})=\\alpha(G)$'라고 쓴다."
+    }
+  ]
+}

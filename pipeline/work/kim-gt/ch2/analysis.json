@@ -1,0 +1,315 @@
+{
+  "title": "2. Basic concepts",
+  "summary": "그래프 이론 전체에서 쓰는 기본 언어를 세운다. 다중그래프와 단순그래프, 동형, 부분그래프(생성·유도), 여그래프·완전그래프·이분그래프·정칙그래프 같은 특수 그래프, 그리고 유향 그래프를 정의한다. 유일한 정리인 차수합 공식 $\\sum_v d_G(v)=2e(G)$와 악수 보조정리는 \"각 변을 양 끝에서 한 번씩 센다\"는 이중 계산(double counting)의 첫 예이며, 이후 모든 장에서 반복해서 쓰인다.",
+  "covers": [
+    { "loc": "Notation guide", "pages": [6, 7] },
+    { "loc": "§2.1–§2.4", "pages": [4, 7] }
+  ],
+  "goals": [
+    "다중그래프의 정의(루프, 평행변, 위수, 크기)를 쓰고, 단순그래프와의 차이 및 '그래프'의 기본 의미(유한 단순그래프)를 구분할 수 있다.",
+    "루프와 평행변이 있는 다중그래프에서 차수를 정확히 계산할 수 있다(루프는 2로 센다).",
+    "두 그래프가 동형인지 판정하고, 동형 사상의 조건 $uv\\in E(G)\\iff f(u)f(v)\\in E(H)$를 쓸 수 있다.",
+    "부분그래프·생성 부분그래프·유도 부분그래프를 구분하고 $G-U$, $G-F$, $G+uv$, $e_G(S,T)$ 표기를 정확히 쓸 수 있다.",
+    "여그래프, $K_n$, $\\overline{K_n}$, 클릭/독립집합, $\\omega(G)$, $\\alpha(G)$, $r$-분할·이분그래프, $K_{a,b}$, 별, 정칙그래프, $\\Delta(G)$, $\\delta(G)$를 정의하고 예를 들 수 있다.",
+    "차수합 공식과 악수 보조정리를 증명하고, 이를 써서 그래프의 존재 불가능성(예: 꼭짓점 7개인 3-정칙그래프)을 보일 수 있다.",
+    "유향 그래프, 방향 그래프(oriented graph), 방향 부여, 토너먼트, 진출·진입 차수를 정의하고 유향 차수합 공식을 쓸 수 있다."
+  ],
+  "prerequisites": [
+    { "what": "집합, 다중집합, 함수(전단사), 동치관계", "ref": null, "note": "다중그래프의 변 다중집합, 동형 사상(전단사), 동형이 동치관계라는 사실에 쓰인다." },
+    { "what": "이항계수 $\\binom{n}{2}$와 2-원소 부분집합족 $\\binom{V}{2}$", "ref": null, "note": "완전그래프의 변 수와 여그래프 정의 $\\overline{G}=(V,\\binom{V}{2}\\setminus E)$에 쓰인다." },
+    { "what": "홀짝성(짝수 합의 홀수 항 개수는 짝수)", "ref": null, "note": "악수 보조정리의 증명에 쓰인다." },
+    { "what": "쾨니히스베르크 다리 문제(1장 그림 1.1)", "ref": null, "note": "다중그래프 정의의 동기. 1장은 아직 이 저장소에 없다." }
+  ],
+  "entities": [
+    {
+      "id": "not-ch2-conventions",
+      "kind": "notation",
+      "label": "표기 규약",
+      "name": null,
+      "statement": "장에서 따로 말하지 않으면 그래프는 유한(finite)이고 단순(simple)하다. 주변 그래프가 분명하면 $d_G$, $N_G$, $e_G$ 같은 아래첨자는 생략한다. 프라임(′)은 변(edge)에 관한 매개변수를 그 꼭짓점 판본과 구분한다(예: $\\alpha'(G)$, $\\beta'(G)$, $\\chi'(G)$, $\\kappa'(G)$).",
+      "loc": "Notation guide",
+      "depends": [],
+      "proofSketch": null,
+      "difficulty": "프라임 표기는 이후 장(매칭·덮개·채색·연결성)에서 처음 실질적으로 쓰인다. 여기서는 규약으로만 기억하면 된다."
+    },
+    {
+      "id": "def-2.1",
+      "kind": "definition",
+      "label": "정의 2.1",
+      "name": "다중그래프(multigraph)",
+      "statement": "다중그래프 $G$는 유한한 꼭짓점 집합 $V(G)$와, $V(G)$의 1-원소 또는 2-원소 부분집합들을 원소로 하는 유한 다중집합 $E(G)$로 이루어진다. 1-원소 변을 루프(loop)라 하고, 반복되는 2-원소 변들을 평행변(parallel edges)이라 한다. $G$의 위수(order)와 크기(size)는 각각 $|G|:=|V(G)|$, $e(G):=|E(G)|$이다.\n\n다중그래프가 루프도 평행변도 없으면 단순(simple)하다고 한다. 따로 말하지 않으면 그래프(graph)라는 말은 유한 단순그래프를 뜻한다.",
+      "loc": "§2.1",
+      "depends": [],
+      "proofSketch": null,
+      "difficulty": "$E(G)$가 집합이 아니라 다중집합이라는 점, 그리고 $e(G)$는 같은 변의 반복도 따로 센다는 점."
+    },
+    {
+      "id": "not-ch2-edges",
+      "kind": "notation",
+      "label": "표기",
+      "name": "$[n]$, $uv$, $uu$",
+      "statement": "$[n]:=\\{1,2,\\dots,n\\}$이라 쓰고, 변 $\\{u,v\\}$를 $uv$로 줄여 쓴다. $u$에서의 루프는 $uu$로 쓴다. 예를 들어 다중그래프 $G=([5],\\{\\{11,12,12,23,34,45,15\\}\\})$는 위수가 5, 크기가 7이다. $12$의 두 사본은 서로 다른 변 출현(edge occurrence)이다.",
+      "loc": "§2.1",
+      "depends": ["def-2.1"],
+      "proofSketch": null,
+      "difficulty": null
+    },
+    {
+      "id": "def-ch2-adjacency",
+      "kind": "definition",
+      "label": "정의",
+      "name": "인접, 접합, 이웃, 차수",
+      "statement": "- 서로 다른 꼭짓점 $u$, $v$는 $uv\\in E(G)$이면 인접(adjacent)한다.\n- 꼭짓점 $v$와 변 $e$는 $v$가 $e$의 끝점이면 접합(incident)한다. 서로 다른 두 변은 끝점을 공유하면 인접한다.\n- $v$에 인접한 꼭짓점을 $v$의 이웃(neighbor)이라 하고, 그 전체 집합을 $N_G(v)$ 또는 간단히 $N(v)$로 쓴다.\n- 차수(degree) $d_G(v)$는 $v$에 접합하는 변-끝(edge-end)의 개수를 중복도까지 센 것이다. 따라서 루프는 2를 기여한다. 단순그래프에서는 $d_G(v)=|N_G(v)|$이다.",
+      "loc": "§2.1",
+      "depends": ["def-2.1"],
+      "proofSketch": null,
+      "difficulty": "다중그래프에서는 $d_G(v)\\ne|N_G(v)|$일 수 있다(루프는 2, 평행변은 각각 센다). 또 인접은 '서로 다른' 꼭짓점에 대해서만 정의된다."
+    },
+    {
+      "id": "rem-ch2-multigraph-use",
+      "kind": "remark",
+      "label": "주의",
+      "name": "평행변이 중요한 때",
+      "statement": "평행변은 꼭짓점 채색이나 매칭의 존재에는 영향을 주지 않지만, 변 절단(edge cut)에 관한 질문에서는 중요하다. 그래서 다중그래프를 허용할 때마다 명시한다.",
+      "loc": "§2.1",
+      "depends": ["def-2.1"],
+      "proofSketch": null,
+      "difficulty": null
+    },
+    {
+      "id": "def-2.2",
+      "kind": "definition",
+      "label": "정의 2.2",
+      "name": "동형(isomorphism)",
+      "statement": "그래프 $G$에서 그래프 $H$로의 동형 사상(isomorphism)은 전단사 $f:V(G)\\to V(H)$로서\n$$uv\\in E(G)\\iff f(u)f(v)\\in E(H)$$\n를 만족하는 것이다. 이런 사상이 존재하면 $G$와 $H$는 동형(isomorphic)이라 하고 $G\\simeq H$로 쓴다. 꼬리표 없는 그래프(unlabeled graph)는 그래프들의 동형류(isomorphism class)이다.",
+      "loc": "§2.2",
+      "depends": ["def-2.1"],
+      "proofSketch": null,
+      "difficulty": "조건이 '변을 변으로 보낸다'만이 아니라 '비변(non-edge)을 비변으로 보낸다'까지 포함하는 쌍방향(⟺)이라는 점."
+    },
+    {
+      "id": "ex-ch2-relabel",
+      "kind": "example",
+      "label": "예",
+      "name": "다시 이름 붙인 오각형",
+      "statement": "꼭짓점 이름은 구조에 관한 정보를 담지 않는다. 예를 들어 $G=([5],\\{12,23,34,45,51\\})$와 $G'=(\\{a,b,c,d,e\\},\\{ab,bc,cd,de,ea\\})$는 꼭짓점 이름만 바꾼 같은 5-사이클을 나타낸다.",
+      "loc": "§2.2",
+      "depends": ["def-2.2"],
+      "proofSketch": "$1\\mapsto a,\\ 2\\mapsto b,\\ 3\\mapsto c,\\ 4\\mapsto d,\\ 5\\mapsto e$가 동형 사상이다.",
+      "difficulty": null
+    },
+    {
+      "id": "rem-ch2-iso-equiv",
+      "kind": "remark",
+      "label": "관찰",
+      "name": "동형은 동치관계",
+      "statement": "그래프 동형은 동치관계이다. 비형식적인 진술에서는 보통 동형인 그래프를 같은 것으로 본다.",
+      "loc": "§2.2",
+      "depends": ["def-2.2"],
+      "proofSketch": "항등사상(반사성), 역사상(대칭성: 전단사의 역도 ⟺ 조건을 만족), 합성(추이성)으로 확인된다. 원문은 증명 없이 서술.",
+      "difficulty": null
+    },
+    {
+      "id": "def-2.3",
+      "kind": "definition",
+      "label": "정의 2.3",
+      "name": "부분그래프, 생성 부분그래프, 유도 부분그래프",
+      "statement": "$V(H)\\subseteq V(G)$이고 $E(H)\\subseteq E(G)$이면 그래프 $H$는 $G$의 부분그래프(subgraph)이다. $V(H)=V(G)$이면 생성(spanning) 부분그래프라 한다. $U\\subseteq V(G)$에 대해 유도 부분그래프(induced subgraph) $G[U]$는 꼭짓점 집합이 $U$이고, 두 끝점이 모두 $U$에 있는 $G$의 변을 모두 포함한다.",
+      "loc": "§2.2",
+      "depends": ["def-2.1"],
+      "proofSketch": null,
+      "difficulty": "생성(꼭짓점을 모두 유지)과 유도(선택한 꼭짓점 사이의 변을 모두 유지)는 서로 독립적인 조건이다."
+    },
+    {
+      "id": "not-ch2-deletion",
+      "kind": "notation",
+      "label": "표기",
+      "name": "$G-U$, $G-F$, $G+uv$, $e_G(S,T)$",
+      "statement": "꼭짓점 삭제는 $G-U:=G[V(G)\\setminus U]$로 쓰고, 변 집합 $F$를 지워 얻는 생성 부분그래프를 $G-F$로 쓴다. 꼭짓점 하나나 변 하나일 때는 각각 $G-v$, $G-e$로 줄여 쓴다. $u,v$가 서로 다르고 인접하지 않은 꼭짓점이면 $G+uv$는 변 $uv$를 더해 얻은 그래프이다. 서로소인 꼭짓점 집합 $S,T$에 대해 $e_G(S,T)$는 그 사이의 변의 개수이다. 어느 인자에든 부분그래프를 쓰면 그 꼭짓점 집합을 뜻한다.",
+      "loc": "§2.2",
+      "depends": ["def-2.3", "def-ch2-adjacency"],
+      "proofSketch": null,
+      "difficulty": "$G-v$는 $v$에 접합한 변도 함께 지우지만, $G-e$는 꼭짓점을 지우지 않는다."
+    },
+    {
+      "id": "ex-ch2-spanning-induced",
+      "kind": "example",
+      "label": "예",
+      "name": "생성이지만 유도가 아닌 / 유도이지만 생성이 아닌",
+      "statement": "$G=([4],\\{12,23,34,41,13\\})$라 하자. 변 집합이 $\\{12,23,34,41\\}$인 4-사이클은 생성 부분그래프이지만 유도 부분그래프가 아니다. 변 $13$을 빠뜨리기 때문이다. 반면 $G[\\{1,2,4\\}]$의 변 집합은 $\\{12,14\\}$이므로 유도 부분그래프이지만 생성 부분그래프가 아니다(그림 2.2).",
+      "loc": "§2.2",
+      "depends": ["def-2.3"],
+      "proofSketch": null,
+      "difficulty": null
+    },
+    {
+      "id": "def-ch2-complement",
+      "kind": "definition",
+      "label": "정의",
+      "name": "여그래프(complement)",
+      "statement": "단순그래프 $G=(V,E)$의 여그래프(complement)는\n$$\\overline{G}=\\left(V,\\binom{V}{2}\\setminus E\\right)$$\n이다. 따라서 서로 다른 두 꼭짓점은 $G$와 $\\overline{G}$ 중 정확히 하나에서 인접한다.",
+      "loc": "§2.3",
+      "depends": ["def-2.1"],
+      "proofSketch": null,
+      "difficulty": null
+    },
+    {
+      "id": "def-2.4",
+      "kind": "definition",
+      "label": "정의 2.4",
+      "name": "완전그래프, 클릭, 독립집합",
+      "statement": "완전그래프(complete graph) $K_n$은 꼭짓점이 $n$개이고 가능한 $\\binom{n}{2}$개의 변을 모두 가진다. 무변 그래프(edgeless graph) $\\overline{K_n}$은 꼭짓점이 $n$개이고 변이 없다.\n\n클릭(clique)은 서로 인접한 꼭짓점들의 집합이고, 독립집합(independent set, 또는 stable set)은 서로 인접하지 않는 꼭짓점들의 집합이다. 이들의 가능한 최대 크기를 각각 클릭 수(clique number) $\\omega(G)$, 독립수(independence number) $\\alpha(G)$라 한다.",
+      "loc": "§2.3",
+      "depends": ["def-ch2-complement", "def-ch2-adjacency"],
+      "proofSketch": null,
+      "difficulty": "클릭·독립집합은 부분그래프가 아니라 꼭짓점 집합이다. $G$의 클릭은 $\\overline{G}$의 독립집합이다(원문에 명시되지는 않지만 여그래프 정의에서 바로 나온다)."
+    },
+    {
+      "id": "def-2.5",
+      "kind": "definition",
+      "label": "정의 2.5",
+      "name": "$r$-분할 그래프, 이분그래프, 완전이분그래프, 별",
+      "statement": "그래프의 꼭짓점 집합을 $r$개의 독립집합(일부는 비어 있어도 된다)으로 분할할 수 있으면 그 그래프는 $r$-분할(r-partite) 그래프이다. 2-분할 그래프를 이분(bipartite) 그래프라 한다. $V(G)=X\\sqcup Y$가 독립집합들로의 분할이면 $(X,Y)$를 이분할(bipartition)이라 하고, $G$를 $X,Y$-이분그래프($X,Y$-bigraph)라 부를 수 있다.\n\n음이 아닌 정수 $a$, $b$에 대해 완전이분그래프(complete bipartite graph) $K_{a,b}$는 $|X|=a$, $|Y|=b$인 이분할 $(X,Y)$를 가지며, $X$와 $Y$ 사이의 가능한 $ab$개의 변을 모두 가진다. 그래프 $K_{1,b}$를 별(star)이라 한다. 한 점짜리 부분의 꼭짓점이 중심(center)이고, 다른 부분의 $b$개 꼭짓점이 잎(leaves)이다.",
+      "loc": "§2.3",
+      "depends": ["def-2.4"],
+      "proofSketch": null,
+      "difficulty": "독립집합 중 일부가 비어도 된다는 조건 때문에 $r$-분할 그래프는 $(r+1)$-분할 그래프이기도 하고, 무변 그래프도 이분그래프이다."
+    },
+    {
+      "id": "def-2.6",
+      "kind": "definition",
+      "label": "정의 2.6",
+      "name": "정칙그래프, 최대·최소 차수",
+      "statement": "모든 꼭짓점의 차수가 같으면 그래프는 정칙(regular)이고, 그 공통 차수가 $k$이면 $k$-정칙($k$-regular)이다. 꼭짓점이 하나 이상인 그래프에 대해\n$$\\Delta(G):=\\max_{v\\in V(G)}d_G(v)\\quad\\text{그리고}\\quad\\delta(G):=\\min_{v\\in V(G)}d_G(v)$$\n로 쓴다.",
+      "loc": "§2.3",
+      "depends": ["def-ch2-adjacency"],
+      "proofSketch": null,
+      "difficulty": null
+    },
+    {
+      "id": "ex-2.7",
+      "kind": "example",
+      "label": "예 2.7",
+      "name": "다중그래프에서의 차수 장부(Degree bookkeeping in a multigraph)",
+      "statement": "그림 2.1의 다중그래프로 돌아가자. 변 다중집합은 $\\{\\{11,12,12,23,34,45,15\\}\\}$이다. 루프는 $d_G(1)$에 2를 기여하고, $12$의 두 사본은 따로 센다. 따라서\n$$\\bigl(d_G(1),d_G(2),d_G(3),d_G(4),d_G(5)\\bigr)=(5,3,2,2,2).$$\n특히\n$$\\sum_{v\\in V(G)}d_G(v)=14=2e(G)$$\n이고, 홀수 차수 꼭짓점은 정확히 $1$과 $2$이다. 이 계산은 다음에 증명할 차수합 공식을 보여 준다.",
+      "loc": "§2.3",
+      "depends": ["not-ch2-edges", "def-ch2-adjacency"],
+      "proofSketch": null,
+      "difficulty": "꼭짓점 1의 차수: 루프 2 + 평행변 $12$ 두 개 + 변 $15$ 하나 = 5. $|N(1)|=2$와 다르다."
+    },
+    {
+      "id": "lem-2.8",
+      "kind": "lemma",
+      "label": "보조정리 2.8",
+      "name": "차수합 공식(Degree-sum formula)",
+      "statement": "모든 다중그래프 $G$는\n$$\\sum_{v\\in V(G)}d_G(v)=2e(G)\\qquad(2.1)$$\n를 만족한다.",
+      "loc": "§2.3",
+      "depends": ["def-2.1", "def-ch2-adjacency"],
+      "proofSketch": "각 변은 차수합에 정확히 2를 기여한다: 두 끝점에 1씩, 또는 루프이면 같은 꼭짓점에 2. 변-끝을 꼭짓점별로 세면 좌변, 변별로 세면 $2e(G)$이다(이중 계산).",
+      "difficulty": "루프가 2를 기여한다는 차수 정의가 바로 이 공식을 다중그래프에서도 성립하게 만든다는 점."
+    },
+    {
+      "id": "cor-2.9",
+      "kind": "corollary",
+      "label": "따름정리 2.9",
+      "name": "악수 보조정리(Handshake lemma)",
+      "statement": "모든 다중그래프에는 홀수 차수 꼭짓점이 짝수 개 있다.",
+      "loc": "§2.3",
+      "depends": ["lem-2.8"],
+      "proofSketch": "(2.1)의 합은 짝수이므로, 그 합에 나타나는 홀수 항의 개수는 짝수이다.",
+      "difficulty": null
+    },
+    {
+      "id": "ex-ch2-no-cubic-7",
+      "kind": "example",
+      "label": "예",
+      "name": "꼭짓점 7개인 3-정칙그래프는 없다",
+      "statement": "꼭짓점이 7개인 3-정칙그래프는 차수합이 21이 되어 (2.1)에 모순된다.",
+      "loc": "§2.3–§2.4",
+      "depends": ["lem-2.8", "def-2.6"],
+      "proofSketch": "$7\\cdot3=21$은 홀수인데 (2.1)에 따르면 차수합은 $2e(G)$로 짝수여야 한다. 일반적으로 $n$, $k$가 모두 홀수이면 $n$-꼭짓점 $k$-정칙그래프는 없다.",
+      "difficulty": null
+    },
+    {
+      "id": "def-2.10",
+      "kind": "definition",
+      "label": "정의 2.10",
+      "name": "유향 그래프, 방향 그래프",
+      "statement": "유향 그래프(directed graph, digraph)는 $E\\subseteq V\\times V$인 쌍 $D=(V,E)$이다. 원소 $(u,v)$는 $\\overrightarrow{uv}$로도 쓰며, 꼬리(tail) $u$와 머리(head) $v$를 가진 호(arc)이다. 방향 그래프(oriented graph)는 루프가 없고 $\\overrightarrow{uv}$와 $\\overrightarrow{vu}$를 동시에 포함하는 일이 없다.",
+      "loc": "§2.4",
+      "depends": [],
+      "proofSketch": null,
+      "difficulty": "유향 그래프는 $(u,u)$ 형태의 루프와 반대 방향 호 쌍을 허용하지만 같은 호의 중복은 허용하지 않는다($E$는 집합). 방향 그래프는 이 둘을 금지한다."
+    },
+    {
+      "id": "def-ch2-orientation",
+      "kind": "definition",
+      "label": "정의",
+      "name": "바탕 그래프, 방향 부여, 토너먼트",
+      "statement": "방향 그래프의 바탕 그래프(underlying graph)는 방향을 잊어서 얻는다. 그래프 $G$의 방향 부여(orientation)는 $G$의 각 변에 방향을 하나씩 정하는 것이고, 토너먼트(tournament)는 완전그래프의 방향 부여이다.",
+      "loc": "§2.4",
+      "depends": ["def-2.10", "def-2.4"],
+      "proofSketch": null,
+      "difficulty": null
+    },
+    {
+      "id": "def-ch2-digraph-degree",
+      "kind": "definition",
+      "label": "정의",
+      "name": "진출·진입 이웃과 차수, 원천, 싱크",
+      "statement": "유향 그래프 $D$의 꼭짓점 $v$에 대해\n$$N_D^+(v):=\\{w:\\overrightarrow{vw}\\in E(D)\\},\\qquad N_D^-(v):=\\{u:\\overrightarrow{uv}\\in E(D)\\}$$\n로 둔다. 수 $d_D^+(v):=|N_D^+(v)|$와 $d_D^-(v):=|N_D^-(v)|$를 각각 $v$의 진출 차수(out-degree)와 진입 차수(in-degree)라 한다. 원천(source)은 진입 차수가 0인 꼭짓점이고, 싱크(sink)는 진출 차수가 0인 꼭짓점이다.",
+      "loc": "§2.4",
+      "depends": ["def-2.10"],
+      "proofSketch": null,
+      "difficulty": null
+    },
+    {
+      "id": "prop-ch2-directed-degree-sum",
+      "kind": "proposition",
+      "label": "관찰",
+      "name": "유향 차수합 공식",
+      "statement": "모든 호는 꼬리와 머리를 정확히 하나씩 가지므로, (2.1)의 유향 판본은\n$$\\sum_{v\\in V(D)}d_D^+(v)=\\sum_{v\\in V(D)}d_D^-(v)=|E(D)|$$\n이다.",
+      "loc": "§2.4",
+      "depends": ["def-ch2-digraph-degree", "lem-2.8"],
+      "proofSketch": "호 $\\overrightarrow{uv}$는 꼬리 $u$의 진출 차수에 1, 머리 $v$의 진입 차수에 1을 기여한다. 진출 차수의 합은 호를 꼬리별로 센 것, 진입 차수의 합은 머리별로 센 것이므로 둘 다 $|E(D)|$이다.",
+      "difficulty": null
+    }
+  ],
+  "ideas": [
+    "이중 계산(double counting): 같은 대상(변-끝, 호)을 두 방식(꼭짓점별, 변별)으로 세어 등식을 얻는다 — 차수합 공식과 유향 판본.",
+    "정의의 세부(루프는 차수 2, 평행변은 따로 셈)가 정리를 깔끔하게 만든다: 그 규약 덕분에 (2.1)이 다중그래프 전체에서 성립한다.",
+    "구조는 이름이 아니라 인접 관계에 있다: 동형은 인접과 비인접을 모두 보존하는 전단사이다.",
+    "부분그래프의 두 축: 꼭짓점을 모두 남기는가(생성), 남긴 꼭짓점 사이의 변을 모두 남기는가(유도).",
+    "여그래프로 클릭과 독립집합이 서로 바뀐다 — $\\omega$와 $\\alpha$의 대칭."
+  ],
+  "difficulties": [
+    "다중그래프에서 차수와 이웃 수가 다르다($d_G(v)\\ne|N_G(v)|$ 가능): 예 2.7의 꼭짓점 1(차수 5, 이웃 2개).",
+    "생성/유도 부분그래프 구분: 두 조건이 독립적이라는 것을 예(그림 2.2)로 확인해야 한다.",
+    "동형 조건이 쌍방향(⟺)이라는 점: 변을 변으로 보내는 전단사라도 비변을 변으로 보내면 동형이 아니다.",
+    "유향 그래프(루프·반대 호 허용)와 방향 그래프(oriented graph, 둘 다 금지)의 용어 구분.",
+    "$r$-분할의 독립집합이 비어도 된다는 조건의 함의."
+  ],
+  "checklist": [
+    "Notation guide: 기본 규약(유한·단순, 아래첨자 생략, 프라임은 변 매개변수) — 이 장에 나오는 기호 $V(G),E(G),|G|,e(G),d_G(v),\\delta,\\Delta,N_G(v),G[S],G-S,G-e,\\overline{G},e_G(A,B),\\alpha(G),\\omega(G),d_D^{\\pm}(v)$",
+    "§2.1 정의 2.1: 다중그래프(유한 꼭짓점 집합, 1·2-원소 부분집합의 유한 다중집합), 루프, 평행변, 위수 $|G|$, 크기 $e(G)$, 단순, '그래프'=유한 단순그래프",
+    "§2.1 표기 $[n]$, $uv$, $uu$와 예 $G=([5],\\{\\{11,12,12,23,34,45,15\\}\\})$(위수 5, 크기 7, $12$의 두 사본은 다른 변 출현), 그림 2.1",
+    "§2.1 용어: 인접(서로 다른 꼭짓점), 접합, 인접한 변, 이웃 $N_G(v)$, 차수(변-끝을 중복도까지, 루프는 2), 단순그래프에서 $d_G(v)=|N_G(v)|$",
+    "§2.1 주의: 평행변은 꼭짓점 채색·매칭 존재에는 무관, 변 절단 문제에서는 중요 → 다중그래프 허용 시 명시",
+    "§2.2 예: 다시 이름 붙인 5-사이클 $G$와 $G'$",
+    "§2.2 정의 2.2: 동형 사상(전단사, $uv\\in E(G)\\iff f(u)f(v)\\in E(H)$), $G\\simeq H$, 꼬리표 없는 그래프=동형류; 동형은 동치관계, 비형식적으로 동일시",
+    "§2.2 정의 2.3: 부분그래프, 생성, 유도 $G[U]$",
+    "§2.2 표기: $G-U:=G[V(G)\\setminus U]$, $G-F$, $G-v$, $G-e$, $G+uv$(서로 다르고 비인접), $e_G(S,T)$(서로소, 부분그래프는 꼭짓점 집합으로)",
+    "§2.2 예: $G=([4],\\{12,23,34,41,13\\})$ — 4-사이클은 생성·비유도, $G[\\{1,2,4\\}]$는 유도·비생성(그림 2.2)",
+    "§2.3 여그래프 $\\overline{G}=(V,\\binom{V}{2}\\setminus E)$, 서로 다른 두 꼭짓점은 정확히 하나에서 인접",
+    "§2.3 정의 2.4: $K_n$, $\\overline{K_n}$, 클릭, 독립집합(stable set), $\\omega(G)$, $\\alpha(G)$",
+    "§2.3 정의 2.5: $r$-분할(빈 부분 허용), 이분, 이분할 $(X,Y)$, $X,Y$-bigraph, $K_{a,b}$($ab$개 변), 별 $K_{1,b}$, 중심, 잎",
+    "§2.3 정의 2.6: 정칙, $k$-정칙, $\\Delta(G)$, $\\delta(G)$(꼭짓점이 하나 이상일 때)",
+    "§2.3 예 2.7: 차수열 $(5,3,2,2,2)$, 차수합 $14=2e(G)$, 홀수 차수 꼭짓점 1과 2",
+    "§2.3 동기 질문: 꼭짓점 7개인 3-정칙그래프가 있는가?",
+    "§2.3 보조정리 2.8 차수합 공식 (2.1)과 증명(각 변이 2를 기여, 루프 포함)",
+    "§2.4 따름정리 2.9 악수 보조정리와 증명, 그리고 7-꼭짓점 3-정칙그래프 불가능(차수합 21)",
+    "§2.4 정의 2.10: 유향 그래프 $E\\subseteq V\\times V$, 호 $\\overrightarrow{uv}$, 꼬리·머리, 방향 그래프(루프 없음, 반대 호 쌍 없음)",
+    "§2.4 바탕 그래프, 방향 부여, 토너먼트",
+    "§2.4 $N_D^+(v)$, $N_D^-(v)$, 진출·진입 차수, 원천(진입 0), 싱크(진출 0), 유향 차수합 $\\sum d^+=\\sum d^-=|E(D)|$"
+  ]
+}
