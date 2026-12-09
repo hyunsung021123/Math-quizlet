@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<!--
+  app/viz/sandbox.html — runs AI-written figure code (viz kind "sandbox"). See docs/v2/viz.md.
+
+  Isolation (all three are required; app/viz/index.js sets up the first two):
+  1. Embedded only as <iframe sandbox="allow-scripts" src="app/viz/sandbox.html"> — never allow-same-origin — so this
+     document has an opaque origin: no access to the viewer's DOM, localStorage (sync token, API keys) or cookies.
+  2. The CSP below (its own; index.html's CSP stays free of unsafe-inline/unsafe-eval) blocks every network request
+     (connect-src 'none', no images/frames/workers); scripts, styles and fonts come only from the pinned KaTeX directory.
+  3. The runtime refuses to run anything unless self.origin is opaque ("null"), so opening this page directly or
+     framing it without the sandbox attribute cannot run code with the site's origin.
+  Protocol: this page posts {mq:'ready'}; the parent answers {type:'init', nonce, code, params, seed, colors};
+  the page posts {mq:nonce, type:'height'|'error', ...} back. Messages are accepted only from window.parent and
+  only from this page's own site.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/; style-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/; font-src https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/; img-src data: blob:; connect-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; media-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>viz sandbox</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:#FCFCFA;color:#1B2333;
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.5}
+#mq-root{padding:6px}
+.mq-fig{position:relative;margin:0 auto}
+.mq-fig svg,.mq-fig canvas{display:block;width:100%;height:auto}
+.mq-labels{position:absolute;inset:0;pointer-events:none}
+.mq-label{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:14px;line-height:1.2}
+.mq-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;padding:8px 4px}
+.mq-controls label{display:flex;align-items:center;gap:8px;min-height:40px;font-size:14px}
+.mq-controls input[type=range]{width:150px;height:32px;accent-color:#2E4374}
+.mq-controls output{font-family:ui-monospace,monospace;font-size:13px;min-width:3.5em;color:#48506A}
+.mq-btn{min-height:40px;min-width:40px;padding:6px 14px;border-radius:9px;border:1px solid #CBD4E8;background:#fff;color:#2E4374;font:inherit;font-size:14px;cursor:pointer}
+.mq-btn[aria-pressed=true]{background:#EDF0F8;border-color:#2E4374}
+.mq-btn:disabled{opacity:.4;cursor:default}
+.mq-stepper{display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 0}
+.mq-stepper span{font-family:ui-monospace,monospace;font-size:13px;color:#48506A;min-width:4em;text-align:center}
+.mq-caption{text-align:center;font-size:14px;color:#48506A;min-height:1.5em;padding:2px 8px}
+.mq-text{margin:6px 4px;text-align:center}
+.mq-error{white-space:pre-wrap;color:#B0483C;background:#F8ECEA;border-radius:8px;padding:8px 10px;font-size:13px}
+</style>
+</head>
+<body>
+<div id="mq-root"></div>
+<script>
+/* eslint-disable no-var */
+(function () {
+  var rootEl = document.getElementById('mq-root');
+  if (self.origin !== 'null' || window.parent === window) {
+    rootEl.textContent = '이 페이지는 시각화 엔진의 격리 iframe 안에서만 동작합니다.';
+    return;
+  }
+  var started = false;
+  window.addEventListener('message', function (e) {
+    if (started || e.source !== window.parent || e.origin !== location.origin) return;
+    var d = e.data;
+    if (!d || typeof d !== 'object' || d.type !== 'init' || typeof d.code !== 'string' || typeof d.nonce !== 'string') return;
+    started = true;
+    start({
+      nonce: d.nonce,
+      code: d.code,
+      params: d.params && typeof d.params === 'object' ? d.params : {},
+      seed: typeof d.seed === 'number' ? d.seed : 1,
+      colors: d.colors && typeof d.colors === 'object' ? d.colors : {},
+    });
+  });
+  window.parent.postMessage({ mq: 'ready' }, '*');
+
+  function start(DATA) {
+
+    var SVGNS = 'http://www.w3.org/2000/svg';
+    var root = document.getElementById('mq-root');
+    var hasK = typeof window.katex !== 'undefined';
+    var C = DATA.colors;
+    function post(msg) { msg.mq = DATA.nonce; try { window.parent.postMessage(msg, '*'); } catch (e) { /* ignore */ } }
+    var lastH = 0;
+    function reportHeight() {
+      var h = Math.ceil(root.getBoundingClientRect().height + 2);
+      if (Math.abs(h - lastH) > 1) { lastH = h; post({ type: 'height', height: h }); }
+    }
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(reportHeight).observe(root);
+    function makeRng(seed) {
+      var a = (typeof seed === 'number' ? seed : 1) >>> 0 ^ 0x2545F491;
+      function random() {
+        a = (a + 0x6D2B79F5) | 0;
+        var t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      }
+      return {
+        random: random,
+        range: function (lo, hi) { return lo + (hi - lo) * random(); },
+        int: function (lo, hi) { return lo + Math.floor(random() * (hi - lo + 1)); },
+        pick: function (arr) { return arr[Math.floor(random() * arr.length)]; },
+        shuffle: function (arr) { var b = arr.slice(); for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(random() * (i + 1)); var t = b[i]; b[i] = b[j]; b[j] = t; } return b; },
+      };
+    }
+    function setAttrs(el, attrs) {
+      for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k) && attrs[k] != null) {
+        if (k === 'text') el.textContent = String(attrs[k]); else el.setAttribute(k, String(attrs[k]));
+      }
+      return el;
+    }
+    function tex(el, src, display) {
+      if (hasK) { try { window.katex.render(String(src), el, { displayMode: !!display, throwOnError: false }); return el; } catch (e) { /* fall through */ } }
+      el.textContent = String(src);
+      return el;
+    }
+    function math(el, text) {
+      var s = String(text), i = 0;
+      el.textContent = '';
+      while (i < s.length) {
+        var a = s.indexOf('$', i);
+        if (a < 0) { el.appendChild(document.createTextNode(s.slice(i))); break; }
+        var b = s.indexOf('$', a + 1);
+        if (b < 0) { el.appendChild(document.createTextNode(s.slice(i))); break; }
+        if (a > i) el.appendChild(document.createTextNode(s.slice(i, a)));
+        var sp = document.createElement('span');
+        tex(sp, s.slice(a + 1, b), false);
+        el.appendChild(sp);
+        i = b + 1;
+      }
+      return el;
+    }
+    function svg(w, h, opts) {
+      opts = opts || {};
+      var wrap = document.createElement('div');
+      wrap.className = 'mq-fig';
+      wrap.style.maxWidth = Math.round(Math.min(w * 1.6, w / h * 460)) + 'px'; // same size rule as the built-in kinds
+      (opts.parent || root).appendChild(wrap);
+      var el = document.createElementNS(SVGNS, 'svg');
+      el.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      wrap.appendChild(el);
+      var lab = document.createElement('div');
+      lab.className = 'mq-labels';
+      wrap.appendChild(lab);
+      var v = opts.view, m = opts.margin == null ? 16 : opts.margin;
+      var sx = v ? (w - 2 * m) / (v[1] - v[0]) : 1, sy = v ? (h - 2 * m) / (v[3] - v[2]) : 1;
+      if (v && opts.equal !== false) { var s = Math.min(sx, sy); sx = s; sy = s; }
+      var ox = v ? w / 2 - ((v[0] + v[1]) / 2) * sx : 0, oy = v ? h / 2 + ((v[2] + v[3]) / 2) * sy : 0;
+      function X(x) { return v ? ox + x * sx : x; }
+      function Y(y) { return v ? oy - y * sy : y; }
+      function add(tag, attrs, parent) { var e = document.createElementNS(SVGNS, tag); setAttrs(e, attrs || {}); (parent || el).appendChild(e); return e; }
+      function stroke(a, d) { var o = { stroke: C.primary, 'stroke-width': 2, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }; for (var k in d || {}) o[k] = d[k]; for (var j in a || {}) o[j] = a[j]; return o; }
+      function ptsStr(pts) { return pts.map(function (p) { return X(p[0]).toFixed(2) + ',' + Y(p[1]).toFixed(2); }).join(' '); }
+      var S = {
+        el: el, width: w, height: h, x: X, y: Y,
+        map: function (p) { return [X(p[0]), Y(p[1])]; },
+        toWorld: function (px, py) { return v ? [(px - ox) / sx, (oy - py) / sy] : [px, py]; },
+        add: add,
+        group: function (a, parent) { return add('g', a || {}, parent); },
+        line: function (x1, y1, x2, y2, a, parent) { return add('line', stroke(a, { x1: X(x1), y1: Y(y1), x2: X(x2), y2: Y(y2) }), parent); },
+        circle: function (cx, cy, r, a, parent) { var o = { cx: X(cx), cy: Y(cy), r: r, fill: C.primary }; for (var k in a || {}) o[k] = a[k]; return add('circle', o, parent); },
+        rect: function (x, y, rw, rh, a, parent) { var o = { x: X(x), y: Math.min(Y(y), Y(y + (v ? rh : 0))), width: rw * (v ? sx : 1), height: rh * (v ? sy : 1), fill: 'none', stroke: C.primary }; for (var k in a || {}) o[k] = a[k]; return add('rect', o, parent); },
+        path: function (d, a, parent) { return add('path', stroke(a, { d: d }), parent); },
+        polyline: function (pts, a, parent) { return add('polyline', stroke(a, { points: ptsStr(pts) }), parent); },
+        polygon: function (pts, a, parent) { return add('polygon', stroke(a, { points: ptsStr(pts), fill: 'rgba(46,67,116,0.12)' }), parent); },
+        text: function (x, y, s, a, parent) { var o = { x: X(x), y: Y(y), fill: C.ink, 'font-size': 14, 'text-anchor': 'middle', 'dominant-baseline': 'middle', text: s }; for (var k in a || {}) o[k] = a[k]; return add('text', o, parent); },
+        arrow: function (x1, y1, x2, y2, a, parent) {
+          var g = add('g', {}, parent);
+          var col = (a && a.stroke) || C.accent, sw = (a && a['stroke-width']) || 2;
+          var A = [X(x1), Y(y1)], B = [X(x2), Y(y2)], dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, hs = 8 + sw;
+          add('line', stroke(a, { x1: A[0], y1: A[1], x2: B[0] - ux * hs * 0.7, y2: B[1] - uy * hs * 0.7, stroke: col }), g);
+          var bx = B[0] - ux * hs, by = B[1] - uy * hs, nx = -uy * hs * 0.45, ny = ux * hs * 0.45;
+          add('polygon', { points: B[0] + ',' + B[1] + ' ' + (bx + nx) + ',' + (by + ny) + ' ' + (bx - nx) + ',' + (by - ny), fill: col }, g);
+          return g;
+        },
+        label: function (x, y, src, o) {
+          o = o || {};
+          var d = document.createElement('div');
+          d.className = 'mq-label';
+          d.style.left = (X(x) / w * 100) + '%';
+          d.style.top = (Y(y) / h * 100) + '%';
+          if (o.color) d.style.color = o.color;
+          if (o.size) d.style.fontSize = o.size + 'px';
+          math(d, src);
+          lab.appendChild(d);
+          return d;
+        },
+        clear: function () { while (el.firstChild) el.removeChild(el.firstChild); lab.textContent = ''; },
+      };
+      return S;
+    }
+    function canvas(w, h, opts) {
+      var c = document.createElement('canvas');
+      var dpr = Math.min(3, window.devicePixelRatio || 1);
+      c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+      var wrap = document.createElement('div'); wrap.className = 'mq-fig'; wrap.appendChild(c);
+      wrap.style.maxWidth = Math.round(Math.min(w * 1.6, w / h * 460)) + 'px';
+      ((opts && opts.parent) || root).appendChild(wrap);
+      var ctx = c.getContext('2d');
+      ctx.scale(dpr, dpr);
+      return { el: c, ctx: ctx, width: w, height: h };
+    }
+    var ctlBox = null;
+    function controls() {
+      if (!ctlBox) { ctlBox = document.createElement('div'); ctlBox.className = 'mq-controls'; root.appendChild(ctlBox); }
+      return ctlBox;
+    }
+    function slider(o) {
+      o = o || {};
+      var l = document.createElement('label');
+      var t = document.createElement('span'); math(t, o.label || ''); l.appendChild(t);
+      var inp = document.createElement('input');
+      inp.type = 'range'; inp.min = o.min == null ? 0 : o.min; inp.max = o.max == null ? 1 : o.max; inp.step = o.step == null ? 'any' : o.step;
+      inp.value = o.value == null ? inp.min : o.value;
+      var out = document.createElement('output'); out.textContent = String(inp.value);
+      l.appendChild(inp); l.appendChild(out);
+      inp.addEventListener('input', function () { out.textContent = String(+inp.value); if (o.oninput) o.oninput(+inp.value); });
+      controls().appendChild(l);
+      return inp;
+    }
+    function button(label, onclick) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'mq-btn'; math(b, label);
+      b.addEventListener('click', function () { if (onclick) onclick(); });
+      controls().appendChild(b);
+      return b;
+    }
+    function toggle(label, value, onchange) {
+      var on = !!value;
+      var b = button(label, function () { on = !on; b.setAttribute('aria-pressed', String(on)); if (onchange) onchange(on); });
+      b.setAttribute('aria-pressed', String(on));
+      return b;
+    }
+    function stepper(count, onStep, captions) {
+      var k = 0;
+      var box = document.createElement('div'); box.className = 'mq-stepper';
+      var prev = document.createElement('button'); prev.type = 'button'; prev.className = 'mq-btn'; prev.textContent = '◀'; prev.setAttribute('aria-label', '이전 단계');
+      var cnt = document.createElement('span');
+      var next = document.createElement('button'); next.type = 'button'; next.className = 'mq-btn'; next.textContent = '▶'; next.setAttribute('aria-label', '다음 단계');
+      box.appendChild(prev); box.appendChild(cnt); box.appendChild(next);
+      var cap = document.createElement('div'); cap.className = 'mq-caption';
+      root.appendChild(box); root.appendChild(cap);
+      function go(i) {
+        k = Math.max(0, Math.min(count - 1, i));
+        cnt.textContent = (k + 1) + ' / ' + count;
+        prev.disabled = k === 0; next.disabled = k === count - 1;
+        if (captions) math(cap, captions[k] || '');
+        if (onStep) onStep(k);
+      }
+      prev.addEventListener('click', function () { go(k - 1); });
+      next.addEventListener('click', function () { go(k + 1); });
+      go(0);
+      return { go: go, get index() { return k; } };
+    }
+    function text(s, parent) { var p = document.createElement('p'); p.className = 'mq-text'; math(p, s); (parent || root).appendChild(p); return p; }
+    var failed = false;
+    function fail(e) {
+      if (failed) return;
+      failed = true;
+      var d = document.createElement('pre');
+      d.className = 'mq-error';
+      d.textContent = '그림 코드 오류: ' + String(e && e.message ? e.message : e);
+      root.appendChild(d);
+      post({ type: 'error', message: String(e && e.message ? e.message : e).slice(0, 300) });
+      reportHeight();
+    }
+    window.addEventListener('error', function (ev) { fail(ev.error || ev.message); });
+    window.mq = {
+      root: root, params: DATA.params, seed: DATA.seed, colors: C, katex: hasK,
+      rng: makeRng, random: makeRng(DATA.seed),
+      svg: svg, canvas: canvas, tex: tex, math: math, text: text,
+      slider: slider, button: button, toggle: toggle, stepper: stepper, controls: controls,
+      resize: reportHeight, _fail: fail,
+    };
+    window.addEventListener('load', reportHeight);
+    setTimeout(reportHeight, 30);
+    setTimeout(reportHeight, 400);
+
+    try {
+      (new Function('mq', DATA.code)).call(window, window.mq);
+    } catch (err) {
+      fail(err);
+    }
+    reportHeight();
+  }
+})();
+</script>
+</body>
+</html>

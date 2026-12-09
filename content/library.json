@@ -1,0 +1,51 @@
+{
+  "schema": "mq/library@2",
+  "sources": [
+    {
+      "id": "kim-gt",
+      "title": "Introduction to Graph Theory (Lecture Notes)",
+      "authors": [
+        "Jaehoon Kim"
+      ],
+      "kind": "notes",
+      "group": "강의 노트"
+    },
+    {
+      "id": "ziegler",
+      "title": "Lectures on Polytopes",
+      "authors": [
+        "Günter M. Ziegler"
+      ],
+      "kind": "book",
+      "group": "전공서"
+    },
+    {
+      "id": "hatcher",
+      "title": "Algebraic Topology",
+      "authors": [
+        "Allen Hatcher"
+      ],
+      "kind": "book",
+      "group": "전공서"
+    },
+    {
+      "id": "stein-shakarchi",
+      "title": "Complex Analysis",
+      "authors": [
+        "Elias M. Stein",
+        "Rami Shakarchi"
+      ],
+      "kind": "book",
+      "group": "전공서"
+    },
+    {
+      "id": "diestel",
+      "title": "Graph Theory",
+      "authors": [
+        "Reinhard Diestel"
+      ],
+      "kind": "book",
+      "group": "전공서"
+    }
+  ]
+}

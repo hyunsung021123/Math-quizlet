@@ -1,0 +1,45 @@
+{
+  "schema": "mq/source@2",
+  "id": "hatcher",
+  "title": "Algebraic Topology",
+  "authors": [
+    "Allen Hatcher"
+  ],
+  "kind": "book",
+  "fields": [
+    "algebraic topology"
+  ],
+  "lang": "ko",
+  "units": [
+    {
+      "id": "ch0",
+      "title": "Chapter 0. Some Underlying Geometric Notions",
+      "file": "ch0.json",
+      "status": "complete"
+    },
+    {
+      "id": "ch1",
+      "title": "Chapter 1. The Fundamental Group",
+      "file": "ch1.json",
+      "status": "complete"
+    },
+    {
+      "id": "ch2",
+      "title": "Chapter 2. Homology",
+      "file": "ch2.json",
+      "status": "complete"
+    },
+    {
+      "id": "ch3",
+      "title": "Chapter 3. Cohomology",
+      "file": "ch3.json",
+      "status": "partial"
+    }
+  ],
+  "legacy": {
+    "chapter_0_some_underlying_geometric_noti": "ch0",
+    "chapter_1_the_fundamental_group": "ch1",
+    "chapter_2_homology": "ch2",
+    "chapter_3_cohomology": "ch3"
+  }
+}

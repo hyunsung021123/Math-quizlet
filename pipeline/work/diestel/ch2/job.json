@@ -1,0 +1,18 @@
+{
+  "target": "diestel/ch2",
+  "source": "diestel",
+  "unit": "ch2",
+  "sections": [
+    "2.1"
+  ],
+  "pdfs": [
+    "legacy/pipeline-v1/work/graph_theory/sections_out/011__GraphTheory__2_1_Matchinginbipartitegraphs.pdf"
+  ],
+  "texts": [],
+  "sessions": {},
+  "history": [],
+  "createdAt": "2026-12-09T11:36:14.810Z",
+  "engineLabel": "claude:opus",
+  "publishedAt": "2026-12-09T11:36:26.862Z",
+  "publishedAs": "ch2"
+}

@@ -1,0 +1,27 @@
+{
+  "_doc": "원문 위치. unit id가 ch<N>이면 pdfDir에서 파일명에 __<N>_ 이 든 PDF를 파일명 순서대로 쓴다(--sections 2.1,2.2 로 좁히기, --pdf 로 직접 지정). exclude(정규식)에 맞는 파일(연습문제·노트)은 뺀다. common(선택): 그 자료의 모든 단원이 먼저 읽는 파일(예: 기호 안내).",
+  "diestel": {
+    "pdfDir": "legacy/pipeline-v1/work/graph_theory/sections_out",
+    "exclude": "_ex_|_notes_|__EX|Exercises|Problems"
+  },
+  "hatcher": {
+    "pdfDir": "legacy/pipeline-v1/work/algebraic_topology/sections_out",
+    "exclude": "_ex_|_notes_|__EX|Exercises|Problems"
+  },
+  "stein-shakarchi": {
+    "pdfDir": "legacy/pipeline-v1/work/complex_analysis/sections_out",
+    "exclude": "_ex_|_notes_|__EX|Exercises|Problems"
+  },
+  "ziegler": {
+    "pdfDir": "legacy/pipeline-v1/work/lectures_on_polytopes/sections_out",
+    "exclude": "_ex_|_notes_|__EX|Exercises|Problems"
+  },
+  "kim-gt": {
+    "pdfDir": "pipeline/sources/kim-gt",
+    "common": [
+      "00__KimGT__notation.pdf"
+    ],
+    "exclude": "original",
+    "note": "원본 PDF(original-*.pdf)를 장별로 나눈 파일. PDF는 커밋하지 않는다. 13장(Nowhere-zero flows)은 30 Nov 판 PDF에 빠져 있다."
+  }
+}

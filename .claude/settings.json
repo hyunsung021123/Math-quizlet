@@ -1,7 +1,11 @@
 {
   "permissions": {
     "allow": [
-      "Bash(python3 pipeline/*)",
+      "Bash(node tools/*)",
+      "Bash(node pipeline/run.mjs status *)",
+      "Bash(node pipeline/run.mjs check *)",
+      "Bash(npm test*)",
+      "Bash(npm run *)",
       "Bash(cp *)",
       "Bash(mkdir -p *)",
       "Bash(git *)",

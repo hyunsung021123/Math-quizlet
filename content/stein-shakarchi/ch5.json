@@ -1,0 +1,3211 @@
+{
+  "schema": "mq/unit@2",
+  "id": "ch5",
+  "source": "stein-shakarchi",
+  "title": "Chapter 5. Entire Functions",
+  "origin": {
+    "kind": "v1-migrated",
+    "notes": "V1 출처 표기: Elias M. Stein & Rami Shakarchi, Complex Analysis"
+  },
+  "legacy": {
+    "topic": "chapter_5_entire_functions"
+  },
+  "entities": [
+    {
+      "id": "thm-ch5-1.1",
+      "kind": "theorem",
+      "statement": "$\\Omega$를 원판 $D_R$의 폐포(closure)를 포함하는 열린집합이라 하고, $f$가 $\\Omega$에서 정칙이며 $f(0)\\neq 0$, 그리고 $f$가 원 $C_R$ 위에서는 아무 데서도 소멸하지 않는다고 하자. $z_1,\\dots,z_N$을 (중복도까지 세어) 원판 $D_R$ 안의 $f$의 영점이라 하면 $$\\log|f(0)| = \\sum_{k=1}^{N}\\log\\!\\left(\\frac{|z_k|}{R}\\right) + \\frac{1}{2\\pi}\\int_0^{2\\pi}\\log|f(Re^{i\\theta})|\\,d\\theta.$$",
+      "name": "정리 1.1 (Jensen의 공식)",
+      "proof": {
+        "steps": [
+          {
+            "id": "s1",
+            "md": "1단계 (곱셈에 대한 닫힘성): $f_1,f_2$가 각각 정리의 가설과 결론을 만족하면 곱 $f_1f_2$도 그렇다. 왜냐하면 양수 $x,y$에 대해 $\\log(xy)=\\log x+\\log y$이고, $f_1f_2$의 영점 집합은 $f_1$과 $f_2$의 영점 집합의 합집합이기 때문이다. 따라서 공식은 인수마다 따로 증명하면 된다."
+          },
+          {
+            "id": "s2",
+            "md": "2단계 (인수분해): 함수 $g(z)=\\dfrac{f(z)}{(z-z_1)\\cdots(z-z_N)}$는 처음엔 $\\Omega-\\{z_1,\\dots,z_N\\}$에서 정의되지만 각 $z_j$ 근방에서 유계이므로, 각 $z_j$는 제거 가능 특이점(removable singularity)이다. 그러므로 $f(z)=(z-z_1)\\cdots(z-z_N)\\,g(z)$로 쓸 수 있고, 여기서 $g$는 $\\Omega$에서 정칙이며 $\\overline{D_R}$에서 소멸하지 않는다. 1단계에 의해 이제 '영점 없는 $g$'와 '단일 인수 $z-z_j$' 두 경우만 증명하면 된다."
+          },
+          {
+            "id": "s3",
+            "md": "3단계 (영점 없는 경우): $g$가 $\\overline{D_R}$에서 소멸하지 않으면 합 항이 없으므로 $$\\log|g(0)|=\\frac{1}{2\\pi}\\int_0^{2\\pi}\\log|g(Re^{i\\theta})|\\,d\\theta$$ 만 보이면 된다. 조금 더 큰 원판에서 $g=e^{h}$($h=\\log g$, 원판은 단순연결이므로 가능 — 3장 정리 6.2)로 쓰면 $|g|=e^{\\mathrm{Re}(h)}$, 즉 $\\log|g|=\\mathrm{Re}(h)$는 조화함수다. 3장의 평균값 성질(따름정리 7.3)이 이 등식을 즉시 준다."
+          },
+          {
+            "id": "s4",
+            "md": "4단계 (단일 영점 $f(z)=z-w$, $w\\in D_R$): 보여야 할 것은 $$\\log|w|=\\log\\!\\left(\\frac{|w|}{R}\\right)+\\frac{1}{2\\pi}\\int_0^{2\\pi}\\log|Re^{i\\theta}-w|\\,d\\theta.$$ $\\log(|w|/R)=\\log|w|-\\log R$이고 $\\log|Re^{i\\theta}-w|=\\log R+\\log|e^{i\\theta}-w/R|$이므로, $a=w/R$로 두면 $|a|<1$이고 문제는 $\\int_0^{2\\pi}\\log|e^{i\\theta}-a|\\,d\\theta=0$으로 환원된다. $\\theta\\mapsto-\\theta$ 치환 후 이는 $\\int_0^{2\\pi}\\log|1-ae^{i\\theta}|\\,d\\theta=0\\ (|a|<1)$과 동치다."
+          },
+          {
+            "id": "s5",
+            "md": "5단계 (마지막 항등식): $F(z)=1-az$는 닫힌 단위 원판에서 소멸하지 않으므로, 반지름 $1$보다 큰 원판에서 $F=e^{G}$인 정칙 $G$가 존재한다. 따라서 $\\log|F|=\\mathrm{Re}(G)$는 조화함수이고, $F(0)=1$이라 $\\log|F(0)|=0$이다. 조화함수 $\\log|F|$에 평균값 성질(3장 따름정리 7.3)을 적용하면 $0=\\log|F(0)|=\\frac{1}{2\\pi}\\int_0^{2\\pi}\\log|1-ae^{i\\theta}|\\,d\\theta$. 이로써 4단계의 항등식이, 따라서 정리 전체가 증명된다. $\\qquad\\blacksquare$"
+          }
+        ]
+      },
+      "source": {
+        "loc": "5.1"
+      }
+    },
+    {
+      "id": "def-ch5-s1-2",
+      "kind": "definition",
+      "statement": "$f$가 $\\overline{D_R}$에서 정칙일 때, $0<r<R$에 대해 $\\mathfrak{n}(r)$(문맥이 필요하면 $\\mathfrak{n}_f(r)$)를 원판 $D_r$ 안의 $f$의 영점 개수(중복도까지 셈)로 정의한다. $\\mathfrak{n}(r)$은 $r$에 대한 비감소(non-decreasing) 함수다 — 원판을 키우면 안에 들어오는 영점이 늘기만 하기 때문이다.",
+      "name": "정의 (영점 계수 함수 $\\mathfrak{n}(r)$)",
+      "source": {
+        "loc": "5.1"
+      }
+    },
+    {
+      "id": "lem-ch5-1.2",
+      "kind": "lemma",
+      "statement": "$z_1,\\dots,z_N$이 원판 $D_R$ 안의 $f$의 영점이면 $$\\int_0^{R}\\mathfrak{n}(r)\\,\\frac{dr}{r}=\\sum_{k=1}^{N}\\log\\!\\left|\\frac{R}{z_k}\\right|.$$",
+      "name": "보조정리 1.2 (영점 계수의 적분 표현)",
+      "proof": {
+        "steps": [
+          {
+            "id": "s1",
+            "md": "각 항을 적분으로 되살린다: $\\log|R/z_k|=\\displaystyle\\int_{|z_k|}^{R}\\frac{dr}{r}$이므로 $\\sum_{k=1}^N\\log|R/z_k|=\\sum_{k=1}^N\\int_{|z_k|}^{R}\\frac{dr}{r}$."
+          },
+          {
+            "id": "s2",
+            "md": "지시(계단) 함수 $\\eta_k(r)=1\\ (r>|z_k|),\\ =0\\ (r\\le|z_k|)$를 도입하면 $\\int_{|z_k|}^{R}\\frac{dr}{r}=\\int_0^{R}\\eta_k(r)\\frac{dr}{r}$."
+          },
+          {
+            "id": "s3",
+            "md": "$\\sum_{k=1}^N\\eta_k(r)=\\mathfrak{n}(r)$이므로 합과 적분을 교환하면 $\\sum_{k=1}^N\\int_0^R\\eta_k(r)\\frac{dr}{r}=\\int_0^R\\Big(\\sum_{k=1}^N\\eta_k(r)\\Big)\\frac{dr}{r}=\\int_0^R\\mathfrak{n}(r)\\frac{dr}{r}$. $\\qquad\\blacksquare$"
+          }
+        ]
+      },
+      "source": {
+        "loc": "5.1"
+      }
+    },
+    {
+      "id": "cor-ch5-s1-4",
+      "kind": "corollary",
+      "statement": "$f(0)\\neq 0$이고 $f$가 원 $C_R$ 위에서 소멸하지 않으면 $$\\int_0^{R}\\mathfrak{n}(r)\\,\\frac{dr}{r}=\\frac{1}{2\\pi}\\int_0^{2\\pi}\\log|f(Re^{i\\theta})|\\,d\\theta-\\log|f(0)|.$$",
+      "name": "따름정리 (성장과 영점 개수를 잇는 항등식, 공식 (2))",
+      "source": {
+        "loc": "5.1"
+      }
+    },
+    {
+      "id": "def-ch5-s2-1",
+      "kind": "definition",
+      "statement": "정함수 $f$에 대해, 어떤 양수 $\\rho$와 상수 $A,B>0$가 존재하여 $$|f(z)|\\le A\\,e^{B|z|^{\\rho}}\\quad\\text{(모든 }z\\in\\mathbb{C}\\text{)}$$ 이 성립하면 $f$는 성장 차수 $\\le\\rho$를 갖는다고 한다. $f$의 성장 차수(order of growth)는 $$\\rho_f=\\inf\\rho,$$ 즉 $f$가 성장 차수 $\\le\\rho$를 갖게 하는 모든 $\\rho>0$에 대한 하한(infimum)으로 정의한다. 예: $e^{z^2}$의 성장 차수는 $2$이다.",
+      "name": "정의 (성장 차수, order of growth)",
+      "source": {
+        "loc": "5.2"
+      }
+    },
+    {
+      "id": "thm-ch5-2.1",
+      "kind": "theorem",
+      "statement": "$f$가 성장 차수 $\\le\\rho$인 정함수이면 다음이 성립한다.\n(i) 어떤 $C>0$이 존재하여 충분히 큰 모든 $r$에 대해 $\\mathfrak{n}(r)\\le C r^{\\rho}$.\n(ii) $z_1,z_2,\\dots$가 $f$의 (0이 아닌) 영점들이면, 모든 $s>\\rho$에 대해 $$\\sum_{k=1}^{\\infty}\\frac{1}{|z_k|^{s}}<\\infty.$$",
+      "name": "정리 2.1 (성장 차수가 영점을 제어한다)",
+      "proof": {
+        "steps": [
+          {
+            "id": "s1",
+            "md": "준비: (i)은 $f(0)\\neq 0$인 경우만 증명하면 된다. $f(0)=0$이면 원점에서의 영점 차수 $\\ell$만큼 떼어낸 $F(z)=f(z)/z^{\\ell}$을 쓰면 $\\mathfrak{n}_f(r)$과 $\\mathfrak{n}_F(r)$은 상수만큼만 다르고 $F$도 성장 차수 $\\le\\rho$이다."
+          },
+          {
+            "id": "s2",
+            "md": "(i) 하한: $f(0)\\neq 0$일 때 공식 (2)에서 $R=2r$로 두면 $\\int_r^{2r}\\mathfrak{n}(x)\\frac{dx}{x}\\le\\frac{1}{2\\pi}\\int_0^{2\\pi}\\log|f(2re^{i\\theta})|\\,d\\theta-\\log|f(0)|$. $\\mathfrak{n}$이 증가하므로 좌변은 $\\int_r^{2r}\\mathfrak{n}(x)\\frac{dx}{x}\\ge\\mathfrak{n}(r)\\int_r^{2r}\\frac{dx}{x}=\\mathfrak{n}(r)\\log 2$."
+          },
+          {
+            "id": "s3",
+            "md": "(i) 상한: 성장 조건에서 $\\log|f(Re^{i\\theta})|\\le\\log(Ae^{BR^{\\rho}})$이므로 $\\int_0^{2\\pi}\\log|f(Re^{i\\theta})|\\,d\\theta\\le C'r^{\\rho}$ (큰 $r$, $R=2r$). 두 부등식을 합치면 $\\mathfrak{n}(r)\\log 2\\le C'r^\\rho-\\log|f(0)|$, 즉 충분히 큰 $r$에서 $\\mathfrak{n}(r)\\le C r^{\\rho}$."
+          },
+          {
+            "id": "s4",
+            "md": "(ii) 이중 껍질 합산: $|z_k|\\ge 1$인 영점들을 껍질 $2^j\\le|z_k|<2^{j+1}$로 묶는다. $$\\sum_{|z_k|\\ge 1}|z_k|^{-s}=\\sum_{j=0}^{\\infty}\\Big(\\sum_{2^j\\le|z_k|<2^{j+1}}|z_k|^{-s}\\Big)\\le\\sum_{j=0}^{\\infty}2^{-js}\\,\\mathfrak{n}(2^{j+1}).$$ 각 껍질의 영점은 $|z_k|\\ge 2^j$이므로 $|z_k|^{-s}\\le 2^{-js}$이고, 껍질 안 영점 수는 $\\mathfrak{n}(2^{j+1})$ 이하이다."
+          },
+          {
+            "id": "s5",
+            "md": "(ii) 수렴: (i)에 의해 $\\mathfrak{n}(2^{j+1})\\le c\\,2^{(j+1)\\rho}$이므로 $$\\sum_{j=0}^{\\infty}2^{-js}\\,\\mathfrak{n}(2^{j+1})\\le c\\sum_{j=0}^{\\infty}2^{-js}2^{(j+1)\\rho}\\le c'\\sum_{j=0}^{\\infty}(2^{\\rho-s})^{j}<\\infty,$$ 마지막 급수는 $s>\\rho$이라 공비 $2^{\\rho-s}<1$인 기하급수로 수렴한다. $|z_k|<1$인 영점은 유한개(집적점 없음)라 합에 영향을 주지 않는다. $\\qquad\\blacksquare$"
+          }
+        ]
+      },
+      "source": {
+        "loc": "5.2"
+      }
+    },
+    {
+      "id": "ex-ch5-s2-3",
+      "kind": "example",
+      "statement": "$f(z)=\\sin\\pi z$를 생각한다. Euler 항등식 $f(z)=\\dfrac{e^{i\\pi z}-e^{-i\\pi z}}{2i}$에서 $|f(z)|\\le e^{\\pi|z|}$이므로 성장 차수 $\\le 1$이고, $z=ix\\ (x\\in\\mathbb{R})$을 넣어 보면 실제로 차수는 정확히 $1$이다. $f$는 각 정수 $n\\in\\mathbb{Z}$에서 차수 1로 소멸하는데, $\\sum_{n\\neq 0}1/|n|^{s}$은 정확히 $s>1$일 때에만 수렴한다. 즉 정리 2.1(ii)의 조건 $s>\\rho=1$은 더 개선할 수 없다($s=1$이면 조화급수라 발산).",
+      "name": "예제 1 ($\\sin\\pi z$ — 차수 1, 문턱 $s>1$의 최적성)",
+      "source": {
+        "loc": "5.2"
+      }
+    },
+    {
+      "id": "ex-ch5-s2-4",
+      "kind": "example",
+      "statement": "$f(z)=\\cos z^{1/2}$를 멱급수 $$\\cos z^{1/2}=\\sum_{n=0}^{\\infty}(-1)^{n}\\frac{z^{n}}{(2n)!}$$ 로 정의한다(이 급수는 $\\mathbb{C}$ 전체에서 수렴하므로 $f$는 정함수이다). 이때 $|f(z)|\\le e^{|z|^{1/2}}$이어서 성장 차수는 $1/2$이다. $f$는 $z_n=\\big((n+\\tfrac12)\\pi\\big)^{2}$에서 소멸하고, $\\sum_n 1/|z_n|^{s}$은 정확히 $s>1/2$일 때에만 수렴한다. 다시 정리 2.1(ii)의 조건 $s>\\rho=1/2$가 최적임을 보여 준다.",
+      "name": "예제 2 ($\\cos z^{1/2}$ — 차수 1/2, 문턱 $s>1/2$의 최적성)",
+      "source": {
+        "loc": "5.2"
+      }
+    },
+    {
+      "id": "rem-ch5-s2-5",
+      "kind": "remark",
+      "statement": "자연스러운 물음: 임의로 주어진 복소수열 $z_1,z_2,\\dots$에 대해, 정확히 그 점들에서만 소멸하는 정함수 $f$가 존재하는가? 필요조건은 수열이 집적하지 않는 것, 즉 $\\lim_{k\\to\\infty}|z_k|=\\infty$이다(그렇지 않으면 2장 정리 4.8에 의해 $f\\equiv 0$이 되어 버린다 — 2장 결과). Weierstrass는 이 조건이 충분조건이기도 함을, 규정된 영점을 갖는 함수를 명시적으로 구성해 증명했다. 단순한 첫 시도 $(z-z_1)(z-z_2)\\cdots$는 영점이 유한개일 때만 통하고, 무한개일 때는 수렴하도록 인수를 보정하되 새 영점은 만들지 않는 장치 — 다음 절의 무한곱(infinite products)과 Weierstrass 표준인수 — 가 필요하다.",
+      "name": "참고 (다음 절로의 다리: 규정된 영점을 갖는 함수)",
+      "source": {
+        "loc": "5.2"
+      }
+    },
+    {
+      "id": "def-ch5-s3-1",
+      "kind": "definition",
+      "statement": "복소수열 $\\{a_n\\}_{n=1}^{\\infty}$에 대해, 무한곱 $$\\prod_{n=1}^{\\infty}(1+a_n)$$ 이 수렴한다(converges)는 것은 부분곱의 극한 $$\\lim_{N\\to\\infty}\\prod_{n=1}^{N}(1+a_n)$$ 이 존재함을 뜻한다.",
+      "name": "정의 (무한곱의 수렴)",
+      "source": {
+        "loc": "5.3.1"
+      }
+    },
+    {
+      "id": "prop-ch5-3.1",
+      "kind": "proposition",
+      "statement": "$\\sum_{n}|a_n|<\\infty$이면 곱 $\\prod_{n=1}^{\\infty}(1+a_n)$은 수렴한다. 더욱이 이 곱은 인수들 중 하나가 $0$일 때에만(즉 iff) $0$으로 수렴한다.",
+      "name": "명제 3.1 (무한곱의 수렴 판정)",
+      "proof": {
+        "steps": [
+          {
+            "id": "s1",
+            "md": "$\\sum|a_n|<\\infty$이므로 충분히 큰 $n$에서 $|a_n|<1/2$이다. 필요하면 유한개의 항을 떼어내고, 이 부등식이 모든 $n$에서 성립한다고 가정한다."
+          },
+          {
+            "id": "s2",
+            "md": "$|z|<1$에서 $1+z=e^{\\log(1+z)}$가 성립하므로(3장의 로그 멱급수) 부분곱을 $$\\prod_{n=1}^{N}(1+a_n)=\\prod_{n=1}^{N}e^{\\log(1+a_n)}=e^{B_N},\\qquad B_N=\\sum_{n=1}^{N}b_n,\\ \\ b_n=\\log(1+a_n)$$ 로 쓸 수 있다."
+          },
+          {
+            "id": "s3",
+            "md": "$|z|<1/2$에서 멱급수 전개로 $|\\log(1+z)|\\le 2|z|$이므로 $|b_n|\\le 2|a_n|$. 따라서 $\\sum|b_n|\\le 2\\sum|a_n|<\\infty$이라 $B_N$은 어떤 복소수 $B$로 수렴한다."
+          },
+          {
+            "id": "s4",
+            "md": "지수함수가 연속이므로 $e^{B_N}\\to e^{B}$, 즉 부분곱이 수렴한다(첫 주장)."
+          },
+          {
+            "id": "s5",
+            "md": "$1+a_n\\neq 0$이 모든 $n$에서 성립하면(떼어낸 유한개 이후) 그 부분의 곱은 $e^{B}\\neq 0$이라 $0$이 아니다. 그러므로 전체 곱이 $0$이 되는 것은 처음 떼어낸 유한개 인수 중 실제로 $0$인 것이 있을 때뿐이다 — 즉 곱은 인수 중 하나가 $0$일 때에만 $0$이다. $\\qquad\\blacksquare$"
+          }
+        ]
+      },
+      "source": {
+        "loc": "5.3.1"
+      }
+    },
+    {
+      "id": "prop-ch5-3.2",
+      "kind": "proposition",
+      "statement": "$\\{F_n\\}$이 열린집합 $\\Omega$ 위의 정칙함수 열이고, 어떤 상수 $c_n>0$이 존재하여 $$\\sum_n c_n<\\infty\\quad\\text{이고}\\quad |F_n(z)-1|\\le c_n\\ \\ (\\text{모든 }z\\in\\Omega)$$ 이라 하자. 그러면\n(i) 곱 $\\prod_{n=1}^{\\infty}F_n(z)$은 $\\Omega$에서 균등수렴하여 정칙함수 $F(z)$가 된다.\n(ii) 어떤 $F_n$도 소멸하지 않으면 $$\\frac{F'(z)}{F(z)}=\\sum_{n=1}^{\\infty}\\frac{F_n'(z)}{F_n(z)}.$$",
+      "name": "명제 3.2 (정칙함수의 무한곱)",
+      "proof": {
+        "steps": [
+          {
+            "id": "s1",
+            "md": "(i): 각 $z$에서 $F_n(z)=1+a_n(z)$, $|a_n(z)|\\le c_n$로 쓰면 명제 3.1처럼 논증할 수 있고, $c_n$이 상수이므로 추정이 $z$에 대해 균등하다. 따라서 곱은 정칙함수 $F(z)$로 균등수렴한다(정칙함수 열의 균등극한은 정칙 — 2장)."
+          },
+          {
+            "id": "s2",
+            "md": "(ii): $K\\subset\\Omega$를 임의의 콤팩트 집합, $G_N(z)=\\prod_{n=1}^{N}F_n(z)$라 하자. $G_N\\to F$가 균등수렴하므로 2장 정리 5.3에 의해 도함수 $G_N'\\to F'$도 $K$에서 균등수렴한다."
+          },
+          {
+            "id": "s3",
+            "md": "$F_n$이 소멸하지 않으면 $G_N$은 $K$에서 아래로 균등하게 유계이므로 $G_N'/G_N\\to F'/F$가 $K$에서 균등수렴한다."
+          },
+          {
+            "id": "s4",
+            "md": "유한곱의 로그미분 항등식 $\\dfrac{G_N'}{G_N}=\\sum_{n=1}^{N}\\dfrac{F_n'}{F_n}$ (3장 4절)에서 $N\\to\\infty$의 극한을 취하고, $K$가 임의의 콤팩트 집합이므로 $\\Omega$의 모든 점에서 $\\dfrac{F'}{F}=\\sum_{n=1}^{\\infty}\\dfrac{F_n'}{F_n}$이 성립한다. $\\qquad\\blacksquare$"
+          }
+        ]
+      },
+      "source": {
+        "loc": "5.3.1"
+      }
+    },
+    {
+      "id": "prop-ch5-s4-1",
+      "kind": "proposition",
+      "statement": "모든 정수 아닌 $z$에 대해 $$\\pi\\cot\\pi z=\\sum_{n=-\\infty}^{\\infty}\\frac{1}{z+n}=\\lim_{N\\to\\infty}\\sum_{|n|\\le N}\\frac{1}{z+n}=\\frac{1}{z}+\\sum_{n=1}^{\\infty}\\frac{2z}{z^2-n^2}.$$ 여기서 양방향 합 $\\sum_{n=-\\infty}^{\\infty}$은 반드시 대칭적으로($\\lim_{N\\to\\infty}\\sum_{|n|\\le N}$) 해석해야 한다 — 양수 쪽 절반과 음수 쪽 절반은 각각 발산하고, 대칭으로 짝지어 상쇄될 때에만 수렴하기 때문이다.",
+      "name": "명제 (코탄젠트 합 공식, 식 (4))",
+      "proof": {
+        "steps": [
+          {
+            "id": "s1",
+            "md": "$F(z)=\\pi\\cot\\pi z$는 세 성질을 갖는다: (i) $F(z+1)=F(z)$(주기 1), (ii) $F(z)=\\frac{1}{z}+F_0(z)$로 $F_0$은 원점 근방에서 해석적(즉 원점에서 유수 1인 단순극), (iii) 정수에서만 단순극을 갖고 그 외 특이점 없음."
+          },
+          {
+            "id": "s2",
+            "md": "대칭 급수 $S(z)=\\sum_{|n|\\le N}\\frac{1}{z+n}$의 극한도 같은 세 성질을 만족한다. (i): $z\\mapsto z+1$은 합의 항을 한 칸 밀 뿐이며 $\\sum_{|n|\\le N}\\frac{1}{z+1+n}=\\frac{1}{z+1+N}-\\frac{1}{z-N}+\\sum_{|n|\\le N}\\frac{1}{z+n}$에서 $N\\to\\infty$로 두면 경계항이 사라져 주기성이 나온다. (ii),(iii): 표현 $\\frac{1}{z}+\\sum_{n\\ge1}\\frac{2z}{z^2-n^2}$에서 명백하다."
+          },
+          {
+            "id": "s3",
+            "md": "따라서 $\\Delta(z)=F(z)-S(z)$는 주기적($\\Delta(z+1)=\\Delta(z)$)이고, (ii)에 의해 두 함수의 $1/z$ 항이 상쇄되어 원점 특이점이 제거 가능하며, 주기성으로 모든 정수에서도 제거 가능하다. 그러므로 $\\Delta$는 정함수(entire)이다."
+          },
+          {
+            "id": "s4",
+            "md": "유계성: 주기성 덕에 띠 $|\\mathrm{Re}(z)|\\le 1/2$에서만 유계를 보이면 충분하다. $\\Delta$는 정칙이라 사각형 $|\\mathrm{Im}(z)|\\le 1$에서 유계이므로 $|\\mathrm{Im}(z)|>1$만 통제하면 된다. $z=x+iy$, $y>1$이면 $\\cot\\pi z=i\\frac{e^{-2\\pi y}+e^{-2\\pi i x}}{e^{-2\\pi y}-e^{-2\\pi i x}}$이 유계이고, 급수 쪽은 $\\big|\\frac{1}{z}+\\sum_{n\\ge1}\\frac{2z}{z^2-n^2}\\big|\\le C+C\\sum_{n\\ge1}\\frac{y}{y^2+n^2}$인데 이 합은 $\\int_0^\\infty\\frac{y}{y^2+x^2}\\,dx$(치환 $x\\mapsto yx$로 $y$에 무관)로 눌려 유계다. $y<-1$도 같은 방식. 따라서 $\\Delta$는 띠 전체에서, 그러므로 $\\mathbb{C}$ 전체에서 유계이다."
+          },
+          {
+            "id": "s5",
+            "md": "Liouville 정리에 의해 $\\Delta$는 상수이다. 그런데 $\\pi\\cot\\pi z$와 $S(z)$가 모두 홀함수이므로 $\\Delta$도 홀함수이고, 홀함수인 상수는 $0$뿐이다. 따라서 $\\Delta\\equiv 0$, 즉 식 (4)가 성립한다. $\\qquad\\blacksquare$"
+          }
+        ]
+      },
+      "source": {
+        "loc": "5.3.2"
+      }
+    },
+    {
+      "id": "thm-ch5-s4-2",
+      "kind": "theorem",
+      "statement": "모든 $z\\in\\mathbb{C}$에 대해 $$\\frac{\\sin\\pi z}{\\pi}=z\\prod_{n=1}^{\\infty}\\Big(1-\\frac{z^2}{n^2}\\Big).$$",
+      "name": "정리 (사인 함수의 곱 공식, 식 (3))",
+      "proof": {
+        "steps": [
+          {
+            "id": "s1",
+            "md": "$G(z)=\\frac{\\sin\\pi z}{\\pi}$, $P(z)=z\\prod_{n=1}^{\\infty}(1-\\frac{z^2}{n^2})$로 둔다. 명제 3.2와 $\\sum 1/n^2<\\infty$에 의해 $P$는 (콤팩트 집합에서 균등)수렴하는 정함수이고, 정수 아닌 점에서 $\\frac{P'(z)}{P(z)}=\\frac{1}{z}+\\sum_{n=1}^{\\infty}\\frac{2z}{z^2-n^2}$."
+          },
+          {
+            "id": "s2",
+            "md": "한편 $\\frac{G'(z)}{G(z)}=\\pi\\cot\\pi z$이다. 식 (4)에 의해 $\\frac{P'(z)}{P(z)}=\\frac{G'(z)}{G(z)}$."
+          },
+          {
+            "id": "s3",
+            "md": "따라서 $\\Big(\\frac{P}{G}\\Big)'=\\frac{P}{G}\\Big(\\frac{P'}{P}-\\frac{G'}{G}\\Big)=0$이므로 $P(z)=c\\,G(z)$인 상수 $c$가 존재한다."
+          },
+          {
+            "id": "s4",
+            "md": "양변을 $z$로 나누고 $z\\to0$의 극한을 취하면 $\\frac{P(z)}{z}=\\prod(1-\\frac{z^2}{n^2})\\to1$, $\\frac{G(z)}{z}=\\frac{\\sin\\pi z}{\\pi z}\\to1$이므로 $c=1$. 이로써 식 (3)이 증명된다. $\\qquad\\blacksquare$"
+          }
+        ]
+      },
+      "source": {
+        "loc": "5.3.2"
+      }
+    },
+    {
+      "id": "rem-ch5-s4-3",
+      "kind": "remark",
+      "statement": "식 (4)와 (3)은 다른 방법으로도 증명된다: $\\pi^2/(\\sin\\pi z)^2$에 대한 유사 항등식(3장 연습 12, 4장 연습 7)을 적분하거나, Fourier 급수를 이용하는 증명(Book I의 3장·5장 연습)이 있다. 이 소단원의 증명은 그중 'Liouville로 차이를 상수화'하는 복소해석적 접근이다.",
+      "name": "참고 (다른 증명들)",
+      "source": {
+        "loc": "5.3.2"
+      }
+    },
+    {
+      "id": "def-ch5-s5-1",
+      "kind": "definition",
+      "statement": "각 정수 $k\\ge 0$에 대해 표준인수(canonical factor)를 $$E_0(z)=1-z,\\qquad E_k(z)=(1-z)\\,e^{\\,z+\\frac{z^2}{2}+\\cdots+\\frac{z^k}{k}}\\quad(k\\ge 1)$$ 로 정의한다. 정수 $k$를 표준인수의 차수(degree)라 부른다. 각 $E_k$는 $z=1$에서만 (단순)영점을 가지며 — 지수 인수는 어디서도 소멸하지 않으므로 — 그 외엔 소멸하지 않는다.",
+      "name": "정의 (표준인수, canonical factors)",
+      "source": {
+        "loc": "5.4"
+      }
+    },
+    {
+      "id": "lem-ch5-4.2",
+      "kind": "lemma",
+      "statement": "$|z|\\le 1/2$이면 $$|1-E_k(z)|\\le c\\,|z|^{k+1}$$ 이 성립한다. 여기서 상수 $c>0$은 $k$에 무관하게 택할 수 있다(예: $c'=e$, $c=2e$).",
+      "name": "보조정리 4.2 (표준인수의 1로의 근접 추정)",
+      "proof": {
+        "steps": [
+          {
+            "id": "s1",
+            "md": "$|z|\\le 1/2$에서 로그 멱급수로 $1-z=e^{\\log(1-z)}$이므로 $$E_k(z)=e^{\\log(1-z)+z+\\frac{z^2}{2}+\\cdots+\\frac{z^k}{k}}=e^{w},\\qquad w=\\log(1-z)+\\sum_{n=1}^{k}\\frac{z^n}{n}.$$"
+          },
+          {
+            "id": "s2",
+            "md": "$\\log(1-z)=-\\sum_{n=1}^{\\infty}\\frac{z^n}{n}$이므로 처음 $k$항이 상쇄되어 $w=-\\sum_{n=k+1}^{\\infty}\\frac{z^n}{n}$. 따라서 $$|w|\\le|z|^{k+1}\\sum_{n=k+1}^{\\infty}\\frac{|z|^{n-k-1}}{n}\\le|z|^{k+1}\\sum_{j=0}^{\\infty}2^{-j}\\le 2|z|^{k+1}.$$"
+          },
+          {
+            "id": "s3",
+            "md": "특히 $|z|\\le1/2$에서 $|w|\\le 2(1/2)^{k+1}\\le 1$. $|w|\\le1$일 때 $|1-e^{w}|\\le c'|w|$($c'=e$)이므로 $|1-E_k(z)|=|1-e^{w}|\\le c'|w|\\le c\\,|z|^{k+1}$ ($c=2e$). 이 $c$는 $k$에 의존하지 않는다. $\\qquad\\blacksquare$"
+          }
+        ]
+      },
+      "source": {
+        "loc": "5.4"
+      }
+    },
+    {
+      "id": "thm-ch5-4.1",
+      "kind": "theorem",
+      "statement": "$|a_n|\\to\\infty$인 임의의 복소수열 $\\{a_n\\}$이 주어지면, 정확히 모든 $z=a_n$에서 소멸하고 그 외엔 소멸하지 않는 정함수 $f$가 존재한다(수열의 반복을 허용하므로 원하는 중복도까지 규정 가능). 그런 다른 정함수는 모두 $f(z)e^{g(z)}$($g$는 정함수) 꼴이다.",
+      "name": "정리 4.1 (Weierstrass — 규정된 영점을 갖는 정함수)",
+      "proof": {
+        "steps": [
+          {
+            "id": "s1",
+            "md": "유일성: $f_1,f_2$가 모두 정확히 $\\{a_n\\}$에서 (같은 중복도로) 소멸하면 $f_1/f_2$는 각 $a_n$에서 제거 가능 특이점을 가져 정함수이고 어디서도 소멸하지 않는다. 3장 §6에 의해 영점 없는 정함수는 $e^{g}$ 꼴이므로 $f_1/f_2=e^{g}$, 즉 $f_1=f_2\\,e^{g}$."
+          },
+          {
+            "id": "s2",
+            "md": "구성: 원점에 $m$중 영점, $a_1,a_2,\\dots\\neq 0$을 주고 Weierstrass 곱 $$f(z)=z^{m}\\prod_{n=1}^{\\infty}E_n(z/a_n)$$ 을 정의한다($n$번째 인수는 차수 $n$의 표준인수)."
+          },
+          {
+            "id": "s3",
+            "md": "국소화: $R>0$을 고정하고 $|z|<R$에서 $f$의 성질을 본다($R$이 임의이므로 이것으로 충분). 인수를 $|a_n|\\le 2R$와 $|a_n|>2R$ 두 종류로 나눈다."
+          },
+          {
+            "id": "s4",
+            "md": "가까운 인수(유한개): $|a_n|\\to\\infty$이므로 $|a_n|\\le 2R$인 항은 유한개뿐이다. 이 유한곱은 정함수이고 $|a_n|<R$인 점들에서 정확히 (원하는 중복도로) 소멸한다."
+          },
+          {
+            "id": "s5",
+            "md": "먼 인수(꼬리): $|a_n|\\ge 2R$이면 $|z/a_n|\\le1/2$이라 보조정리 4.2로 $|1-E_n(z/a_n)|\\le c\\,|z/a_n|^{n+1}\\le c/2^{n+1}$. $c$가 $n$에 무관하고 $\\sum_n c/2^{n+1}<\\infty$이므로 명제 3.2에 의해 $\\prod_{|a_n|\\ge2R}E_n(z/a_n)$은 $|z|<R$에서 정칙함수로 (균등)수렴하며 그 원판에서 소멸하지 않는다."
+          },
+          {
+            "id": "s6",
+            "md": "결론: 따라서 $f$는 $|z|<R$에서 정칙이고, 영점은 원점의 $m$중 영점과 $|a_n|<R$인 $a_n$들뿐이며 그 외엔 소멸하지 않는다. $R$이 임의이므로 $f$는 정확히 규정된 영점만 갖는 정함수이다. $\\qquad\\blacksquare$"
+          }
+        ]
+      },
+      "source": {
+        "loc": "5.4"
+      }
+    },
+    {
+      "id": "thm-5.1",
+      "kind": "theorem",
+      "statement": "$f$가 정함수이고 성장 차수가 $\\rho_0$라 하자. $k\\le\\rho_0<k+1$인 정수 $k$를 택하고, $a_1,a_2,\\dots$을 $f$의 ($0$이 아닌) 영점이라 하면 $$f(z)=e^{P(z)}\\,z^{m}\\prod_{n=1}^{\\infty}E_k(z/a_n),$$ 여기서 $P$는 차수 $\\le k$의 다항식이고 $m$은 $f$의 $z=0$에서의 영점 차수이다.",
+      "name": "정리 5.1 (Hadamard 인수분해)",
+      "proof": {
+        "steps": [
+          {
+            "id": "s1",
+            "md": "$E(z)=z^m\\prod_{n=1}^\\infty E_k(z/a_n)$로 둔다. $\\rho_0<s<k+1$이므로 정리 2.1에 의해 $\\sum|a_n|^{-(k+1)}<\\infty$이고, 큰 $n$에서 보조정리 4.2가 $|1-E_k(z/a_n)|\\le c|z/a_n|^{k+1}$을 주므로(명제 3.2) $E$는 정함수이다. $E$는 $f$와 같은 영점(중복도 포함)을 가지므로 $f/E$는 영점 없는 정함수이고, 3장 §6에 의해 $\\dfrac{f(z)}{E(z)}=e^{g(z)}$ ($g$ 정함수)."
+          },
+          {
+            "id": "s2",
+            "md": "$f$가 차수 $\\rho_0$라 $|f(z)|\\le c'e^{c|z|^s}$이고, 따름정리 5.4가 준 반지름열 $|z|=r_m$ 위에서 $|E(z)|\\ge e^{-c|z|^s}$이므로 $$e^{\\mathrm{Re}\\,g(z)}=\\Big|\\frac{f(z)}{E(z)}\\Big|\\le c'e^{c|z|^s}\\quad\\Rightarrow\\quad \\mathrm{Re}\\,g(z)\\le C|z|^s\\ \\ (|z|=r_m).$$"
+          },
+          {
+            "id": "s3",
+            "md": "보조정리 5.5를 $g$에 적용하면(실수부가 $|z|=r_m$에서 $\\le C|z|^s$, $r_m\\to\\infty$) $g$는 차수 $\\le s$의 다항식이다. $s$를 $\\rho_0$에 충분히 가깝게($\\rho_0<s<k+1$) 택할 수 있으므로 차수 $\\le k$, 즉 $P:=g$는 차수 $\\le k$의 다항식이다. $\\qquad\\blacksquare$"
+          }
+        ]
+      },
+      "source": {
+        "loc": "5.5"
+      }
+    },
+    {
+      "id": "lem-5.2",
+      "kind": "lemma",
+      "statement": "표준인수는 다음을 만족한다: $$|E_k(z)|\\ge e^{-c|z|^{k+1}}\\ \\ (|z|\\le 1/2),\\qquad |E_k(z)|\\ge|1-z|\\,e^{-c'|z|^{k}}\\ \\ (|z|\\ge 1/2).$$",
+      "name": "보조정리 5.2 (표준인수의 하한)",
+      "proof": {
+        "steps": [
+          {
+            "id": "s1",
+            "md": "$|z|\\le1/2$: 로그 멱급수로 $E_k(z)=e^{\\log(1-z)+\\sum_{n=1}^k z^n/n}=e^{-\\sum_{n=k+1}^\\infty z^n/n}=e^{w}$. $|w|\\le c|z|^{k+1}$(보조정리 4.2)이고 $|e^{w}|\\ge e^{-|w|}$이므로 $|E_k(z)|\\ge e^{-c|z|^{k+1}}$."
+          },
+          {
+            "id": "s2",
+            "md": "$|z|\\ge1/2$: $|E_k(z)|=|1-z|\\,|e^{z+z^2/2+\\cdots+z^k/k}|$이고 $|e^{z+\\cdots+z^k/k}|\\ge e^{-|z+\\cdots+z^k/k|}\\ge e^{-c'|z|^{k}}$이므로 $|E_k(z)|\\ge|1-z|e^{-c'|z|^k}$. $\\qquad\\blacksquare$"
+          }
+        ]
+      },
+      "source": {
+        "loc": "5.5"
+      }
+    },
+    {
+      "id": "lem-5.3",
+      "kind": "lemma",
+      "statement": "$\\rho_0<s<k+1$인 임의의 $s$에 대해 $$\\Big|\\prod_{n=1}^{\\infty}E_k(z/a_n)\\Big|\\ge e^{-c|z|^s}$$ 이 성립한다 — 단, $z$가 각 $a_n$을 중심으로 반지름 $|a_n|^{-k-1}$인 원판들의 합집합에 속하는 경우는 제외한다.",
+      "name": "보조정리 5.3 (영점을 피한 곱의 하한)",
+      "proof": {
+        "steps": [
+          {
+            "id": "s1",
+            "md": "먼 인수($|a_n|>2|z|$): $|z/a_n|\\le1/2$이라 보조정리 5.2로 $|E_k(z/a_n)|\\ge e^{-c|z/a_n|^{k+1}}$. 곱하면 $\\ge e^{-c|z|^{k+1}\\sum_{|a_n|>2|z|}|a_n|^{-k-1}}$. $|a_n|>2|z|$, $s<k+1$이라 $|a_n|^{-k-1}\\le C|a_n|^{-s}|z|^{s-k-1}$이므로 지수부가 $\\le c|z|^{s}$로 정리되어, $\\sum|a_n|^{-s}<\\infty$에서 $\\big|\\prod_{|a_n|>2|z|}E_k(z/a_n)\\big|\\ge e^{-c|z|^s}$(제약 없음)."
+          },
+          {
+            "id": "s2",
+            "md": "가까운 인수($|a_n|\\le2|z|$): 보조정리 5.2의 둘째 부분으로 $\\big|\\prod E_k(z/a_n)\\big|\\ge\\prod|1-z/a_n|\\cdot\\prod e^{-c'|z/a_n|^k}$. 지수 부분은 $\\prod e^{-c'|z/a_n|^k}=e^{-c'|z|^k\\sum_{|a_n|\\le2|z|}|a_n|^{-k}}$이고 $|a_n|^{-k}\\le C|a_n|^{-s}|z|^{s-k}$이므로 $\\ge e^{-c|z|^s}$."
+          },
+          {
+            "id": "s3",
+            "md": "곱 $\\prod|1-z/a_n|$: $z$가 반지름 $|a_n|^{-k-1}$ 원판 밖이면 $|a_n-z|\\ge|a_n|^{-k-1}$이라 $|1-z/a_n|=|a_n-z|/|a_n|\\ge|a_n|^{-k-2}$. 따라서 $\\prod|1-z/a_n|\\ge\\prod|a_n|^{-k-2}$이고, $-\\log$을 취하면 $(k+2)\\sum_{|a_n|\\le2|z|}\\log|a_n|\\le(k+2)\\mathfrak{n}(2|z|)\\log 2|z|\\le c|z|^s\\log2|z|\\le c|z|^{s'}$ (임의 $s'>s$; $\\mathfrak{n}(2|z|)\\le c|z|^s$은 정리 2.1). $s$를 $\\rho_0$에 가깝게 잡으면 $s'$로 대체된 형태로 결론이 선다. $\\qquad\\blacksquare$"
+          }
+        ]
+      },
+      "source": {
+        "loc": "5.5"
+      }
+    },
+    {
+      "id": "cor-5.4",
+      "kind": "corollary",
+      "statement": "$r_m\\to\\infty$인 반지름열 $r_1,r_2,\\dots$이 존재하여 $$\\Big|\\prod_{n=1}^{\\infty}E_k(z/a_n)\\Big|\\ge e^{-c|z|^s}\\qquad(|z|=r_m)$$ 이 성립한다(원 전체에서, 예외 없이).",
+      "name": "따름정리 5.4 (금지 원판을 피하는 반지름열)",
+      "proof": {
+        "steps": [
+          {
+            "id": "s1",
+            "md": "$\\sum|a_n|^{-k-1}<\\infty$이므로 $\\sum_{n\\ge N}|a_n|^{-k-1}<1/10$인 $N$이 있다."
+          },
+          {
+            "id": "s2",
+            "md": "연속한 큰 정수 $L,L+1$에 대해, 원점 중심 반지름 $r\\in[L,L+1]$인 원이 금지 원판과 만나지 않는 $r$이 존재한다. 만약 없다면 구간 $I_n=[|a_n|-|a_n|^{-k-1},\\,|a_n|+|a_n|^{-k-1}]$ (길이 $2|a_n|^{-k-1}$)들이 $[L,L+1]$ 전체를 덮어야 하고, 이는 $2\\sum_{n\\ge N}|a_n|^{-k-1}\\ge 1$을 함의하여 모순이다(그림 1)."
+          },
+          {
+            "id": "s3",
+            "md": "그런 $r=r_m$에 대해 $|z|=r_m$이 금지 원판을 피하므로 보조정리 5.3을 원 전체에 적용할 수 있고, $L\\to\\infty$로 $r_m\\to\\infty$인 반지름열을 얻는다. $\\qquad\\blacksquare$"
+          }
+        ]
+      },
+      "source": {
+        "loc": "5.5"
+      }
+    },
+    {
+      "id": "lem-5.5",
+      "kind": "lemma",
+      "statement": "$g$가 정함수이고 $u=\\mathrm{Re}(g)$가, 무한대로 발산하는 어떤 양의 실수열 $r$에 대해 $$u(z)\\le Cr^{s}\\qquad(|z|=r)$$ 을 만족하면, $g$는 차수 $\\le s$의 다항식이다.",
+      "name": "보조정리 5.5 (실수부의 다항식 성장 ⇒ 다항식)",
+      "proof": {
+        "steps": [
+          {
+            "id": "s1",
+            "md": "$g(z)=\\sum_{n=0}^\\infty a_n z^n$로 전개. Cauchy 공식(3장)으로 $\\frac{1}{2\\pi}\\int_0^{2\\pi}g(re^{i\\theta})e^{-in\\theta}d\\theta=a_n r^n\\,(n\\ge0),\\ 0\\,(n<0)$. 켤레를 취하면 $\\frac{1}{2\\pi}\\int_0^{2\\pi}\\overline{g(re^{i\\theta})}e^{-in\\theta}d\\theta=0\\,(n>0)$."
+          },
+          {
+            "id": "s2",
+            "md": "$2u=g+\\bar g$이므로 두 식을 더하면 $n>0$에서 $a_n r^n=\\frac{1}{\\pi}\\int_0^{2\\pi}u(re^{i\\theta})e^{-in\\theta}d\\theta$. $n\\neq0$에서 $\\int e^{-in\\theta}d\\theta=0$이라 상수 $Cr^s$를 넣어 $a_n=\\frac{1}{\\pi r^n}\\int_0^{2\\pi}[u(re^{i\\theta})-Cr^s]e^{-in\\theta}d\\theta$ ($n>0$)."
+          },
+          {
+            "id": "s3",
+            "md": "$u\\le Cr^s$이므로 $[Cr^s-u]\\ge0$, 따라서 $|a_n|\\le\\frac{1}{\\pi r^n}\\int_0^{2\\pi}[Cr^s-u(re^{i\\theta})]d\\theta\\le 2Cr^{s-n}-2\\mathrm{Re}(a_0)r^{-n}$ (마지막은 $n=0$ 식 $2\\mathrm{Re}(a_0)=\\frac1\\pi\\int u\\,d\\theta$ 이용)."
+          },
+          {
+            "id": "s4",
+            "md": "가정의 반지름열을 따라 $r\\to\\infty$로 보내면 $n>s$일 때 우변 $\\to0$, 즉 $a_n=0$. 그러므로 $g$는 차수 $\\le s$의 다항식이다. $\\qquad\\blacksquare$"
+          }
+        ]
+      },
+      "source": {
+        "loc": "5.5"
+      }
+    },
+    {
+      "id": "rem-ch5-s7-1",
+      "kind": "remark",
+      "statement": "이 소단원은 새 이론을 세우지 않고 5장의 결과를 적용한다. 자주 쓰이는 도구: (1) 성장 차수 정의와 정리 2.1(차수 $\\le\\rho$ ⇒ $\\mathfrak{n}(r)\\le Cr^\\rho$, $\\sum|a_n|^{-s}<\\infty$ for $s>\\rho$); (2) 사인 곱 공식 $\\sin\\pi z=\\pi z\\prod_{n\\ge1}(1-z^2/n^2)$과 배각공식 $\\sin 2z=2\\sin z\\cos z$; (3) 무한곱의 절대수렴 판정(명제 3.1)과 로그 전개 $\\log(1+a)=a-\\tfrac{a^2}{2}+\\cdots$; (4) Weierstrass 정리 4.1과 Hadamard 정리 5.1 — 특히 '유한 차수 + 영점 유한 ⇒ $f=($다항식$)e^{(\\deg\\le k\\ \\text{다항식})}$'이라는 강한 제약. 아래 체크포인트는 저자의 실제 연습문제를 옮기고 힌트·상세 풀이를 붙인 것이다.",
+      "name": "연습문제 길잡이 (사용하는 핵심 도구)",
+      "source": {
+        "loc": "5.6"
+      }
+    },
+    {
+      "id": "rem-ch5-s8-1",
+      "kind": "remark",
+      "statement": "이 소단원은 5장 이론의 확장이다. 반복되는 도구: (1) Jensen 공식 — 유계성으로 원 위 로그 평균을 위에서 눌러 안쪽 영점 위치 합을 제약(문제 1); (2) Blaschke 인수 $\\frac{\\alpha-z}{1-\\bar\\alpha z}$ — 단위 원판을 자기 자신으로 보내는 유계판 '표준인수'(문제 2); (3) Cauchy 부등식 $|a_n|\\le r^{-n}\\max_{|z|=r}|F(z)|$의 반지름 최적화 — 성장 차수를 계수 감소율로 번역(문제 3·4); (4) Stirling 근사 $n!\\sim(n/e)^n$. 아래 체크포인트는 저자의 실제 문제(별표 $*$는 난도 높음)를 옮기고 풀이·개요를 붙인 것이다.",
+      "name": "문제 길잡이 (핵심 착상과 배경)",
+      "source": {
+        "loc": "5.7"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "pt-ch5-1",
+      "title": "5.1 Jensen의 공식 (Jensen's formula)",
+      "pages": [
+        {
+          "id": "p-ch5-s1-0",
+          "title": "큰 그림",
+          "blocks": [
+            {
+              "type": "text",
+              "id": "b1",
+              "md": "이 장(章)은 복소평면 $\\mathbb{C}$ 전체에서 정칙인 정함수(entire function)를 다룬다. 저자는 세 질문 — (1) 이런 함수는 어디서 영점을 가질 수 있는가(Weierstrass 곱), (2) 무한대에서 얼마나 자라는가(성장 차수), (3) 영점만으로 함수가 얼마나 결정되는가(Hadamard 인수분해) — 을 뼈대로 삼는다. 그중 두 번째와 세 번째를 잇는 핵심 원리는 '함수가 클수록 영점을 많이 가질 수 있다'는 것이다. 다항식에서 이미 보이던 이 원리 — 차수 $d$의 다항식은 영점이 정확히 $d$개이고 $\\sup_{|z|=R}|P(z)|\\approx R^d$ — 를 초월함수(transcendental)까지 확장하는 정량적 다리가 바로 이 절의 Jensen의 공식이다. 앞 장(3장)에서 배운 정칙함수의 평균값 성질(mean value property)과 단순연결 영역에서 로그를 정의할 수 있다는 사실이 여기서 결정적으로 재사용된다."
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "intuition",
+              "title": "한눈에 보는 직관",
+              "md": "핵심 직관은 딱 한 가지다: $f$가 영점이 없으면 $\\log|f|$는 조화함수(harmonic)이고, 조화함수는 평균값 성질을 만족한다 — 즉 원 중심에서의 값이 원 위 평균과 같다. 그러니 영점이 하나도 없다면 $\\log|f(0)|$은 그냥 원 위 로그 평균과 같아야 한다($\\sum$ 항이 사라진다). 그런데 원판 안에 영점 $z_k$가 하나 생기면, 그 자리에서 $\\log|f|$가 $-\\infty$로 꺼지며 조화성이 깨진다. Jensen의 공식이 말하는 것은 이 '깨짐'이 무질서하지 않고 정확히 $\\log(|z_k|/R)$($<0$)만큼의 결손을 남긴다는 것이다. 영점이 중심($z_k\\to 0$)에 가까울수록 $\\log(|z_k|/R)$는 더 크게 음수가 되어 결손이 크고, 경계($|z_k|\\to R$)에 붙을수록 결손은 $0$으로 사라진다 — 경계 밖의 영점은 원 위 평균에 아무 흔적을 남기지 않기 때문이다. 그래서 좌변의 원 위 평균은 안쪽 영점들의 위치를 '기억'한다. 증명의 전략도 이 직관 그대로다: 영점을 하나씩 떼어내(곱셈의 덧셈성), '영점 없는 조화 부분'과 '단일 영점 $z-w$'라는 두 모형 문제로 쪼갠 뒤 각각을 평균값 성질로 처리한다."
+            },
+            {
+              "type": "figure",
+              "id": "b3",
+              "viz": {
+                "kind": "legacy",
+                "type": "custom_2d",
+                "axis_labels": {
+                  "x": "Re",
+                  "y": "Im"
+                },
+                "primitives": [
+                  {
+                    "shape": "circle",
+                    "center": [
+                      0,
+                      0
+                    ],
+                    "r": 2.2
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      1.7,
+                      1.7
+                    ],
+                    "text": "C_R"
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      0.05,
+                      -0.3
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      0.8,
+                      0.5
+                    ]
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      1.05,
+                      0.6
+                    ],
+                    "text": "z_1"
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -0.9,
+                      0.7
+                    ]
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      -1.25,
+                      0.8
+                    ],
+                    "text": "z_2"
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -0.3,
+                      -1.1
+                    ]
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      0,
+                      -1.25
+                    ],
+                    "text": "z_3"
+                  }
+                ],
+                "caption": "반지름 $R$의 원 $C_R$ 안에 영점 $z_1,z_2,z_3$가 놓여 있다. Jensen의 공식은 중심에서의 값 $\\log|f(0)|$을 이 안쪽 영점들의 위치 $\\log(|z_k|/R)$와 원 위 로그 평균으로 정확히 표현한다."
+              },
+              "caption": "반지름 $R$의 원 $C_R$ 안에 영점 $z_1,z_2,z_3$가 놓여 있다. Jensen의 공식은 중심에서의 값 $\\log|f(0)|$을 이 안쪽 영점들의 위치 $\\log(|z_k|/R)$와 원 위 로그 평균으로 정확히 표현한다."
+            }
+          ],
+          "legacy": {
+            "key": "sec0:1"
+          }
+        },
+        {
+          "id": "p-ch5-s1-1",
+          "title": "정리 1.1 (Jensen의 공식)",
+          "about": [
+            "thm-ch5-1.1"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "thm-ch5-1.1"
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "idea",
+              "title": "핵심 아이디어 · 증명의 출처",
+              "md": "'왜 이 방법인가'의 열쇠는 두 가지 관찰이다. 첫째, $\\log|fg|=\\log|f|+\\log|g|$라는 로그의 덧셈성 덕분에 공식은 곱셈에 대해 자동으로 이어진다 — 그래서 $f$를 영점 인수들과 영점 없는 부분으로 인수분해해 각각 따로 증명하면 충분하다. 둘째, 영점이 없는 함수에서는 $\\log|g|=\\mathrm{Re}(h)$($g=e^h$)가 조화함수라, 3장의 평균값 성질이 곧바로 좌변=우변(합 항 없이)을 준다. 남는 것은 '단일 영점' 모형 $f(z)=z-w$ 하나뿐이고, 이것을 처리하면 $\\log(|w|/R)$라는 결손 항이 어디서 오는지가 드러난다. 이 마지막 조각은 결국 $\\int_0^{2\\pi}\\log|1-ae^{i\\theta}|\\,d\\theta=0\\ (|a|<1)$이라는 한 줄의 항등식으로 압축되는데, 이 역시 '단위 원판에서 소멸하지 않는 $1-az$의 로그가 조화'라는 같은 원리로 증명된다."
+            },
+            {
+              "type": "proof",
+              "id": "b3",
+              "ref": "thm-ch5-1.1",
+              "layer": "rigor"
+            }
+          ],
+          "legacy": {
+            "key": "sec0:2"
+          }
+        },
+        {
+          "id": "p-ch5-s1-2",
+          "title": "정의 (영점 계수 함수 $\\mathfrak{n}(r)$)",
+          "about": [
+            "def-ch5-s1-2"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "def-ch5-s1-2"
+            }
+          ],
+          "legacy": {
+            "key": "sec0:3"
+          }
+        },
+        {
+          "id": "p-ch5-s1-3",
+          "title": "보조정리 1.2 (영점 계수의 적분 표현)",
+          "about": [
+            "lem-ch5-1.2"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "lem-ch5-1.2"
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "idea",
+              "title": "핵심 아이디어 · 증명의 출처",
+              "md": "아이디어는 '각 영점을 하나의 계단(step)으로 보고 순서를 바꿔 더한다'는 것이다. 영점 $z_k$ 하나는 반지름이 $|z_k|$를 넘는 순간부터 계수 $\\mathfrak{n}$에 $+1$을 보태므로, 그 기여는 지시함수 $\\eta_k$로 깔끔히 잡히고, $\\sum_k\\eta_k=\\mathfrak{n}$이다. 합과 적분의 순서를 바꾸는 것이 유일한 기술적 단계다."
+            },
+            {
+              "type": "proof",
+              "id": "b3",
+              "ref": "lem-ch5-1.2",
+              "layer": "rigor"
+            }
+          ],
+          "legacy": {
+            "key": "sec0:4"
+          }
+        },
+        {
+          "id": "p-ch5-s1-4",
+          "title": "따름정리 (성장과 영점 개수를 잇는 항등식, 공식 (2))",
+          "about": [
+            "cor-ch5-s1-4"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "cor-ch5-s1-4"
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "idea",
+              "title": "핵심 아이디어 · 증명의 출처",
+              "md": "Jensen의 공식(정리 1.1)을 $\\log|f(0)|$에 대해 정리하면 우변에 $\\sum_k\\log(|z_k|/R)=-\\sum_k\\log|R/z_k|$가 나타난다. 이 합이 바로 보조정리 1.2의 좌변 $\\int_0^R\\mathfrak{n}(r)\\,dr/r$이다. 즉 이 공식은 Jensen의 공식과 보조정리 1.2를 이어 붙인 것에 지나지 않는다. 그 의미는 크다: 좌변은 순수하게 '영점의 누적 개수'이고 우변은 순수하게 '경계에서의 성장(로그 평균)'이라, 이 등식이 다음 절(성장 차수)에서 $\\mathfrak{n}(r)$을 성장으로 제어하는 다리가 된다."
+            }
+          ],
+          "legacy": {
+            "key": "sec0:5"
+          }
+        },
+        {
+          "id": "p-ch5-s1-5",
+          "title": "확인 문제 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "$|a|>1$일 때 적분 $\\displaystyle\\int_0^{2\\pi}\\log|e^{i\\theta}-a|\\,d\\theta$의 값을 구하라. (힌트: 이 값은 $|a|<1$일 때 $0$이었다. $|a|>1$이면 무엇이 달라지는가?)",
+              "answer": "$f(z)=z-a$로 두면 $f(0)=-a$이고 $|f(0)|=|a|$. $|a|>1$이므로 단위 원판 $D_1$ 안에는 영점이 없어 $N=0$, 즉 합 항은 $0$이다. Jensen의 공식은 $$\\log|a|=0+\\frac{1}{2\\pi}\\int_0^{2\\pi}\\log|e^{i\\theta}-a|\\,d\\theta$$ 를 주므로 $$\\int_0^{2\\pi}\\log|e^{i\\theta}-a|\\,d\\theta=2\\pi\\log|a|.$$ (일반화: $\\frac{1}{2\\pi}\\int_0^{2\\pi}\\log|e^{i\\theta}-a|\\,d\\theta=\\max(0,\\log|a|)$ — $|a|\\le 1$이면 $0$, $|a|\\ge 1$이면 $\\log|a|$. 이것이 영점이 원 안에 있느냐 밖에 있느냐가 남기는 흔적의 차이다.)",
+              "hint": "함수 $f(z)=z-a$에 반지름 $R=1$의 Jensen 공식을 적용하라. $|a|>1$이면 이 함수는 닫힌 단위 원판 안에 영점을 하나도 갖지 않는다는 점이 핵심이다 — 합 항이 사라진다."
+            }
+          ],
+          "legacy": {
+            "key": "sec0:6"
+          }
+        },
+        {
+          "id": "p-ch5-s1-6",
+          "title": "확인 문제 2",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "$f$가 원판 $D_R$ 안에 정확히 하나의 영점 $z_1$($0<|z_1|<R$, 단순영점)만 갖는다고 하자. 정의로부터 $\\int_0^{R}\\mathfrak{n}(r)\\,\\frac{dr}{r}$를 직접 계산하여, 그 값이 보조정리 1.2가 주장하는 $\\log|R/z_1|$과 일치함을 확인하라.",
+              "answer": "$\\mathfrak{n}(r)=0\\ (0<r\\le|z_1|)$, $\\mathfrak{n}(r)=1\\ (|z_1|<r<R)$이다. 따라서 $$\\int_0^{R}\\mathfrak{n}(r)\\frac{dr}{r}=\\int_0^{|z_1|}0\\cdot\\frac{dr}{r}+\\int_{|z_1|}^{R}1\\cdot\\frac{dr}{r}=\\big[\\log r\\big]_{|z_1|}^{R}=\\log R-\\log|z_1|=\\log\\!\\left|\\frac{R}{z_1}\\right|.$$ 이는 정확히 보조정리 1.2의 우변 $\\sum_{k=1}^{1}\\log|R/z_k|$과 같다. (일반화: 영점이 여러 개면 각 영점이 자기 위치 $|z_k|$에서 계단을 하나씩 올리므로, 계단들의 적분이 곧 $\\sum_k\\log|R/z_k|$가 된다.)",
+              "hint": "$\\mathfrak{n}(r)$은 $r$이 $|z_1|$을 넘는 순간에만 $0$에서 $1$로 뛰는 계단함수다. 적분을 두 구간으로 쪼개라."
+            }
+          ],
+          "legacy": {
+            "key": "sec0:7"
+          }
+        },
+        {
+          "id": "p-ch5-s1-7",
+          "title": "O/X 퀴즈 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "truefalse",
+              "prompt": "Jensen의 공식(정리 1.1)은 $f(0)=0$인 경우에도 위에 적은 형태 그대로 성립한다.",
+              "key": "X",
+              "answer": "정리 1.1은 명시적으로 $f(0)\\neq 0$을 가정한다. 실제로 $f(0)=0$이면 좌변 $\\log|f(0)|=\\log 0=-\\infty$가 되어 등식이 그대로는 무의미하다. 이 경우엔 원점에서의 영점 차수 $\\ell$만큼 $z^{\\ell}$을 먼저 떼어내($F(z)=f(z)/z^{\\ell}$) $F(0)\\neq 0$으로 만든 뒤 공식을 적용해야 한다 — 다음 절 정리 2.1의 증명이 바로 이 방식으로 시작한다."
+            }
+          ],
+          "legacy": {
+            "key": "sec0:8"
+          }
+        },
+        {
+          "id": "p-ch5-s1-8",
+          "title": "O/X 퀴즈 2",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "truefalse",
+              "prompt": "영점이 없다는 조건 아래에서 증명이 통하는 이유는, 원판 안에서 $\\log|f(z)|$가 조화함수이기 때문이다. 이 조화성은 $f$가 영점을 가져도 원판 전체에서 그대로 유지된다.",
+              "key": "X",
+              "answer": "$\\log|f|=\\mathrm{Re}(\\log f)$가 조화가 되려면 그 근방에서 $\\log f$, 즉 $h=\\log g$가 정칙으로 정의되어야 하고, 이는 $f$가 소멸하지 않는 곳에서만 가능하다. 영점 $z_k$에서는 $\\log|f|\\to-\\infty$로 발산하며 조화성이 깨진다. 바로 이 '깨짐'이 Jensen 공식의 합 항 $\\sum_k\\log(|z_k|/R)$을 만들어 내는 근원이다 — 영점이 없으면 이 항이 사라지고 순수한 평균값 등식만 남는다."
+            }
+          ],
+          "legacy": {
+            "key": "sec0:9"
+          }
+        },
+        {
+          "id": "p-ch5-s1-9",
+          "title": "개념 질문 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "Jensen의 공식에서 원판 안의 각 영점 $z_k$가 좌변에 정확히 $\\log(|z_k|/R)$(항상 음수)만큼 기여하는 이유를 설명하라. 영점이 중심에 가까울 때와 경계에 가까울 때 이 기여가 어떻게 달라지며, 그것이 직관적으로 무엇을 뜻하는가?",
+              "answer": "증명은 $f$를 영점 인수 $(z-z_k)$들과 영점 없는 부분 $g$로 쪼갠다(2단계). 영점 없는 $g$는 $\\log|g|$가 조화라 평균값 성질에 의해 합 항 없이 $\\log|g(0)|=\\text{(원 위 평균)}$을 만족한다(3단계). 반면 단일 영점 인수 $z-w$는 4단계에서 정확히 $\\log(|w|/R)$이라는 항을 남기는데, 이는 $\\int_0^{2\\pi}\\log|1-ae^{i\\theta}|\\,d\\theta=0$이라는 항등식에서 나온다. 로그의 덧셈성 덕분에 각 영점의 기여는 독립적으로 더해져 $\\sum_k\\log(|z_k|/R)$이 된다. 이 값은 $|z_k|<R$이므로 항상 음수다. 영점이 경계에 붙으면($|z_k|\\to R$) $\\log(|z_k|/R)\\to 0$ — 즉 원 밖으로 나가려는 영점은 흔적을 거의 남기지 않는다(경계 밖 영점은 아예 평균에 영향을 주지 않는다, 앞의 계산 문제 참조). 반대로 영점이 중심에 가까우면($|z_k|\\to 0$) $\\log(|z_k|/R)\\to-\\infty$로 결손이 무한히 커진다 — 중심에서 $f$가 작아지는(0에 가까워지는) 경향이 강하다는 뜻이다. 요컨대 원 위 로그 평균에서 $\\log|f(0)|$을 뺀 차이가 곧 안쪽 영점들의 '위치 가중 개수'이며, 이것이 성장(경계 평균)과 영점(안쪽 개수)을 잇는 다리다.",
+              "hint": "증명 4단계에서 단일 영점 $f(z)=z-w$가 남긴 항이 무엇이었는지 되짚어라. 그리고 $|z_k|\\to R$일 때와 $|z_k|\\to 0$일 때 $\\log(|z_k|/R)$이 각각 어디로 가는지 계산해 보라."
+            }
+          ],
+          "legacy": {
+            "key": "sec0:10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pt-ch5-2",
+      "title": "5.2 유한 차수 함수 (Functions of finite order)",
+      "pages": [
+        {
+          "id": "p-ch5-s2-0",
+          "title": "큰 그림",
+          "blocks": [
+            {
+              "type": "text",
+              "id": "b1",
+              "md": "5.1의 Jensen 공식(정리 1.1)과 그로부터 나온 공식 (2) — 영점 계수의 적분 $\\int_0^R\\mathfrak{n}(r)\\,dr/r$을 원 위 로그 평균으로 표현하는 항등식 — 은 '경계에서의 성장'과 '안쪽 영점 개수'를 잇는 다리였다. 이 절은 그 다리를 정량적으로 건넌다. 정함수가 무한대에서 얼마나 빨리 자라는지를 하나의 수 $\\rho$(성장 차수, order of growth)로 재고, '함수가 클수록 영점을 많이 가질 수 있다'는 원리를 정리 2.1로 못박는다. 이 절의 결과 — 특히 영점의 역수 멱급수 $\\sum |z_k|^{-s}$의 수렴 — 은 이 장 후반(Weierstrass 곱, Hadamard 인수분해)에서 함수를 영점으로부터 재구성할 때 결정적으로 쓰인다. 절 끝에서는 '아무 (모이지 않는) 수열이든 그것을 영점으로 갖는 정함수가 존재하는가'라는 질문이 던져지며 다음 절의 무한곱으로 이어진다."
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "intuition",
+              "title": "한눈에 보는 직관",
+              "md": "핵심 그림은 '동심원 껍질(dyadic shell)에 영점을 담는 상자'다. 다항식에서 차수 $d$는 곧 영점 개수이자 성장 지수 $\\sup_{|z|=R}|P|\\approx R^d$였다. 초월함수에서는 영점이 무한히 많을 수 있지만, 성장이 $e^{B|z|^\\rho}$로 억제되면 반지름 $r$ 원판 안의 영점 개수 $\\mathfrak{n}(r)$이 $r^\\rho$ 이상으로 늘 수 없다 — 성장이 영점 개수의 '예산'을 정한다. 왜 로그가 개입하는가? Jensen이 다루는 것은 $\\log|f|$이고, $|f|\\le Ae^{B|z|^\\rho}$를 로그로 누르면 $r^\\rho$짜리 상한이 되어 그대로 $\\mathfrak{n}(r)$을 제어하기 때문이다. 그다음 이 개수 예산을 '영점이 얼마나 빨리 무한대로 흩어져야 하는가'로 번역하려면, 영점을 $2^j\\le|z|<2^{j+1}$인 껍질마다 모아 세면 된다. 각 껍질의 영점은 많아야 $\\mathfrak{n}(2^{j+1})\\lesssim 2^{(j+1)\\rho}$개이고 저마다 $|z_k|^{-s}\\le 2^{-js}$를 기여하니, 껍질별 기여가 $(2^{\\rho-s})^j$이라는 기하급수가 되어 $s>\\rho$이면 수렴한다. '차수가 클수록(영점이 많을수록) 영점이 더 촘촘해도 되지만, $s>\\rho$면 언제나 흩어짐이 충분히 빠르다'는 것이 결론의 감각이다."
+            },
+            {
+              "type": "figure",
+              "id": "b3",
+              "viz": {
+                "kind": "legacy",
+                "type": "custom_2d",
+                "axis_labels": {
+                  "x": "Re",
+                  "y": "Im"
+                },
+                "primitives": [
+                  {
+                    "shape": "circle",
+                    "center": [
+                      0,
+                      0
+                    ],
+                    "r": 1,
+                    "dash": "4,3"
+                  },
+                  {
+                    "shape": "circle",
+                    "center": [
+                      0,
+                      0
+                    ],
+                    "r": 2,
+                    "dash": "4,3"
+                  },
+                  {
+                    "shape": "circle",
+                    "center": [
+                      0,
+                      0
+                    ],
+                    "r": 3.4,
+                    "dash": "4,3"
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      0.75,
+                      0.75
+                    ],
+                    "text": "|z|=2^j"
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      2.5,
+                      2.5
+                    ],
+                    "text": "|z|=2^{j+1}"
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      1.4,
+                      0.3
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      0.6,
+                      1.4
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -1.5,
+                      0.5
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -0.7,
+                      -1.4
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      1.2,
+                      -1.1
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      2.6,
+                      0.9
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -2.2,
+                      1.8
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      0.4,
+                      -2.9
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -2.8,
+                      -1.5
+                    ]
+                  }
+                ],
+                "caption": "영점을 이중(dyadic) 껍질 $2^j\\le|z|<2^{j+1}$마다 모아 센다. 성장 차수가 $\\rho$면 반지름 $r$ 안의 영점은 $\\mathfrak{n}(r)\\lesssim r^\\rho$개로 억제되어, 껍질별 기여의 합이 기하급수 $\\sum(2^{\\rho-s})^j$로 수렴한다($s>\\rho$)."
+              },
+              "caption": "영점을 이중(dyadic) 껍질 $2^j\\le|z|<2^{j+1}$마다 모아 센다. 성장 차수가 $\\rho$면 반지름 $r$ 안의 영점은 $\\mathfrak{n}(r)\\lesssim r^\\rho$개로 억제되어, 껍질별 기여의 합이 기하급수 $\\sum(2^{\\rho-s})^j$로 수렴한다($s>\\rho$)."
+            }
+          ],
+          "legacy": {
+            "key": "sec1:0"
+          }
+        },
+        {
+          "id": "p-ch5-s2-1",
+          "title": "정의 (성장 차수, order of growth)",
+          "about": [
+            "def-ch5-s2-1"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "def-ch5-s2-1"
+            }
+          ],
+          "legacy": {
+            "key": "sec1:1"
+          }
+        },
+        {
+          "id": "p-ch5-s2-2",
+          "title": "정리 2.1 (성장 차수가 영점을 제어한다)",
+          "about": [
+            "thm-ch5-2.1"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "thm-ch5-2.1"
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "idea",
+              "title": "핵심 아이디어 · 증명의 출처",
+              "md": "두 부분 모두 5.1의 공식 (2)가 열쇠다. 공식 (2)는 영점 개수의 누적 적분을 '원 위 로그 평균'으로 바꿔 주는데, 성장 조건 $|f|\\le Ae^{B|z|^\\rho}$를 로그로 누르면 그 평균이 $\\lesssim r^\\rho$로 억제된다. (i)의 유일한 기교는 반지름을 $R=2r$로 '두 배로' 잡는 것이다 — 이렇게 해야 단조증가하는 $\\mathfrak{n}$을 구간 $[r,2r]$ 위에서 아래로 $\\mathfrak{n}(r)\\log 2$만큼 눌러 실제 값 $\\mathfrak{n}(r)$을 끄집어낼 수 있다. (ii)는 (i)의 개수 예산을 이중 껍질 $2^j\\le|z_k|<2^{j+1}$로 나눠 합산하는 표준 기법으로, 껍질별 기여가 공비 $2^{\\rho-s}<1$인 기하급수가 되어 수렴한다."
+            },
+            {
+              "type": "proof",
+              "id": "b3",
+              "ref": "thm-ch5-2.1",
+              "layer": "rigor"
+            }
+          ],
+          "legacy": {
+            "key": "sec1:2"
+          }
+        },
+        {
+          "id": "p-ch5-s2-3",
+          "title": "예제 1 ($\\sin\\pi z$ — 차수 1, 문턱 $s>1$의 최적성)",
+          "about": [
+            "ex-ch5-s2-3"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "ex-ch5-s2-3"
+            },
+            {
+              "type": "figure",
+              "id": "b2",
+              "viz": {
+                "kind": "legacy",
+                "type": "custom_2d",
+                "axis_labels": {
+                  "x": "Re",
+                  "y": "Im"
+                },
+                "primitives": [
+                  {
+                    "shape": "point",
+                    "at": [
+                      -3,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -2,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -1,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      2,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      3,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      1,
+                      -0.35
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      2,
+                      -0.35
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      3,
+                      -0.35
+                    ],
+                    "text": "3"
+                  }
+                ],
+                "caption": "$\\sin\\pi z$의 영점은 모든 정수 $z=n$에 등간격으로 놓인다. 등간격(선형 밀도)이 곧 차수 $\\rho=1$에 대응하며, $\\sum 1/|n|^s$는 $s>1$에서만 수렴한다."
+              },
+              "caption": "$\\sin\\pi z$의 영점은 모든 정수 $z=n$에 등간격으로 놓인다. 등간격(선형 밀도)이 곧 차수 $\\rho=1$에 대응하며, $\\sum 1/|n|^s$는 $s>1$에서만 수렴한다."
+            }
+          ],
+          "legacy": {
+            "key": "sec1:3"
+          }
+        },
+        {
+          "id": "p-ch5-s2-4",
+          "title": "예제 2 ($\\cos z^{1/2}$ — 차수 1/2, 문턱 $s>1/2$의 최적성)",
+          "about": [
+            "ex-ch5-s2-4"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "ex-ch5-s2-4"
+            }
+          ],
+          "legacy": {
+            "key": "sec1:4"
+          }
+        },
+        {
+          "id": "p-ch5-s2-5",
+          "title": "참고 (다음 절로의 다리: 규정된 영점을 갖는 함수)",
+          "about": [
+            "rem-ch5-s2-5"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "rem-ch5-s2-5"
+            }
+          ],
+          "legacy": {
+            "key": "sec1:5"
+          }
+        },
+        {
+          "id": "p-ch5-s2-6",
+          "title": "확인 문제 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "함수 $f(z)=e^{z^{3}}$의 성장 차수 $\\rho_f$를 구하라. 또한 임의의 (상수가 아닌) 다항식 $P(z)$의 성장 차수는 얼마인가?",
+              "answer": "$e^{z^3}$: $|f(z)|=e^{\\mathrm{Re}(z^3)}\\le e^{|z|^{3}}$이므로 성장 차수 $\\le 3$. 한편 $z=x>0$ 실수에서 $|f(x)|=e^{x^3}$이라, 만약 $\\rho<3$이면 $e^{x^3}\\le Ae^{Bx^\\rho}$가 큰 $x$에서 깨진다. 따라서 하한도 $3$, 즉 $\\rho_f=3$. 다항식 $P$: 임의의 $\\rho>0$에 대해 $|P(z)|\\le A e^{B|z|^\\rho}$가 성립한다(다항식은 어떤 지수함수보다도 느리게 자란다). 그러므로 $\\rho_P=\\inf\\rho=0$. (일반화: $e^{z^m}$의 차수는 $m$, 다항식·상수의 차수는 $0$이다.)",
+              "hint": "$|e^{z^3}|=e^{\\mathrm{Re}(z^3)}\\le e^{|z|^3}$에서 상한 $\\rho\\le 3$이 나온다. 하한은 $z$를 $\\mathrm{Re}(z^3)$이 최대가 되는 방향(예: 실수 양수축)으로 보내며 확인하라. 다항식은 임의로 작은 $\\rho>0$에 대해 $|P(z)|\\le Ae^{B|z|^\\rho}$를 만족하는지 생각하라."
+            }
+          ],
+          "legacy": {
+            "key": "sec1:6"
+          }
+        },
+        {
+          "id": "p-ch5-s2-7",
+          "title": "확인 문제 2",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "어떤 정함수 $f$가 $z_n=n$ ($n=1,2,3,\\dots$)을 영점으로 갖는다고 하자(즉 양의 정수마다 영점). 정리 2.1을 이용해 $f$의 성장 차수 $\\rho_f$가 만족해야 하는 부등식을 유도하라.",
+              "answer": "정리 2.1(ii)에 따르면 $\\rho_f\\le\\rho$인 임의의 $\\rho$에 대해 모든 $s>\\rho$에서 $\\sum_n 1/n^{s}<\\infty$이어야 한다. 그런데 $\\sum_n 1/n^{s}$은 $s\\le 1$일 때 발산한다. 만약 $\\rho_f<1$이라면 $\\rho_f<s\\le 1$인 $s$를 골라 발산하는 급수가 수렴해야 하는 모순이 생긴다. 따라서 $\\rho_f\\ge 1$이다. 즉 '정수마다 영점'이라는 영점 밀도만으로도 함수는 최소한 차수 $1$로 자라야 한다 — $\\sin\\pi z$(차수 정확히 $1$)가 이 하한을 실현한다. (교훈: 영점이 촘촘할수록 함수는 더 빨리 자랄 수밖에 없다.)",
+              "hint": "정리 2.1(ii)의 대우를 생각하라: 만약 $\\rho_f\\le\\rho$이면 모든 $s>\\rho$에서 $\\sum|z_k|^{-s}<\\infty$여야 한다. $\\sum_n 1/n^s$은 언제 발산하는가?"
+            }
+          ],
+          "legacy": {
+            "key": "sec1:7"
+          }
+        },
+        {
+          "id": "p-ch5-s2-8",
+          "title": "O/X 퀴즈 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "truefalse",
+              "prompt": "모든 정함수의 성장 차수 $\\rho_f$는 반드시 음이 아닌 정수이다.",
+              "key": "X",
+              "answer": "차수는 정수일 필요가 없다. 예제 2의 $\\cos z^{1/2}$은 성장 차수가 $1/2$이다. 실제로 $\\rho$는 $\\inf$로 정의된 실수이며 임의의 음 아닌 실수 값을 가질 수 있다. (다항식·상수처럼 차수 $0$, $\\sin\\pi z$처럼 $1$, $e^{z^2}$처럼 $2$ 등 정수 값도 물론 가능하다.)"
+            }
+          ],
+          "legacy": {
+            "key": "sec1:8"
+          }
+        },
+        {
+          "id": "p-ch5-s2-9",
+          "title": "O/X 퀴즈 2",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "truefalse",
+              "prompt": "정리 2.1(ii)에서 조건 '$s>\\rho$'를 '$s\\ge\\rho$' 또는 '$s=\\rho$'로 완화해도 $\\sum 1/|z_k|^s<\\infty$은 항상 성립한다.",
+              "key": "X",
+              "answer": "완화할 수 없다. $\\sin\\pi z$는 $\\rho=1$이고 영점이 정수들인데, $s=\\rho=1$이면 $\\sum_{n\\neq 0}1/|n|$은 조화급수라 발산한다. 마찬가지로 $\\cos z^{1/2}$($\\rho=1/2$)는 $s=1/2$에서 발산한다. 두 예제가 바로 '$s>\\rho$'의 부등호가 최적(strict)임을, 즉 문턱에서는 수렴이 보장되지 않음을 보여 준다."
+            }
+          ],
+          "legacy": {
+            "key": "sec1:9"
+          }
+        },
+        {
+          "id": "p-ch5-s2-10",
+          "title": "개념 질문 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "정리 2.1(i)의 증명에서 5.1의 공식 (2)와 성장 조건 $|f|\\le Ae^{B|z|^\\rho}$가 어떻게 맞물려 $\\mathfrak{n}(r)\\le Cr^\\rho$를 만들어 내는지, 그리고 왜 반지름을 $R=2r$로 '두 배' 잡는 단계가 필요한지 설명하라.",
+              "answer": "공식 (2)는 영점 계수의 누적 $\\int_0^R\\mathfrak{n}(x)\\,dx/x$을 원 위 로그 평균 $\\frac{1}{2\\pi}\\int\\log|f(Re^{i\\theta})|\\,d\\theta$에서 $\\log|f(0)|$을 뺀 값과 같게 놓는다. 여기에 성장 조건을 로그로 눌러 넣으면 우변이 $\\lesssim R^\\rho$로 억제된다 — 즉 '함수가 얼마나 큰가'가 곧 '영점 누적의 예산'이 된다. 문제는 좌변이 누적 적분이라 특정 반지름의 값 $\\mathfrak{n}(r)$이 직접 드러나지 않는다는 점이다. 이때 $R=2r$로 잡아 적분 구간을 $[r,2r]$로 제한하면, $\\mathfrak{n}$이 비감소이므로 그 구간에서 $\\mathfrak{n}(x)\\ge\\mathfrak{n}(r)$이라 $\\int_r^{2r}\\mathfrak{n}(x)\\,dx/x\\ge\\mathfrak{n}(r)\\log 2$로 아래로 눌린다. 두 배가 아니면(예: $R=r$) 구간의 길이가 $0$이 되어 이 하한이 무의미해진다 — $[r,2r]$이라는 폭이 $\\log 2$라는 양의 상수를 확보해 준다. 결국 $\\mathfrak{n}(r)\\log 2\\le C'r^\\rho-\\log|f(0)|$에서 $\\mathfrak{n}(r)\\le Cr^\\rho$가 나온다. 이것이 다항식의 '차수=영점 수' 원리를 초월함수로 확장한 정량적 형태다.",
+              "hint": "공식 (2)의 좌변 $\\int_0^R\\mathfrak{n}(x)\\,dx/x$을 아래로 누르려면 $\\mathfrak{n}$의 단조성을 어디에 써야 하는지, 그리고 $\\mathfrak{n}(r)$이라는 '한 점 값'을 적분에서 끄집어내려면 어떤 구간이 필요한지 생각하라."
+            }
+          ],
+          "legacy": {
+            "key": "sec1:10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pt-ch5-3",
+      "title": "5.3.1 무한곱의 일반론 (Generalities)",
+      "pages": [
+        {
+          "id": "p-ch5-s3-0",
+          "title": "큰 그림",
+          "blocks": [
+            {
+              "type": "text",
+              "id": "b1",
+              "md": "5.2 끝에서 던진 질문 — '모이지 않는(집적점 없는) 임의의 수열 $z_1,z_2,\\dots$를 정확히 영점으로 갖는 정함수가 존재하는가' — 에 답하려면 Weierstrass가 쓴 무한곱 $\\prod_n(z-z_n)$을 다뤄야 한다. 유한곱은 문제없지만 무한곱은 수렴부터 따져야 한다. 이 소단원은 그 도구를 준비한다: 무한곱 $\\prod(1+a_n)$의 수렴을 정의하고(명제 3.1), 이를 정칙함수의 곱으로 끌어올린다(명제 3.2). 핵심 기법은 '로그를 취해 곱을 합으로 바꾸는 것'이며, 여기서 3장의 로그·멱급수와 2장의 '정칙함수 열의 균등수렴 극한은 정칙'이라는 정리가 그대로 재사용된다. 다음 소단원(5.3.2)에서 이 도구로 사인 함수의 곱 공식 $\\frac{\\sin\\pi z}{\\pi}=z\\prod(1-z^2/n^2)$을 유도한다."
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "intuition",
+              "title": "한눈에 보는 직관",
+              "md": "무한곱이 수렴하려면 인수 $1+a_n$이 결국 $1$에 충분히 빨리 붙어야 한다 — 그렇지 않으면 부분곱이 $0$으로 무너지거나 발산한다. 그래서 자연스러운 조건은 $a_n\\to 0$, 더 정확히는 $\\sum|a_n|<\\infty$이다. 왜 로그인가? 곱을 다루기 어려운 이유는 오차가 곱셈으로 누적되기 때문인데, $\\log$를 취하면 $\\log\\prod(1+a_n)=\\sum\\log(1+a_n)$처럼 덧셈 문제로 바뀐다. 그리고 $z$가 $0$ 근처면 $\\log(1+z)\\approx z$이므로 $\\sum|a_n|<\\infty$이 곧 로그 합의 절대수렴을 보장한다. 가장 중요한 부산물은 부분곱이 $e^{B_N}$ 꼴이라는 점이다 — 지수함수는 절대 $0$이 되지 않으므로, 무한곱은 '실제로 $0$인 인수가 하나 있을 때에만' $0$이 된다. 바로 이 성질이 Weierstrass 구성의 심장이다: 수렴을 맞추려고 끼워 넣는 보정 인수들이 절대 소멸하지 않게 만들면, 그것들은 새 영점을 하나도 만들지 않는다."
+            },
+            {
+              "type": "figure",
+              "id": "b3",
+              "viz": {
+                "kind": "legacy",
+                "type": "custom_2d",
+                "axis_labels": {
+                  "x": "Re",
+                  "y": "Im"
+                },
+                "primitives": [
+                  {
+                    "shape": "point",
+                    "at": [
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      1,
+                      -0.32
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      1.6,
+                      0.7
+                    ]
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      1.75,
+                      0.8
+                    ],
+                    "text": "1+a_1"
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      0.65,
+                      0.55
+                    ]
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      0.3,
+                      0.7
+                    ],
+                    "text": "1+a_2"
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      1.28,
+                      -0.32
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      0.82,
+                      0.24
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      1.14,
+                      0.16
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      0.93,
+                      -0.12
+                    ]
+                  },
+                  {
+                    "shape": "circle",
+                    "center": [
+                      1,
+                      0
+                    ],
+                    "r": 0.12,
+                    "dash": "3,3"
+                  }
+                ],
+                "caption": "무한곱 $\\prod(1+a_n)$이 수렴하려면 인수들이 $1$로 (충분히 빨리) 모여야 한다 — 즉 $a_n\\to 0$. $\\sum|a_n|<\\infty$이면 로그 합이 절대수렴하고 부분곱은 $e^{B_N}\\to e^{B}\\neq 0$으로 안정된다."
+              },
+              "caption": "무한곱 $\\prod(1+a_n)$이 수렴하려면 인수들이 $1$로 (충분히 빨리) 모여야 한다 — 즉 $a_n\\to 0$. $\\sum|a_n|<\\infty$이면 로그 합이 절대수렴하고 부분곱은 $e^{B_N}\\to e^{B}\\neq 0$으로 안정된다."
+            }
+          ],
+          "legacy": {
+            "key": "sec2:0"
+          }
+        },
+        {
+          "id": "p-ch5-s3-1",
+          "title": "정의 (무한곱의 수렴)",
+          "about": [
+            "def-ch5-s3-1"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "def-ch5-s3-1"
+            }
+          ],
+          "legacy": {
+            "key": "sec2:1"
+          }
+        },
+        {
+          "id": "p-ch5-s3-2",
+          "title": "명제 3.1 (무한곱의 수렴 판정)",
+          "about": [
+            "prop-ch5-3.1"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "prop-ch5-3.1"
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "idea",
+              "title": "핵심 아이디어 · 증명의 출처",
+              "md": "열쇠는 '$\\log$가 곱을 합으로 바꾼다'는 고전적 기법이다. $\\sum|a_n|<\\infty$이면 결국 $|a_n|<1/2$이므로 각 인수에 로그를 취해 부분곱을 $e^{B_N}$($B_N=\\sum\\log(1+a_n)$) 하나의 지수로 뭉칠 수 있다. $|\\log(1+z)|\\le 2|z|$라는 멱급수 추정 덕분에 $B_N$은 절대수렴하고, 지수함수의 연속성이 부분곱의 수렴을 준다. 마지막 주장(0이 되는 조건)은 $e^{B}\\neq 0$이라는 사실에서 공짜로 나온다 — 이것이 뒤의 Weierstrass 구성에서 결정적으로 쓰인다."
+            },
+            {
+              "type": "proof",
+              "id": "b3",
+              "ref": "prop-ch5-3.1",
+              "layer": "rigor"
+            }
+          ],
+          "legacy": {
+            "key": "sec2:2"
+          }
+        },
+        {
+          "id": "p-ch5-s3-3",
+          "title": "명제 3.2 (정칙함수의 무한곱)",
+          "about": [
+            "prop-ch5-3.2"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "prop-ch5-3.2"
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "idea",
+              "title": "핵심 아이디어 · 증명의 출처",
+              "md": "(i)은 명제 3.1을 '균등판'으로 되풀이한 것이다. $F_n=1+a_n(z)$로 두면 $|a_n(z)|\\le c_n$인데 $c_n$이 $z$에 무관한 상수라, 명제 3.1의 추정이 $z$에 대해 균등해진다 — 따라서 균등수렴이고, 정칙함수의 균등극한은 정칙이다(2장). (ii)는 '로그 미분이 곱을 합으로 바꾼다'는 같은 정신이다: 유한곱 $G_N=\\prod_{n=1}^N F_n$에 대해 로그미분 항등식 $G_N'/G_N=\\sum_{n=1}^N F_n'/F_n$은 초등적이고, 균등수렴이 극한 통과를 정당화한다."
+            },
+            {
+              "type": "proof",
+              "id": "b3",
+              "ref": "prop-ch5-3.2",
+              "layer": "rigor"
+            }
+          ],
+          "legacy": {
+            "key": "sec2:3"
+          }
+        },
+        {
+          "id": "p-ch5-s3-4",
+          "title": "확인 문제 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "무한곱 $\\displaystyle\\prod_{n=1}^{\\infty}\\left(1-\\frac{1}{(n+1)^2}\\right)$이 수렴함을 명제 3.1로 확인하고, 부분곱을 망원(telescoping)으로 계산해 그 극한값을 구하라.",
+              "answer": "수렴 판정: $\\sum_{n\\ge 1}\\frac{1}{(n+1)^2}\\le\\sum 1/n^2<\\infty$이므로 명제 3.1에 의해 곱은 수렴한다. 값 계산: $$1-\\frac{1}{(n+1)^2}=\\frac{(n+1)^2-1}{(n+1)^2}=\\frac{n(n+2)}{(n+1)^2}=\\frac{n}{n+1}\\cdot\\frac{n+2}{n+1}.$$ 부분곱 $\\prod_{n=1}^{N}\\frac{n}{n+1}\\cdot\\frac{n+2}{n+1}=\\Big(\\prod_{n=1}^N\\frac{n}{n+1}\\Big)\\Big(\\prod_{n=1}^N\\frac{n+2}{n+1}\\Big)=\\frac{1}{N+1}\\cdot\\frac{N+2}{2}=\\frac{N+2}{2(N+1)}$. $N\\to\\infty$이면 극한은 $\\dfrac{1}{2}$. (일반화: 명제 3.1은 수렴을 보장하고, 망원 구조가 있으면 극한값까지 명시적으로 얻는다.)",
+              "hint": "$a_n=-\\dfrac{1}{(n+1)^2}$이므로 $\\sum|a_n|<\\infty$인지 먼저 보라. 그다음 $1-\\dfrac{1}{(n+1)^2}=\\dfrac{n(n+2)}{(n+1)^2}$로 인수분해해 인접 항이 어떻게 상쇄되는지 관찰하라."
+            }
+          ],
+          "legacy": {
+            "key": "sec2:4"
+          }
+        },
+        {
+          "id": "p-ch5-s3-5",
+          "title": "확인 문제 2",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "고정된 $R>0$에 대해 원판 $\\{|z|\\le R\\}$ 위에서 함수 열 $F_n(z)=1-\\dfrac{z^2}{n^2}$에 명제 3.2의 가설이 성립함을 보여라. 이로부터 무엇을 결론지을 수 있는가?",
+              "answer": "$|z|\\le R$에서 $|F_n(z)-1|=\\dfrac{|z|^2}{n^2}\\le\\dfrac{R^2}{n^2}=:c_n$이고, $\\sum_n c_n=R^2\\sum_n 1/n^2<\\infty$이다. 따라서 명제 3.2의 두 가설이 모두 성립하므로, 곱 $\\prod_{n=1}^{\\infty}\\left(1-\\dfrac{z^2}{n^2}\\right)$은 $\\{|z|\\le R\\}$에서 균등수렴하여 정칙함수가 된다. $R$이 임의이므로 이 곱은 $\\mathbb{C}$ 전체에서 정칙인 정함수를 정의한다. (이것이 다음 소단원의 사인 곱 공식 $\\frac{\\sin\\pi z}{\\pi}=z\\prod(1-z^2/n^2)$의 우변이 실제로 잘 정의된 정함수임을 보증한다.)",
+              "hint": "$|F_n(z)-1|$을 $|z|\\le R$에서 위로 눌러 $z$에 무관한 상수 $c_n$을 찾아라. 그 $c_n$의 합이 유한한지 확인하라."
+            }
+          ],
+          "legacy": {
+            "key": "sec2:5"
+          }
+        },
+        {
+          "id": "p-ch5-s3-6",
+          "title": "O/X 퀴즈 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "truefalse",
+              "prompt": "$\\prod_{n}(1+a_n)$이 수렴하기 위한 필요충분조건은 $\\sum_n|a_n|<\\infty$이다.",
+              "key": "X",
+              "answer": "명제 3.1은 $\\sum|a_n|<\\infty$을 충분조건으로만 준다 — 필요조건이 아니다. 조건부로 수렴하는 무한곱이 존재한다(예: 부호가 번갈아 상쇄되도록 $a_n$을 배치하면 $\\sum|a_n|=\\infty$이면서도 곱이 수렴할 수 있다). 다만 절대수렴 조건 $\\sum|a_n|<\\infty$은 다루기 쉽고 정칙성·균등수렴까지 함께 주므로 이 장의 표준 가정으로 쓰인다."
+            }
+          ],
+          "legacy": {
+            "key": "sec2:6"
+          }
+        },
+        {
+          "id": "p-ch5-s3-7",
+          "title": "O/X 퀴즈 2",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "truefalse",
+              "prompt": "명제 3.2에서 어떤 $F_n$이 $\\Omega$ 안에 영점을 가지면, 곱 $F=\\prod F_n$은 정칙함수가 될 수 없다.",
+              "key": "X",
+              "answer": "(i)의 결론(균등수렴·정칙성)은 인수의 소멸 여부와 무관하게 성립한다 — 가설은 오직 $|F_n(z)-1|\\le c_n$, $\\sum c_n<\\infty$뿐이다. 소멸하지 않는다는 조건이 필요한 것은 (ii)의 로그미분 공식 $F'/F=\\sum F_n'/F_n$뿐인데, 이는 $F/F_n$으로 나눌 수 있어야 하기 때문이다. 실제로 $z\\prod(1-z^2/n^2)$의 인수들은 정수에서 소멸하지만 곱 자체는 정칙($\\sin\\pi z/\\pi$)이다."
+            }
+          ],
+          "legacy": {
+            "key": "sec2:7"
+          }
+        },
+        {
+          "id": "p-ch5-s3-8",
+          "title": "개념 질문 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "명제 3.1의 증명에서 부분곱이 $e^{B_N}$ 꼴로 표현된다는 사실은, '곱은 인수 중 하나가 $0$일 때에만 $0$이 된다'는 결론을 어떻게 낳는가? 그리고 이 성질이 왜 Weierstrass의 규정된 영점 구성에서 결정적인가?",
+              "answer": "$|a_n|<1/2$인 (유한개를 뗀) 꼬리 부분의 부분곱은 $e^{B_N}$이고 극한은 $e^{B}$이다. 지수함수는 결코 $0$을 값으로 갖지 않으므로 $e^{B}\\neq 0$ — 즉 꼬리 부분의 곱은 절대 $0$이 될 수 없다. 따라서 전체 곱이 $0$이 되는 유일한 통로는 처음 떼어낸 유한개 인수 중 실제로 $0$인 것이 있는 경우뿐이며, 이는 '곱의 영점 = 인수의 영점들의 합집합'임을 뜻한다(새 영점은 생기지 않는다). 이 성질이 Weierstrass 구성의 핵심인 이유: 무한곱 $\\prod(z-z_n)$은 그대로면 수렴하지 않으므로 각 인수에 소멸하지 않는 보정 인수(표준인수의 지수 부분)를 곱해 수렴시킨다. 이때 보정 인수가 어디서도 $0$이 아니어야 — $e^{(\\cdots)}$ 꼴이면 자동으로 그렇다 — 원래 원하던 영점 $z_n$ 외에 새 영점이 하나도 추가되지 않는다. 즉 '지수는 0이 되지 않는다'는 사실이 '규정된 영점만 정확히 갖는 함수'를 지을 수 있게 하는 논리적 토대다.",
+              "hint": "지수함수 $e^{B}$가 취할 수 없는 값이 무엇인지 생각하라. 그리고 Weierstrass가 수렴을 맞추려 '끼워 넣는' 보정 인수가 새 영점을 만들면 안 되는 이유를 떠올려라."
+            }
+          ],
+          "legacy": {
+            "key": "sec2:8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pt-ch5-4",
+      "title": "5.3.2 예제: 사인 함수의 곱 공식 (Example: the product formula for the sine function)",
+      "pages": [
+        {
+          "id": "p-ch5-s4-0",
+          "title": "큰 그림",
+          "blocks": [
+            {
+              "type": "text",
+              "id": "b1",
+              "md": "5.3.1에서 무한곱의 수렴(명제 3.1)과 정칙함수 곱의 균등수렴·로그미분 공식(명제 3.2)을 준비했다. 이 소단원은 그 도구를 첫 대표 예제 — 사인 함수의 곱 공식 $$\\frac{\\sin\\pi z}{\\pi}=z\\prod_{n=1}^{\\infty}\\Big(1-\\frac{z^2}{n^2}\\Big)$$ — 에 적용한다. 이 항등식은 '$\\sin\\pi z$는 정수마다 단순영점을 갖는다'는 사실을 하나의 무한곱으로 완전히 포착하며, Weierstrass 일반 구성(다음 소단원)의 원형(prototype)이다. 증명 전략은 곧바로 곱을 다루지 않고, 먼저 코탄젠트의 부분분수 전개(합 공식 (4))를 세운 뒤 명제 3.2의 로그미분으로 곱 공식을 끌어낸다. 5.2에서 본 대로 $\\sin\\pi z$는 차수 $1$의 정함수이고 영점이 정수라 $\\sum 1/n^s$가 $s>1$에서 수렴하는데, 곱의 인수 $1-z^2/n^2$의 오차가 $|z|^2/n^2$라 $\\sum 1/n^2<\\infty$ 덕분에 곱이 잘 수렴한다."
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "intuition",
+              "title": "한눈에 보는 직관",
+              "md": "핵심 아이디어는 두 초월함수의 항등식을 '직접 계산'이 아니라 '차이가 상수임을 보이는' 방식으로 증명하는 것이다. $\\pi\\cot\\pi z$와 대칭 급수 $\\sum_n 1/(z+n)$은 (a) 주기 $1$, (b) 정수마다 유수(residue) $1$인 단순극, (c) 그 외 특이점 없음 — 이 세 가지 구조를 똑같이 공유한다. 그러니 그 차이 $\\Delta$는 극이 모두 상쇄되어 정함수가 되고, 주기성 덕에 폭 $1$짜리 세로 띠에서만 유계임을 보이면 온 평면에서 유계다. 유계 정함수는 Liouville에 의해 상수이고, $\\Delta$가 홀함수(odd)라 그 상수는 $0$일 수밖에 없다 — 즉 두 함수는 같다. 곱 공식 (3)은 여기서 '적분'으로 얻는다: 곱 $P$와 $\\sin\\pi z/\\pi$는 로그미분(=$\\pi\\cot\\pi z$)이 같으므로 비 $P/G$의 도함수가 $0$, 따라서 상수배이고, $z\\to0$에서 둘 다 기울기 $1$로 출발하니 그 상수는 정확히 $1$이다. '로그를 취해 곱을 합으로 바꾸고, 합에서 상수까지 좁힌 뒤 되돌린다'가 전체 흐름이다."
+            },
+            {
+              "type": "figure",
+              "id": "b3",
+              "viz": {
+                "kind": "legacy",
+                "type": "custom_2d",
+                "axis_labels": {
+                  "x": "Re",
+                  "y": "Im"
+                },
+                "primitives": [
+                  {
+                    "shape": "point",
+                    "at": [
+                      -3,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -2,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -1,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      2,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      3,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      1,
+                      -0.35
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      2,
+                      -0.35
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      -1,
+                      -0.35
+                    ],
+                    "text": "-1"
+                  }
+                ],
+                "caption": "$\\sin\\pi z$의 영점은 모든 정수 $z=n$에 놓인다. 곱 공식 $z\\prod(1-z^2/n^2)$의 각 인수 $1-z^2/n^2$가 $\\pm n$ 두 영점을 담당하고, 앞의 $z$가 원점 영점을 담당한다."
+              },
+              "caption": "$\\sin\\pi z$의 영점은 모든 정수 $z=n$에 놓인다. 곱 공식 $z\\prod(1-z^2/n^2)$의 각 인수 $1-z^2/n^2$가 $\\pm n$ 두 영점을 담당하고, 앞의 $z$가 원점 영점을 담당한다."
+            }
+          ],
+          "legacy": {
+            "key": "sec3:0"
+          }
+        },
+        {
+          "id": "p-ch5-s4-1",
+          "title": "명제 (코탄젠트 합 공식, 식 (4))",
+          "about": [
+            "prop-ch5-s4-1"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "prop-ch5-s4-1"
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "idea",
+              "title": "핵심 아이디어 · 증명의 출처",
+              "md": "직접 값을 계산하는 대신 '구조가 같으면 함수도 같다'는 원리를 쓴다. $\\pi\\cot\\pi z$와 대칭 급수가 (주기성·극의 위치·유수)라는 세 특징을 공유하도록 만든 뒤, 그 차이가 극이 모두 제거된 유계 정함수가 됨을 보인다. 유계성은 주기성으로 폭 $1$ 띠로 환원하고, 띠의 위·아래 무한 방향에서 $\\cot$와 급수를 각각 눌러 얻는다. 마지막 Liouville + 홀함수 관찰이 차이를 $0$으로 확정한다."
+            },
+            {
+              "type": "proof",
+              "id": "b3",
+              "ref": "prop-ch5-s4-1",
+              "layer": "rigor"
+            }
+          ],
+          "legacy": {
+            "key": "sec3:1"
+          }
+        },
+        {
+          "id": "p-ch5-s4-2",
+          "title": "정리 (사인 함수의 곱 공식, 식 (3))",
+          "about": [
+            "thm-ch5-s4-2"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "thm-ch5-s4-2"
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "idea",
+              "title": "핵심 아이디어 · 증명의 출처",
+              "md": "식 (4)는 이미 '로그미분 수준'의 등식이다. 곱 $P(z)=z\\prod(1-z^2/n^2)$의 로그미분이 정확히 식 (4)의 우변이고, $\\sin\\pi z/\\pi$의 로그미분이 $\\pi\\cot\\pi z$(=좌변)이므로, 두 함수는 로그미분이 같다. 로그미분이 같으면 비가 상수 — 이것을 $z\\to0$에서의 첫 계수로 고정하면 상수가 $1$임이 나온다. 곱의 수렴·정칙성·로그미분 공식은 모두 5.3.1의 명제 3.2가 보증한다."
+            },
+            {
+              "type": "proof",
+              "id": "b3",
+              "ref": "thm-ch5-s4-2",
+              "layer": "rigor"
+            }
+          ],
+          "legacy": {
+            "key": "sec3:2"
+          }
+        },
+        {
+          "id": "p-ch5-s4-3",
+          "title": "참고 (다른 증명들)",
+          "about": [
+            "rem-ch5-s4-3"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "rem-ch5-s4-3"
+            }
+          ],
+          "legacy": {
+            "key": "sec3:3"
+          }
+        },
+        {
+          "id": "p-ch5-s4-4",
+          "title": "확인 문제 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "사인 곱 공식 (3)에 $z=\\frac{1}{2}$를 대입하여 무한곱 $\\displaystyle\\prod_{n=1}^{\\infty}\\Big(1-\\frac{1}{4n^2}\\Big)$의 값을 구하라. (이것은 Wallis 곱과 동치이다.)",
+              "answer": "$z=\\frac{1}{2}$을 (3)에 넣으면 $$\\frac{\\sin(\\pi/2)}{\\pi}=\\frac{1}{\\pi}=\\frac{1}{2}\\prod_{n=1}^{\\infty}\\Big(1-\\frac{1}{4n^2}\\Big).$$ 따라서 $$\\prod_{n=1}^{\\infty}\\Big(1-\\frac{1}{4n^2}\\Big)=\\frac{2}{\\pi}.$$ 뒤집으면 $\\prod_{n=1}^{\\infty}\\frac{4n^2}{4n^2-1}=\\frac{\\pi}{2}$ — 이것이 고전적인 Wallis 곱이다. (교훈: 곱 공식에 특정 값을 넣으면 고전적 무한곱 항등식이 곧바로 떨어진다.)",
+              "hint": "$\\sin(\\pi/2)=1$임을 이용하라. 좌변과 $z=1/2$에서의 곱의 앞 인수 $z$를 정리하면 원하는 무한곱만 남는다."
+            }
+          ],
+          "legacy": {
+            "key": "sec3:4"
+          }
+        },
+        {
+          "id": "p-ch5-s4-5",
+          "title": "확인 문제 2",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "사인 곱 공식 (3)의 양변을 $z^3$까지 Taylor 전개하고 계수를 비교하여 Euler의 항등식 $\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}$을 유도하라.",
+              "answer": "좌변: $\\sin\\pi z=\\pi z-\\frac{(\\pi z)^3}{3!}+\\cdots$이므로 $\\frac{\\sin\\pi z}{\\pi}=z-\\frac{\\pi^2}{6}z^3+\\cdots=z\\Big(1-\\frac{\\pi^2}{6}z^2+\\cdots\\Big)$. 우변: $z\\prod_{n=1}^{\\infty}\\Big(1-\\frac{z^2}{n^2}\\Big)=z\\Big(1-\\big(\\sum_{n=1}^{\\infty}\\frac{1}{n^2}\\big)z^2+\\cdots\\Big)$ (곱을 전개하면 $z^2$ 계수는 각 인수에서 $-1/n^2$을 한 번씩 뽑은 합). $z^3$의 계수를 비교하면 $-\\frac{\\pi^2}{6}=-\\sum_{n=1}^{\\infty}\\frac{1}{n^2}$, 즉 $\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}$. (일반화: 더 높은 차수의 계수를 비교하면 $\\sum 1/n^4=\\pi^4/90$ 등 짝수 제타값이 차례로 나온다.)",
+              "hint": "좌변은 $\\frac{\\sin\\pi z}{\\pi}=z-\\frac{(\\pi z)^3}{6\\pi}+\\cdots=z\\big(1-\\frac{\\pi^2}{6}z^2+\\cdots\\big)$. 우변의 곱 $\\prod(1-z^2/n^2)$을 전개할 때 $z^2$ 항의 계수는 각 인수의 $-1/n^2$을 하나씩 골라 더한 것이다."
+            }
+          ],
+          "legacy": {
+            "key": "sec3:5"
+          }
+        },
+        {
+          "id": "p-ch5-s4-6",
+          "title": "O/X 퀴즈 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "truefalse",
+              "prompt": "급수 $\\sum_{n=-\\infty}^{\\infty}\\frac{1}{z+n}$은 (정수 아닌 $z$에서) 절대수렴한다.",
+              "key": "X",
+              "answer": "절대수렴하지 않는다. $\\frac{1}{z+n}\\sim\\frac{1}{n}$이라 $\\sum\\big|\\frac{1}{z+n}\\big|$은 조화급수처럼 발산하고, 양수 $n$ 쪽 절반과 음수 $n$ 쪽 절반도 각각 발산한다. 오직 대칭 부분합 $\\lim_{N\\to\\infty}\\sum_{|n|\\le N}$으로 해석하여 $\\frac{1}{z+n}+\\frac{1}{z-n}=\\frac{2z}{z^2-n^2}\\sim\\frac{2z}{-n^2}$처럼 항을 짝지어 상쇄시킬 때에만 수렴한다(그 결과가 $\\frac1z+\\sum\\frac{2z}{z^2-n^2}$로 절대수렴)."
+            }
+          ],
+          "legacy": {
+            "key": "sec3:6"
+          }
+        },
+        {
+          "id": "p-ch5-s4-7",
+          "title": "O/X 퀴즈 2",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "truefalse",
+              "prompt": "식 (4)의 증명에서 차이 $\\Delta=\\pi\\cot\\pi z-\\sum_n\\frac{1}{z+n}$이 $0$임은, $\\Delta$를 직접 대수적으로 전개해 각 항이 소거됨을 보여 증명되었다.",
+              "key": "X",
+              "answer": "직접 소거가 아니라 함수론적 논증이다. 먼저 $\\Delta$의 극이 모두 제거되어 $\\Delta$가 정함수임을 보이고, 주기성으로 유계성을 폭 $1$ 띠로 환원해 온 평면에서 유계임을 보인다. 그러면 Liouville 정리로 $\\Delta$는 상수이고, $\\Delta$가 홀함수라는 관찰로 그 상수가 $0$임이 결정된다. '유계 정함수는 상수'라는 Liouville가 증명의 심장이다."
+            }
+          ],
+          "legacy": {
+            "key": "sec3:7"
+          }
+        },
+        {
+          "id": "p-ch5-s4-8",
+          "title": "개념 질문 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "이미 증명된 코탄젠트 합 공식 (4)로부터 사인 곱 공식 (3)이 어떻게 따라 나오는가? '로그미분'과 '$z\\to0$ 극한'이 각각 어떤 역할을 하는지 설명하라.",
+              "answer": "핵심은 식 (4)가 이미 '로그미분 등식'이라는 점이다. 명제 3.2의 로그미분 공식에 의해 곱 $P(z)=z\\prod(1-z^2/n^2)$은 $\\frac{P'}{P}=\\frac1z+\\sum_{n\\ge1}\\frac{2z}{z^2-n^2}$을 만족하는데, 이는 정확히 식 (4)의 우변이다. 한편 $G(z)=\\frac{\\sin\\pi z}{\\pi}$의 로그미분은 $\\frac{G'}{G}=\\pi\\cot\\pi z$(=식 (4)의 좌변)이다. 따라서 식 (4)는 곧 $\\frac{P'}{P}=\\frac{G'}{G}$을 뜻한다. 로그미분이 같다는 것은 $(P/G)'=\\frac{P}{G}(\\frac{P'}{P}-\\frac{G'}{G})=0$, 즉 $P/G$가 상수라는 것이다 — 로그미분을 '되돌려 적분'하면 곱 자체가 $G$의 상수배임이 나온다. 남은 것은 그 상수를 정하는 일인데, $z\\to0$에서 $P(z)/z\\to1$이고 $G(z)/z=\\frac{\\sin\\pi z}{\\pi z}\\to1$이므로 두 함수의 '원점에서의 첫 기울기'가 같아 상수는 $1$이다. 요약하면, 로그미분은 곱 공식을 이미 증명된 합 공식으로 환원해 주고, $z\\to0$ 극한은 적분 상수를 $1$로 고정하는 초기조건 역할을 한다.",
+              "hint": "곱 $P(z)=z\\prod(1-z^2/n^2)$의 로그미분 $P'/P$이 무엇인지(명제 3.2), 그리고 $\\sin\\pi z/\\pi$의 로그미분이 무엇인지 떠올려라. 두 함수의 로그미분이 같으면 무엇을 말할 수 있는가?"
+            }
+          ],
+          "legacy": {
+            "key": "sec3:8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pt-ch5-5",
+      "title": "5.4 Weierstrass 무한곱 (Weierstrass infinite products)",
+      "pages": [
+        {
+          "id": "p-ch5-s5-0",
+          "title": "큰 그림",
+          "blocks": [
+            {
+              "type": "text",
+              "id": "b1",
+              "md": "5.3.2에서 사인 함수는 $\\frac{\\sin\\pi z}{\\pi}=z\\prod(1-z^2/n^2)$처럼 영점을 담은 무한곱으로 완전히 재구성됐다. 그 영점(정수)은 $\\sum 1/n^2<\\infty$일 만큼 충분히 빨리 흩어져 순진한 곱 $\\prod(1-z/a_n)$이 그대로 수렴했다. 이 소단원은 5.2 끝에서 던진 질문에 최종적으로 답한다: 집적점 없는($|a_n|\\to\\infty$) 임의의 수열을 정확히 영점으로 갖는 정함수가 존재하는가? Weierstrass의 답은 '예'이며, 핵심은 순진한 곱이 발산할 때 소멸하지 않는 지수 보정 인수를 끼워 넣어 수렴시키되 새 영점은 만들지 않는 것이다 — 이것이 표준인수(canonical factor) $E_k$이다. 5.3.1의 명제 3.1·3.2(무한곱의 수렴·정칙성)와 3장 §6('영점 없는 정함수는 $e^g$')이 그대로 재사용된다. 이 정리는 다음 소단원의 Hadamard 인수분해(유한 차수면 $E_k$의 차수를 상수로, $g$를 다항식으로 고정)의 토대다."
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "intuition",
+              "title": "한눈에 보는 직관",
+              "md": "순진한 곱 $\\prod(1-z/a_n)$의 문제는 인수가 $1$에 너무 느리게 붙는다는 것이다: $1-z/a_n$은 $1$과 $\\frac{z}{a_n}$만큼 차이 나므로, $\\sum 1/|a_n|$이 발산하면 곱도 무너진다. Weierstrass의 발상은 각 인수에 $e^{z+z^2/2+\\cdots+z^k/k}$를 곱하는 것인데, 여기서 지수 안의 다항식은 정확히 $-\\log(1-z)=\\sum_{n\\ge1}z^n/n$의 처음 $k$개 항이다. 그래서 $E_k(z)=(1-z)e^{(\\cdots)}=e^{w}$로 뭉치면 $w=-\\sum_{n\\ge k+1}z^n/n$은 $z^{k+1}$부터 시작한다 — 즉 $1-E_k(z)=O(z^{k+1})$로 $1$에 훨씬 빨리 붙는다. 차수 $k$를 올릴수록 접근이 빨라지므로, $n$번째 인수의 차수를 $n$으로 키우면(=$E_n(z/a_n)$) 어떤 수열이든 상관없이 오차가 $c/2^{n+1}$로 눌려 합이 유한해진다. 그리고 지수함수는 결코 $0$이 아니므로 보정 인수는 원래의 유일한 영점 $z=a_n$ 외에 새 영점을 하나도 만들지 않는다. '느린 곱을 지수로 가속하되, 지수는 0이 안 되니 영점은 그대로'가 전부다."
+            },
+            {
+              "type": "figure",
+              "id": "b3",
+              "viz": {
+                "kind": "legacy",
+                "type": "custom_2d",
+                "axis_labels": {
+                  "x": "Re",
+                  "y": "Im"
+                },
+                "primitives": [
+                  {
+                    "shape": "point",
+                    "at": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      0.15,
+                      -0.35
+                    ],
+                    "text": "0 (m중)"
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      0.9,
+                      0.4
+                    ]
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      1.05,
+                      0.55
+                    ],
+                    "text": "a_1"
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -0.7,
+                      1.1
+                    ]
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      -1,
+                      1.25
+                    ],
+                    "text": "a_2"
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      1.6,
+                      -1.3
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -1.9,
+                      -1
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      2.4,
+                      1.6
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -2.6,
+                      2
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      1,
+                      -3
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      3.2,
+                      -2.3
+                    ]
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      3,
+                      3
+                    ],
+                    "text": "|a_n|→∞"
+                  }
+                ],
+                "caption": "규정된 영점 $a_1,a_2,\\dots$은 집적점 없이 무한대로 흩어진다($|a_n|\\to\\infty$). Weierstrass 곱 $z^m\\prod_n E_n(z/a_n)$은 원점에서 $m$중 영점, 각 $a_n$에서 영점을 가지며 그 외엔 소멸하지 않는다."
+              },
+              "caption": "규정된 영점 $a_1,a_2,\\dots$은 집적점 없이 무한대로 흩어진다($|a_n|\\to\\infty$). Weierstrass 곱 $z^m\\prod_n E_n(z/a_n)$은 원점에서 $m$중 영점, 각 $a_n$에서 영점을 가지며 그 외엔 소멸하지 않는다."
+            }
+          ],
+          "legacy": {
+            "key": "sec4:0"
+          }
+        },
+        {
+          "id": "p-ch5-s5-1",
+          "title": "정의 (표준인수, canonical factors)",
+          "about": [
+            "def-ch5-s5-1"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "def-ch5-s5-1"
+            }
+          ],
+          "legacy": {
+            "key": "sec4:1"
+          }
+        },
+        {
+          "id": "p-ch5-s5-2",
+          "title": "보조정리 4.2 (표준인수의 1로의 근접 추정)",
+          "about": [
+            "lem-ch5-4.2"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "lem-ch5-4.2"
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "idea",
+              "title": "핵심 아이디어 · 증명의 출처",
+              "md": "지수 안의 다항식 $z+\\frac{z^2}{2}+\\cdots+\\frac{z^k}{k}$이 $-\\log(1-z)$의 처음 $k$개 항이라는 설계가 핵심이다. 그래서 $E_k=e^{w}$로 뭉치면 $w$는 로그 급수의 $z^{k+1}$ 이후 꼬리만 남아 $|w|=O(|z|^{k+1})$가 되고, $|1-e^{w}|\\lesssim|w|$을 통해 결론이 나온다. 상수가 $k$에 무관하다는 점이 뒤 구성에서 결정적이다."
+            },
+            {
+              "type": "proof",
+              "id": "b3",
+              "ref": "lem-ch5-4.2",
+              "layer": "rigor"
+            }
+          ],
+          "legacy": {
+            "key": "sec4:2"
+          }
+        },
+        {
+          "id": "p-ch5-s5-3",
+          "title": "정리 4.1 (Weierstrass — 규정된 영점을 갖는 정함수)",
+          "about": [
+            "thm-ch5-4.1"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "thm-ch5-4.1"
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "idea",
+              "title": "핵심 아이디어 · 증명의 출처",
+              "md": "두 부분으로 나뉜다. 유일성은 '영점 없는 정함수는 $e^g$'(3장 §6)에서 즉시 나온다: 같은 영점을 가진 두 함수의 비는 극이 모두 제거되어 영점 없는 정함수, 곧 $e^g$이다. 존재성은 표준인수를 쓴 명시적 구성이다. 원점 $m$중 영점을 $z^m$으로, 각 $a_n$을 차수 $n$의 표준인수 $E_n(z/a_n)$으로 담는다. $n$번째 인수의 차수를 $n$으로 키우는 것이 요령 — 보조정리 4.2의 $k$-무관 상수 덕에 오차가 $c/2^{n+1}$로 눌려 어떤 수열에서도 명제 3.2의 균등수렴 가설이 성립한다."
+            },
+            {
+              "type": "proof",
+              "id": "b3",
+              "ref": "thm-ch5-4.1",
+              "layer": "rigor"
+            }
+          ],
+          "legacy": {
+            "key": "sec4:3"
+          }
+        },
+        {
+          "id": "p-ch5-s5-4",
+          "title": "확인 문제 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "양의 정수 수열 $a_n=n$ ($n=1,2,3,\\dots$)에 대해, 순진한 곱 $\\prod_{n\\ge1}(1-z/n)$은 수렴하지 않지만 차수 $1$의 표준인수를 쓴 곱 $\\prod_{n\\ge1}E_1(z/n)=\\prod_{n\\ge1}(1-z/n)e^{z/n}$은 $\\mathbb{C}$ 전체에서 정칙함수로 수렴함을 설명하라.",
+              "answer": "순진한 곱: 인수 $1-z/n=1+a_n(z)$에서 $|a_n(z)|=|z|/n$이고 $\\sum_n|z|/n$은 (0 아닌 $z$에서) 조화급수처럼 발산하므로 명제 3.1의 절대수렴 조건이 깨진다 — 곱이 수렴하지 않는다. 표준인수 $E_1$: 고정 $R$에 대해 $|z|\\le R$, $n\\ge 2R$이면 $|z/n|\\le1/2$이라 보조정리 4.2($k=1$)로 $$|1-E_1(z/n)|\\le c\\,|z/n|^{2}\\le \\frac{cR^2}{n^2}=:c_n,\\qquad \\sum_n c_n=cR^2\\sum_n\\frac1{n^2}<\\infty.$$ 따라서 명제 3.2에 의해 꼬리 곱이 $|z|\\le R$에서 균등수렴하여 정칙이고, 앞의 유한개 인수를 곱해도 정칙이다. $R$이 임의이므로 $\\prod(1-z/n)e^{z/n}$은 $\\mathbb{C}$ 전체의 정함수이다. (교훈: 지수 보정이 오차의 차수를 $|z|/n$에서 $|z|^2/n^2$로 올려 발산을 수렴으로 바꾼다.)",
+              "hint": "순진한 곱은 $|1-(1-z/n)|=|z|/n$이라 $\\sum|z|/n$이 발산한다. $E_1$에 대해서는 보조정리 4.2($k=1$)가 $|1-E_1(z/n)|$을 어떻게 눌러 주는지, 그리고 명제 3.2의 가설 $\\sum c_n<\\infty$가 성립하는지 확인하라."
+            }
+          ],
+          "legacy": {
+            "key": "sec4:4"
+          }
+        },
+        {
+          "id": "p-ch5-s5-5",
+          "title": "확인 문제 2",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "어떤 정함수 $f$가 정확히 모든 정수 $z\\in\\mathbb{Z}$에서 단순영점을 갖는다(그 외엔 소멸하지 않음). 정리 4.1의 유일성 부분을 이용해 $f$의 일반형을 $\\sin\\pi z$로 표현하라.",
+              "answer": "$\\sin\\pi z$는 정확히 $z\\in\\mathbb{Z}$에서 단순영점을 갖고 그 외엔 소멸하지 않는다. $f$도 같은 영점 집합·중복도를 가지므로, 정리 4.1의 유일성 논증에 의해 비 $f(z)/\\sin\\pi z$는 각 정수에서 제거 가능 특이점을 갖는 영점 없는 정함수이다. 3장 §6에 의해 그것은 $e^{g(z)}$($g$ 정함수) 꼴이므로 $$f(z)=\\sin(\\pi z)\\,e^{g(z)}.$$ 즉 규정된 영점만으로 $f$는 $\\sin\\pi z$에 소멸하지 않는 인수 $e^{g}$를 곱한 것까지로 결정된다. (다음 소단원 Hadamard: $f$가 유한 차수면 $g$는 다항식이 된다.)",
+              "hint": "$\\sin\\pi z$도 정확히 정수에서 단순영점을 갖는다(5.3.2). 같은 영점을 가진 두 정함수의 비는 무엇인가?"
+            }
+          ],
+          "legacy": {
+            "key": "sec4:5"
+          }
+        },
+        {
+          "id": "p-ch5-s5-6",
+          "title": "O/X 퀴즈 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "truefalse",
+              "prompt": "표준인수 $E_k(z)=(1-z)e^{z+z^2/2+\\cdots+z^k/k}$에 곱해진 지수 인수는 곱에 새로운 영점을 추가한다.",
+              "key": "X",
+              "answer": "지수함수 $e^{(\\cdots)}$는 복소평면 어디에서도 $0$이 되지 않으므로 새 영점을 만들지 않는다. $E_k$의 영점은 오직 $1-z$에서 오는 $z=1$ 하나뿐이다. 지수 인수의 유일한 역할은 $1-E_k(z)$를 $z^{k+1}$ 차수로 만들어 곱의 수렴을 가속하는 것이며, '영점은 그대로 두고 수렴만 개선한다'가 표준인수 설계의 핵심이다."
+            }
+          ],
+          "legacy": {
+            "key": "sec4:6"
+          }
+        },
+        {
+          "id": "p-ch5-s5-7",
+          "title": "O/X 퀴즈 2",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "truefalse",
+              "prompt": "$|a_n|\\to\\infty$인 임의의 수열에 대해 Weierstrass 곱을 수렴시키려면, 모든 표준인수의 차수를 같은 상수 $k$로 고정하면 충분하다.",
+              "key": "X",
+              "answer": "임의의 수열에는 고정 차수로 충분하지 않다. 고정 차수 $k$의 인수는 $\\sum 1/|a_n|^{k+1}<\\infty$일 때에만 수렴을 보장하는데, $|a_n|$이 매우 느리게 발산하면 어떤 고정 $k$로도 이 합이 발산할 수 있다. Weierstrass의 구성은 $n$번째 인수의 차수를 $n$으로 '증가'시켜($E_n(z/a_n)$) 오차를 $c/2^{n+1}$로 눌러, 수열이 무엇이든 수렴을 보장한다. (다음 소단원 Hadamard는 함수가 유한 차수 $\\rho_0$일 때에 한해 차수를 상수 $k=\\lfloor\\rho_0\\rfloor$로 고정할 수 있음을 보인다.)"
+            }
+          ],
+          "legacy": {
+            "key": "sec4:7"
+          }
+        },
+        {
+          "id": "p-ch5-s5-8",
+          "title": "개념 질문 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "Weierstrass 곱이 만족해야 하는 두 가지 상충하는 요구 — (a) 새 영점을 만들지 않을 것, (b) 곱이 수렴할 것 — 를 표준인수 $E_k$가 어떻게 동시에 충족하는지 설명하라. 특히 지수 안의 다항식 $z+\\frac{z^2}{2}+\\cdots+\\frac{z^k}{k}$이 왜 하필 그 형태인지 밝혀라.",
+              "answer": "두 요구는 표준인수의 두 부분이 각각 담당한다. (a) 영점 보존: 보정 인수를 지수함수 $e^{z+\\cdots+z^k/k}$로 택한 것은 지수가 절대 $0$이 되지 않기 때문이다. 따라서 $E_k(z)$의 영점은 앞의 $(1-z)$에서 오는 $z=1$ 하나로 고정되고, 어떤 보정도 새 영점을 만들지 않는다. (b) 수렴: 지수 안의 다항식 $z+\\frac{z^2}{2}+\\cdots+\\frac{z^k}{k}$은 우연한 형태가 아니라 $-\\log(1-z)=\\sum_{n\\ge1}\\frac{z^n}{n}$의 처음 $k$개 항이다. 그래서 $E_k=(1-z)e^{(\\cdots)}=e^{\\log(1-z)+\\sum_{n=1}^k z^n/n}=e^{w}$로 뭉치면 로그 급수의 처음 $k$항이 정확히 상쇄되어 $w=-\\sum_{n\\ge k+1}z^n/n$은 $z^{k+1}$부터 시작한다. 결국 $1-E_k(z)=O(z^{k+1})$이 되어 인수가 $1$에 매우 빨리 붙고, 이것이 명제 3.2의 수렴 가설 $\\sum c_n<\\infty$를 가능케 한다. 차수 $k$를 키울수록 접근이 빨라지므로, $n$번째 인수에 차수 $n$을 주면($E_n(z/a_n)$) 보조정리 4.2의 $k$-무관 상수 덕에 오차가 $c/2^{n+1}$로 눌려 어떤 수열이든 수렴한다. 요컨대 $(1-z)$는 원하는 영점을, 지수는 '0이 안 되면서 로그 꼬리를 잘라 주는' 가속 장치를 담당해 두 요구를 동시에 만족한다.",
+              "hint": "보조정리 4.2의 증명에서 $E_k=e^w$로 뭉쳤을 때 $w$가 왜 $z^{k+1}$부터 시작했는지 떠올려라. 그리고 지수함수가 취하지 못하는 값이 무엇인지 생각하라."
+            }
+          ],
+          "legacy": {
+            "key": "sec4:8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pt-ch5-6",
+      "title": "5.5 Hadamard의 인수분해 정리 (Hadamard's factorization theorem)",
+      "pages": [
+        {
+          "id": "p-ch5-s6-0",
+          "title": "큰 그림",
+          "blocks": [
+            {
+              "type": "text",
+              "id": "b1",
+              "md": "이 소단원은 이 장의 두 큰 흐름을 하나로 묶는 정점이다. 5.2(정리 2.1)는 '성장 차수가 영점의 개수를 제어한다'($\\mathfrak{n}(r)\\le Cr^\\rho$, $\\sum|a_n|^{-s}<\\infty$ for $s>\\rho$)를 주었고, 5.4(정리 4.1)는 '규정된 영점을 가진 정함수는 $e^{g}z^m\\prod E_n(z/a_n)$ 꼴'임을 주었다. Weierstrass 표현에서 표준인수의 차수는 $n$으로 증가했고 $g$는 임의의 정함수였다. Hadamard의 정교화는 '유한 차수'라는 조건을 더하면 이 두 자유도가 모두 얼어붙는다는 것이다: 표준인수의 차수를 상수 $k=\\lfloor\\rho_0\\rfloor$로 고정할 수 있고, $g$는 차수 $\\le k$의 다항식이 된다. 즉 유한 차수 정함수는 '영점(=곱)'과 '다항식 $P$' 만으로 완전히 결정된다 — 3장에서 예고한 '적절한 조건 아래 정칙함수는 영점으로 결정된다'는 원리의 가장 선명한 형태다."
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "intuition",
+              "title": "한눈에 보는 직관",
+              "md": "차수를 상수 $k$로 고정하는 것은 쉽다 — $k+1>\\rho_0$이라 정리 2.1이 $\\sum|a_n|^{-(k+1)}<\\infty$을 주므로 $E_k(z/a_n)$의 곱이 수렴한다. 진짜 어려운 것은 '$g$가 다항식'임을 보이는 일이다. 전략은 이렇다: $f/E=e^{g}$이므로 $e^{\\mathrm{Re}\\,g}=|f/E|=|f|/|E|$이다. $|f|$는 차수 $\\rho_0$라 위로 $e^{c|z|^s}$로 눌리므로, $|E|$를 아래로 $e^{-c|z|^s}$로 누를 수만 있으면 $\\mathrm{Re}\\,g\\le C|z|^s$을 얻는다. 그런데 곱 $E$는 영점 $a_n$ 근처에서 $0$으로 꺼지므로 모든 곳에서 아래로 누를 수는 없다 — 영점 주위의 '금지 원판'을 파낸 나머지에서만 가능하다(보조정리 5.3). 다행히 금지 원판들의 반지름 $|a_n|^{-k-1}$의 합이 유한하므로, 원판을 요리조리 피해 가는 반지름 $r_m\\to\\infty$의 원 전체를 찾을 수 있다(따름정리 5.4). 그 원들 위에서 $\\mathrm{Re}\\,g\\le C|z|^s$을 확보한 뒤, '실수부가 다항식처럼만 자라는 정함수는 다항식'이라는 마지막 보조정리 5.5가 $g$를 차수 $\\le s\\approx\\rho_0$의 다항식으로 확정한다. 핵심 이미지는 '영점 주위 금지 구역을 실처럼 빠져나가는 큰 원'이다."
+            },
+            {
+              "type": "figure",
+              "id": "b3",
+              "viz": {
+                "kind": "legacy",
+                "type": "custom_2d",
+                "axis_labels": {
+                  "x": "Re",
+                  "y": "Im"
+                },
+                "primitives": [
+                  {
+                    "shape": "point",
+                    "at": [
+                      0.9,
+                      0.5
+                    ]
+                  },
+                  {
+                    "shape": "circle",
+                    "center": [
+                      0.9,
+                      0.5
+                    ],
+                    "r": 0.22
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -1,
+                      0.6
+                    ]
+                  },
+                  {
+                    "shape": "circle",
+                    "center": [
+                      -1,
+                      0.6
+                    ],
+                    "r": 0.22
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      0.2,
+                      -1.1
+                    ]
+                  },
+                  {
+                    "shape": "circle",
+                    "center": [
+                      0.2,
+                      -1.1
+                    ],
+                    "r": 0.2
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      2.3,
+                      1.1
+                    ]
+                  },
+                  {
+                    "shape": "circle",
+                    "center": [
+                      2.3,
+                      1.1
+                    ],
+                    "r": 0.15
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -2.2,
+                      1.2
+                    ]
+                  },
+                  {
+                    "shape": "circle",
+                    "center": [
+                      -2.2,
+                      1.2
+                    ],
+                    "r": 0.15
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      1.4,
+                      -2.4
+                    ]
+                  },
+                  {
+                    "shape": "circle",
+                    "center": [
+                      1.4,
+                      -2.4
+                    ],
+                    "r": 0.15
+                  },
+                  {
+                    "shape": "circle",
+                    "center": [
+                      0,
+                      0
+                    ],
+                    "r": 1.75,
+                    "dash": "5,4"
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      1.35,
+                      1.35
+                    ],
+                    "text": "|z|=r_m"
+                  }
+                ],
+                "caption": "각 영점 $a_n$ 둘레의 작은 '금지 원판'(반지름 $|a_n|^{-k-1}$)에서는 곱 $\\prod E_k(z/a_n)$이 작아진다. 반지름의 합 $\\sum|a_n|^{-k-1}<\\infty$이므로, 이 원판들을 모두 피해 가는 큰 원 $|z|=r_m$($r_m\\to\\infty$)을 고를 수 있고, 그 위에서 곱을 아래로 눌러 $\\mathrm{Re}\\,g$를 제어한다."
+              },
+              "caption": "각 영점 $a_n$ 둘레의 작은 '금지 원판'(반지름 $|a_n|^{-k-1}$)에서는 곱 $\\prod E_k(z/a_n)$이 작아진다. 반지름의 합 $\\sum|a_n|^{-k-1}<\\infty$이므로, 이 원판들을 모두 피해 가는 큰 원 $|z|=r_m$($r_m\\to\\infty$)을 고를 수 있고, 그 위에서 곱을 아래로 눌러 $\\mathrm{Re}\\,g$를 제어한다."
+            }
+          ],
+          "legacy": {
+            "key": "sec5:0"
+          }
+        },
+        {
+          "id": "p-ch5-s6-1",
+          "title": "정리 5.1 (Hadamard 인수분해)",
+          "about": [
+            "thm-5.1"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "thm-5.1"
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "idea",
+              "title": "핵심 아이디어 · 증명의 출처",
+              "md": "Weierstrass(정리 4.1)는 이미 $f=e^{g}z^m\\prod E_n(z/a_n)$을 준다. Hadamard의 두 개선 — (a) 증가 차수 $E_n$을 상수 차수 $E_k$로, (b) 정함수 $g$를 다항식으로 — 중 (a)는 $k+1>\\rho_0$일 때 정리 2.1의 $\\sum|a_n|^{-(k+1)}<\\infty$과 보조정리 4.2로 곱 $E(z)=z^m\\prod E_k(z/a_n)$의 수렴이 보장되어 쉽게 얻는다. (b)가 본질이다: $f/E=e^{g}$에서 $\\mathrm{Re}\\,g$를 위로 누르려면 $|E|$의 하한이 필요한데, $E$가 영점 근처에서 꺼지므로 '금지 원판 밖'에서만 하한(보조정리 5.3)을 얻고, 그런 원판을 피하는 반지름열(따름정리 5.4)에서 $\\mathrm{Re}\\,g\\le C|z|^s$을 확보한 뒤, 실수부 성장으로 다항식성을 뽑는 보조정리 5.5로 마무리한다."
+            },
+            {
+              "type": "proof",
+              "id": "b3",
+              "ref": "thm-5.1",
+              "layer": "rigor"
+            }
+          ],
+          "legacy": {
+            "key": "sec5:1"
+          }
+        },
+        {
+          "id": "p-ch5-s6-2",
+          "title": "보조정리 5.2 (표준인수의 하한)",
+          "about": [
+            "lem-5.2"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "lem-5.2"
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "idea",
+              "title": "핵심 아이디어 · 증명의 출처",
+              "md": "보조정리 4.2(위 추정)의 '아래' 짝이다. $|z|\\le1/2$에서는 $E_k=e^{w}$, $|w|\\le c|z|^{k+1}$이므로 $|e^{w}|\\ge e^{-|w|}$로 곧바로 나온다. $|z|\\ge1/2$에서는 지수 인수의 크기를 $|e^{(\\cdots)}|\\ge e^{-|\\cdots|}\\ge e^{-c'|z|^k}$로 아래에서 누르고 $(1-z)$를 그대로 남긴다."
+            },
+            {
+              "type": "proof",
+              "id": "b3",
+              "ref": "lem-5.2",
+              "layer": "rigor"
+            }
+          ],
+          "legacy": {
+            "key": "sec5:2"
+          }
+        },
+        {
+          "id": "p-ch5-s6-3",
+          "title": "보조정리 5.3 (영점을 피한 곱의 하한)",
+          "about": [
+            "lem-5.3"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "lem-5.3"
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "idea",
+              "title": "핵심 아이디어 · 증명의 출처",
+              "md": "곱을 $|a_n|>2|z|$(먼 인수)와 $|a_n|\\le 2|z|$(가까운 인수)로 나눈다. 먼 인수는 보조정리 5.2의 첫 부분과 $|a_n|^{-k-1}\\le C|a_n|^{-s}|z|^{s-k-1}$($s<k+1$), $\\sum|a_n|^{-s}<\\infty$(정리 2.1)로 제약 없이 하한이 나온다. 가까운 인수는 둘째 부분으로 $\\prod|1-z/a_n|$과 지수 부분으로 갈리는데, 지수 부분은 $\\mathfrak{n}(2|z|)\\le c|z|^s$로 누르고, $\\prod|1-z/a_n|$은 $z$가 금지 원판 밖일 때 $|a_n-z|\\ge|a_n|^{-k-1}$이 되어야 아래로 눌린다 — 여기서 반지름 제약이 필요하다."
+            },
+            {
+              "type": "proof",
+              "id": "b3",
+              "ref": "lem-5.3",
+              "layer": "rigor"
+            }
+          ],
+          "legacy": {
+            "key": "sec5:3"
+          }
+        },
+        {
+          "id": "p-ch5-s6-4",
+          "title": "따름정리 5.4 (금지 원판을 피하는 반지름열)",
+          "about": [
+            "cor-5.4"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "cor-5.4"
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "idea",
+              "title": "핵심 아이디어 · 증명의 출처",
+              "md": "보조정리 5.3의 하한은 금지 원판을 뺀 곳에서만 성립하므로, 원 $|z|=r$ 전체가 금지 원판을 만나지 않는 $r$을 찾아야 한다. 반지름 합 $\\sum|a_n|^{-k-1}<\\infty$이 '금지 구역이 실직선을 다 덮을 수 없음'을 보장한다 — 비둘기집 같은 길이 논증."
+            },
+            {
+              "type": "proof",
+              "id": "b3",
+              "ref": "cor-5.4",
+              "layer": "rigor"
+            }
+          ],
+          "legacy": {
+            "key": "sec5:4"
+          }
+        },
+        {
+          "id": "p-ch5-s6-5",
+          "title": "보조정리 5.5 (실수부의 다항식 성장 ⇒ 다항식)",
+          "about": [
+            "lem-5.5"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "lem-5.5"
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "idea",
+              "title": "핵심 아이디어 · 증명의 출처",
+              "md": "Cauchy 적분공식으로 Taylor 계수 $a_n$을 원 위 적분으로 표현한 뒤, $2u=g+\\bar g$를 이용해 $a_n$을 $u$만으로 쓴다. $\\int e^{-in\\theta}\\,d\\theta=0$($n\\neq0$)이라 상수 $Cr^s$를 자유롭게 빼서 $u$를 위 상한으로 대체할 수 있고, $r\\to\\infty$에서 $n>s$인 계수가 사라진다. 이것은 실수부 정보만으로 정칙함수를 통제하는 Borel–Carathéodory 류의 논증이다."
+            },
+            {
+              "type": "proof",
+              "id": "b3",
+              "ref": "lem-5.5",
+              "layer": "rigor"
+            }
+          ],
+          "legacy": {
+            "key": "sec5:5"
+          }
+        },
+        {
+          "id": "p-ch5-s6-6",
+          "title": "확인 문제 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "$\\sin\\pi z$의 Hadamard 인수분해를 구하라. 그 성장 차수 $\\rho_0$와 정수 $k$, 원점 영점 차수 $m$, 그리고 다항식 $P$를 명시하라. (5.3.2의 사인 곱 공식을 활용하라.)",
+              "answer": "$\\rho_0=1$, $k=1$, $m=1$(원점 단순영점). 영점 $a_n$은 $0$이 아닌 정수들. $\\pm n$을 짝지으면 $$E_1(z/n)E_1(-z/n)=(1-\\tfrac{z}{n})e^{z/n}(1+\\tfrac{z}{n})e^{-z/n}=1-\\frac{z^2}{n^2}.$$ 따라서 $$z\\prod_{n\\ge1}E_1(z/n)E_1(-z/n)=z\\prod_{n\\ge1}\\Big(1-\\frac{z^2}{n^2}\\Big).$$ 5.3.2의 곱 공식 $\\sin\\pi z=\\pi z\\prod_{n\\ge1}(1-z^2/n^2)$과 비교하면 $$\\sin\\pi z=e^{P(z)}\\,z\\prod_{n\\ne0}E_1(z/n),\\qquad e^{P(z)}=\\pi,$$ 즉 $P(z)=\\log\\pi$ (차수 $0\\le k=1$인 상수 다항식). 지수 인수 $e^{z/n}$들이 $\\pm n$ 짝에서 서로 상쇄되어 사인 곱의 인수 $1-z^2/n^2$로 정확히 환원된다. (교훈: Hadamard 표현은 짝지음을 통해 5.3.2의 고전적 곱 공식과 완전히 일치한다.)",
+              "hint": "$\\sin\\pi z$는 차수 $\\rho_0=1$이므로 $k\\le1<k+1$에서 $k=1$. 영점은 모든 정수, 원점에서 단순영점이라 $m=1$. 표준인수 $E_1(w)=(1-w)e^{w}$를 정수쌍 $\\pm n$에 대해 곱하면 $E_1(z/n)E_1(-z/n)$이 어떻게 되는지 계산하라."
+            }
+          ],
+          "legacy": {
+            "key": "sec5:6"
+          }
+        },
+        {
+          "id": "p-ch5-s6-7",
+          "title": "확인 문제 2",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "영점을 하나도 갖지 않는 유한 차수 $\\rho_0$의 정함수 $f$는 반드시 $f(z)=e^{P(z)}$ 꼴이고 $P$는 차수 $\\le\\rho_0$의 다항식임을 Hadamard 정리(또는 그 증명의 논리)로 보여라. 이를 $f(z)=e^{z}$에 적용해 확인하라.",
+              "answer": "$f$가 영점이 없으면 $m=0$이고 무한곱은 비어 있어 $1$이다. 따라서 정리 5.1은 $f(z)=e^{P(z)}$로 축약되며, $P$는 차수 $\\le k\\le\\rho_0$의 다항식이다(정확히는 $k\\le\\rho_0<k+1$의 $k$, 즉 $\\deg P\\le\\rho_0$). 논리적으로는 $f$ 자체가 영점 없는 정함수라 $f=e^{g}$($g$ 정함수, 3장 §6)이고, $|f|\\le c'e^{c|z|^s}$에서 $\\mathrm{Re}\\,g\\le C|z|^s$이 (이 경우 모든 큰 원에서) 성립하므로 보조정리 5.5로 $g$가 차수 $\\le s\\approx\\rho_0$의 다항식이 된다. 적용: $f(z)=e^z$는 영점이 없고 $|e^z|=e^{\\mathrm{Re}\\,z}\\le e^{|z|}$이라 $\\rho_0=1$. Hadamard는 $e^z=e^{P(z)}$, $\\deg P\\le1$을 주는데 실제로 $P(z)=z$ (차수 $1$)로 딱 맞는다. (교훈: 지수 인수 $e^{P}$가 '영점 없는 성장'을 전담하고, 그 차수가 곧 함수의 성장 차수를 상한한다.)",
+              "hint": "영점이 없으면 표준인수의 곱은 비어 있고 $m=0$이다. 그러면 정리 5.1의 표현에 무엇만 남는가? $e^z$의 차수는 얼마인가?"
+            }
+          ],
+          "legacy": {
+            "key": "sec5:7"
+          }
+        },
+        {
+          "id": "p-ch5-s6-8",
+          "title": "O/X 퀴즈 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "truefalse",
+              "prompt": "Hadamard 정리에서 모든 표준인수는 동일한 차수 $k$($k\\le\\rho_0<k+1$)를 가진다 — 차수가 $n$으로 증가하던 Weierstrass 정리와 대조된다.",
+              "key": "O",
+              "answer": "맞다. 이것이 Hadamard가 Weierstrass를 정교화한 핵심이다. 유한 차수 $\\rho_0$이면 $k+1>\\rho_0$이라 정리 2.1의 $\\sum|a_n|^{-(k+1)}<\\infty$이 성립하므로, 모든 인수를 상수 차수 $k=\\lfloor\\rho_0\\rfloor$($\\rho_0$가 정수면 $k=\\rho_0$)로 고정해도 곱 $\\prod E_k(z/a_n)$이 수렴한다. Weierstrass는 임의 수열을 다루느라 차수를 $n$으로 키워야 했지만, 유한 차수 조건이 그 필요를 없앤다."
+            }
+          ],
+          "legacy": {
+            "key": "sec5:8"
+          }
+        },
+        {
+          "id": "p-ch5-s6-9",
+          "title": "O/X 퀴즈 2",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "truefalse",
+              "prompt": "보조정리 5.3의 하한 $\\big|\\prod E_k(z/a_n)\\big|\\ge e^{-c|z|^s}$은 모든 $z$에 대해 예외 없이 성립한다.",
+              "key": "X",
+              "answer": "성립하지 않는다. 곱은 각 영점 $a_n$에서 실제로 $0$이 되므로, 영점 근처에서는 어떤 $e^{-c|z|^s}$ 하한도 깨진다. 보조정리 5.3의 하한은 영점 $a_n$을 중심으로 한 반지름 $|a_n|^{-k-1}$의 '금지 원판'들을 제외한 곳에서만 성립한다. 바로 이 제약 때문에 따름정리 5.4가 필요하다 — 원 전체가 금지 원판을 피하는 특별한 반지름 $r_m$을 찾아야 하한을 원 위에서 예외 없이 쓸 수 있다."
+            }
+          ],
+          "legacy": {
+            "key": "sec5:9"
+          }
+        },
+        {
+          "id": "p-ch5-s6-10",
+          "title": "개념 질문 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "Hadamard 정리 증명에서 '$g$가 다항식이다'를 보이기 위해 왜 (a) 영점을 피한 곱의 하한(보조정리 5.3), (b) 특별한 반지름열(따름정리 5.4), (c) 실수부 성장 보조정리(5.5)라는 세 단계가 모두 필요한지, 그 논리적 연결을 설명하라.",
+              "answer": "목표는 $f=e^{P}z^m\\prod E_k$에서 $g=P$가 다항식임을 보이는 것인데, $g$를 직접 다루기 어렵다. 대신 $f/E=e^{g}$이므로 $\\mathrm{Re}\\,g=\\log|f/E|=\\log|f|-\\log|E|$를 본다. $f$가 차수 $\\rho_0$라 $\\log|f|\\le c|z|^s$은 이미 있으니, $\\mathrm{Re}\\,g\\le C|z|^s$을 얻으려면 $\\log|E|$를 아래로, 즉 $|E|\\ge e^{-c|z|^s}$을 눌러야 한다. (a) 그런데 $E$는 영점 $a_n$에서 $0$이 되어 모든 곳에서 누를 수 없다 — 그래서 보조정리 5.3은 영점 둘레 금지 원판을 파낸 나머지에서만 하한을 준다. (b) 하지만 우리가 원하는 것은 '원 전체'에서의 성장 정보(보조정리 5.5가 원 위 적분을 쓰기 때문)이므로, 금지 원판을 통째로 피해 가는 원 $|z|=r_m$이 필요하다 — 반지름 합 $\\sum|a_n|^{-k-1}<\\infty$ 덕에 그런 $r_m\\to\\infty$이 존재함이 따름정리 5.4다. (c) 이렇게 반지름열 위에서 $\\mathrm{Re}\\,g\\le C|z|^s$을 확보하면, 보조정리 5.5가 '실수부가 $|z|=r_m$에서 다항식처럼만 자라는 정함수는 차수 $\\le s$의 다항식'임을 보장한다. $s$를 $\\rho_0$에 가깝게 잡을 수 있으므로 $\\deg P\\le k$. 세 단계는 '영점이 하한을 방해한다 → 방해를 피하는 원을 찾는다 → 그 원 위 성장으로 다항식성을 뽑는다'로 사슬처럼 이어진다.",
+              "hint": "$f/E=e^{g}$에서 $g$를 직접 보는 대신 $\\mathrm{Re}\\,g=\\log|f/E|$를 본다는 점, 그리고 $|E|$를 아래로 눌러야 $\\mathrm{Re}\\,g$를 위로 누를 수 있다는 점에서 출발하라."
+            }
+          ],
+          "legacy": {
+            "key": "sec5:10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pt-ch5-7",
+      "title": "5.6 연습문제 (Exercises)",
+      "pages": [
+        {
+          "id": "p-ch5-s7-0",
+          "title": "큰 그림",
+          "blocks": [
+            {
+              "type": "text",
+              "id": "b1",
+              "md": "이 소단원의 연습문제들은 5장 전체의 도구를 실제로 손에 쥐고 굴려 보는 자리다. Jensen 공식(5.1)·성장 차수와 영점 제어(5.2)·무한곱(5.3)·Weierstrass 구성(5.4)·Hadamard 인수분해(5.5)가 여기서 하나의 계산·논증 기술로 통합된다. 문제들은 크게 세 갈래다: (1) 구체적 함수의 성장 차수 계산(연습 2·3·5), (2) 고전적 무한곱 항등식의 증명(연습 6·8·9)과 구체적 Hadamard 곱 구하기(연습 10), (3) Hadamard 정리의 강력한 따름 — 영점의 무한성(연습 13·14), Picard 소정리(연습 11), 그리고 Mittag-Leffler·Pringsheim 보간(연습 15~17)으로의 확장이다."
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "intuition",
+              "title": "한눈에 보는 직관",
+              "md": "이 장 전체를 관통하는 메타 기술은 세 박자다. 첫째, '얼마나 크냐'를 성장 차수 $\\rho$로 잰다 — 지수의 지수처럼 $\\rho=\\infty$인 경우($e^{e^z}$)까지 포함해 스펙트럼을 본다. 둘째, '어디서 사라지냐'를 무한곱으로 포착하되, 사인·코사인처럼 이미 알려진 곱 공식을 짝지음·망원(telescoping)으로 조작해 고전 항등식(Wallis, $\\prod\\cos(z/2^k)=\\sin z/z$)을 뽑아낸다. 셋째, Hadamard로 '영점 + 지수 다항식'이라는 완전한 형태를 강제한다 — 이 마지막이 가장 날카롭다: 만약 영점이 유한하다면 함수는 반드시 $($다항식$)\\cdot e^{(\\text{다항식})}$ 꼴이어야 하는데, 그 차수는 정수다. 그래서 차수가 정수가 아니면(또는 $e^z-z$처럼 그 형태가 불가능하면) 영점이 무한히 많을 수밖에 없다. '유한 영점 가정 → Hadamard로 형태 강제 → 모순'이 연습 11·13·14를 관통하는 하나의 리듬이다."
+            },
+            {
+              "type": "figure",
+              "id": "b3",
+              "viz": {
+                "kind": "legacy",
+                "type": "custom_2d",
+                "axis_labels": {
+                  "x": "Re",
+                  "y": "Im"
+                },
+                "primitives": [
+                  {
+                    "shape": "cross",
+                    "at": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      0.05,
+                      0.35
+                    ],
+                    "text": "e^z"
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -3,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -2,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -1,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      2,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      3,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      1,
+                      -0.35
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      -1,
+                      -0.35
+                    ],
+                    "text": "-1"
+                  },
+                  {
+                    "shape": "curve",
+                    "points": [
+                      [
+                        -3.4,
+                        2.6
+                      ],
+                      [
+                        -1.5,
+                        0.9
+                      ],
+                      [
+                        0,
+                        0.55
+                      ],
+                      [
+                        1.5,
+                        0.9
+                      ],
+                      [
+                        3.4,
+                        2.6
+                      ]
+                    ],
+                    "dash": "4,3"
+                  }
+                ],
+                "caption": "방정식 $e^z=z$(연습 13): 지수함수 $e^z$(원점 부근 값이 $1$로 완만)와 항등함수 $z$가 만나는 점이 해다. Hadamard 정리는 이런 해가 무한히 많음을 강제한다 — 유한하다면 $e^z-z$가 $($다항식$)e^{(\\text{다항식})}$ 꼴이어야 하는데 그것이 불가능하기 때문이다."
+              },
+              "caption": "방정식 $e^z=z$(연습 13): 지수함수 $e^z$(원점 부근 값이 $1$로 완만)와 항등함수 $z$가 만나는 점이 해다. Hadamard 정리는 이런 해가 무한히 많음을 강제한다 — 유한하다면 $e^z-z$가 $($다항식$)e^{(\\text{다항식})}$ 꼴이어야 하는데 그것이 불가능하기 때문이다."
+            }
+          ],
+          "legacy": {
+            "key": "sec6:0"
+          }
+        },
+        {
+          "id": "p-ch5-s7-1",
+          "title": "연습문제 길잡이 (사용하는 핵심 도구)",
+          "about": [
+            "rem-ch5-s7-1"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "rem-ch5-s7-1"
+            }
+          ],
+          "legacy": {
+            "key": "sec6:1"
+          }
+        },
+        {
+          "id": "p-ch5-s7-2",
+          "title": "확인 문제 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "[연습 2] 다음 정함수의 성장 차수를 구하라. (a) 다항식 $p(z)$; (b) $e^{bz^n}$ ($b\\neq0$, $n$ 양의 정수); (c) $e^{e^z}$.",
+              "answer": "(a) 다항식은 어떤 $\\rho>0$에 대해서도 $|p(z)|\\le Ae^{B|z|^\\rho}$을 만족하므로 차수 $\\rho_p=0$. (b) $|e^{bz^n}|=e^{\\mathrm{Re}(bz^n)}\\le e^{|b||z|^n}$이라 차수 $\\le n$; $z$를 $\\mathrm{Re}(bz^n)$이 최대인 방향으로 보내면 $e^{|b||z|^n}$까지 자라므로 하한도 $n$. 따라서 차수 $=n$. (c) $z=x>0$에서 $|e^{e^x}|=e^{e^x}$. $e^x$은 임의의 $x^\\rho$보다 결국 커지므로 어떤 유한 $\\rho$로도 $e^{e^x}\\le Ae^{Bx^\\rho}$가 불가능하다. 따라서 $e^{e^z}$의 차수는 $\\infty$(무한 차수). (교훈: '지수의 지수'는 유한 차수의 세계 밖에 있어 Hadamard가 적용되지 않는다.)",
+              "hint": "(a),(b)는 $|f(z)|\\le Ae^{B|z|^\\rho}$를 만족하는 최소 $\\rho$를 직접 찾아라. (c)는 실수축 $z=x>0$을 따라 $|e^{e^x}|=e^{e^x}$이 얼마나 빨리 자라는지, 그것이 어떤 $e^{B|z|^\\rho}$보다도 큰지 보라."
+            }
+          ],
+          "legacy": {
+            "key": "sec6:2"
+          }
+        },
+        {
+          "id": "p-ch5-s7-3",
+          "title": "확인 문제 2",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "[연습 6] Wallis 곱 공식 $$\\frac{\\pi}{2}=\\frac{2\\cdot2}{1\\cdot3}\\cdot\\frac{4\\cdot4}{3\\cdot5}\\cdots\\frac{2m\\cdot2m}{(2m-1)(2m+1)}\\cdots$$ 을 사인 곱 공식으로 증명하라.",
+              "answer": "$z=\\frac12$을 사인 곱 공식에 넣으면 $\\sin\\frac\\pi2=1=\\frac\\pi2\\prod_{n\\ge1}\\big(1-\\frac{1}{4n^2}\\big)$, 즉 $\\prod_{n\\ge1}\\big(1-\\frac{1}{4n^2}\\big)=\\frac2\\pi$. 각 인수를 $1-\\frac{1}{4n^2}=\\frac{4n^2-1}{4n^2}=\\frac{(2n-1)(2n+1)}{(2n)(2n)}$로 쓰고 양변의 역수를 취하면 $$\\frac\\pi2=\\prod_{n\\ge1}\\frac{(2n)(2n)}{(2n-1)(2n+1)}=\\frac{2\\cdot2}{1\\cdot3}\\cdot\\frac{4\\cdot4}{3\\cdot5}\\cdots,$$ 곧 Wallis 곱이다. (교훈: 고전적 무한곱은 사인 곱 공식의 특정 값 대입에서 곧바로 나온다.)",
+              "hint": "$\\sin\\pi z=\\pi z\\prod_{n\\ge1}(1-z^2/n^2)$에 $z=1/2$를 대입하라(5.3.2). $1-\\frac{1}{4n^2}=\\frac{(2n-1)(2n+1)}{(2n)^2}$로 인수분해한 뒤 역수를 취하라."
+            }
+          ],
+          "legacy": {
+            "key": "sec6:3"
+          }
+        },
+        {
+          "id": "p-ch5-s7-4",
+          "title": "확인 문제 3",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "[연습 8] 모든 $z$에 대해 곱이 수렴하고 $$\\prod_{k=1}^{\\infty}\\cos(z/2^{k})=\\frac{\\sin z}{z}$$ 임을 증명하라.",
+              "answer": "$\\sin 2w=2\\sin w\\cos w$에서 $\\sin z=2\\sin(z/2)\\cos(z/2)=2^2\\sin(z/4)\\cos(z/4)\\cos(z/2)=\\cdots=2^N\\sin(z/2^N)\\prod_{k=1}^{N}\\cos(z/2^k)$. 따라서 $$\\prod_{k=1}^{N}\\cos(z/2^k)=\\frac{\\sin z}{2^N\\sin(z/2^N)}.$$ $N\\to\\infty$이면 $2^N\\sin(z/2^N)=z\\cdot\\frac{\\sin(z/2^N)}{z/2^N}\\to z\\cdot1=z$이므로 곱은 $\\frac{\\sin z}{z}$로 수렴한다. (교훈: 배각공식이 곱을 망원처럼 접어 닫힌 형태를 준다.)",
+              "hint": "배각공식 $\\sin 2w=2\\sin w\\cos w$를 $w=z/2^{k}$에 반복 적용해 $\\sin z$를 $2^N\\sin(z/2^N)\\prod_{k=1}^N\\cos(z/2^k)$로 표현하라. 그다음 $N\\to\\infty$에서 $2^N\\sin(z/2^N)$의 극한을 구하라."
+            }
+          ],
+          "legacy": {
+            "key": "sec6:4"
+          }
+        },
+        {
+          "id": "p-ch5-s7-5",
+          "title": "확인 문제 4",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "[연습 9] $|z|<1$이면 $$\\prod_{k=0}^{\\infty}(1+z^{2^{k}})=(1+z)(1+z^2)(1+z^4)\\cdots=\\frac{1}{1-z}$$ 임을 증명하라.",
+              "answer": "부분곱에 $(1-z)$를 곱하면 망원으로 접힌다: $$(1-z)\\prod_{k=0}^{N}(1+z^{2^k})=(1-z^2)(1+z^2)\\cdots=(1-z^{2^{N+1}}).$$ 즉 $\\prod_{k=0}^{N}(1+z^{2^k})=\\frac{1-z^{2^{N+1}}}{1-z}$. $|z|<1$이면 $z^{2^{N+1}}\\to0$이므로 극한은 $\\frac{1}{1-z}$. (이는 모든 자연수가 2의 거듭제곱의 합으로 유일하게 표현된다는 이진 전개를 곱으로 옮긴 것이기도 하다.)",
+              "hint": "$(1-z)$를 부분곱에 곱해 보라. $(1-z)(1+z)=1-z^2$, $(1-z^2)(1+z^2)=1-z^4$처럼 지수가 배로 뛰며 상쇄된다."
+            }
+          ],
+          "legacy": {
+            "key": "sec6:5"
+          }
+        },
+        {
+          "id": "p-ch5-s7-6",
+          "title": "확인 문제 5",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "figure",
+              "id": "b1",
+              "viz": {
+                "kind": "legacy",
+                "type": "custom_2d",
+                "axis_labels": {
+                  "x": "Re",
+                  "y": "Im"
+                },
+                "primitives": [
+                  {
+                    "shape": "point",
+                    "at": [
+                      -2.5,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -1.5,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -0.5,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      0.5,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      1.5,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      2.5,
+                      0
+                    ]
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      0.5,
+                      -0.35
+                    ],
+                    "text": "1/2"
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      1.5,
+                      -0.35
+                    ],
+                    "text": "3/2"
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      -0.5,
+                      -0.35
+                    ],
+                    "text": "-1/2"
+                  }
+                ],
+                "caption": "$\\cos\\pi z$의 영점은 반정수 $z=\\pm\\frac12,\\pm\\frac32,\\dots$에 놓인다. Hadamard 곱 $\\prod_{n\\ge0}\\big(1-\\frac{4z^2}{(2n+1)^2}\\big)$의 각 인수가 $\\pm\\frac{2n+1}{2}$ 짝을 담당한다."
+              },
+              "caption": "$\\cos\\pi z$의 영점은 반정수 $z=\\pm\\frac12,\\pm\\frac32,\\dots$에 놓인다. Hadamard 곱 $\\prod_{n\\ge0}\\big(1-\\frac{4z^2}{(2n+1)^2}\\big)$의 각 인수가 $\\pm\\frac{2n+1}{2}$ 짝을 담당한다."
+            },
+            {
+              "type": "question",
+              "id": "b2",
+              "kind": "open",
+              "prompt": "[연습 10] 다음의 Hadamard 곱을 구하라. (a) $e^z-1$; (b) $\\cos\\pi z$.",
+              "answer": "(a) $e^z-1$: 영점은 $z=2\\pi i n$ ($n\\in\\mathbb{Z}$), $z=0$은 단순영점($m=1$), 차수 $1$. $\\pm n$ 짝의 $E_1$ 인수가 $\\big(1-\\frac{z}{2\\pi in}\\big)\\big(1+\\frac{z}{2\\pi in}\\big)=1+\\frac{z^2}{4n^2\\pi^2}$로 합쳐지고, 남는 선형 다항식은 $z\\to0$에서 $e^z-1\\sim z$이 되도록 $e^{z/2}$를 준다: $$e^z-1=e^{z/2}\\,z\\prod_{n=1}^{\\infty}\\Big(1+\\frac{z^2}{4n^2\\pi^2}\\Big).$$ (b) $\\cos\\pi z$: 영점은 $z=\\frac{2n+1}{2}$ (홀수의 절반), 원점은 영점 아님($m=0$), 차수 $1$. $\\pm\\frac{2n+1}{2}$ 짝을 합치면 $$\\cos\\pi z=\\prod_{n=0}^{\\infty}\\Big(1-\\frac{4z^2}{(2n+1)^2}\\Big).$$ 두 경우 모두 지수 다항식 $P$가 상수(또는 $z/2$)로 매우 단순함에 주목하라 — 유한 차수라 Hadamard가 곱을 거의 결정한다.",
+              "hint": "먼저 각 함수의 영점과 그 위치, 성장 차수, 원점 영점 차수 $m$을 파악하라. (a) $e^z-1$의 영점은 $2\\pi i n$; (b) $\\cos\\pi z$의 영점은 반정수 $z=n+\\frac12$. 차수가 $1$이므로 $k=1$이고, $\\pm$ 짝을 지어 $E_1$의 지수 인수를 상쇄시켜라."
+            }
+          ],
+          "legacy": {
+            "key": "sec6:6"
+          }
+        },
+        {
+          "id": "p-ch5-s7-7",
+          "title": "확인 문제 6",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "[연습 14] Hadamard 정리를 이용하여, $F$가 성장 차수가 정수가 아닌 정함수이면 $F$는 무한히 많은 영점을 가짐을 보여라.",
+              "answer": "$F$의 영점이 유한개($a_1,\\dots,a_M$, 원점 차수 $m$)라 가정하자. 그러면 무한곱이 유한곱이 되어 Hadamard 정리는 $$F(z)=e^{P(z)}z^m\\prod_{j=1}^{M}(z-a_j)^{\\cdots}$$ 처럼 $F=(\\text{다항식})\\cdot e^{P(z)}$ 꼴을 준다($P$는 차수 $\\le k$의 다항식, $k=\\lfloor\\rho_0\\rfloor$). 이런 함수의 성장 차수는 $e^{P}$가 지배하며 $\\deg P$와 같다 — 즉 정수이다(다항식 인수는 차수에 기여하지 않는다). 이는 $F$의 차수가 정수가 아니라는 가정에 모순이다. 따라서 $F$는 무한히 많은 영점을 가진다. (예: $\\cos z^{1/2}$은 차수 $\\frac12$이라 실제로 무한히 많은 영점 $((n+\\tfrac12)\\pi)^2$을 갖는다 — 5.2 예제 2.)",
+              "hint": "영점이 유한개라고 가정하라. 그러면 Hadamard(또는 유한 곱)에서 $F$가 어떤 형태로 강제되는가? 그 형태의 성장 차수는 정수인가?"
+            }
+          ],
+          "legacy": {
+            "key": "sec6:7"
+          }
+        },
+        {
+          "id": "p-ch5-s7-8",
+          "title": "확인 문제 7",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "[연습 13] 방정식 $e^z-z=0$이 $\\mathbb{C}$에서 무한히 많은 해를 가짐을 보여라.",
+              "answer": "$f(z)=e^z-z$는 정함수이고 $|f(z)|\\le e^{|z|}+|z|\\le e^{2|z|}$이라 차수 $\\rho_0=1$이며 $f(0)=1\\neq0$. 영점이 유한개라 가정하면 Hadamard(차수 $1$, $k=1$)로 $f(z)=Q(z)e^{az+b}$ ($Q$ 다항식, $a,b$ 상수) 꼴이어야 한다. 그러나 이는 불가능하다: 실수축에서 $x\\to+\\infty$이면 $e^x-x\\sim e^x$(지수 증가)이라 $a=1$이 필요한데, $x\\to-\\infty$이면 $e^x-x\\sim -x$(선형 증가)여서 $Q(x)e^{x+b}\\to0$(지수 소멸)과 모순된다. 어떤 $Q,a,b$로도 양·음 방향 점근을 동시에 맞출 수 없으므로 가정이 틀렸다 — $e^z-z$는 무한히 많은 영점을 가진다. (연습 14의 특수 사례: 차수 $1$이지만 그 형태가 강제로 배제되어 영점이 무한하다.)",
+              "hint": "$f(z)=e^z-z$의 성장 차수를 구하고, 영점이 유한하다고 가정했을 때 Hadamard가 주는 형태 $(\\text{다항식})e^{(\\deg\\le1\\ \\text{다항식})}$이 $e^z-z$와 양립할 수 있는지 점검하라(예: 실수축의 양·음 방향 점근을 비교)."
+            }
+          ],
+          "legacy": {
+            "key": "sec6:8"
+          }
+        },
+        {
+          "id": "p-ch5-s7-9",
+          "title": "O/X 퀴즈 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "truefalse",
+              "prompt": "[연습 14 관련] 성장 차수가 정수가 아닌 정함수도 영점을 유한개만 가질 수 있다.",
+              "key": "X",
+              "answer": "불가능하다. 영점이 유한개면 Hadamard 정리가 $F=(\\text{다항식})\\cdot e^{P}$ ($P$ 다항식) 꼴을 강제하고, 이런 함수의 성장 차수는 $\\deg P$와 같아 반드시 정수이다. 따라서 차수가 정수가 아니면 영점은 무한히 많아야 한다. 이것이 연습 14의 결론이며, $\\cos z^{1/2}$(차수 $1/2$, 무한 영점)이 대표 예이다."
+            }
+          ],
+          "legacy": {
+            "key": "sec6:9"
+          }
+        },
+        {
+          "id": "p-ch5-s7-10",
+          "title": "O/X 퀴즈 2",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "truefalse",
+              "prompt": "함수 $e^{e^z}$는 유한한 성장 차수를 가지므로 Hadamard 인수분해 정리를 적용할 수 있다.",
+              "key": "X",
+              "answer": "$e^{e^z}$의 성장 차수는 무한대이다(연습 2(c)): 실수축에서 $|e^{e^x}|=e^{e^x}$이 어떤 $e^{Bx^\\rho}$보다도 빨리 자란다. Hadamard 정리는 '유한 차수'를 전제하므로 이 함수에는 적용되지 않는다. (덧붙여 $e^{e^z}$는 영점이 아예 없다 — $e^{(\\cdots)}$는 결코 $0$이 아니므로. 하지만 무한 차수라 '영점 없음'이 다항식 지수를 함의하지도 않는다.)"
+            }
+          ],
+          "legacy": {
+            "key": "sec6:10"
+          }
+        },
+        {
+          "id": "p-ch5-s7-11",
+          "title": "개념 질문 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "[연습 11] 유한 차수의 정함수 $f$가 두 값을 취하지 않으면(즉 두 복소수 $a\\neq b$를 값으로 갖지 않으면) $f$는 상수임을(Picard 소정리의 유한 차수판) Hadamard 정리로 설명하라.",
+              "answer": "$f$가 값 $a$를 취하지 않으면 $f(z)-a$는 영점이 없는 유한 차수 정함수이므로, Hadamard(영점 없음 ⇒ 곱이 비어 있음)에 의해 $f(z)-a=e^{p(z)}$이고 $p$는 다항식이다. 이제 $f$가 값 $b$도 취하지 않는다는 것은 $f(z)-b=e^{p(z)}+(a-b)$가 어디서도 $0$이 아님, 즉 $e^{p(z)}\\neq b-a$ (모든 $z$)를 뜻한다. 그런데 $b-a\\neq0$이고, $p$가 상수가 아닌 다항식이라면 $e^{p(z)}$는 $0$을 제외한 모든 복소값을 실제로 취한다(특히 $p(z)=\\log(b-a)$를 푸는 $z$가 존재하므로 $e^{p(z)}=b-a$가 되는 점이 있다) — 모순이다. 따라서 $p$는 상수여야 하고, 그러면 $f(z)-a=e^{p}$도 상수, 즉 $f$가 상수이다. 요약하면 '값 하나를 빠뜨림 ⇒ $f-a=e^{p}$'(Hadamard)이 첫 열쇠이고, '값 둘째를 빠뜨림 ⇒ $e^{p}$가 어떤 0 아닌 값을 빠뜨림 ⇒ $p$ 상수'가 둘째 열쇠다. (일반적인 Picard 소정리는 유한 차수 가정 없이도 성립하지만, 그 증명은 다른 도구를 요한다.)",
+              "hint": "$f$가 $a$를 취하지 않으면 $f-a$는 영점 없는 유한 차수 정함수이다 — 그것은 어떤 형태인가? 이어서 $f-b=(f-a)+(a-b)$가 $0$을 취하지 않는다는 조건을 그 형태에 대입해 보라."
+            }
+          ],
+          "legacy": {
+            "key": "sec6:11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pt-ch5-8",
+      "title": "5.7 문제 (Problems)",
+      "pages": [
+        {
+          "id": "p-ch5-s8-0",
+          "title": "큰 그림",
+          "blocks": [
+            {
+              "type": "text",
+              "id": "b1",
+              "md": "'문제(Problems)'는 연습문제보다 한 단계 깊은, 5장 이론의 확장과 다른 세계로의 연결을 담는다. 세 갈래가 두드러진다. (1) Jensen 공식(5.1)을 단위 원판의 유계 정칙함수에 적용해 영점의 '밀도 제약' $\\sum(1-|z_n|)<\\infty$을 얻고(문제 1), 이를 바탕으로 Weierstrass 곱의 원판판(版)인 Blaschke 곱(문제 2)을 세운다 — 정함수 이론이 유계 영역 이론으로 번역된다. (2) 성장 차수(5.2)를 Taylor 계수의 감소율과 직접 잇는 쌍대성(문제 3·4): $\\sum z^n/(n!)^\\alpha$의 차수가 $1/\\alpha$임을, 계수 $a_n$과 차수 $\\rho$의 정량 관계 $\\limsup|a_n|^{1/n}n^{1/\\rho}<\\infty$로 규명한다. (3) 이 모든 도구가 다음 장(감마·제타 함수)에서 어떻게 쓰이는지의 예고 — $1/\\Gamma(s)$는 정확히 $s=0,-1,-2,\\dots$에서 영점을 갖는 가장 단순한 정함수로, Weierstrass·Hadamard 구성의 직접적 산물이다."
+            },
+            {
+              "type": "box",
+              "id": "b2",
+              "tone": "intuition",
+              "title": "한눈에 보는 직관",
+              "md": "관통하는 두 아이디어. 첫째, '유계'는 '영점이 경계로 충분히 빨리 몰려야 함'을 강제한다 — 정함수에서 $|a_n|\\to\\infty$이 필요조건이었듯, 유계 정칙함수의 영점 $\\alpha_n$은 $\\sum(1-|\\alpha_n|)<\\infty$(경계까지 거리의 합이 유한)을 만족해야 한다. Jensen 공식이 '경계 위 평균이 유계 ⇒ 안쪽 영점의 로그 위치 합이 유계'라는 형태로 이 제약을 낳는다. 둘째, '얼마나 크냐(차수)'와 '계수가 얼마나 빨리 작아지냐'는 동전의 양면이다: 함수가 $e^{|z|^\\rho}$처럼 자라면 Cauchy 부등식 $|a_n|\\le\\min_r r^{-n}e^{ar^\\rho}$에서 반지름 $r$을 $n$에 맞춰 최적화하면 $|a_n|\\lesssim (n^{1/\\rho})^{-n}$처럼 계수가 초기하급수적으로 감소한다. $\\sum z^n/(n!)^\\alpha$가 차수 $1/\\alpha$인 것도 결국 $(n!)^\\alpha$의 감소 속도를 Stirling으로 재면 나온다. 요컨대 '경계 밀도 ↔ 유계성', '계수 감소 ↔ 성장 차수'라는 두 쌍대성이 문제 전체의 뼈대다."
+            },
+            {
+              "type": "figure",
+              "id": "b3",
+              "viz": {
+                "kind": "legacy",
+                "type": "custom_2d",
+                "axis_labels": {
+                  "x": "Re",
+                  "y": "Im"
+                },
+                "primitives": [
+                  {
+                    "shape": "circle",
+                    "center": [
+                      0,
+                      0
+                    ],
+                    "r": 2
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      1.4,
+                      0.5
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      1.7,
+                      -0.6
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      1.85,
+                      0.4
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      1.9,
+                      -0.2
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -1.6,
+                      0.9
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -1.88,
+                      0.3
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -1.95,
+                      -0.15
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      0.3,
+                      -1.9
+                    ]
+                  },
+                  {
+                    "shape": "point",
+                    "at": [
+                      -0.2,
+                      -1.96
+                    ]
+                  },
+                  {
+                    "shape": "label",
+                    "at": [
+                      1.5,
+                      1.6
+                    ],
+                    "text": "|z|<1"
+                  }
+                ],
+                "caption": "단위 원판의 유계 정칙함수의 영점 $\\alpha_n$(문제 1·2). 영점은 경계 $|z|=1$로 몰릴 수 있으나 반드시 $\\sum(1-|\\alpha_n|)<\\infty$ — 경계까지의 거리 합이 유한 — 을 만족한다. 이것이 정함수의 조건 $|a_n|\\to\\infty$에 대응하는 '원판판' 제약이며, Blaschke 곱의 수렴을 보장한다."
+              },
+              "caption": "단위 원판의 유계 정칙함수의 영점 $\\alpha_n$(문제 1·2). 영점은 경계 $|z|=1$로 몰릴 수 있으나 반드시 $\\sum(1-|\\alpha_n|)<\\infty$ — 경계까지의 거리 합이 유한 — 을 만족한다. 이것이 정함수의 조건 $|a_n|\\to\\infty$에 대응하는 '원판판' 제약이며, Blaschke 곱의 수렴을 보장한다."
+            }
+          ],
+          "legacy": {
+            "key": "sec7:0"
+          }
+        },
+        {
+          "id": "p-ch5-s8-1",
+          "title": "문제 길잡이 (핵심 착상과 배경)",
+          "about": [
+            "rem-ch5-s8-1"
+          ],
+          "blocks": [
+            {
+              "type": "statement",
+              "id": "b1",
+              "ref": "rem-ch5-s8-1"
+            }
+          ],
+          "legacy": {
+            "key": "sec7:1"
+          }
+        },
+        {
+          "id": "p-ch5-s8-2",
+          "title": "확인 문제 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "[문제 1] $f$가 단위 원판에서 정칙이고 유계이며 항등적으로 $0$이 아니고, $z_1,z_2,\\dots$이 그 영점($|z_k|<1$)이라 하자. 그러면 $$\\sum_n(1-|z_n|)<\\infty$$ 임을 증명하라.",
+              "answer": "$f(0)\\neq0$이라 하자. $r<1$이고 $C_r$ 위에 영점이 없다고 하면 Jensen 공식은 $$\\log|f(0)|=\\sum_{|z_k|<r}\\log\\frac{|z_k|}{r}+\\frac{1}{2\\pi}\\int_0^{2\\pi}\\log|f(re^{i\\theta})|\\,d\\theta.$$ $|f|\\le M$이므로 적분항 $\\le\\log M$. 따라서 $$\\sum_{|z_k|<r}\\log\\frac{r}{|z_k|}=\\frac{1}{2\\pi}\\int\\log|f(re^{i\\theta})|\\,d\\theta-\\log|f(0)|\\le\\log M-\\log|f(0)|=:C,$$ 이 상한 $C$는 $r$에 무관하다. $r\\to1$로 보내면 $\\sum_k\\log\\frac{1}{|z_k|}\\le C<\\infty$. 그런데 $0<|z_k|\\le1$에서 $\\log\\frac{1}{|z_k|}\\ge 1-|z_k|$(함수 $-\\log x-(1-x)$이 $(0,1]$에서 감소하며 $x=1$에서 $0$)이므로 $$\\sum_n(1-|z_n|)\\le\\sum_n\\log\\frac{1}{|z_n|}\\le C<\\infty.\\qquad\\blacksquare$$ (교훈: 유계성이 원 위 평균의 상한이 되고, Jensen이 그것을 안쪽 영점의 위치 제약으로 옮긴다.)",
+              "hint": "$f(0)\\neq0$이라 가정하고(아니면 $z^m$을 떼어냄) 반지름 $r<1$의 원에 Jensen 공식(5.1)을 적용하라. $|f|\\le M$이라 원 위 로그 평균이 $\\le\\log M$임을 쓰고, $r\\to1$의 극한을 취하라. 마지막에 $-\\log x\\ge 1-x$ ($0<x\\le1$)을 이용하라."
+            }
+          ],
+          "legacy": {
+            "key": "sec7:2"
+          }
+        },
+        {
+          "id": "p-ch5-s8-3",
+          "title": "확인 문제 2",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "[문제 2] (Blaschke 곱) $\\{\\alpha_n\\}$이 단위 원판 안의 수열로 $\\alpha_n\\neq0$이고 $\\sum_n(1-|\\alpha_n|)<\\infty$이라 하자. 곱 $$f(z)=\\prod_{n=1}^{\\infty}\\frac{\\alpha_n-z}{1-\\bar\\alpha_n z}\\cdot\\frac{|\\alpha_n|}{\\alpha_n}$$ 이 $|z|\\le r<1$에서 균등수렴하여 정확히 $\\{\\alpha_n\\}$을 영점으로 갖는 정칙함수를 정의하고 $|f(z)|\\le1$임을 (개요로) 보여라.",
+              "answer": "개요. 각 인수 $B_n(z)=\\frac{\\alpha_n-z}{1-\\bar\\alpha_n z}\\cdot\\frac{|\\alpha_n|}{\\alpha_n}$에 대해 직접 계산하면 $$1-B_n(z)=\\frac{(1-\\bar\\alpha_n z)\\alpha_n-(\\alpha_n-z)|\\alpha_n|}{(1-\\bar\\alpha_n z)\\alpha_n},$$ 분자를 정리하면 $(1-|\\alpha_n|)$에 비례하는 항이 나와, $|z|\\le r$에서 (문제 2(a)의 부등식 $\\big|\\frac{\\alpha+|\\alpha|z}{(1-\\bar\\alpha z)\\alpha}\\big|\\le\\frac{1+r}{1-r}$을 이용해) $$|1-B_n(z)|\\le \\frac{1+r}{1-r}(1-|\\alpha_n|)=:c_n$$ 로 눌린다. 가정 $\\sum(1-|\\alpha_n|)<\\infty$에서 $\\sum c_n<\\infty$이므로 명제 3.2에 의해 곱이 $|z|\\le r$에서 균등수렴하여 정칙함수가 되고, 영점은 각 $B_n$의 유일한 영점 $z=\\alpha_n$뿐이다. 끝으로 각 Blaschke 인수 $\\frac{\\alpha_n-z}{1-\\bar\\alpha_n z}$은 단위 원판을 단위 원판으로 보내 $|z|<1$에서 절댓값 $\\le1$(경계에서 $=1$)이고 $\\frac{|\\alpha_n|}{\\alpha_n}$은 단위 복소수이므로, 부분곱의 절댓값이 $\\le1$이라 $|f(z)|\\le1$. (교훈: Blaschke 곱은 Weierstrass 곱의 유계 원판판 — 표준인수 자리에 원판 자기동형 Blaschke 인수가 들어가고, 조건 $|a_n|\\to\\infty$ 자리에 $\\sum(1-|\\alpha_n|)<\\infty$이 들어간다.)",
+              "hint": "각 인수를 $1$과 비교하라: $1-\\frac{\\alpha_n-z}{1-\\bar\\alpha_n z}\\cdot\\frac{|\\alpha_n|}{\\alpha_n}$을 계산하면 $(1-|\\alpha_n|)$이 인수로 튀어나온다. 그다음 명제 3.2($\\sum c_n<\\infty$면 균등수렴)를 적용하라. $|f|\\le1$은 각 Blaschke 인수가 원판을 원판으로 보냄(최대 절댓값 $\\le1$)에서 온다."
+            }
+          ],
+          "legacy": {
+            "key": "sec7:3"
+          }
+        },
+        {
+          "id": "p-ch5-s8-4",
+          "title": "확인 문제 3",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "[문제 3$^*$] $\\displaystyle F(z)=\\sum_{n=0}^{\\infty}\\frac{z^n}{(n!)^\\alpha}$ ($\\alpha>0$)가 성장 차수 $1/\\alpha$의 정함수임을 (개요로) 보여라.",
+              "answer": "개요. 계수는 $a_n=1/(n!)^\\alpha$. Stirling으로 $(n!)^\\alpha\\approx (n/e)^{\\alpha n}$이므로 $$t_n=\\frac{|z|^n}{(n!)^\\alpha}\\approx\\Big(\\frac{e^\\alpha|z|}{n^\\alpha}\\Big)^{n}.$$ $n$에 대해 $\\log t_n\\approx n(\\alpha+\\log|z|-\\alpha\\log n)$을 최대화하면 $n_*\\approx (e|z|^{1/\\alpha})/\\cdots\\sim|z|^{1/\\alpha}$에서 최대이고, 그 최대항의 로그는 $\\sim c\\,n_*\\sim c\\,|z|^{1/\\alpha}$. 항 수와 감소를 감안해도 $$|F(z)|\\le\\sum_n t_n\\le A\\,e^{c|z|^{1/\\alpha}},$$ 즉 성장 차수 $\\le 1/\\alpha$. 역방향(차수 $\\ge1/\\alpha$)은 계수-차수 쌍대성(문제 4)에서 나온다: $\\rho=1/\\alpha$은 $\\limsup|a_n|^{1/n}n^{1/\\rho}<\\infty$을 등호에 가깝게 만드는 값이며 $|a_n|^{1/n}=(n!)^{-\\alpha/n}\\approx (n/e)^{-\\alpha}$이라 $n^{1/\\rho}=n^\\alpha$과 곱해 유계가 되는 임계 $\\rho$가 정확히 $1/\\alpha$이다. 따라서 차수 $=1/\\alpha$. (특수 예: $\\alpha=1$이면 $F=e^z$, 차수 $1$; $\\alpha=1/2$이면 차수 $2$.)",
+              "hint": "항 $t_n=|z|^n/(n!)^\\alpha$을 Stirling $n!\\sim(n/e)^n$으로 근사해 $t_n\\approx(e^\\alpha|z|/n^\\alpha)^n$을 얻고, $n$에 대해 최대가 되는 지점 $n\\approx|z|^{1/\\alpha}$에서 최대항의 크기를 추정하라. 하한(차수가 정확히 $1/\\alpha$)은 계수-차수 관계(문제 4)를 쓰라."
+            }
+          ],
+          "legacy": {
+            "key": "sec7:4"
+          }
+        },
+        {
+          "id": "p-ch5-s8-5",
+          "title": "확인 문제 4",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "[문제 4$^*$] $F(z)=\\sum_{n\\ge0}a_nz^n$이 유한 차수의 정함수라 하자. $|F(z)|\\le Ae^{a|z|^\\rho}$이면 $$\\limsup_{n\\to\\infty}|a_n|^{1/n}\\,n^{1/\\rho}<\\infty$$ 임을 (개요로) 보여라(계수 감소율이 성장 차수를 지배한다).",
+              "answer": "개요. Cauchy 부등식으로 모든 $r>0$에서 $|a_n|\\le A\\,r^{-n}e^{ar^\\rho}$. 우변을 최소화하기 위해 $g(r)=-n\\log r+ar^\\rho$을 미분하면 $g'(r)=-n/r+a\\rho r^{\\rho-1}=0$, 즉 $r_*^\\rho=\\frac{n}{a\\rho}$, $r_*=\\big(\\frac{n}{a\\rho}\\big)^{1/\\rho}$. 대입하면 $$|a_n|\\le A\\,r_*^{-n}e^{ar_*^\\rho}=A\\Big(\\frac{a\\rho}{n}\\Big)^{n/\\rho}e^{n/\\rho}=A\\Big(\\frac{ea\\rho}{n}\\Big)^{n/\\rho}.$$ 양변을 $1/n$ 제곱하면 $|a_n|^{1/n}\\le A^{1/n}\\big(\\frac{ea\\rho}{n}\\big)^{1/\\rho}$, 곧 $|a_n|^{1/n}n^{1/\\rho}\\le A^{1/n}(ea\\rho)^{1/\\rho}$. $n\\to\\infty$에서 $A^{1/n}\\to1$이므로 $$\\limsup_{n\\to\\infty}|a_n|^{1/n}n^{1/\\rho}\\le(ea\\rho)^{1/\\rho}<\\infty.\\qquad\\blacksquare$$ (역명제(b): 이 계수 조건이 성립하면 임의의 $\\epsilon>0$에 대해 $|F(z)|\\le A_\\epsilon e^{a_\\epsilon|z|^{\\rho+\\epsilon}}$. 교훈: '성장 차수 $\\rho$'와 '계수가 $|a_n|\\sim n^{-n/\\rho}$로 감소'는 서로를 결정하는 쌍대 정보다.)",
+              "hint": "Cauchy 부등식 $|a_n|\\le r^{-n}\\max_{|z|=r}|F|\\le A r^{-n}e^{ar^\\rho}$에서 우변을 $r>0$에 대해 최소화하라. 함수 $r^{-n}e^{ar^\\rho}$의 최소점 $r_*$을 미분으로 찾고 대입하라."
+            }
+          ],
+          "legacy": {
+            "key": "sec7:5"
+          }
+        },
+        {
+          "id": "p-ch5-s8-6",
+          "title": "O/X 퀴즈 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "truefalse",
+              "prompt": "Blaschke 곱은 단위 원판 위 유계 정칙함수에 대한 Weierstrass 곱의 유비물이며, 정함수에서의 조건 '$|a_n|\\to\\infty$' 자리에 조건 '$\\sum(1-|\\alpha_n|)<\\infty$'이 들어간다.",
+              "key": "O",
+              "answer": "맞다. Weierstrass 곱은 $\\mathbb{C}$ 전체에서 규정된 영점(집적점 없음, $|a_n|\\to\\infty$)을 갖는 정함수를 지었다. Blaschke 곱은 그 유계 원판판으로, 원판 자기동형 인수 $\\frac{\\alpha_n-z}{1-\\bar\\alpha_n z}$을 표준인수 대신 쓰고, 수렴·유계성을 보장하는 조건이 Blaschke 조건 $\\sum(1-|\\alpha_n|)<\\infty$(문제 1에서 유계 함수의 영점이 자동으로 만족)이다. 결과 함수는 정확히 그 영점만 갖고 $|f|\\le1$."
+            }
+          ],
+          "legacy": {
+            "key": "sec7:6"
+          }
+        },
+        {
+          "id": "p-ch5-s8-7",
+          "title": "O/X 퀴즈 2",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "truefalse",
+              "prompt": "단위 원판 위의 유계 정칙함수(항등적 0 아님)는 원판 안에 영점을 아무렇게나 — 개수·위치에 제한 없이 — 가질 수 있다.",
+              "key": "X",
+              "answer": "제한이 있다. 문제 1이 보이듯 영점 $z_n$은 반드시 $\\sum_n(1-|z_n|)<\\infty$(Blaschke 조건)을 만족해야 한다 — 즉 영점이 경계 $|z|=1$로 '충분히 빨리' 몰려야 한다. 예컨대 영점이 경계에 너무 느리게 접근하면(거리의 합이 발산하면) 그런 유계 정칙함수는 존재할 수 없다. 이는 유계성이 Jensen 공식을 통해 영점 분포에 부과하는 근본 제약이다."
+            }
+          ],
+          "legacy": {
+            "key": "sec7:7"
+          }
+        },
+        {
+          "id": "p-ch5-s8-8",
+          "title": "개념 질문 1",
+          "layer": "example",
+          "blocks": [
+            {
+              "type": "question",
+              "id": "b1",
+              "kind": "open",
+              "prompt": "[문제 4] 정함수의 '성장 차수 $\\rho$'와 'Taylor 계수 $a_n$의 감소율'이 왜 본질적으로 같은 정보인지, Cauchy 부등식이 이 쌍대성을 어떻게 매개하는지 설명하라.",
+              "answer": "핵심은 Cauchy 부등식 $|a_n|\\le r^{-n}\\max_{|z|=r}|F(z)|$이 모든 $r$에서 동시에 성립한다는 점이다. 함수의 성장 정보 $\\max_{|z|=r}|F|\\le Ae^{ar^\\rho}$을 넣으면 $|a_n|\\le A r^{-n}e^{ar^\\rho}$인데, 여기서 $r$을 키우면 $e^{ar^\\rho}$은 커지지만 $r^{-n}$은 작아지는 상충이 생긴다. 각 $n$에 대해 이 상한을 가장 작게 만드는 최적 반지름 $r_*=(n/a\\rho)^{1/\\rho}$을 고르면 — 즉 '$n$차 계수는 그 계수를 가장 날카롭게 잡아 주는 크기의 원에서 읽는다' — 계수 상한이 $|a_n|\\lesssim(n^{1/\\rho})^{-n}$처럼 나온다. 그래서 성장이 빠를수록($\\rho$ 크거나 $a$ 큼) 계수는 더 느리게 감소하고, 반대로 계수가 $n^{-n/\\rho}$로 감소하면 함수는 차수 $\\rho$로 자란다(문제 4(b)의 역명제). 즉 성장 차수는 함수의 '무한대에서의 크기'를 재고 계수 감소율은 함수의 '원점에서의 국소 데이터'를 재지만, Cauchy 부등식이 원 위 최대값을 통해 이 둘을 정량적으로 잇기에 서로를 완전히 결정한다. 문제 3의 $\\sum z^n/(n!)^\\alpha$(차수 $1/\\alpha$)이 이 쌍대성의 깔끔한 실례다 — 계수 $(n!)^{-\\alpha}$의 감소 속도가 곧 차수 $1/\\alpha$를 규정한다.",
+              "hint": "Cauchy 부등식 $|a_n|\\le r^{-n}\\max_{|z|=r}|F|$에서, 함수가 크면($\\max|F|$ 큼) 계수 상한도 커지지만 $r^{-n}$이 작아진다는 상충을 어떻게 조율하는지 — 즉 각 $n$마다 '가장 유리한 반지름 $r$'을 고른다는 발상을 떠올려라."
+            }
+          ],
+          "legacy": {
+            "key": "sec7:8"
+          }
+        }
+      ]
+    }
+  ],
+  "summary": "복소평면 전체에서 정칙인 정함수(entire function)를 지배하는 세 가지 질문 — 어디서 영점을 가질 수 있는가, 무한대에서 얼마나 빨리 자라는가, 영점만으로 함수가 얼마나 결정되는가 — 을 이해한다. 그 출발점으로, 함수의 원판 안 영점 개수와 원 위에서의 로그 평균을 하나로 묶는 Jensen의 공식(Jensen's formula)을 세운다."
+}

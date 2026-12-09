@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math-quizlet V2 — 시각화 엔진 데모</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<link rel="stylesheet" href="../styles/viz.css">
+<style>
+  :root { --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+          --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+  body { margin: 0; background: #F4F6F1; color: #1B2333; font-family: var(--sans); line-height: 1.6; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 80px; }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; }
+  .lead { color: #48506A; font-size: .92rem; margin: 0 0 18px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  nav a { font-size: .78rem; font-family: var(--mono); color: #2E4374; background: #fff; border: 1px solid #E4E7E0; border-radius: 999px; padding: 3px 10px; text-decoration: none; }
+  section { background: #fff; border: 1px solid #E4E7E0; border-radius: 14px; padding: 16px 16px 14px; margin: 0 0 18px; }
+  section h2 { font-size: 1rem; margin: 0; }
+  .kind { font-family: var(--mono); font-size: .72rem; color: #B77F27; letter-spacing: .06em; text-transform: uppercase; }
+  .note { font-size: .86rem; color: #48506A; margin: 4px 0 0; }
+  .explains { margin-top: 10px; font-size: .86rem; color: #2B4372; background: #EDF1FA; border-radius: 10px; padding: 8px 12px; }
+  .explains p { margin: 0; }
+  .issues { font-family: var(--mono); font-size: .75rem; margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; white-space: pre-wrap; }
+  .issues.err { background: #F8ECEA; color: #B0483C; }
+  .issues.ok { background: #E9F4EE; color: #2F7D5B; }
+  details { margin-top: 8px; font-size: .78rem; }
+  details pre { overflow-x: auto; background: #FBFCF9; border: 1px solid #E4E7E0; border-radius: 8px; padding: 8px; font-size: .72rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>시각화 엔진 데모</h1>
+  <p class="lead">app/viz — 종류별 예시(프레임·비교·조작·샌드박스·V1 legacy). 각 예시 아래에 검증 결과(<code>validateViz(..., {strict:true})</code>)가 표시된다.</p>
+  <nav id="toc"></nav>
+  <div id="demo"></div>
+</main>
+
+<script type="application/json" id="specs">
+[
+  {
+    "title": "Petersen 그래프의 완전 매칭과 남는 두 5-순환",
+    "note": "이름 있는 그래프(generator) + 집합(sets) + 프레임(강조·숨김·색 지정 강조).",
+    "explains": "Petersen 그래프는 3-정규이고 완전 매칭 $M$(바퀴살 5개)을 가진다. $G-M$은 해밀턴 순환이 아니라 서로소인 5-순환 두 개다.",
+    "viz": {
+      "kind": "graph",
+      "generator": { "name": "petersen" },
+      "showIds": true,
+      "sets": {
+        "M": ["1-6", "2-7", "3-8", "4-9", "5-10"],
+        "outer": ["1-2", "2-3", "3-4", "4-5", "5-1"],
+        "inner": ["6-8", "7-9", "8-10", "9-6", "10-7"]
+      },
+      "frames": [
+        { "caption": "Petersen 그래프: 정점 10, 간선 15, 모든 차수 3." },
+        { "caption": "바퀴살 5개가 완전 매칭 $M$을 이룬다.", "highlight": ["M"] },
+        { "caption": "$G-M$은 바깥 5-순환과 안쪽 5-순환(별 모양)으로 갈라진다.", "hide": ["M"], "highlight": { "blue": ["outer"], "accent": ["inner"] } }
+      ]
+    }
+  },
+  {
+    "title": "증가 경로로 매칭 키우기",
+    "note": "이분 배치(parts), 정점 라벨(KaTeX), focus(나머지 흐리게), 색별 강조.",
+    "explains": "$M$-증가 경로 $P$가 있으면 $M\\triangle P$는 $|M|+1$개의 간선을 가진 매칭이다(Berge 정리의 쉬운 방향).",
+    "viz": {
+      "kind": "graph",
+      "vertices": [
+        { "id": "a1", "label": "$a_1$" }, { "id": "a2", "label": "$a_2$" }, { "id": "a3", "label": "$a_3$" },
+        { "id": "b1", "label": "$b_1$" }, { "id": "b2", "label": "$b_2$" }, { "id": "b3", "label": "$b_3$" }
+      ],
+      "edges": [["a1", "b1"], ["a1", "b2"], ["a1", "b3"], ["a2", "b1"], ["a2", "b2"], ["a3", "b2"]],
+      "layout": "bipartite",
+      "parts": [["a1", "a2", "a3"], ["b1", "b2", "b3"]],
+      "sets": {
+        "M": ["a1-b1", "a2-b2"],
+        "P": ["a3-b2", "a2-b2", "a2-b1", "a1-b1", "a1-b3"],
+        "Pout": ["a3-b2", "a2-b1", "a1-b3"]
+      },
+      "frames": [
+        { "caption": "매칭 $M$(굵은 선). 자유 정점은 $a_3$와 $b_3$.", "highlight": { "accent": ["M"], "blue": ["a3", "b3"] } },
+        { "caption": "$M$-교대 경로 $P = a_3b_2a_2b_1a_1b_3$: 양 끝이 자유 정점이므로 증가 경로.", "focus": ["P"], "highlight": { "accent": ["M"], "blue": ["Pout"] } },
+        { "caption": "$M\\triangle P$: 크기 3인 (완전) 매칭.", "highlight": ["Pout"] }
+      ]
+    }
+  },
+  {
+    "title": "방향 그래프: 고리와 중복 간선",
+    "note": "directed, 자기 고리, 평행 간선 자동 휨, 간선 라벨 칩.",
+    "explains": "같은 두 상태 사이에 서로 다른 라벨의 전이가 여러 개 있을 수 있다(평행 간선).",
+    "viz": {
+      "kind": "graph",
+      "directed": true,
+      "vertices": [{ "id": "p", "label": "$p$" }, { "id": "q", "label": "$q$" }, { "id": "r", "label": "$r$" }],
+      "edges": [
+        { "from": "p", "to": "q", "label": "$a$" }, { "from": "q", "to": "p", "label": "$b$" },
+        { "from": "q", "to": "r", "label": "$a$" }, { "from": "q", "to": "r", "label": "$c$" },
+        { "from": "r", "to": "r", "label": "$b$" }, { "from": "p", "to": "p", "label": "$c$" }
+      ],
+      "layout": "circle",
+      "frames": [
+        { "caption": "전이 그래프" },
+        { "caption": "$q\\to r$ 전이는 두 개($a$, $c$).", "highlight": ["q-r", "q-r:2"] }
+      ]
+    }
+  },
+  {
+    "title": "무작위 그래프 $G(n,p)$ — 슬라이더와 새 예제",
+    "note": "generator 인자에 매개변수 식, reseed, state 토글.",
+    "explains": "$p$가 커질수록 간선이 늘어난다. '새 예제'는 seed를 바꿔 다른 표본을 만든다(재현 가능).",
+    "viz": {
+      "kind": "graph",
+      "generator": { "name": "gnp", "n": 10, "p": "p" },
+      "params": { "p": 0.3 },
+      "seed": 7,
+      "showIds": true,
+      "controls": [
+        { "type": "slider", "param": "p", "min": 0, "max": 1, "step": 0.05, "label": "$p$" },
+        { "type": "reseed", "label": "새 예제" },
+        { "type": "toggle", "label": "정점 1 강조", "state": { "highlight": ["1"] } }
+      ]
+    }
+  },
+  {
+    "title": "무작위 나무 — 트리 배치",
+    "note": "random_tree + layout tree(root 지정).",
+    "explains": "정점이 $n$개인 나무는 간선이 정확히 $n-1$개다.",
+    "viz": {
+      "kind": "graph",
+      "generator": { "name": "random_tree", "n": 11 },
+      "seed": 4,
+      "layout": "tree",
+      "root": "1",
+      "showIds": true,
+      "frames": [
+        { "caption": "뿌리 1에서 내려가는 나무" },
+        { "caption": "뿌리", "highlight": ["1"] }
+      ],
+      "controls": [{ "type": "reseed", "label": "다른 나무" }]
+    }
+  },
+  {
+    "title": "$Q_3$와 $K_{3,3}$",
+    "note": "이름 있는 그래프의 기본 배치.",
+    "explains": "$Q_3$는 정점 8, 간선 12인 이분그래프다.",
+    "viz": {
+      "kind": "graph",
+      "generator": { "name": "hypercube", "d": 3 },
+      "showIds": true,
+      "vertexShape": "dot",
+      "frames": [
+        { "caption": "$Q_3$: 꼭짓점은 길이 3인 이진 문자열" },
+        { "caption": "첫 비트가 0인 쪽 / 1인 쪽", "highlight": { "blue": ["000", "001", "010", "011"], "accent": ["100", "101", "110", "111"] } }
+      ]
+    }
+  },
+  {
+    "title": "접선: 끌 수 있는 점과 슬라이더",
+    "note": "plane: fn, line(point+dir), drag 점, 라벨 안의 {{식}}.",
+    "explains": "$y=x^2$ 위의 점 $(a,a^2)$에서 접선의 기울기는 $2a$이다.",
+    "viz": {
+      "kind": "plane",
+      "view": [-3, 3, -1.2, 6],
+      "axes": { "x": "$x$", "y": "$y$" },
+      "grid": true,
+      "params": { "a": 1 },
+      "controls": [{ "type": "slider", "param": "a", "min": -2.4, "max": 2.4, "step": 0.1, "label": "$a$" }],
+      "elements": [
+        { "type": "fn", "id": "f", "y": "x^2", "label": "$y=x^2$" },
+        { "type": "line", "id": "tan", "point": ["a", "a^2"], "dir": [1, "2*a"], "color": "accent", "label": "기울기 $2a={{2*a}}$" },
+        { "type": "point", "id": "P", "at": ["a", "a^2"], "drag": true, "label": "$P$" }
+      ]
+    }
+  },
+  {
+    "title": "적분 = 넓이 (토글로 영역 보이기)",
+    "note": "region between + when(매개변수 조건).",
+    "explains": "$\\int_0^b \\sin x\\,dx = 1-\\cos b$.",
+    "viz": {
+      "kind": "plane",
+      "view": [-0.4, 6.6, -1.3, 1.5],
+      "equal": false,
+      "axes": true,
+      "params": { "b": 2 },
+      "controls": [
+        { "type": "slider", "param": "b", "min": 0, "max": 6.28, "step": 0.02, "label": "$b$" },
+        { "type": "toggle", "param": "area", "label": "넓이 보기", "value": true }
+      ],
+      "elements": [
+        { "type": "region", "id": "R", "between": ["0", "sin(x)"], "domain": [0, "b"], "when": "area", "color": "accent", "label": "$1-\\cos b = {{1-cos(b)}}$" },
+        { "type": "fn", "y": "sin(x)", "label": "$\\sin x$" },
+        { "type": "segment", "from": ["b", 0], "to": ["b", "sin(b)"], "dash": true, "color": "gray" }
+      ]
+    }
+  },
+  {
+    "title": "무작위 점들의 볼록껍질",
+    "note": "pointset random + hull, 하위 ID(S.hull), reseed.",
+    "explains": "볼록껍질은 모든 점을 포함하는 가장 작은 볼록집합이고, 그 꼭짓점은 주어진 점들 중 일부다.",
+    "viz": {
+      "kind": "plane",
+      "seed": 3,
+      "elements": [{ "type": "pointset", "id": "S", "random": { "n": 14, "box": [-3, 3, -2, 2] }, "hull": true }],
+      "frames": [
+        { "caption": "평면 위의 점 14개", "hide": ["S.hull"] },
+        { "caption": "볼록껍질: 꼭짓점은 짙은 색, 내부 점은 회색", "show": ["S.hull"] }
+      ],
+      "controls": [{ "type": "reseed", "label": "새 점들" }]
+    }
+  },
+  {
+    "title": "선형사상 전후 비교",
+    "note": "compare:true — 같은 그림의 두 프레임을 나란히(프레임별 params).",
+    "explains": "$A=\\begin{pmatrix}2&1\\\\0&1\\end{pmatrix}$는 단위정사각형을 넓이 $|\\det A|=2$인 평행사변형으로 보낸다.",
+    "viz": {
+      "kind": "plane",
+      "view": [-0.5, 3.5, -0.5, 1.6],
+      "grid": 1,
+      "axes": true,
+      "params": { "s": 0 },
+      "compare": true,
+      "elements": [
+        { "type": "polygon", "id": "Q", "points": [[0, 0], ["1+s", 0], ["1+2*s", 1], ["s", 1]], "label": "넓이 {{1+s}}" },
+        { "type": "vector", "id": "e1", "to": ["1+s", 0], "label": "$Ae_1$" },
+        { "type": "vector", "id": "e2", "to": ["s", 1], "color": "blue", "label": "$Ae_2$" }
+      ],
+      "frames": [
+        { "caption": "전: 단위정사각형", "params": { "s": 0 } },
+        { "caption": "후: $A$를 적용", "params": { "s": 1 } }
+      ]
+    }
+  },
+  {
+    "title": "복소평면: 제곱은 편각을 두 배로",
+    "note": "complex:true 축, angle 표시, 숨긴 기준점.",
+    "explains": "$z=e^{i\\theta}$이면 $z^2=e^{2i\\theta}$: 단위원 위에서 편각이 두 배가 된다.",
+    "viz": {
+      "kind": "plane",
+      "complex": true,
+      "view": [-1.5, 1.5, -1.35, 1.45],
+      "params": { "th": 0.6 },
+      "controls": [{ "type": "slider", "param": "th", "min": 0.05, "max": 1.5, "step": 0.01, "label": "$\\theta$" }],
+      "elements": [
+        { "type": "circle", "center": [0, 0], "r": 1, "color": "gray", "dash": true },
+        { "type": "point", "id": "O", "at": [0, 0], "size": 3, "color": "ink" },
+        { "type": "point", "id": "one", "at": [1, 0], "hidden": true },
+        { "type": "segment", "from": "O", "to": "z" },
+        { "type": "segment", "from": "O", "to": "w", "color": "accent" },
+        { "type": "angle", "at": "O", "from": "one", "to": "z", "r": 26, "label": "$\\theta$" },
+        { "type": "angle", "at": "O", "from": "one", "to": "w", "r": 48, "color": "accent", "label": "$2\\theta$" },
+        { "type": "point", "id": "z", "at": ["cos(th)", "sin(th)"], "label": "$z$" },
+        { "type": "point", "id": "w", "at": ["cos(2*th)", "sin(2*th)"], "color": "accent", "label": "$z^2$" }
+      ]
+    }
+  },
+  {
+    "title": "선형계획: 목적함수 직선을 밀어 올리기",
+    "note": "region ineqs(부등식으로 정의된 다각형 — 엔진이 꼭짓점 계산), line normal+offset, 프레임 params.",
+    "explains": "유계인 실행가능영역에서 선형 목적함수의 최댓값은 꼭짓점에서 달성된다.",
+    "viz": {
+      "kind": "plane",
+      "view": [-0.6, 4.6, -0.6, 3.8],
+      "axes": true,
+      "grid": 1,
+      "params": { "c": 1.5 },
+      "controls": [{ "type": "slider", "param": "c", "min": 0, "max": 6, "step": 0.1, "label": "$x+y=c$" }],
+      "elements": [
+        { "type": "region", "id": "P", "ineqs": [[-1, 0, 0], [0, -1, 0], [1, 2, 6], [2, 1, 6]], "label": "$P$" },
+        { "type": "line", "id": "obj", "normal": [1, 1], "offset": "c", "color": "accent", "dash": true, "label": "$x+y={{c}}$" },
+        { "type": "point", "id": "v", "at": [2, 2], "hidden": true, "label": "최적 $(2,2)$", "labelPos": "e" }
+      ],
+      "frames": [
+        { "caption": "실행가능영역 $P=\\{x,y\\ge0,\\ x+2y\\le6,\\ 2x+y\\le6\\}$" },
+        { "caption": "$c=4$에서 직선이 $P$를 마지막으로 스친다: 꼭짓점 $(2,2)$.", "params": { "c": 4 }, "show": ["v"], "highlight": ["v"] }
+      ]
+    }
+  },
+  {
+    "title": "벡터장과 궤도",
+    "note": "field(정규화된 화살표) + parametric(화살표 방향 표시).",
+    "explains": "$\\dot x=-y,\\ \\dot y=x$의 궤도는 원점 중심 원이다.",
+    "viz": {
+      "kind": "plane",
+      "view": [-2.2, 2.2, -2.2, 2.2],
+      "params": { "r": 1.2 },
+      "controls": [{ "type": "slider", "param": "r", "min": 0.3, "max": 2, "step": 0.05, "label": "반지름 $r$" }],
+      "elements": [
+        { "type": "field", "dx": "-y", "dy": "x", "step": 0.4, "color": "gray" },
+        { "type": "parametric", "x": "r*cos(t)", "y": "r*sin(t)", "t": [0, "2*pi"], "color": "accent", "width": 2.5, "arrow": true }
+      ]
+    }
+  },
+  {
+    "title": "정육면체: 면·모서리·꼭짓점",
+    "note": "space polyhedron(3D 볼록껍질 자동 계산, 숨은 모서리 점선), 하위 ID, 고정 시점, 프레임 camera.",
+    "explains": "3차원 정육면체의 면 6개, 모서리 12개, 꼭짓점 8개: $8-12+6=2$.",
+    "viz": {
+      "kind": "space",
+      "elements": [
+        { "type": "polyhedron", "id": "C", "points": [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]], "labels": true }
+      ],
+      "views": [{ "label": "위에서", "az": 30, "el": 89 }, { "label": "정면", "az": 0, "el": 0 }],
+      "frames": [
+        { "caption": "정육면체(끌어서 돌려 보세요)" },
+        { "caption": "면 하나: $\\{z=0\\}$과 만나는 부분", "highlight": ["C.1-2-3-4"] },
+        { "caption": "모서리 하나", "highlight": ["C.2-3"], "camera": { "az": 60, "el": 25 } },
+        { "caption": "꼭짓점 하나와 거기 모이는 모서리 셋", "highlight": { "accent": ["C.7"], "blue": ["C.3-7", "C.6-7", "C.7-8"] } }
+      ]
+    }
+  },
+  {
+    "title": "안장면과 두 곡선",
+    "note": "surface(매개곡면, 음영) + curve(매개곡선) + axes.",
+    "explains": "$z=x^2-y^2$는 $x$방향으로는 위로, $y$방향으로는 아래로 휜다 — 원점은 극값이 아닌 안장점.",
+    "viz": {
+      "kind": "space",
+      "axes": { "length": 1.5 },
+      "camera": { "az": 35, "el": 28 },
+      "elements": [
+        { "type": "surface", "x": "u", "y": "v", "z": "u^2-v^2", "u": [-1, 1], "v": [-1, 1], "grid": [16, 16], "color": "blue" },
+        { "type": "curve", "id": "cx", "x": "t", "y": "0", "z": "t^2", "t": [-1, 1], "color": "accent", "width": 3, "label": "$z=x^2$" },
+        { "type": "curve", "id": "cy", "x": "0", "y": "t", "z": "-t^2", "t": [-1, 1], "color": "red", "width": 3, "label": "$z=-y^2$" },
+        { "type": "point", "at": [0, 0, 0], "color": "ink", "label": "안장점" }
+      ]
+    }
+  },
+  {
+    "title": "표준 단체 위의 볼록결합",
+    "note": "space: polygon(면), 점 좌표에 식, 슬라이더 두 개.",
+    "explains": "$\\Delta_2=\\{\\lambda\\in\\mathbb{R}^3_{\\ge0} : \\lambda_1+\\lambda_2+\\lambda_3=1\\}$의 점은 $e_1,e_2,e_3$의 볼록결합이다.",
+    "viz": {
+      "kind": "space",
+      "axes": { "length": 1.3 },
+      "params": { "a": 0.3, "b": 0.3 },
+      "controls": [
+        { "type": "slider", "param": "a", "min": 0, "max": 1, "step": 0.05, "label": "$\\lambda_1$" },
+        { "type": "slider", "param": "b", "min": 0, "max": 1, "step": 0.05, "label": "$\\lambda_2$" }
+      ],
+      "elements": [
+        { "type": "polygon", "id": "D", "points": [[1, 0, 0], [0, 1, 0], [0, 0, 1]], "color": "primary" },
+        { "type": "point", "id": "p", "at": ["a", "b", "1-a-b"], "color": "accent", "when": "a+b<=1", "label": "$({{a}},{{b}},{{1-a-b}})$" }
+      ]
+    }
+  },
+  {
+    "title": "가우스 소거 (확대행렬)",
+    "note": "matrix: augment, 행 라벨, 프레임별 rows 교체와 notes(행 연산).",
+    "explains": "기본 행 연산 $R_i\\leftarrow R_i - cR_j$는 행렬식을 바꾸지 않는다. 사다리꼴의 대각 곱 $1\\cdot1\\cdot2$가 $\\det A$.",
+    "viz": {
+      "kind": "matrix",
+      "rows": [[1, 2, 1, 4], [2, 5, 3, 11], [1, 3, 4, 10]],
+      "augment": 3,
+      "brackets": "[",
+      "rowLabels": ["R_1", "R_2", "R_3"],
+      "frames": [
+        { "caption": "확대행렬 $[A\\mid b]$. 1열의 피벗.", "highlight": ["r1c1"] },
+        { "caption": "1열 피벗 아래를 0으로.", "rows": [[1, 2, 1, 4], [0, 1, 1, 3], [0, 1, 3, 6]], "notes": [null, "R_2-2R_1", "R_3-R_1"], "highlight": { "accent": ["r2c1", "r3c1"], "blue": ["r1c1"] } },
+        { "caption": "2열 피벗 아래를 0으로 → 사다리꼴.", "rows": [[1, 2, 1, 4], [0, 1, 1, 3], [0, 0, 2, 3]], "notes": [null, null, "R_3-R_2"], "highlight": { "accent": ["r3c2"], "blue": ["r1c1", "r2c2", "r3c3"] } }
+      ]
+    }
+  },
+  {
+    "title": "행렬식의 1행 전개",
+    "note": "matrix: | 괄호, left, 행·열 흐리기로 소행렬 보여 주기, block.",
+    "explains": "$\\det A = a\\,M_{11} - b\\,M_{12} + c\\,M_{13}$, $M_{1j}$는 1행과 $j$열을 지운 소행렬식.",
+    "viz": {
+      "kind": "matrix",
+      "left": "\\det",
+      "brackets": "|",
+      "rows": [["a", "b", "c"], ["d", "e", "f"], ["g", "h", "i"]],
+      "blocks": [{ "id": "M11", "rows": [2, 3], "cols": [2, 3], "label": "M_{11}" }],
+      "frames": [
+        { "caption": "1행을 따라 전개한다.", "highlight": ["r1"] },
+        { "caption": "$a$의 소행렬식 $M_{11}=ei-fh$.", "highlight": { "accent": ["r1c1"], "blue": ["M11"] }, "dim": ["r1", "c1"] },
+        { "caption": "$b$의 소행렬식 $M_{12}=di-fg$ (부호 $-$).", "highlight": ["r1c2"], "dim": ["r1", "c2"] },
+        { "caption": "$c$의 소행렬식 $M_{13}=dh-eg$.", "highlight": ["r1c3"], "dim": ["r1", "c3"] }
+      ]
+    }
+  },
+  {
+    "title": "$\\mathbb{Z}/4$의 덧셈표 (표로 쓰는 matrix)",
+    "note": "matrix grid + brackets none + 행·열 머리글.",
+    "explains": "$\\{0,2\\}$의 행과 열이 만나는 칸이 다시 $\\{0,2\\}$에 들어가므로 부분군이다.",
+    "viz": {
+      "kind": "matrix",
+      "grid": true,
+      "brackets": "none",
+      "rowLabels": ["0", "1", "2", "3"],
+      "colLabels": ["0", "1", "2", "3"],
+      "rows": [[0, 1, 2, 3], [1, 2, 3, 0], [2, 3, 0, 1], [3, 0, 1, 2]],
+      "sets": { "H": ["r1c1", "r1c3", "r3c1", "r3c3"] },
+      "frames": [
+        { "caption": "$\\mathbb{Z}/4$의 덧셈표" },
+        { "caption": "부분군 $H=\\{0,2\\}$", "highlight": ["H"], "focus": ["H"] }
+      ]
+    }
+  },
+  {
+    "title": "가환도표: 두 짧은 완전열 사이의 사상",
+    "note": "cd: hook(단사)·two(전사) 화살표, 이중선, 점선, 프레임 강조(도표 추적).",
+    "explains": "두 사각형이 가환이면 $\\alpha,\\gamma$가 동형일 때 $\\beta$도 동형이다(짧은 5-보조정리).",
+    "viz": {
+      "kind": "cd",
+      "nodes": [
+        { "id": "0a", "at": [0, 0], "label": "0" }, { "id": "A", "at": [1, 0] }, { "id": "B", "at": [2, 0] }, { "id": "C", "at": [3, 0] }, { "id": "0b", "at": [4, 0], "label": "0" },
+        { "id": "0c", "at": [0, 1], "label": "0" }, { "id": "A'", "at": [1, 1] }, { "id": "B'", "at": [2, 1] }, { "id": "C'", "at": [3, 1] }, { "id": "0d", "at": [4, 1], "label": "0" }
+      ],
+      "arrows": [
+        { "from": "0a", "to": "A" }, { "id": "f", "from": "A", "to": "B", "label": "f", "tail": "hook" }, { "id": "g", "from": "B", "to": "C", "label": "g", "head": "two" }, { "from": "C", "to": "0b" },
+        { "from": "0c", "to": "A'" }, { "id": "f'", "from": "A'", "to": "B'", "label": "f'", "tail": "hook", "swap": true }, { "id": "g'", "from": "B'", "to": "C'", "label": "g'", "head": "two", "swap": true }, { "from": "C'", "to": "0d" },
+        { "id": "al", "from": "A", "to": "A'", "label": "\\alpha", "swap": true }, { "id": "be", "from": "B", "to": "B'", "label": "\\beta", "line": "dashed" }, { "id": "ga", "from": "C", "to": "C'", "label": "\\gamma" }
+      ],
+      "sets": { "L": ["f", "be", "f'", "al"], "R": ["g", "ga", "g'", "be"] },
+      "frames": [
+        { "caption": "행이 완전한 가환도표" },
+        { "caption": "왼쪽 사각형: $\\beta f = f'\\alpha$", "highlight": ["L"] },
+        { "caption": "오른쪽 사각형: $\\gamma g = g'\\beta$", "highlight": { "blue": ["R"] } }
+      ]
+    }
+  },
+  {
+    "title": "곱의 보편성질",
+    "note": "cd: 점선 화살표(유일 존재), 평행·굽은 화살표.",
+    "explains": "$f,g$가 주어지면 $p_1h=f$, $p_2h=g$인 $h$가 유일하게 존재한다.",
+    "viz": {
+      "kind": "cd",
+      "nodes": [{ "id": "Z", "at": [1, 0] }, { "id": "A", "at": [0, 1] }, { "id": "P", "at": [1, 1], "label": "A\\times B" }, { "id": "B", "at": [2, 1] }],
+      "arrows": [
+        { "id": "f", "from": "Z", "to": "A", "label": "f", "swap": true, "bend": -20 },
+        { "id": "g", "from": "Z", "to": "B", "label": "g", "bend": 20 },
+        { "id": "h", "from": "Z", "to": "P", "label": "\\exists!\\,h", "line": "dashed" },
+        { "id": "p1", "from": "P", "to": "A", "label": "p_1" },
+        { "id": "p2", "from": "P", "to": "B", "label": "p_2", "swap": true }
+      ],
+      "frames": [
+        { "caption": "곱 $A\\times B$와 사영들" },
+        { "caption": "$p_1 h = f$", "highlight": ["h", "p1", "f"] },
+        { "caption": "$p_2 h = g$", "highlight": { "blue": ["h", "p2", "g"] } }
+      ]
+    }
+  },
+  {
+    "title": "등화자: 평행 화살표",
+    "note": "cd shift(평행 이동), mapsto 꼬리, 이중선.",
+    "explains": "$e$는 $fe=ge$를 만족하는 보편적인 사상이다.",
+    "viz": {
+      "kind": "cd",
+      "nodes": [{ "id": "E", "at": [0, 0] }, { "id": "X", "at": [1, 0] }, { "id": "Y", "at": [2, 0] }, { "id": "x", "at": [0, 1], "label": "x" }, { "id": "fx", "at": [1, 1], "label": "f(x)" }, { "id": "X2", "at": [2, 1], "label": "X" }],
+      "arrows": [
+        { "id": "e", "from": "E", "to": "X", "label": "e", "tail": "hook" },
+        { "id": "f", "from": "X", "to": "Y", "label": "f", "shift": 1 },
+        { "id": "g", "from": "X", "to": "Y", "label": "g", "shift": -1, "swap": true },
+        { "id": "m", "from": "x", "to": "fx", "tail": "mapsto" },
+        { "id": "eq", "from": "fx", "to": "X2", "line": "double", "head": "none" }
+      ]
+    }
+  },
+  {
+    "title": "$(a+b)^2$ 전개의 각 항",
+    "note": "formula: parts에 id를 붙여 강조/흐림.",
+    "explains": "$(a+b)^2$의 세 항은 한 변 $a+b$인 정사각형을 넷으로 나눈 조각들의 넓이다.",
+    "viz": {
+      "kind": "formula",
+      "parts": [{ "id": "lhs", "tex": "(a+b)^2" }, "=", { "id": "t1", "tex": "a^2" }, "+", { "id": "t2", "tex": "2ab" }, "+", { "id": "t3", "tex": "b^2" }],
+      "frames": [
+        { "caption": "전개식" },
+        { "caption": "한 변 $a$인 정사각형", "highlight": ["t1"], "focus": ["t1", "lhs"] },
+        { "caption": "$a\\times b$ 직사각형 두 개", "highlight": { "blue": ["t2"] }, "focus": ["t2", "lhs"] },
+        { "caption": "한 변 $b$인 정사각형", "highlight": { "green": ["t3"] }, "focus": ["t3", "lhs"] }
+      ]
+    }
+  },
+  {
+    "title": "망원급수 (프레임마다 식 바꾸기)",
+    "note": "formula: frame.labels로 부분의 TeX를 교체.",
+    "explains": "부분분수로 쪼개면 이웃 항이 상쇄되어 $1-\\frac{1}{n+1}$만 남는다.",
+    "viz": {
+      "kind": "formula",
+      "parts": [{ "id": "lhs", "tex": "\\sum_{k=1}^{n}\\frac{1}{k(k+1)}" }, "=", { "id": "rhs", "tex": "\\sum_{k=1}^{n}\\Bigl(\\frac1k-\\frac1{k+1}\\Bigr)" }],
+      "frames": [
+        { "caption": "부분분수 분해" },
+        { "caption": "펼쳐 쓰면 이웃 항이 상쇄된다", "labels": { "rhs": "\\Bigl(1-\\tfrac12\\Bigr)+\\Bigl(\\tfrac12-\\tfrac13\\Bigr)+\\cdots+\\Bigl(\\tfrac1n-\\tfrac1{n+1}\\Bigr)" }, "highlight": ["rhs"] },
+        { "caption": "남는 것은 처음과 끝", "labels": { "rhs": "1-\\frac{1}{n+1}" }, "highlight": { "green": ["rhs"] } }
+      ]
+    }
+  },
+  {
+    "title": "샌드박스: 몬테카를로로 $\\pi$ 추정",
+    "note": "sandbox: mq.svg / mq.slider / mq.button / mq.rng / mq.math. iframe sandbox=allow-scripts + CSP.",
+    "explains": "단위정사각형에 고르게 뿌린 점 중 사분원 안의 비율은 $\\pi/4$에 가까워진다.",
+    "viz": {
+      "kind": "sandbox",
+      "height": 470,
+      "seed": 11,
+      "code": "var S = mq.svg(360, 360, { view: [0, 1, 0, 1] });\nvar n = 400, k = 1;\nvar info = mq.text('');\nfunction draw() {\n  S.clear();\n  var rng = mq.rng(mq.seed + k);\n  var r = S.x(1) - S.x(0);\n  S.rect(0, 0, 1, 1, { stroke: mq.colors.gray, 'stroke-width': 1.5 });\n  S.path('M ' + S.x(1) + ' ' + S.y(0) + ' A ' + r + ' ' + r + ' 0 0 0 ' + S.x(0) + ' ' + S.y(1), { stroke: mq.colors.accent });\n  var inside = 0;\n  for (var i = 0; i < n; i++) {\n    var x = rng.random(), y = rng.random(), ok = x * x + y * y <= 1;\n    if (ok) inside++;\n    S.circle(x, y, 2.2, { fill: ok ? mq.colors.primary : mq.colors.light });\n  }\n  mq.math(info, '안쪽 ' + inside + ' / ' + n + '  →  $4\\\\cdot' + inside + '/' + n + ' \\\\approx ' + (4 * inside / n).toFixed(3) + '$');\n}\nmq.slider({ label: '점 개수 $n$', min: 50, max: 3000, step: 50, value: n, oninput: function (v) { n = v; draw(); } });\nmq.button('새 표본', function () { k++; draw(); });\ndraw();\n"
+    }
+  },
+  {
+    "title": "샌드박스: 단계 넘기기 도우미",
+    "note": "mq.stepper(n, onStep, captions) — 프레임 UI를 직접 만들 때.",
+    "explains": "유클리드 호제법은 매 단계 나머지를 줄여 최대공약수에 도달한다.",
+    "viz": {
+      "kind": "sandbox",
+      "height": 250,
+      "code": "var steps = [[252, 105], [105, 42], [42, 21], [21, 0]];\nvar S = mq.svg(420, 120);\nmq.stepper(steps.length, function (k) {\n  S.clear();\n  var a = steps[k][0], b = steps[k][1];\n  S.rect(10, 20, a * 1.5, 30, { fill: 'rgba(46,67,116,0.15)' });\n  if (b) S.rect(10, 70, b * 1.5, 30, { fill: 'rgba(183,127,39,0.25)', stroke: mq.colors.accent });\n  S.text(16 + a * 1.5, 35, String(a), { 'text-anchor': 'start' });\n  if (b) S.text(16 + b * 1.5, 85, String(b), { 'text-anchor': 'start' });\n}, ['$\\\\gcd(252,105)$', '$252 = 2\\\\cdot105+42$', '$105 = 2\\\\cdot42+21$', '$42 = 2\\\\cdot21$ → $\\\\gcd = 21$']);\n"
+    }
+  },
+  {
+    "title": "V1 legacy: 조노곤",
+    "note": "V1 객체를 kind:\"legacy\"로 감싼 것 — V1 렌더러가 그대로 그린다.",
+    "viz": { "kind": "legacy", "type": "zonotope_2d", "generators": [[1, 0], [0.5, 0.87], [-0.5, 0.87]], "show_generators": true, "labels": ["v_1", "v_2", "v_3"], "caption": "세 방향의 선분을 민코프스키 합한 조노곤" }
+  },
+  {
+    "title": "V1 legacy: 복소평면 윤곽",
+    "viz": { "kind": "legacy", "type": "custom_2d", "axis_labels": { "x": "Re", "y": "Im" }, "primitives": [{ "shape": "arrow", "from": [-2, 0], "to": [2, 0] }, { "shape": "curve", "points": [[2, 0], [1.41, 1.41], [0, 2], [-1.41, 1.41], [-2, 0]], "arrow": true }, { "shape": "cross", "at": [0, 1] }, { "shape": "label", "at": [0.3, 1], "text": "2i" }], "caption": "상반평면 반원 윤곽" }
+  },
+  {
+    "title": "V1 legacy: 클라인병 변 동일시",
+    "viz": { "kind": "legacy", "type": "identification_polygon_2d", "edges": [{ "label": "a", "dir": 1 }, { "label": "b", "dir": 1 }, { "label": "a", "dir": -1 }, { "label": "b", "dir": 1 }], "caption": "클라인병" }
+  },
+  {
+    "title": "V1 legacy: 토러스 · 3D 좌표 custom_2d · 복합체",
+    "viz": { "kind": "legacy", "type": "custom_2d", "primitives": [{ "shape": "curve", "points": [[1, 0, -1.4], [0, 1, -1.4], [-1, 0, -1.4], [0, -1, -1.4], [1, 0, -1.4]], "closed": true, "dash": "4,3" }, { "shape": "label", "at": [1.9, 0, -1.4], "text": "S^1 = X" }, { "shape": "curve", "points": [[1, 0, 0], [0, 1, 0.45], [-1, 0, 0.9], [0, -1, 1.35], [1, 0, 1.8], [0, 1, 2.25], [-1, 0, 2.7], [0, -1, 3.15], [1, 0, 3.6]] }, { "shape": "label", "at": [-1.9, 0, 1.8], "text": "R" }, { "shape": "arrow", "from": [1.7, 0, 0.9], "to": [1.7, 0, 2.7] }], "caption": "나선형 덮개" }
+  },
+  {
+    "title": "V1 legacy: 토러스",
+    "viz": { "kind": "legacy", "type": "torus_2d", "R": 2, "r": 0.8, "squash": 0.42, "show_meridian": true, "show_longitude": true, "labels": { "meridian": "b", "longitude": "a" }, "mark": [0, -1.17], "mark_label": "x_0", "caption": "토러스" }
+  },
+  {
+    "title": "V1 legacy: 복합체",
+    "viz": { "kind": "legacy", "type": "complex_2d", "vertices": [[-1.4, 0], [1.4, 0]], "vertex_labels": ["v_0", "v_1"], "edges": [{ "from": 0, "to": 1, "label": "collapse" }, { "from": 0, "to": 0, "label": "a" }, { "from": 1, "to": 1, "label": "b" }], "caption": "붕괴" }
+  }
+]
+</script>
+
+<script type="module">
+import { mountViz } from './index.js';
+import { validateViz } from '../../shared/viz-spec.js';
+import { md, mdInline } from '../render/markup.js';
+
+function start() {
+  const specs = JSON.parse(document.getElementById('specs').textContent);
+  const root = document.getElementById('demo');
+  const toc = document.getElementById('toc');
+  specs.forEach((ex, i) => {
+    const sec = document.createElement('section');
+    sec.id = 'ex' + i;
+    const kind = document.createElement('div');
+    kind.className = 'kind';
+    kind.textContent = ex.viz.kind + (ex.viz.type ? ' · ' + ex.viz.type : '');
+    const h2 = document.createElement('h2');
+    h2.innerHTML = mdInline(ex.title);
+    sec.append(kind, h2);
+    if (ex.note) { const p = document.createElement('p'); p.className = 'note'; p.innerHTML = mdInline(ex.note); sec.appendChild(p); }
+    const box = document.createElement('div');
+    sec.appendChild(box);
+    mountViz(box, ex.viz, { onFrame: (k) => { sec.dataset.frame = k; } });
+    if (ex.explains) { const e = document.createElement('div'); e.className = 'explains'; e.innerHTML = md('**보여 주는 사실** ' + ex.explains); sec.appendChild(e); }
+    const issues = validateViz(ex.viz, { path: 'viz', strict: true });
+    const pre = document.createElement('div');
+    const errs = issues.filter(x => x.level === 'error');
+    pre.className = 'issues ' + (errs.length ? 'err' : 'ok');
+    pre.textContent = issues.length ? issues.map(x => `${x.level} ${x.path}: ${x.msg}`).join('\n') : '검증 통과 (strict)';
+    sec.appendChild(pre);
+    const det = document.createElement('details');
+    const sum = document.createElement('summary'); sum.textContent = 'spec';
+    const code = document.createElement('pre'); code.textContent = JSON.stringify(ex.viz, null, 1);
+    det.append(sum, code);
+    sec.appendChild(det);
+    root.appendChild(sec);
+    const a = document.createElement('a'); a.href = '#ex' + i; a.textContent = ex.viz.kind + ' ' + (i + 1); toc.appendChild(a);
+  });
+}
+if (window.katex) start();
+else window.addEventListener('load', start);
+</script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+/* app/styles/viz.css — visualization engine (app/viz). Palette matches the viewer:
+   primary #2E4374 · accent #B77F27 · blue #3E63A8 · ink #1B2333 · faint #8A90A3 · figure bg #FCFCFA · border #E4E7E0 */
+
+.vz {
+  --vz-ink: #1B2333;
+  --vz-ink-soft: #48506A;
+  --vz-faint: #8A90A3;
+  --vz-primary: #2E4374;
+  --vz-accent: #B77F27;
+  --vz-blue: #3E63A8;
+  --vz-bg: #FCFCFA;
+  --vz-line: #E4E7E0;
+  --vz-line-strong: #D3D7CC;
+  margin: 14px 0 4px;
+  color: var(--vz-ink);
+  font-family: var(--sans, "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif);
+}
+
+/* ---------- stage ---------- */
+.vz-panels { display: block; }
+.vz-panels.vz-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.vz-panels.vz-compare.vz-n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 560px) {
+  .vz-panels.vz-compare.vz-n3, .vz-panels.vz-compare.vz-n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.vz-panel { min-width: 0; }
+.vz-stage {
+  position: relative;
+  background: var(--vz-bg);
+  border: 1px solid var(--vz-line);
+  border-radius: 12px;
+  overflow: hidden;
+  container-type: inline-size;
+  margin: 0 auto;
+}
+.vz-host { position: relative; }
+.vz-svg { display: block; width: 100%; height: auto; }
+.vz-stage.vz-html { overflow-x: auto; }
+.vz-stage.vz-legacy { background: none; border: 0; border-radius: 12px; }
+.vz-stage.vz-legacy svg { display: block; width: 100%; height: auto; }
+.vz-stage.vz-rotatable { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.vz-stage.vz-rotatable:active { cursor: grabbing; }
+.vz-drag { cursor: grab; touch-action: none; }
+
+/* ---------- labels (HTML overlays positioned in % of the viewBox) ---------- */
+.vz-labels { position: absolute; inset: 0; pointer-events: none; }
+.vz-label {
+  position: absolute;
+  white-space: nowrap;
+  line-height: 1.15;
+  font-size: clamp(11px, 2.6cqw, 15px);
+  padding: 1px 2px;
+  color: var(--vz-ink);
+}
+.vz-label .katex { font-size: 1.05em; }
+.vz-label.vz-chip {
+  background: var(--vz-bg);
+  border-radius: 6px;
+  padding: 0 4px;
+  font-size: clamp(10px, 2.3cqw, 13.5px);
+}
+.vz-label.vz-small { font-size: clamp(9.5px, 2.1cqw, 12px); color: var(--vz-ink-soft); }
+.vz-label.vz-on-fill { color: #fff; }
+.vz-label.vz-axis { color: var(--vz-faint); font-size: clamp(10px, 2.3cqw, 13px); }
+.vz-label.vz-back { opacity: .55; }
+.vz-label.vz-cd-node { font-size: clamp(12.5px, 3.1cqw, 17px); padding: 0; }
+.vz-label.vz-cd-lab { font-size: clamp(10.5px, 2.5cqw, 14px); padding: 0; }
+.vz-dim { opacity: .2; }
+.vz-tick { font: 10.5px var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace); fill: var(--vz-faint); }
+
+/* ---------- frames ---------- */
+.vz-steps { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; }
+.vz-step-count {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: .82rem;
+  color: var(--vz-ink-soft);
+  min-width: 4.2em;
+  text-align: center;
+}
+.vz-caption {
+  margin-top: 6px;
+  min-height: 1.6em;
+  text-align: center;
+  font-size: .9rem;
+  line-height: 1.6;
+  color: var(--vz-ink-soft);
+}
+.vz-caption p { margin: 0; }
+.vz-caption p + p { margin-top: .4em; }
+.vz-panel-caption { font-size: .85rem; }
+
+/* ---------- buttons & controls (touch targets ≥ 40px) ---------- */
+.vz-btn {
+  min-height: 40px;
+  min-width: 40px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  border: 1px solid #CBD4E8;
+  background: #fff;
+  color: var(--vz-primary);
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.vz-btn:hover { background: #EDF0F8; }
+.vz-btn:focus-visible { outline: 2px solid var(--vz-primary); outline-offset: 2px; }
+.vz-btn:disabled { opacity: .35; cursor: default; background: #fff; }
+.vz-btn.vz-step { padding: 6px 12px; font-size: .8rem; }
+.vz-btn[aria-pressed="true"] { background: #FBF4E4; border-color: var(--vz-accent); color: #7C5514; }
+.vz-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 18px; margin-top: 8px; }
+.vz-ctl { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: .9rem; color: var(--vz-ink-soft); }
+.vz-ctl-label { white-space: nowrap; }
+.vz-range { width: min(190px, 42vw); height: 40px; margin: 0; accent-color: var(--vz-primary); touch-action: pan-y; }
+.vz-ctl-val { font-family: var(--mono, ui-monospace, monospace); font-size: .8rem; min-width: 3.4em; color: var(--vz-ink); }
+.vz-views { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; }
+.vz-btn.vz-view { font-weight: 500; }
+.vz-hint { font-size: .78rem; color: var(--vz-faint); margin-left: 4px; }
+
+/* ---------- matrix ---------- */
+.vz-mx-wrap { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 12px; min-width: min-content; font-size: 1.05rem; }
+.vz-mx { display: inline-grid; align-items: center; justify-items: stretch; gap: 0; }
+.vz-mx-cell {
+  position: relative;
+  min-width: 2.2em;
+  padding: 5px 9px;
+  border-radius: 6px;
+  text-align: center;
+  transition: background .2s, color .2s;
+}
+.vz-mx-cell.vz-hl, .vz-mx-rowlab.vz-hl, .vz-mx-collab.vz-hl, .vz-mx-note.vz-hl { background: var(--vz-cbg); color: var(--vz-c); }
+.vz-mx-cell.vz-in-block { background: var(--vz-cbg); border-radius: 0; }
+.vz-mx-cell.vz-hidden { visibility: hidden; }
+.vz-mx-rowlab, .vz-mx-collab { color: var(--vz-faint); font-size: .85em; padding: 2px 6px; border-radius: 6px; }
+.vz-mx-note { justify-self: start; color: var(--vz-accent); font-size: .85em; padding: 2px 4px 2px 12px; border-radius: 6px; white-space: nowrap; }
+.vz-mx-side { white-space: nowrap; }
+.vz-mx-bar { align-self: stretch; width: 0; border-left: 1.5px solid var(--vz-ink); margin: 4px 3px; }
+.vz-mx-blab { position: absolute; top: -.55em; right: -.35em; font-size: .7em; background: var(--vz-bg); border-radius: 4px; padding: 0 2px; line-height: 1.2; }
+.vz-br { align-self: stretch; width: 7px; margin: 2px 0; border: 0 solid var(--vz-ink); }
+.vz-br-l.vz-br-paren { border-left-width: 1.6px; border-radius: 10px 0 0 10px / 50% 0 0 50%; }
+.vz-br-r.vz-br-paren { border-right-width: 1.6px; border-radius: 0 10px 10px 0 / 0 50% 50% 0; }
+.vz-br-l.vz-br-bracket { border-left-width: 1.6px; border-top-width: 1.6px; border-bottom-width: 1.6px; }
+.vz-br-r.vz-br-bracket { border-right-width: 1.6px; border-top-width: 1.6px; border-bottom-width: 1.6px; }
+.vz-br-l.vz-br-vert { border-left-width: 1.6px; width: 4px; }
+.vz-br-r.vz-br-vert { border-right-width: 1.6px; width: 4px; }
+.vz-mx-grid { column-gap: 0; row-gap: 0; }
+.vz-mx-grid .vz-mx-cell { border-radius: 0; box-shadow: inset 0 0 0 .5px var(--vz-line-strong); min-width: 2.6em; }
+
+/* ---------- formula ---------- */
+.vz-formula { padding: 18px 14px; text-align: center; font-size: 1.12rem; overflow-x: auto; }
+.vz-formula .vz-part { border-radius: 4px; transition: background .2s, color .2s; }
+.vz-formula .vz-part.vz-hl { color: var(--vz-c); background: var(--vz-cbg); box-shadow: 0 0 0 2px var(--vz-cbg); }
+.vz-formula .vz-part.vz-dim { opacity: .25; }
+.vz-c-primary { --vz-c: #2E4374; --vz-cbg: rgba(46, 67, 116, .12); }
+.vz-c-accent { --vz-c: #9A6A1E; --vz-cbg: rgba(183, 127, 39, .16); }
+.vz-c-blue { --vz-c: #3E63A8; --vz-cbg: rgba(62, 99, 168, .13); }
+.vz-c-green { --vz-c: #2F7D5B; --vz-cbg: rgba(47, 125, 91, .13); }
+.vz-c-red { --vz-c: #B0483C; --vz-cbg: rgba(176, 72, 60, .13); }
+.vz-c-purple { --vz-c: #7A4A9B; --vz-cbg: rgba(122, 74, 155, .13); }
+.vz-c-teal { --vz-c: #2C7C86; --vz-cbg: rgba(44, 124, 134, .13); }
+.vz-c-ink { --vz-c: #1B2333; --vz-cbg: rgba(27, 35, 51, .08); }
+.vz-c-gray { --vz-c: #8A90A3; --vz-cbg: rgba(138, 144, 163, .12); }
+.vz-c-light { --vz-c: #8A90A3; --vz-cbg: rgba(199, 204, 214, .25); }
+
+/* ---------- sandbox ---------- */
+.vz-stage.vz-sandbox { overflow: hidden; }
+.vz-sandbox-frame { display: block; width: 100%; border: 0; background: var(--vz-bg); }
+
+/* ---------- errors ---------- */
+.vz-error { padding: 14px; font-size: .85rem; color: var(--vz-faint); text-align: center; }

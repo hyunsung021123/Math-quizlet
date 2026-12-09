@@ -1,0 +1,1834 @@
+{
+  "note": "referable: 다른 단원의 entity, pages: 다른 단원의 페이지 — 둘 다 [[id]]로 참조할 수 있다. taken: 이미 쓰인 id — 새로 만들면 안 된다.",
+  "referable": {
+    "rem-ch1-s1-1": {
+      "unit": "ch1",
+      "kind": "remark",
+      "label": null,
+      "name": "표기 약속 (챕터 1 전반에서 쓰이는 기호)"
+    },
+    "def-1.1.1": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.1.1 (그래프, 정점, 변)"
+    },
+    "def-1.1.2": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.1.2 (위수와 변의 수, 공그래프, 자명한 그래프)"
+    },
+    "def-1.1.3": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.1.3 (부속, 끝점, $X$–$Y$ 변)"
+    },
+    "def-1.1.4": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.1.4 (인접, 이웃, 완전그래프, 독립집합)"
+    },
+    "def-1.1.5": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.1.5 (준동형사상, 동형사상, 자기동형사상)"
+    },
+    "prop-1.1.6": {
+      "unit": "ch1",
+      "kind": "proposition",
+      "label": null,
+      "name": "명제 1.1.6 (준동형사상의 섬유는 독립집합이다)"
+    },
+    "def-1.1.7": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.1.7 (그래프 성질과 그래프 불변량)"
+    },
+    "def-1.1.8": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.1.8 (합집합·교집합, 부분그래프, 유도 부분그래프, 신장 부분그래프)"
+    },
+    "def-1.1.9": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.1.9 (정점·변의 삭제와 추가, 변-최대성, 최소·최대의 의미)"
+    },
+    "def-1.1.10": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.1.10 (결합 $G * G'$, 여그래프 $\\overline{G}$, 선그래프 $L(G)$)"
+    },
+    "ex-1.1.11": {
+      "unit": "ch1",
+      "kind": "example",
+      "label": null,
+      "name": "예 1.1.11 (정의를 손에 익히는 최소 예들)"
+    },
+    "def-1.2.1": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.2.1 (이웃 집합 $N(v)$, $N(U)$)"
+    },
+    "rem-ch1-s2-2": {
+      "unit": "ch1",
+      "kind": "remark",
+      "label": null,
+      "name": "참고 (한 정점의 $N$과 한 집합의 $N$은 규약이 다르다)"
+    },
+    "def-1.2.2": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.2.2 (차수, 고립점, 최소·최대차수, 정규그래프)"
+    },
+    "def-1.2.3": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.2.3 (평균차수 $d(G)$와 비율 $\\varepsilon(G)$)"
+    },
+    "lem-ch1-s2-5": {
+      "unit": "ch1",
+      "kind": "lemma",
+      "label": null,
+      "name": "핸드셰이킹 등식 ($d$와 $\\varepsilon$의 관계)"
+    },
+    "prop-1.2.1": {
+      "unit": "ch1",
+      "kind": "proposition",
+      "label": null,
+      "name": "명제 1.2.1 (홀수 차수 정점의 개수는 짝수다)"
+    },
+    "rem-ch1-s2-7": {
+      "unit": "ch1",
+      "kind": "remark",
+      "label": null,
+      "name": "참고 (국소적 밀도 → 전역적 밀도, 그러나 역은 아니다)"
+    },
+    "prop-1.2.2": {
+      "unit": "ch1",
+      "kind": "proposition",
+      "label": null,
+      "name": "명제 1.2.2 (평균차수가 크면 최소차수가 큰 부분그래프가 숨어 있다)"
+    },
+    "cor-1.2.2": {
+      "unit": "ch1",
+      "kind": "corollary",
+      "label": null,
+      "name": "따름정리 (평균차수 형태로 다시 쓴 명제 1.2.2)"
+    },
+    "ex-ch1-s2-10": {
+      "unit": "ch1",
+      "kind": "example",
+      "label": null,
+      "name": "예 (부등식들이 실제로 팽팽한지 확인하기)"
+    },
+    "def-1.3.1": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.3.1 (경로, 끝점, 내부 정점, 길이 $P^k$)"
+    },
+    "def-1.3.2": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.3.2 (부분경로·연접 표기)"
+    },
+    "def-1.3.3": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.3.3 ($A$–$B$ 경로, 독립 경로, $A$-경로와 $H$-경로)"
+    },
+    "def-1.3.4": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.3.4 (순환 $C^k$, 둘레와 원주, 현, 유도 순환)"
+    },
+    "prop-1.3.1": {
+      "unit": "ch1",
+      "kind": "proposition",
+      "label": null,
+      "name": "명제 1.3.1 (큰 최소차수는 긴 경로와 긴 순환을 강제한다)"
+    },
+    "def-1.3.5": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.3.5 (거리, 지름, 중심 정점, 반지름)"
+    },
+    "prop-1.3.2": {
+      "unit": "ch1",
+      "kind": "proposition",
+      "label": null,
+      "name": "명제 1.3.2 (둘레는 지름의 두 배보다 크게 벗어날 수 없다)"
+    },
+    "prop-1.3.3": {
+      "unit": "ch1",
+      "kind": "proposition",
+      "label": null,
+      "name": "명제 1.3.3 (작은 반지름 + 작은 최대차수 ⟹ 작은 그래프)"
+    },
+    "def-1.3.6": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.3.6 (하한 함수 $n_0(d,g)$)"
+    },
+    "thm-1.3.4": {
+      "unit": "ch1",
+      "kind": "theorem",
+      "label": null,
+      "name": "정리 1.3.4 (Alon, Hoory & Linial 2002)"
+    },
+    "cor-1.3.5": {
+      "unit": "ch1",
+      "kind": "corollary",
+      "label": null,
+      "name": "따름정리 1.3.5 (둘레의 로그 상한)"
+    },
+    "def-1.3.7": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.3.7 (여행 walk과 닫힌 여행)"
+    },
+    "def-1.4.1": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.4.1 (연결, 비연결, 연결된 정점 집합)"
+    },
+    "prop-1.4.1": {
+      "unit": "ch1",
+      "kind": "proposition",
+      "label": null,
+      "name": "명제 1.4.1 (연결 그래프는 하나씩 키워 갈 수 있다)"
+    },
+    "def-1.4.2": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.4.2 (성분, component)"
+    },
+    "def-1.4.3": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.4.3 (분리 separate, 분리자, 절단점, 다리)"
+    },
+    "rem-ch1-s4-5": {
+      "unit": "ch1",
+      "kind": "remark",
+      "label": null,
+      "name": "참고 (다리 = 순환에 놓이지 않는 변, 왜 그런가)"
+    },
+    "def-1.4.4": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.4.4 (분리 separation, 진분리, 분리의 위수와 변)"
+    },
+    "def-1.4.5": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.4.5 ($k$-연결, 연결도 $\\kappa(G)$)"
+    },
+    "def-1.4.6": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.4.6 ($\\ell$-변연결, 변연결도 $\\lambda(G)$)"
+    },
+    "ex-1.4.7": {
+      "unit": "ch1",
+      "kind": "example",
+      "label": null,
+      "name": "예 1.4.7 (Fig. 1.4.3 — $\\kappa$와 $\\lambda$는 벌어질 수 있다)"
+    },
+    "prop-1.4.2": {
+      "unit": "ch1",
+      "kind": "proposition",
+      "label": null,
+      "name": "명제 1.4.2 ($\\kappa \\le \\lambda \\le \\delta$)"
+    },
+    "thm-1.4.3": {
+      "unit": "ch1",
+      "kind": "theorem",
+      "label": null,
+      "name": "정리 1.4.3 (Mader 1972 — 큰 평균차수는 고연결 부분그래프를 강제한다)"
+    },
+    "def-1.5.1": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.5.1 (숲, 나무, 잎, 내부 정점)"
+    },
+    "thm-1.5.1": {
+      "unit": "ch1",
+      "kind": "theorem",
+      "label": null,
+      "name": "정리 1.5.1 (나무의 네 가지 동치 특성화)"
+    },
+    "def-1.5.2": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.5.2 (표기 $xTy$, 신장나무와 그 현)"
+    },
+    "cor-1.5.2": {
+      "unit": "ch1",
+      "kind": "corollary",
+      "label": null,
+      "name": "따름정리 1.5.2 (연결 그래프가 나무일 조건: 변이 $n-1$개)"
+    },
+    "cor-1.5.3": {
+      "unit": "ch1",
+      "kind": "corollary",
+      "label": null,
+      "name": "따름정리 1.5.3 (큰 최소차수는 모든 작은 나무를 품는다)"
+    },
+    "def-1.5.4": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.5.4 (뿌리, 뿌리 나무, 나무순서, 위·아래 폐포, 높이와 층)"
+    },
+    "rem-1.5.5": {
+      "unit": "ch1",
+      "kind": "remark",
+      "label": null,
+      "name": "참고 1.5.5 (나무순서의 기본 성질들)"
+    },
+    "def-1.5.6": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.5.6 (정규 나무, normal tree)"
+    },
+    "lem-1.5.4": {
+      "unit": "ch1",
+      "kind": "lemma",
+      "label": null,
+      "name": "보조정리 1.5.4 (정규 나무는 $G$의 분리 구조를 반영한다)"
+    },
+    "prop-1.5.5": {
+      "unit": "ch1",
+      "kind": "proposition",
+      "label": null,
+      "name": "명제 1.5.5 (모든 연결 그래프는 정규 신장나무를 갖는다)"
+    },
+    "def-1.6.1": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.6.1 ($r$-분할 그래프, 이분그래프)"
+    },
+    "def-1.6.2": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.6.2 (완전 $r$-분할 그래프 $K_{n_1,\\dots,n_r}$와 $K^r_s$, 별과 중심)"
+    },
+    "rem-1.6.3": {
+      "unit": "ch1",
+      "kind": "remark",
+      "label": null,
+      "name": "참고 1.6.3 (이분그래프에는 홀수 순환이 없다 — 쉬운 방향)"
+    },
+    "prop-1.6.1": {
+      "unit": "ch1",
+      "kind": "proposition",
+      "label": null,
+      "name": "명제 1.6.1 (이분성의 특성화: 홀수 순환이 없다)"
+    },
+    "ex-1.6.4": {
+      "unit": "ch1",
+      "kind": "example",
+      "label": null,
+      "name": "예 1.6.4 (친숙한 그래프들의 이분성 판정)"
+    },
+    "def-1.7.1": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.7.1 (세분, $TX$, 분기 정점과 세분 정점)"
+    },
+    "def-1.7.2": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.7.2 (위상적 마이너)"
+    },
+    "def-1.7.3": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.7.3 ($IX$, 분기 집합, 축약 마이너, 마이너 $X \\preccurlyeq Y$, 모형)"
+    },
+    "rem-1.7.4": {
+      "unit": "ch1",
+      "kind": "remark",
+      "label": null,
+      "name": "참고 1.7.4 (마이너의 사상 언어 표현과 축약 사상)"
+    },
+    "prop-1.7.1": {
+      "unit": "ch1",
+      "kind": "proposition",
+      "label": null,
+      "name": "명제 1.7.1 (마이너 관계와 위상적 마이너 관계는 부분순서다)"
+    },
+    "def-1.7.5": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.7.5 (표기 $G/\\mathcal{P}$, $G/U$, $v_U$, 변의 축약 $G/e$)"
+    },
+    "cor-1.7.2": {
+      "unit": "ch1",
+      "kind": "corollary",
+      "label": null,
+      "name": "따름정리 1.7.2 (마이너의 조작적 특성화)"
+    },
+    "prop-1.7.3": {
+      "unit": "ch1",
+      "kind": "proposition",
+      "label": null,
+      "name": "명제 1.7.3 (마이너와 위상적 마이너의 관계)"
+    },
+    "def-1.7.6": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.7.6 (끼워넣기, embedding)"
+    },
+    "ex-1.7.7": {
+      "unit": "ch1",
+      "kind": "example",
+      "label": null,
+      "name": "예 1.7.7 (마이너와 위상적 마이너가 갈라지는 표준 예)"
+    },
+    "def-1.8.1": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.8.1 (오일러 여행, 오일러 그래프)"
+    },
+    "rem-1.8.2": {
+      "unit": "ch1",
+      "kind": "remark",
+      "label": null,
+      "name": "참고 1.8.2 (쾨니히스베르크의 다리 — 왜 이 문제가 여행 개념을 요구하는가)"
+    },
+    "thm-1.8.1": {
+      "unit": "ch1",
+      "kind": "theorem",
+      "label": null,
+      "name": "정리 1.8.1 (Euler 1736 — 오일러 그래프의 특성화)"
+    },
+    "cor-ch1-s8-4": {
+      "unit": "ch1",
+      "kind": "corollary",
+      "label": null,
+      "name": "따름정리 (열린 오일러 산책, Euler walk)"
+    },
+    "ex-1.8.3": {
+      "unit": "ch1",
+      "kind": "example",
+      "label": null,
+      "name": "예 1.8.3 (친숙한 그래프들의 오일러 판정)"
+    },
+    "def-1.9.1": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.9.1 (정점공간 $\\mathcal{V}(G)$와 변공간 $\\mathcal{E}(G)$)"
+    },
+    "def-1.9.2": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.9.2 (내적 $\\langle F,F'\\rangle$과 직교여공간 $\\mathcal{F}^\\perp$)"
+    },
+    "def-1.9.3": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.9.3 (순환공간 $\\mathcal{C}(G)$와 순환수)"
+    },
+    "prop-1.9.1": {
+      "unit": "ch1",
+      "kind": "proposition",
+      "label": null,
+      "name": "명제 1.9.1 (순환공간의 원소 = 모든 차수가 짝수인 변 집합)"
+    },
+    "def-1.9.4": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.9.4 (절단, 변, 결합, 원자 절단)"
+    },
+    "prop-1.9.2": {
+      "unit": "ch1",
+      "kind": "proposition",
+      "label": null,
+      "name": "명제 1.9.2 (절단공간 $\\mathcal{B}(G)$는 원자 절단이 생성한다)"
+    },
+    "rem-1.9.5": {
+      "unit": "ch1",
+      "kind": "remark",
+      "label": null,
+      "name": "참고 1.9.5 (결합의 인식 — 극소 절단의 특성화)"
+    },
+    "lem-1.9.3": {
+      "unit": "ch1",
+      "kind": "lemma",
+      "label": null,
+      "name": "보조정리 1.9.3 (모든 절단은 결합들의 서로소 합집합이다)"
+    },
+    "thm-1.9.4": {
+      "unit": "ch1",
+      "kind": "theorem",
+      "label": null,
+      "name": "정리 1.9.4 (순환공간과 절단공간의 이중성)"
+    },
+    "def-1.9.6": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.9.6 (기본 순환과 기본 절단)"
+    },
+    "thm-1.9.5": {
+      "unit": "ch1",
+      "kind": "theorem",
+      "label": null,
+      "name": "정리 1.9.5 (기본 순환·절단이 기저를 이루고, 두 공간의 차원)"
+    },
+    "def-1.9.7": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.9.7 (부속행렬 $B$와 그것이 정의하는 선형사상)"
+    },
+    "prop-1.9.6": {
+      "unit": "ch1",
+      "kind": "proposition",
+      "label": null,
+      "name": "명제 1.9.6 (두 공간의 행렬 해석)"
+    },
+    "def-1.9.8": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.9.8 (인접행렬 $A$)"
+    },
+    "prop-1.9.7": {
+      "unit": "ch1",
+      "kind": "proposition",
+      "label": null,
+      "name": "명제 1.9.7 ($BB^\\top = A + D$)"
+    },
+    "def-1.10.1": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.10.1 (하이퍼그래프)"
+    },
+    "def-1.10.2": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.10.2 (유향그래프, 다중 변, 평행 변, 고리)"
+    },
+    "def-1.10.3": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.10.3 (방향지음과 방향지은 그래프)"
+    },
+    "def-1.10.4": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.10.4 (다중그래프)"
+    },
+    "rem-1.10.5": {
+      "unit": "ch1",
+      "kind": "remark",
+      "label": null,
+      "name": "참고 1.10.5 (그래프와 달라지는 점들 — 고리, 짧은 순환, 차수, 연결성)"
+    },
+    "def-1.10.6": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.10.6 (다중그래프에서의 변 축약과 마이너)"
+    },
+    "def-1.10.7": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "정의 1.10.7 (정점 억누르기, suppressing a vertex)"
+    },
+    "ex-1.10.8": {
+      "unit": "ch1",
+      "kind": "example",
+      "label": null,
+      "name": "예 1.10.8 (앞 절들의 결과가 다중그래프에서 어떻게 되는가)"
+    },
+    "def-ch1-s11-1": {
+      "unit": "ch1",
+      "kind": "definition",
+      "label": null,
+      "name": "연습문제에서 새로 등장하는 용어들"
+    },
+    "rem-ch1-s11-2": {
+      "unit": "ch1",
+      "kind": "remark",
+      "label": null,
+      "name": "주석 (Notes) — 표기 규약과 형식적 정의가 전하는 메시지"
+    },
+    "rem-ch1-s11-3": {
+      "unit": "ch1",
+      "kind": "remark",
+      "label": null,
+      "name": "주석 (Notes) — 출처"
+    },
+    "lem-ch1-s11-4": {
+      "unit": "ch1",
+      "kind": "lemma",
+      "label": null,
+      "name": "보조정리 A (나무의 차수 항등식 — 연습문제 21·22·23의 공통 뼈대)"
+    },
+    "lem-ch1-s11-5": {
+      "unit": "ch1",
+      "kind": "lemma",
+      "label": null,
+      "name": "보조정리 B (거리 층의 구조 — 연습문제 5)"
+    },
+    "lem-ch1-s11-6": {
+      "unit": "ch1",
+      "kind": "lemma",
+      "label": null,
+      "name": "보조정리 C (최단 홀수 순환은 현이 없다 — 연습문제 33)"
+    },
+    "lem-ch1-s11-7": {
+      "unit": "ch1",
+      "kind": "lemma",
+      "label": null,
+      "name": "보조정리 D (기본 순환과 기본 절단의 이중성 — 연습문제 50)"
+    },
+    "lem-ch1-s11-8": {
+      "unit": "ch1",
+      "kind": "lemma",
+      "label": null,
+      "name": "보조정리 E (결합의 특성화 — 연습문제 41)"
+    },
+    "prop-ch1-s11-9": {
+      "unit": "ch1",
+      "kind": "proposition",
+      "label": null,
+      "name": "명제 F ($A^k$는 길이 $k$인 여행의 개수를 센다 — 연습문제 58)"
+    }
+  },
+  "pages": {
+    "p-ch1-s1-0": {
+      "unit": "ch1",
+      "title": "큰 그림"
+    },
+    "p-ch1-s1-1": {
+      "unit": "ch1",
+      "title": "표기 약속 (챕터 1 전반에서 쓰이는 기호)"
+    },
+    "p-ch1-s1-2": {
+      "unit": "ch1",
+      "title": "정의 1.1.1 (그래프, 정점, 변)"
+    },
+    "p-ch1-s1-3": {
+      "unit": "ch1",
+      "title": "정의 1.1.2 (위수와 변의 수, 공그래프, 자명한 그래프)"
+    },
+    "p-ch1-s1-4": {
+      "unit": "ch1",
+      "title": "정의 1.1.3 (부속, 끝점, $X$–$Y$ 변)"
+    },
+    "p-ch1-s1-5": {
+      "unit": "ch1",
+      "title": "정의 1.1.4 (인접, 이웃, 완전그래프, 독립집합)"
+    },
+    "p-ch1-s1-6": {
+      "unit": "ch1",
+      "title": "정의 1.1.5 (준동형사상, 동형사상, 자기동형사상)"
+    },
+    "p-ch1-s1-7": {
+      "unit": "ch1",
+      "title": "명제 1.1.6 (준동형사상의 섬유는 독립집합이다)"
+    },
+    "p-ch1-s1-8": {
+      "unit": "ch1",
+      "title": "정의 1.1.7 (그래프 성질과 그래프 불변량)"
+    },
+    "p-ch1-s1-9": {
+      "unit": "ch1",
+      "title": "정의 1.1.8 (합집합·교집합, 부분그래프, 유도 부분그래프, 신장 부분그래프)"
+    },
+    "p-ch1-s1-10": {
+      "unit": "ch1",
+      "title": "정의 1.1.9 (정점·변의 삭제와 추가, 변-최대성, 최소·최대의 의미)"
+    },
+    "p-ch1-s1-11": {
+      "unit": "ch1",
+      "title": "정의 1.1.10 (결합 $G * G'$, 여그래프 $\\overline{G}$, 선그래프 $L(G)$)"
+    },
+    "p-ch1-s1-12": {
+      "unit": "ch1",
+      "title": "예 1.1.11 (정의를 손에 익히는 최소 예들)"
+    },
+    "p-ch1-s1-13": {
+      "unit": "ch1",
+      "title": "확인 문제 1"
+    },
+    "p-ch1-s1-14": {
+      "unit": "ch1",
+      "title": "확인 문제 2"
+    },
+    "p-ch1-s1-15": {
+      "unit": "ch1",
+      "title": "확인 문제 3"
+    },
+    "p-ch1-s1-16": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 1"
+    },
+    "p-ch1-s1-17": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 2"
+    },
+    "p-ch1-s1-18": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 3"
+    },
+    "p-ch1-s1-19": {
+      "unit": "ch1",
+      "title": "개념 질문 1"
+    },
+    "p-ch1-s2-0": {
+      "unit": "ch1",
+      "title": "큰 그림"
+    },
+    "p-ch1-s2-1": {
+      "unit": "ch1",
+      "title": "정의 1.2.1 (이웃 집합 $N(v)$, $N(U)$)"
+    },
+    "p-ch1-s2-2": {
+      "unit": "ch1",
+      "title": "참고 (한 정점의 $N$과 한 집합의 $N$은 규약이 다르다)"
+    },
+    "p-ch1-s2-3": {
+      "unit": "ch1",
+      "title": "정의 1.2.2 (차수, 고립점, 최소·최대차수, 정규그래프)"
+    },
+    "p-ch1-s2-4": {
+      "unit": "ch1",
+      "title": "정의 1.2.3 (평균차수 $d(G)$와 비율 $\\varepsilon(G)$)"
+    },
+    "p-ch1-s2-5": {
+      "unit": "ch1",
+      "title": "핸드셰이킹 등식 ($d$와 $\\varepsilon$의 관계)"
+    },
+    "p-ch1-s2-6": {
+      "unit": "ch1",
+      "title": "명제 1.2.1 (홀수 차수 정점의 개수는 짝수다)"
+    },
+    "p-ch1-s2-7": {
+      "unit": "ch1",
+      "title": "참고 (국소적 밀도 → 전역적 밀도, 그러나 역은 아니다)"
+    },
+    "p-ch1-s2-8": {
+      "unit": "ch1",
+      "title": "명제 1.2.2 (평균차수가 크면 최소차수가 큰 부분그래프가 숨어 있다)"
+    },
+    "p-ch1-s2-9": {
+      "unit": "ch1",
+      "title": "따름정리 (평균차수 형태로 다시 쓴 명제 1.2.2)"
+    },
+    "p-ch1-s2-10": {
+      "unit": "ch1",
+      "title": "예 (부등식들이 실제로 팽팽한지 확인하기)"
+    },
+    "p-ch1-s2-11": {
+      "unit": "ch1",
+      "title": "확인 문제 1"
+    },
+    "p-ch1-s2-12": {
+      "unit": "ch1",
+      "title": "확인 문제 2"
+    },
+    "p-ch1-s2-13": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 1"
+    },
+    "p-ch1-s2-14": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 2"
+    },
+    "p-ch1-s2-15": {
+      "unit": "ch1",
+      "title": "개념 질문 1"
+    },
+    "p-ch1-s3-0": {
+      "unit": "ch1",
+      "title": "큰 그림"
+    },
+    "p-ch1-s3-1": {
+      "unit": "ch1",
+      "title": "정의 1.3.1 (경로, 끝점, 내부 정점, 길이 $P^k$)"
+    },
+    "p-ch1-s3-2": {
+      "unit": "ch1",
+      "title": "정의 1.3.2 (부분경로·연접 표기)"
+    },
+    "p-ch1-s3-3": {
+      "unit": "ch1",
+      "title": "정의 1.3.3 ($A$–$B$ 경로, 독립 경로, $A$-경로와 $H$-경로)"
+    },
+    "p-ch1-s3-4": {
+      "unit": "ch1",
+      "title": "정의 1.3.4 (순환 $C^k$, 둘레와 원주, 현, 유도 순환)"
+    },
+    "p-ch1-s3-5": {
+      "unit": "ch1",
+      "title": "명제 1.3.1 (큰 최소차수는 긴 경로와 긴 순환을 강제한다)"
+    },
+    "p-ch1-s3-6": {
+      "unit": "ch1",
+      "title": "정의 1.3.5 (거리, 지름, 중심 정점, 반지름)"
+    },
+    "p-ch1-s3-7": {
+      "unit": "ch1",
+      "title": "명제 1.3.2 (둘레는 지름의 두 배보다 크게 벗어날 수 없다)"
+    },
+    "p-ch1-s3-8": {
+      "unit": "ch1",
+      "title": "명제 1.3.3 (작은 반지름 + 작은 최대차수 ⟹ 작은 그래프)"
+    },
+    "p-ch1-s3-9": {
+      "unit": "ch1",
+      "title": "정의 1.3.6 (하한 함수 $n_0(d,g)$)"
+    },
+    "p-ch1-s3-10": {
+      "unit": "ch1",
+      "title": "정리 1.3.4 (Alon, Hoory & Linial 2002)"
+    },
+    "p-ch1-s3-11": {
+      "unit": "ch1",
+      "title": "따름정리 1.3.5 (둘레의 로그 상한)"
+    },
+    "p-ch1-s3-12": {
+      "unit": "ch1",
+      "title": "정의 1.3.7 (여행 walk과 닫힌 여행)"
+    },
+    "p-ch1-s3-13": {
+      "unit": "ch1",
+      "title": "확인 문제 1"
+    },
+    "p-ch1-s3-14": {
+      "unit": "ch1",
+      "title": "확인 문제 2"
+    },
+    "p-ch1-s3-15": {
+      "unit": "ch1",
+      "title": "확인 문제 3"
+    },
+    "p-ch1-s3-16": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 1"
+    },
+    "p-ch1-s3-17": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 2"
+    },
+    "p-ch1-s3-18": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 3"
+    },
+    "p-ch1-s3-19": {
+      "unit": "ch1",
+      "title": "개념 질문 1"
+    },
+    "p-ch1-s4-0": {
+      "unit": "ch1",
+      "title": "큰 그림"
+    },
+    "p-ch1-s4-1": {
+      "unit": "ch1",
+      "title": "정의 1.4.1 (연결, 비연결, 연결된 정점 집합)"
+    },
+    "p-ch1-s4-2": {
+      "unit": "ch1",
+      "title": "명제 1.4.1 (연결 그래프는 하나씩 키워 갈 수 있다)"
+    },
+    "p-ch1-s4-3": {
+      "unit": "ch1",
+      "title": "정의 1.4.2 (성분, component)"
+    },
+    "p-ch1-s4-4": {
+      "unit": "ch1",
+      "title": "정의 1.4.3 (분리 separate, 분리자, 절단점, 다리)"
+    },
+    "p-ch1-s4-5": {
+      "unit": "ch1",
+      "title": "참고 (다리 = 순환에 놓이지 않는 변, 왜 그런가)"
+    },
+    "p-ch1-s4-6": {
+      "unit": "ch1",
+      "title": "정의 1.4.4 (분리 separation, 진분리, 분리의 위수와 변)"
+    },
+    "p-ch1-s4-7": {
+      "unit": "ch1",
+      "title": "정의 1.4.5 ($k$-연결, 연결도 $\\kappa(G)$)"
+    },
+    "p-ch1-s4-8": {
+      "unit": "ch1",
+      "title": "정의 1.4.6 ($\\ell$-변연결, 변연결도 $\\lambda(G)$)"
+    },
+    "p-ch1-s4-9": {
+      "unit": "ch1",
+      "title": "예 1.4.7 (Fig. 1.4.3 — $\\kappa$와 $\\lambda$는 벌어질 수 있다)"
+    },
+    "p-ch1-s4-10": {
+      "unit": "ch1",
+      "title": "명제 1.4.2 ($\\kappa \\le \\lambda \\le \\delta$)"
+    },
+    "p-ch1-s4-11": {
+      "unit": "ch1",
+      "title": "정리 1.4.3 (Mader 1972 — 큰 평균차수는 고연결 부분그래프를 강제한다)"
+    },
+    "p-ch1-s4-12": {
+      "unit": "ch1",
+      "title": "확인 문제 1"
+    },
+    "p-ch1-s4-13": {
+      "unit": "ch1",
+      "title": "확인 문제 2"
+    },
+    "p-ch1-s4-14": {
+      "unit": "ch1",
+      "title": "확인 문제 3"
+    },
+    "p-ch1-s4-15": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 1"
+    },
+    "p-ch1-s4-16": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 2"
+    },
+    "p-ch1-s4-17": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 3"
+    },
+    "p-ch1-s4-18": {
+      "unit": "ch1",
+      "title": "개념 질문 1"
+    },
+    "p-ch1-s5-0": {
+      "unit": "ch1",
+      "title": "큰 그림"
+    },
+    "p-ch1-s5-1": {
+      "unit": "ch1",
+      "title": "정의 1.5.1 (숲, 나무, 잎, 내부 정점)"
+    },
+    "p-ch1-s5-2": {
+      "unit": "ch1",
+      "title": "정리 1.5.1 (나무의 네 가지 동치 특성화)"
+    },
+    "p-ch1-s5-3": {
+      "unit": "ch1",
+      "title": "정의 1.5.2 (표기 $xTy$, 신장나무와 그 현)"
+    },
+    "p-ch1-s5-4": {
+      "unit": "ch1",
+      "title": "따름정리 1.5.2 (연결 그래프가 나무일 조건: 변이 $n-1$개)"
+    },
+    "p-ch1-s5-5": {
+      "unit": "ch1",
+      "title": "따름정리 1.5.3 (큰 최소차수는 모든 작은 나무를 품는다)"
+    },
+    "p-ch1-s5-6": {
+      "unit": "ch1",
+      "title": "정의 1.5.4 (뿌리, 뿌리 나무, 나무순서, 위·아래 폐포, 높이와 층)"
+    },
+    "p-ch1-s5-7": {
+      "unit": "ch1",
+      "title": "참고 1.5.5 (나무순서의 기본 성질들)"
+    },
+    "p-ch1-s5-8": {
+      "unit": "ch1",
+      "title": "정의 1.5.6 (정규 나무, normal tree)"
+    },
+    "p-ch1-s5-9": {
+      "unit": "ch1",
+      "title": "보조정리 1.5.4 (정규 나무는 $G$의 분리 구조를 반영한다)"
+    },
+    "p-ch1-s5-10": {
+      "unit": "ch1",
+      "title": "명제 1.5.5 (모든 연결 그래프는 정규 신장나무를 갖는다)"
+    },
+    "p-ch1-s5-11": {
+      "unit": "ch1",
+      "title": "확인 문제 1"
+    },
+    "p-ch1-s5-12": {
+      "unit": "ch1",
+      "title": "확인 문제 2"
+    },
+    "p-ch1-s5-13": {
+      "unit": "ch1",
+      "title": "확인 문제 3"
+    },
+    "p-ch1-s5-14": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 1"
+    },
+    "p-ch1-s5-15": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 2"
+    },
+    "p-ch1-s5-16": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 3"
+    },
+    "p-ch1-s5-17": {
+      "unit": "ch1",
+      "title": "개념 질문 1"
+    },
+    "p-ch1-s6-0": {
+      "unit": "ch1",
+      "title": "큰 그림"
+    },
+    "p-ch1-s6-1": {
+      "unit": "ch1",
+      "title": "정의 1.6.1 ($r$-분할 그래프, 이분그래프)"
+    },
+    "p-ch1-s6-2": {
+      "unit": "ch1",
+      "title": "정의 1.6.2 (완전 $r$-분할 그래프 $K_{n_1,\\dots,n_r}$와 $K^r_s$, 별과 중심)"
+    },
+    "p-ch1-s6-3": {
+      "unit": "ch1",
+      "title": "참고 1.6.3 (이분그래프에는 홀수 순환이 없다 — 쉬운 방향)"
+    },
+    "p-ch1-s6-4": {
+      "unit": "ch1",
+      "title": "명제 1.6.1 (이분성의 특성화: 홀수 순환이 없다)"
+    },
+    "p-ch1-s6-5": {
+      "unit": "ch1",
+      "title": "예 1.6.4 (친숙한 그래프들의 이분성 판정)"
+    },
+    "p-ch1-s6-6": {
+      "unit": "ch1",
+      "title": "확인 문제 1"
+    },
+    "p-ch1-s6-7": {
+      "unit": "ch1",
+      "title": "확인 문제 2"
+    },
+    "p-ch1-s6-8": {
+      "unit": "ch1",
+      "title": "확인 문제 3"
+    },
+    "p-ch1-s6-9": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 1"
+    },
+    "p-ch1-s6-10": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 2"
+    },
+    "p-ch1-s6-11": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 3"
+    },
+    "p-ch1-s6-12": {
+      "unit": "ch1",
+      "title": "개념 질문 1"
+    },
+    "p-ch1-s7-0": {
+      "unit": "ch1",
+      "title": "큰 그림"
+    },
+    "p-ch1-s7-1": {
+      "unit": "ch1",
+      "title": "정의 1.7.1 (세분, $TX$, 분기 정점과 세분 정점)"
+    },
+    "p-ch1-s7-2": {
+      "unit": "ch1",
+      "title": "정의 1.7.2 (위상적 마이너)"
+    },
+    "p-ch1-s7-3": {
+      "unit": "ch1",
+      "title": "정의 1.7.3 ($IX$, 분기 집합, 축약 마이너, 마이너 $X \\preccurlyeq Y$, 모형)"
+    },
+    "p-ch1-s7-4": {
+      "unit": "ch1",
+      "title": "참고 1.7.4 (마이너의 사상 언어 표현과 축약 사상)"
+    },
+    "p-ch1-s7-5": {
+      "unit": "ch1",
+      "title": "명제 1.7.1 (마이너 관계와 위상적 마이너 관계는 부분순서다)"
+    },
+    "p-ch1-s7-6": {
+      "unit": "ch1",
+      "title": "정의 1.7.5 (표기 $G/\\mathcal{P}$, $G/U$, $v_U$, 변의 축약 $G/e$)"
+    },
+    "p-ch1-s7-7": {
+      "unit": "ch1",
+      "title": "따름정리 1.7.2 (마이너의 조작적 특성화)"
+    },
+    "p-ch1-s7-8": {
+      "unit": "ch1",
+      "title": "명제 1.7.3 (마이너와 위상적 마이너의 관계)"
+    },
+    "p-ch1-s7-9": {
+      "unit": "ch1",
+      "title": "정의 1.7.6 (끼워넣기, embedding)"
+    },
+    "p-ch1-s7-10": {
+      "unit": "ch1",
+      "title": "예 1.7.7 (마이너와 위상적 마이너가 갈라지는 표준 예)"
+    },
+    "p-ch1-s7-11": {
+      "unit": "ch1",
+      "title": "확인 문제 1"
+    },
+    "p-ch1-s7-12": {
+      "unit": "ch1",
+      "title": "확인 문제 2"
+    },
+    "p-ch1-s7-13": {
+      "unit": "ch1",
+      "title": "확인 문제 3"
+    },
+    "p-ch1-s7-14": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 1"
+    },
+    "p-ch1-s7-15": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 2"
+    },
+    "p-ch1-s7-16": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 3"
+    },
+    "p-ch1-s7-17": {
+      "unit": "ch1",
+      "title": "개념 질문 1"
+    },
+    "p-ch1-s8-0": {
+      "unit": "ch1",
+      "title": "큰 그림"
+    },
+    "p-ch1-s8-1": {
+      "unit": "ch1",
+      "title": "정의 1.8.1 (오일러 여행, 오일러 그래프)"
+    },
+    "p-ch1-s8-2": {
+      "unit": "ch1",
+      "title": "참고 1.8.2 (쾨니히스베르크의 다리 — 왜 이 문제가 여행 개념을 요구하는가)"
+    },
+    "p-ch1-s8-3": {
+      "unit": "ch1",
+      "title": "정리 1.8.1 (Euler 1736 — 오일러 그래프의 특성화)"
+    },
+    "p-ch1-s8-4": {
+      "unit": "ch1",
+      "title": "따름정리 (열린 오일러 산책, Euler walk)"
+    },
+    "p-ch1-s8-5": {
+      "unit": "ch1",
+      "title": "예 1.8.3 (친숙한 그래프들의 오일러 판정)"
+    },
+    "p-ch1-s8-6": {
+      "unit": "ch1",
+      "title": "확인 문제 1"
+    },
+    "p-ch1-s8-7": {
+      "unit": "ch1",
+      "title": "확인 문제 2"
+    },
+    "p-ch1-s8-8": {
+      "unit": "ch1",
+      "title": "확인 문제 3"
+    },
+    "p-ch1-s8-9": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 1"
+    },
+    "p-ch1-s8-10": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 2"
+    },
+    "p-ch1-s8-11": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 3"
+    },
+    "p-ch1-s8-12": {
+      "unit": "ch1",
+      "title": "개념 질문 1"
+    },
+    "p-ch1-s9-0": {
+      "unit": "ch1",
+      "title": "큰 그림"
+    },
+    "p-ch1-s9-1": {
+      "unit": "ch1",
+      "title": "정의 1.9.1 (정점공간 $\\mathcal{V}(G)$와 변공간 $\\mathcal{E}(G)$)"
+    },
+    "p-ch1-s9-2": {
+      "unit": "ch1",
+      "title": "정의 1.9.2 (내적 $\\langle F,F'\\rangle$과 직교여공간 $\\mathcal{F}^\\perp$)"
+    },
+    "p-ch1-s9-3": {
+      "unit": "ch1",
+      "title": "정의 1.9.3 (순환공간 $\\mathcal{C}(G)$와 순환수)"
+    },
+    "p-ch1-s9-4": {
+      "unit": "ch1",
+      "title": "명제 1.9.1 (순환공간의 원소 = 모든 차수가 짝수인 변 집합)"
+    },
+    "p-ch1-s9-5": {
+      "unit": "ch1",
+      "title": "정의 1.9.4 (절단, 변, 결합, 원자 절단)"
+    },
+    "p-ch1-s9-6": {
+      "unit": "ch1",
+      "title": "명제 1.9.2 (절단공간 $\\mathcal{B}(G)$는 원자 절단이 생성한다)"
+    },
+    "p-ch1-s9-7": {
+      "unit": "ch1",
+      "title": "참고 1.9.5 (결합의 인식 — 극소 절단의 특성화)"
+    },
+    "p-ch1-s9-8": {
+      "unit": "ch1",
+      "title": "보조정리 1.9.3 (모든 절단은 결합들의 서로소 합집합이다)"
+    },
+    "p-ch1-s9-9": {
+      "unit": "ch1",
+      "title": "정리 1.9.4 (순환공간과 절단공간의 이중성)"
+    },
+    "p-ch1-s9-10": {
+      "unit": "ch1",
+      "title": "정의 1.9.6 (기본 순환과 기본 절단)"
+    },
+    "p-ch1-s9-11": {
+      "unit": "ch1",
+      "title": "정리 1.9.5 (기본 순환·절단이 기저를 이루고, 두 공간의 차원)"
+    },
+    "p-ch1-s9-12": {
+      "unit": "ch1",
+      "title": "정의 1.9.7 (부속행렬 $B$와 그것이 정의하는 선형사상)"
+    },
+    "p-ch1-s9-13": {
+      "unit": "ch1",
+      "title": "명제 1.9.6 (두 공간의 행렬 해석)"
+    },
+    "p-ch1-s9-14": {
+      "unit": "ch1",
+      "title": "정의 1.9.8 (인접행렬 $A$)"
+    },
+    "p-ch1-s9-15": {
+      "unit": "ch1",
+      "title": "명제 1.9.7 ($BB^\\top = A + D$)"
+    },
+    "p-ch1-s9-16": {
+      "unit": "ch1",
+      "title": "확인 문제 1"
+    },
+    "p-ch1-s9-17": {
+      "unit": "ch1",
+      "title": "확인 문제 2"
+    },
+    "p-ch1-s9-18": {
+      "unit": "ch1",
+      "title": "확인 문제 3"
+    },
+    "p-ch1-s9-19": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 1"
+    },
+    "p-ch1-s9-20": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 2"
+    },
+    "p-ch1-s9-21": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 3"
+    },
+    "p-ch1-s9-22": {
+      "unit": "ch1",
+      "title": "개념 질문 1"
+    },
+    "p-ch1-s10-0": {
+      "unit": "ch1",
+      "title": "큰 그림"
+    },
+    "p-ch1-s10-1": {
+      "unit": "ch1",
+      "title": "정의 1.10.1 (하이퍼그래프)"
+    },
+    "p-ch1-s10-2": {
+      "unit": "ch1",
+      "title": "정의 1.10.2 (유향그래프, 다중 변, 평행 변, 고리)"
+    },
+    "p-ch1-s10-3": {
+      "unit": "ch1",
+      "title": "정의 1.10.3 (방향지음과 방향지은 그래프)"
+    },
+    "p-ch1-s10-4": {
+      "unit": "ch1",
+      "title": "정의 1.10.4 (다중그래프)"
+    },
+    "p-ch1-s10-5": {
+      "unit": "ch1",
+      "title": "참고 1.10.5 (그래프와 달라지는 점들 — 고리, 짧은 순환, 차수, 연결성)"
+    },
+    "p-ch1-s10-6": {
+      "unit": "ch1",
+      "title": "정의 1.10.6 (다중그래프에서의 변 축약과 마이너)"
+    },
+    "p-ch1-s10-7": {
+      "unit": "ch1",
+      "title": "정의 1.10.7 (정점 억누르기, suppressing a vertex)"
+    },
+    "p-ch1-s10-8": {
+      "unit": "ch1",
+      "title": "예 1.10.8 (앞 절들의 결과가 다중그래프에서 어떻게 되는가)"
+    },
+    "p-ch1-s10-9": {
+      "unit": "ch1",
+      "title": "확인 문제 1"
+    },
+    "p-ch1-s10-10": {
+      "unit": "ch1",
+      "title": "확인 문제 2"
+    },
+    "p-ch1-s10-11": {
+      "unit": "ch1",
+      "title": "확인 문제 3"
+    },
+    "p-ch1-s10-12": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 1"
+    },
+    "p-ch1-s10-13": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 2"
+    },
+    "p-ch1-s10-14": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 3"
+    },
+    "p-ch1-s10-15": {
+      "unit": "ch1",
+      "title": "개념 질문 1"
+    },
+    "p-ch1-s11-0": {
+      "unit": "ch1",
+      "title": "큰 그림"
+    },
+    "p-ch1-s11-1": {
+      "unit": "ch1",
+      "title": "연습문제에서 새로 등장하는 용어들"
+    },
+    "p-ch1-s11-2": {
+      "unit": "ch1",
+      "title": "주석 (Notes) — 표기 규약과 형식적 정의가 전하는 메시지"
+    },
+    "p-ch1-s11-3": {
+      "unit": "ch1",
+      "title": "주석 (Notes) — 출처"
+    },
+    "p-ch1-s11-4": {
+      "unit": "ch1",
+      "title": "보조정리 A (나무의 차수 항등식 — 연습문제 21·22·23의 공통 뼈대)"
+    },
+    "p-ch1-s11-5": {
+      "unit": "ch1",
+      "title": "보조정리 B (거리 층의 구조 — 연습문제 5)"
+    },
+    "p-ch1-s11-6": {
+      "unit": "ch1",
+      "title": "보조정리 C (최단 홀수 순환은 현이 없다 — 연습문제 33)"
+    },
+    "p-ch1-s11-7": {
+      "unit": "ch1",
+      "title": "보조정리 D (기본 순환과 기본 절단의 이중성 — 연습문제 50)"
+    },
+    "p-ch1-s11-8": {
+      "unit": "ch1",
+      "title": "보조정리 E (결합의 특성화 — 연습문제 41)"
+    },
+    "p-ch1-s11-9": {
+      "unit": "ch1",
+      "title": "명제 F ($A^k$는 길이 $k$인 여행의 개수를 센다 — 연습문제 58)"
+    },
+    "p-ch1-s11-10": {
+      "unit": "ch1",
+      "title": "확인 문제 1"
+    },
+    "p-ch1-s11-11": {
+      "unit": "ch1",
+      "title": "확인 문제 2"
+    },
+    "p-ch1-s11-12": {
+      "unit": "ch1",
+      "title": "확인 문제 3"
+    },
+    "p-ch1-s11-13": {
+      "unit": "ch1",
+      "title": "확인 문제 4"
+    },
+    "p-ch1-s11-14": {
+      "unit": "ch1",
+      "title": "확인 문제 5"
+    },
+    "p-ch1-s11-15": {
+      "unit": "ch1",
+      "title": "확인 문제 6"
+    },
+    "p-ch1-s11-16": {
+      "unit": "ch1",
+      "title": "확인 문제 7"
+    },
+    "p-ch1-s11-17": {
+      "unit": "ch1",
+      "title": "확인 문제 8"
+    },
+    "p-ch1-s11-18": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 1"
+    },
+    "p-ch1-s11-19": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 2"
+    },
+    "p-ch1-s11-20": {
+      "unit": "ch1",
+      "title": "O/X 퀴즈 3"
+    },
+    "p-ch1-s11-21": {
+      "unit": "ch1",
+      "title": "개념 질문 1"
+    }
+  },
+  "taken": [
+    "cor-1.2.2",
+    "cor-1.3.5",
+    "cor-1.5.2",
+    "cor-1.5.3",
+    "cor-1.7.2",
+    "cor-ch1-s8-4",
+    "def-1.1.1",
+    "def-1.1.10",
+    "def-1.1.2",
+    "def-1.1.3",
+    "def-1.1.4",
+    "def-1.1.5",
+    "def-1.1.7",
+    "def-1.1.8",
+    "def-1.1.9",
+    "def-1.10.1",
+    "def-1.10.2",
+    "def-1.10.3",
+    "def-1.10.4",
+    "def-1.10.6",
+    "def-1.10.7",
+    "def-1.2.1",
+    "def-1.2.2",
+    "def-1.2.3",
+    "def-1.3.1",
+    "def-1.3.2",
+    "def-1.3.3",
+    "def-1.3.4",
+    "def-1.3.5",
+    "def-1.3.6",
+    "def-1.3.7",
+    "def-1.4.1",
+    "def-1.4.2",
+    "def-1.4.3",
+    "def-1.4.4",
+    "def-1.4.5",
+    "def-1.4.6",
+    "def-1.5.1",
+    "def-1.5.2",
+    "def-1.5.4",
+    "def-1.5.6",
+    "def-1.6.1",
+    "def-1.6.2",
+    "def-1.7.1",
+    "def-1.7.2",
+    "def-1.7.3",
+    "def-1.7.5",
+    "def-1.7.6",
+    "def-1.8.1",
+    "def-1.9.1",
+    "def-1.9.2",
+    "def-1.9.3",
+    "def-1.9.4",
+    "def-1.9.6",
+    "def-1.9.7",
+    "def-1.9.8",
+    "def-ch1-s11-1",
+    "ex-1.1.11",
+    "ex-1.10.8",
+    "ex-1.4.7",
+    "ex-1.6.4",
+    "ex-1.7.7",
+    "ex-1.8.3",
+    "ex-ch1-s2-10",
+    "lem-1.5.4",
+    "lem-1.9.3",
+    "lem-ch1-s11-4",
+    "lem-ch1-s11-5",
+    "lem-ch1-s11-6",
+    "lem-ch1-s11-7",
+    "lem-ch1-s11-8",
+    "lem-ch1-s2-5",
+    "p-ch1-s1-0",
+    "p-ch1-s1-1",
+    "p-ch1-s1-10",
+    "p-ch1-s1-11",
+    "p-ch1-s1-12",
+    "p-ch1-s1-13",
+    "p-ch1-s1-14",
+    "p-ch1-s1-15",
+    "p-ch1-s1-16",
+    "p-ch1-s1-17",
+    "p-ch1-s1-18",
+    "p-ch1-s1-19",
+    "p-ch1-s1-2",
+    "p-ch1-s1-3",
+    "p-ch1-s1-4",
+    "p-ch1-s1-5",
+    "p-ch1-s1-6",
+    "p-ch1-s1-7",
+    "p-ch1-s1-8",
+    "p-ch1-s1-9",
+    "p-ch1-s10-0",
+    "p-ch1-s10-1",
+    "p-ch1-s10-10",
+    "p-ch1-s10-11",
+    "p-ch1-s10-12",
+    "p-ch1-s10-13",
+    "p-ch1-s10-14",
+    "p-ch1-s10-15",
+    "p-ch1-s10-2",
+    "p-ch1-s10-3",
+    "p-ch1-s10-4",
+    "p-ch1-s10-5",
+    "p-ch1-s10-6",
+    "p-ch1-s10-7",
+    "p-ch1-s10-8",
+    "p-ch1-s10-9",
+    "p-ch1-s11-0",
+    "p-ch1-s11-1",
+    "p-ch1-s11-10",
+    "p-ch1-s11-11",
+    "p-ch1-s11-12",
+    "p-ch1-s11-13",
+    "p-ch1-s11-14",
+    "p-ch1-s11-15",
+    "p-ch1-s11-16",
+    "p-ch1-s11-17",
+    "p-ch1-s11-18",
+    "p-ch1-s11-19",
+    "p-ch1-s11-2",
+    "p-ch1-s11-20",
+    "p-ch1-s11-21",
+    "p-ch1-s11-3",
+    "p-ch1-s11-4",
+    "p-ch1-s11-5",
+    "p-ch1-s11-6",
+    "p-ch1-s11-7",
+    "p-ch1-s11-8",
+    "p-ch1-s11-9",
+    "p-ch1-s2-0",
+    "p-ch1-s2-1",
+    "p-ch1-s2-10",
+    "p-ch1-s2-11",
+    "p-ch1-s2-12",
+    "p-ch1-s2-13",
+    "p-ch1-s2-14",
+    "p-ch1-s2-15",
+    "p-ch1-s2-2",
+    "p-ch1-s2-3",
+    "p-ch1-s2-4",
+    "p-ch1-s2-5",
+    "p-ch1-s2-6",
+    "p-ch1-s2-7",
+    "p-ch1-s2-8",
+    "p-ch1-s2-9",
+    "p-ch1-s3-0",
+    "p-ch1-s3-1",
+    "p-ch1-s3-10",
+    "p-ch1-s3-11",
+    "p-ch1-s3-12",
+    "p-ch1-s3-13",
+    "p-ch1-s3-14",
+    "p-ch1-s3-15",
+    "p-ch1-s3-16",
+    "p-ch1-s3-17",
+    "p-ch1-s3-18",
+    "p-ch1-s3-19",
+    "p-ch1-s3-2",
+    "p-ch1-s3-3",
+    "p-ch1-s3-4",
+    "p-ch1-s3-5",
+    "p-ch1-s3-6",
+    "p-ch1-s3-7",
+    "p-ch1-s3-8",
+    "p-ch1-s3-9",
+    "p-ch1-s4-0",
+    "p-ch1-s4-1",
+    "p-ch1-s4-10",
+    "p-ch1-s4-11",
+    "p-ch1-s4-12",
+    "p-ch1-s4-13",
+    "p-ch1-s4-14",
+    "p-ch1-s4-15",
+    "p-ch1-s4-16",
+    "p-ch1-s4-17",
+    "p-ch1-s4-18",
+    "p-ch1-s4-2",
+    "p-ch1-s4-3",
+    "p-ch1-s4-4",
+    "p-ch1-s4-5",
+    "p-ch1-s4-6",
+    "p-ch1-s4-7",
+    "p-ch1-s4-8",
+    "p-ch1-s4-9",
+    "p-ch1-s5-0",
+    "p-ch1-s5-1",
+    "p-ch1-s5-10",
+    "p-ch1-s5-11",
+    "p-ch1-s5-12",
+    "p-ch1-s5-13",
+    "p-ch1-s5-14",
+    "p-ch1-s5-15",
+    "p-ch1-s5-16",
+    "p-ch1-s5-17",
+    "p-ch1-s5-2",
+    "p-ch1-s5-3",
+    "p-ch1-s5-4",
+    "p-ch1-s5-5",
+    "p-ch1-s5-6",
+    "p-ch1-s5-7",
+    "p-ch1-s5-8",
+    "p-ch1-s5-9",
+    "p-ch1-s6-0",
+    "p-ch1-s6-1",
+    "p-ch1-s6-10",
+    "p-ch1-s6-11",
+    "p-ch1-s6-12",
+    "p-ch1-s6-2",
+    "p-ch1-s6-3",
+    "p-ch1-s6-4",
+    "p-ch1-s6-5",
+    "p-ch1-s6-6",
+    "p-ch1-s6-7",
+    "p-ch1-s6-8",
+    "p-ch1-s6-9",
+    "p-ch1-s7-0",
+    "p-ch1-s7-1",
+    "p-ch1-s7-10",
+    "p-ch1-s7-11",
+    "p-ch1-s7-12",
+    "p-ch1-s7-13",
+    "p-ch1-s7-14",
+    "p-ch1-s7-15",
+    "p-ch1-s7-16",
+    "p-ch1-s7-17",
+    "p-ch1-s7-2",
+    "p-ch1-s7-3",
+    "p-ch1-s7-4",
+    "p-ch1-s7-5",
+    "p-ch1-s7-6",
+    "p-ch1-s7-7",
+    "p-ch1-s7-8",
+    "p-ch1-s7-9",
+    "p-ch1-s8-0",
+    "p-ch1-s8-1",
+    "p-ch1-s8-10",
+    "p-ch1-s8-11",
+    "p-ch1-s8-12",
+    "p-ch1-s8-2",
+    "p-ch1-s8-3",
+    "p-ch1-s8-4",
+    "p-ch1-s8-5",
+    "p-ch1-s8-6",
+    "p-ch1-s8-7",
+    "p-ch1-s8-8",
+    "p-ch1-s8-9",
+    "p-ch1-s9-0",
+    "p-ch1-s9-1",
+    "p-ch1-s9-10",
+    "p-ch1-s9-11",
+    "p-ch1-s9-12",
+    "p-ch1-s9-13",
+    "p-ch1-s9-14",
+    "p-ch1-s9-15",
+    "p-ch1-s9-16",
+    "p-ch1-s9-17",
+    "p-ch1-s9-18",
+    "p-ch1-s9-19",
+    "p-ch1-s9-2",
+    "p-ch1-s9-20",
+    "p-ch1-s9-21",
+    "p-ch1-s9-22",
+    "p-ch1-s9-3",
+    "p-ch1-s9-4",
+    "p-ch1-s9-5",
+    "p-ch1-s9-6",
+    "p-ch1-s9-7",
+    "p-ch1-s9-8",
+    "p-ch1-s9-9",
+    "p-ch2-s1-0",
+    "p-ch2-s1-1",
+    "p-ch2-s1-10",
+    "p-ch2-s1-11",
+    "p-ch2-s1-12",
+    "p-ch2-s1-13",
+    "p-ch2-s1-14",
+    "p-ch2-s1-15",
+    "p-ch2-s1-16",
+    "p-ch2-s1-17",
+    "p-ch2-s1-18",
+    "p-ch2-s1-19",
+    "p-ch2-s1-2",
+    "p-ch2-s1-3",
+    "p-ch2-s1-4",
+    "p-ch2-s1-5",
+    "p-ch2-s1-6",
+    "p-ch2-s1-7",
+    "p-ch2-s1-8",
+    "p-ch2-s1-9",
+    "p-ch2-s2-0",
+    "p-ch2-s2-1",
+    "p-ch2-s2-10",
+    "p-ch2-s2-11",
+    "p-ch2-s2-2",
+    "p-ch2-s2-3",
+    "p-ch2-s2-4",
+    "p-ch2-s2-5",
+    "p-ch2-s2-6",
+    "p-ch2-s2-7",
+    "p-ch2-s2-8",
+    "p-ch2-s2-9",
+    "p-ch2-s3-0",
+    "p-ch2-s3-1",
+    "p-ch2-s3-10",
+    "p-ch2-s3-2",
+    "p-ch2-s3-3",
+    "p-ch2-s3-4",
+    "p-ch2-s3-5",
+    "p-ch2-s3-6",
+    "p-ch2-s3-7",
+    "p-ch2-s3-8",
+    "p-ch2-s3-9",
+    "p-ch2-s4-0",
+    "p-ch2-s4-1",
+    "p-ch2-s4-10",
+    "p-ch2-s4-11",
+    "p-ch2-s4-12",
+    "p-ch2-s4-13",
+    "p-ch2-s4-14",
+    "p-ch2-s4-15",
+    "p-ch2-s4-2",
+    "p-ch2-s4-3",
+    "p-ch2-s4-4",
+    "p-ch2-s4-5",
+    "p-ch2-s4-6",
+    "p-ch2-s4-7",
+    "p-ch2-s4-8",
+    "p-ch2-s4-9",
+    "p-ch2-s5-0",
+    "p-ch2-s5-1",
+    "p-ch2-s5-10",
+    "p-ch2-s5-2",
+    "p-ch2-s5-3",
+    "p-ch2-s5-4",
+    "p-ch2-s5-5",
+    "p-ch2-s5-6",
+    "p-ch2-s5-7",
+    "p-ch2-s5-8",
+    "p-ch2-s5-9",
+    "prop-1.1.6",
+    "prop-1.2.1",
+    "prop-1.2.2",
+    "prop-1.3.1",
+    "prop-1.3.2",
+    "prop-1.3.3",
+    "prop-1.4.1",
+    "prop-1.4.2",
+    "prop-1.5.5",
+    "prop-1.6.1",
+    "prop-1.7.1",
+    "prop-1.7.3",
+    "prop-1.9.1",
+    "prop-1.9.2",
+    "prop-1.9.6",
+    "prop-1.9.7",
+    "prop-ch1-s11-9",
+    "pt-ch1-1",
+    "pt-ch1-10",
+    "pt-ch1-11",
+    "pt-ch1-2",
+    "pt-ch1-3",
+    "pt-ch1-4",
+    "pt-ch1-5",
+    "pt-ch1-6",
+    "pt-ch1-7",
+    "pt-ch1-8",
+    "pt-ch1-9",
+    "pt-ch2-1",
+    "pt-ch2-2",
+    "pt-ch2-3",
+    "pt-ch2-4",
+    "pt-ch2-5",
+    "rem-1.10.5",
+    "rem-1.5.5",
+    "rem-1.6.3",
+    "rem-1.7.4",
+    "rem-1.8.2",
+    "rem-1.9.5",
+    "rem-ch1-s1-1",
+    "rem-ch1-s11-2",
+    "rem-ch1-s11-3",
+    "rem-ch1-s2-2",
+    "rem-ch1-s2-7",
+    "rem-ch1-s4-5",
+    "thm-1.3.4",
+    "thm-1.4.3",
+    "thm-1.5.1",
+    "thm-1.8.1",
+    "thm-1.9.4",
+    "thm-1.9.5"
+  ]
+}

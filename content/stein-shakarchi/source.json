@@ -1,0 +1,75 @@
+{
+  "schema": "mq/source@2",
+  "id": "stein-shakarchi",
+  "title": "Complex Analysis",
+  "authors": [
+    "Elias M. Stein",
+    "Rami Shakarchi"
+  ],
+  "kind": "book",
+  "edition": "Princeton Lectures in Analysis II",
+  "fields": [
+    "complex analysis"
+  ],
+  "lang": "ko",
+  "units": [
+    {
+      "id": "ch1",
+      "title": "1. Preliminaries to Complex Analysis",
+      "file": "ch1.json",
+      "status": "complete"
+    },
+    {
+      "id": "ch2",
+      "title": "Chapter 2. Cauchy's Theorem and Its Applications",
+      "file": "ch2.json",
+      "status": "complete"
+    },
+    {
+      "id": "ch3",
+      "title": "Chapter 3. Meromorphic Functions and the Logarithm",
+      "file": "ch3.json",
+      "status": "complete"
+    },
+    {
+      "id": "ch4",
+      "title": "Chapter 4. The Fourier Transform",
+      "file": "ch4.json",
+      "status": "complete"
+    },
+    {
+      "id": "ch5",
+      "title": "Chapter 5. Entire Functions",
+      "file": "ch5.json",
+      "status": "complete"
+    },
+    {
+      "id": "ch6",
+      "title": "Chapter 6. The Gamma and Zeta Functions",
+      "file": "ch6.json",
+      "status": "complete"
+    },
+    {
+      "id": "ch7",
+      "title": "7. The Zeta Function and Prime Number Theorem",
+      "file": "ch7.json",
+      "status": "complete"
+    },
+    {
+      "id": "ch8",
+      "title": "Chapter 8. Conformal Mappings",
+      "file": "ch8.json",
+      "status": "complete"
+    }
+  ],
+  "legacy": {
+    "1_preliminaries_to_complex_analysis": "ch1",
+    "chapter_2_cauchy_s_theorem_and_its_appli": "ch2",
+    "chapter_3_meromorphic_functions_and_the_": "ch3",
+    "chapter_4_the_fourier_transform": "ch4",
+    "chapter_5_entire_functions": "ch5",
+    "chapter_6_the_gamma_and_zeta_functions": "ch6",
+    "7_the_zeta_function_and_prime_number_the": "ch7",
+    "chapter_8_conformal_mappings": "ch8"
+  }
+}

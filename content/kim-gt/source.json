@@ -1,0 +1,15 @@
+{
+  "schema": "mq/source@2",
+  "id": "kim-gt",
+  "title": "Introduction to Graph Theory (Lecture Notes)",
+  "authors": [
+    "Jaehoon Kim"
+  ],
+  "kind": "notes",
+  "edition": "KAIST Fall 2026, 2026-11-30 판",
+  "fields": [
+    "graph theory"
+  ],
+  "lang": "ko",
+  "units": []
+}

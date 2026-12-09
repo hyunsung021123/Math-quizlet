@@ -1,0 +1,33 @@
+{
+  "schema": "mq/source@2",
+  "id": "ziegler",
+  "title": "Lectures on Polytopes",
+  "authors": [
+    "Günter M. Ziegler"
+  ],
+  "kind": "book",
+  "edition": "GTM 152",
+  "fields": [
+    "discrete geometry",
+    "polytopes"
+  ],
+  "lang": "ko",
+  "units": [
+    {
+      "id": "ch0",
+      "title": "Chapter 0. Introduction and Examples",
+      "file": "ch0.json",
+      "status": "complete"
+    },
+    {
+      "id": "ch1",
+      "title": "Chapter 1. Polytopes, Polyhedra, and Cones",
+      "file": "ch1.json",
+      "status": "complete"
+    }
+  ],
+  "legacy": {
+    "chapter_0_introduction_and_examples": "ch0",
+    "chapter_1_polytopes_polyhedra_and_cones": "ch1"
+  }
+}
