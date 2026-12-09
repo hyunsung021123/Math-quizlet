@@ -24,10 +24,17 @@
       "title": "Chapter 1. Polytopes, Polyhedra, and Cones",
       "file": "ch1.json",
       "status": "complete"
+    },
+    {
+      "id": "ch8",
+      "title": "Chapter 8. Shellability and the Upper Bound Theorem",
+      "file": "ch8.json",
+      "status": "complete"
     }
   ],
   "legacy": {
     "chapter_0_introduction_and_examples": "ch0",
-    "chapter_1_polytopes_polyhedra_and_cones": "ch1"
+    "chapter_1_polytopes_polyhedra_and_cones": "ch1",
+    "chapter_8_shellability_and_the_upper_bou": "ch8"
   }
 }

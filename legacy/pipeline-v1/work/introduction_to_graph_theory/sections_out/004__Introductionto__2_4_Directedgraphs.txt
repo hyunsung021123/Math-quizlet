@@ -1,0 +1,71 @@
+[문서 맥락]
+책: Introduction to Graph Theory / 저자: Jaehoon Kim
+챕터: 2. Basic concepts
+현재 소단원: 2.4 Directed graphs
+직전 소단원: 「2.3 Special graphs」
+[본문]
+3.5. Directed graphs
+•
+8
+
+Corollary 2.9(Handshake lemma). Every multigraph has an even number of vertices of odd degree.
+
+Proof. The sum in (2.1) is even, and therefore an even number of its odd summands occur.
+⇤
+
+A 3-regular graph on seven vertices would have degree sum 21, contradicting (2.1).
+
+2.4Directed graphs
+
+Some relations are directional: a web page links to another page, or a road may carry traﬃc in
+only one direction.
+
+Deﬁnition 2.10. A directed graph or digraph is a pair D ⇤(V, E) with E ✓V ⇥V. An element
+(u, v), also written −!
+uv, is an arc with tail u and head v. An oriented graph has no loops and
+never contains both −!
+uv and −!
+vu.
+
+The underlying graph of an oriented graph is obtained by forgetting the directions. An
+orientation of a graph G assigns one direction to each edge of G, and a tournament is an
+orientation of a complete graph.
+
+For a vertex v of a digraph D, set
+
+N+
+
+D(v) :⇤{w : −!
+vw 2 E(D)},
+N−
+
+D(v) :⇤{u : −!
+uv 2 E(D)}.
+
+The numbers d+
+
+D(v) :⇤|N+
+
+D(v)| and d−
+
+D(v) :⇤|N−
+
+D(v)| are its out-degree and in-degree. A source
+has in-degree 0; a sink has out-degree 0. Every arc has exactly one tail and one head, so the
+directed analogue of (2.1) is
+
+’
+
+v2V(D)
+
+d+
+
+D(v) ⇤
+
+’
+
+v2V(D)
+
+d−
+
+D(v) ⇤|E(D)|.

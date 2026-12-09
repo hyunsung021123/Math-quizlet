@@ -1,0 +1,339 @@
+{
+  "book": "Introduction to Graph Theory",
+  "author": "Jaehoon Kim",
+  "chapters": [
+    {
+      "chapter_no": "1",
+      "chapter_title": "Course overview",
+      "printed_page": 2
+    },
+    {
+      "chapter_no": "2",
+      "chapter_title": "Basic concepts",
+      "printed_page": 4
+    },
+    {
+      "chapter_no": "3",
+      "chapter_title": "Connections in graphs",
+      "printed_page": 8
+    },
+    {
+      "chapter_no": "4",
+      "chapter_title": "Graph search algorithms",
+      "printed_page": 16
+    },
+    {
+      "chapter_no": "5",
+      "chapter_title": "Matchings",
+      "printed_page": 21
+    },
+    {
+      "chapter_no": "6",
+      "chapter_title": "Connectivity and cycles",
+      "printed_page": 32
+    },
+    {
+      "chapter_no": "7",
+      "chapter_title": "Colorings",
+      "printed_page": 49
+    }
+  ],
+  "sections": [
+    {
+      "number": "1.intro",
+      "title": "Course overview and notation",
+      "chapter_no": "1",
+      "chapter_title": "Course overview",
+      "printed_page": -2,
+      "role": "intro"
+    },
+    {
+      "number": "2.1",
+      "title": "Graphs and multigraphs",
+      "chapter_no": "2",
+      "chapter_title": "Basic concepts",
+      "printed_page": 4,
+      "role": "section"
+    },
+    {
+      "number": "2.2",
+      "title": "Isomorphism and subgraphs",
+      "chapter_no": "2",
+      "chapter_title": "Basic concepts",
+      "printed_page": 5,
+      "role": "section"
+    },
+    {
+      "number": "2.3",
+      "title": "Special graphs",
+      "chapter_no": "2",
+      "chapter_title": "Basic concepts",
+      "printed_page": 5,
+      "role": "section"
+    },
+    {
+      "number": "2.4",
+      "title": "Directed graphs",
+      "chapter_no": "2",
+      "chapter_title": "Basic concepts",
+      "printed_page": 7,
+      "role": "section"
+    },
+    {
+      "number": "3.1",
+      "title": "Walks, paths, and cycles",
+      "chapter_no": "3",
+      "chapter_title": "Connections in graphs",
+      "printed_page": 8,
+      "role": "section"
+    },
+    {
+      "number": "3.2",
+      "title": "Bipartite graphs",
+      "chapter_no": "3",
+      "chapter_title": "Connections in graphs",
+      "printed_page": 9,
+      "role": "section"
+    },
+    {
+      "number": "3.3",
+      "title": "Cut-edges and cut-vertices",
+      "chapter_no": "3",
+      "chapter_title": "Connections in graphs",
+      "printed_page": 10,
+      "role": "section"
+    },
+    {
+      "number": "3.4",
+      "title": "Trees and forests",
+      "chapter_no": "3",
+      "chapter_title": "Connections in graphs",
+      "printed_page": 11,
+      "role": "section"
+    },
+    {
+      "number": "3.5",
+      "title": "Eulerian circuits",
+      "chapter_no": "3",
+      "chapter_title": "Connections in graphs",
+      "printed_page": 12,
+      "role": "section"
+    },
+    {
+      "number": "3.6",
+      "title": "[A] Cycle space and cut space",
+      "chapter_no": "3",
+      "chapter_title": "Connections in graphs",
+      "printed_page": 13,
+      "role": "section"
+    },
+    {
+      "number": "4.1",
+      "title": "Breadth-first and depth-first forests",
+      "chapter_no": "4",
+      "chapter_title": "Graph search algorithms",
+      "printed_page": 16,
+      "role": "section"
+    },
+    {
+      "number": "4.2",
+      "title": "[A] Low-link values, bridges, and cut-vertices",
+      "chapter_no": "4",
+      "chapter_title": "Graph search algorithms",
+      "printed_page": 18,
+      "role": "section"
+    },
+    {
+      "number": "5.1",
+      "title": "Matchings in bipartite graphs",
+      "chapter_no": "5",
+      "chapter_title": "Matchings",
+      "printed_page": 21,
+      "role": "section"
+    },
+    {
+      "number": "5.2",
+      "title": "Matchings in general graphs",
+      "chapter_no": "5",
+      "chapter_title": "Matchings",
+      "printed_page": 24,
+      "role": "section"
+    },
+    {
+      "number": "5.3",
+      "title": "Augmenting paths",
+      "chapter_no": "5",
+      "chapter_title": "Matchings",
+      "printed_page": 27,
+      "role": "section"
+    },
+    {
+      "number": "5.4",
+      "title": "[A] Factors beyond perfect matchings",
+      "chapter_no": "5",
+      "chapter_title": "Matchings",
+      "printed_page": 28,
+      "role": "section"
+    },
+    {
+      "number": "5.5",
+      "title": "[A] Algorithmic aspects of matchings",
+      "chapter_no": "5",
+      "chapter_title": "Matchings",
+      "printed_page": 29,
+      "role": "section"
+    },
+    {
+      "number": "6.1",
+      "title": "Connectivity",
+      "chapter_no": "6",
+      "chapter_title": "Connectivity and cycles",
+      "printed_page": 32,
+      "role": "section"
+    },
+    {
+      "number": "6.2",
+      "title": "2-connected graphs",
+      "chapter_no": "6",
+      "chapter_title": "Connectivity and cycles",
+      "printed_page": 33,
+      "role": "section"
+    },
+    {
+      "number": "6.3",
+      "title": "3-connected graphs by contraction",
+      "chapter_no": "6",
+      "chapter_title": "Connectivity and cycles",
+      "printed_page": 36,
+      "role": "section"
+    },
+    {
+      "number": "6.4",
+      "title": "Menger's theorem and separator certificates",
+      "chapter_no": "6",
+      "chapter_title": "Connectivity and cycles",
+      "printed_page": 38,
+      "role": "section"
+    },
+    {
+      "number": "6.5",
+      "title": "Cycles through prescribed vertices and Hamiltonian cycles",
+      "chapter_no": "6",
+      "chapter_title": "Connectivity and cycles",
+      "printed_page": 42,
+      "role": "section"
+    },
+    {
+      "number": "6.6",
+      "title": "[A] Closure and Chvátal's degree-sequence theorem",
+      "chapter_no": "6",
+      "chapter_title": "Connectivity and cycles",
+      "printed_page": 45,
+      "role": "section"
+    },
+    {
+      "number": "6.7",
+      "title": "[A] A flow interpretation of matching and Menger",
+      "chapter_no": "6",
+      "chapter_title": "Connectivity and cycles",
+      "printed_page": 46,
+      "role": "section"
+    },
+    {
+      "number": "7.1",
+      "title": "Chromatic number and bounds on it",
+      "chapter_no": "7",
+      "chapter_title": "Colorings",
+      "printed_page": 49,
+      "role": "section"
+    },
+    {
+      "number": "7.2",
+      "title": "Chromatic number and orientations",
+      "chapter_no": "7",
+      "chapter_title": "Colorings",
+      "printed_page": 50,
+      "role": "section"
+    },
+    {
+      "number": "7.3",
+      "title": "Minty's cycle-ratio characterization",
+      "chapter_no": "7",
+      "chapter_title": "Colorings",
+      "printed_page": 50,
+      "role": "section"
+    },
+    {
+      "number": "7.4",
+      "title": "Chromatic number and clique number",
+      "chapter_no": "7",
+      "chapter_title": "Colorings",
+      "printed_page": 51,
+      "role": "section"
+    },
+    {
+      "number": "7.5",
+      "title": "[A] Triangle-free graphs with large chromatic number",
+      "chapter_no": "7",
+      "chapter_title": "Colorings",
+      "printed_page": 53,
+      "role": "section"
+    },
+    {
+      "number": "7.6",
+      "title": "Chromatic polynomials",
+      "chapter_no": "7",
+      "chapter_title": "Colorings",
+      "printed_page": 54,
+      "role": "section"
+    },
+    {
+      "number": "7.7",
+      "title": "[A] Acyclic orientations and broken circuits",
+      "chapter_no": "7",
+      "chapter_title": "Colorings",
+      "printed_page": 56,
+      "role": "section"
+    },
+    {
+      "number": "7.8",
+      "title": "List coloring and Brooks' theorem",
+      "chapter_no": "7",
+      "chapter_title": "Colorings",
+      "printed_page": 58,
+      "role": "section"
+    },
+    {
+      "number": "7.9",
+      "title": "[A] Degree-choosability and the list version of Brooks' theorem",
+      "chapter_no": "7",
+      "chapter_title": "Colorings",
+      "printed_page": 61,
+      "role": "section"
+    },
+    {
+      "number": "7.10",
+      "title": "Edge-coloring of graphs",
+      "chapter_no": "7",
+      "chapter_title": "Colorings",
+      "printed_page": 63,
+      "role": "section"
+    },
+    {
+      "number": "7.11",
+      "title": "[A] Perfect graphs",
+      "chapter_no": "7",
+      "chapter_title": "Colorings",
+      "printed_page": 68,
+      "role": "section"
+    },
+    {
+      "number": "7.12",
+      "title": "[O] Homomorphisms, cores, and refined colorings",
+      "chapter_no": "7",
+      "chapter_title": "Colorings",
+      "printed_page": 71,
+      "role": "section"
+    }
+  ]
+}

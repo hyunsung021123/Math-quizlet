@@ -4,12 +4,12 @@
 설계 근거는 `docs/v2/DESIGN.md` §8, 품질 기준은 `prompts/principles.md`. V1 파이프라인은 `legacy/pipeline-v1/`에 보관돼 있다.
 
 ```
-node pipeline/run.mjs diestel/ch2                      # 처음부터(또는 멈춘 곳부터) 끝까지
-node pipeline/run.mjs diestel/ch2 --sections 2.1        # 원문 범위를 절 단위로 좁히기(시범 제작용)
-node pipeline/run.mjs diestel/ch2 --stages review,revise --force   # 특정 단계만 다시
-node pipeline/run.mjs status diestel/ch2
-node pipeline/run.mjs check write diestel/ch2 --batch w2          # 산출물 검사만
-node pipeline/run.mjs publish diestel/ch2               # content/에 반영(+V1 단원은 ch2-v1로 보관) 후 전체 검증
+node pipeline/run.mjs kim-gt/ch5                      # 처음부터(또는 멈춘 곳부터) 끝까지
+node pipeline/run.mjs kim-gt/ch5 --sections 5.1        # 원문 범위를 절 단위로 좁히기(시범 제작용)
+node pipeline/run.mjs kim-gt/ch5 --stages review,revise --force   # 특정 단계만 다시
+node pipeline/run.mjs status kim-gt/ch5
+node pipeline/run.mjs check write kim-gt/ch5 --batch w2          # 산출물 검사만
+node pipeline/run.mjs publish kim-gt/ch5               # content/에 반영(+V1 단원은 ch5-v1로 보관) 후 전체 검증
 ```
 
 ## 단계와 산출물 (`pipeline/work/<source>/<unit>/`)

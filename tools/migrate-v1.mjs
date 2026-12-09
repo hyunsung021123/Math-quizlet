@@ -20,10 +20,12 @@ const SOURCES = {
   'Ziegler — Lectures on Polytopes': { id: 'ziegler', title: 'Lectures on Polytopes', authors: ['Günter M. Ziegler'], edition: 'GTM 152', fields: ['discrete geometry', 'polytopes'] },
   'Hatcher — Algebraic Topology': { id: 'hatcher', title: 'Algebraic Topology', authors: ['Allen Hatcher'], fields: ['algebraic topology'] },
   'Shakarchi — Complex Analysis': { id: 'stein-shakarchi', title: 'Complex Analysis', authors: ['Elias M. Stein', 'Rami Shakarchi'], edition: 'Princeton Lectures in Analysis II', fields: ['complex analysis'] },
+  'Park — Introduction to Algebraic Geometry': { id: 'park-ag', title: 'Introduction to Algebraic Geometry', authors: ['Jinhyung Park'], kind: 'notes', group: '강의 노트', fields: ['algebraic geometry'] },
+  'Kim — Introduction to Graph Theory': { id: 'kim-gt', title: 'Introduction to Graph Theory (Lecture Notes)', authors: ['Jaehoon Kim'], kind: 'notes', group: '강의 노트', edition: 'KAIST Fall 2026', fields: ['graph theory'] },
   'Diestel — Graph Theory': { id: 'diestel', title: 'Graph Theory', authors: ['Reinhard Diestel'], edition: '6th', fields: ['graph theory'] },
 };
 // chapters the V1 pipeline had not finished
-const PARTIAL = new Set(['hatcher/ch3', 'diestel/ch2']);
+const PARTIAL = new Set(['hatcher/ch3']);
 
 function chapterNo(title) {
   const m = /^(?:Chapter\s+)?(\d+)[.\s]/i.exec(String(title).trim());
@@ -78,11 +80,11 @@ for (const [sid, { meta, topics }] of bySource) {
   }
   const units = migrated.concat([...keep.values()]).sort((a, b) => (+(a.id.match(/\d+/) || [99])[0]) - (+(b.id.match(/\d+/) || [99])[0]));
   writeJSON(srcPath, {
-    schema: SCHEMA.source, id: sid, title: meta.title, authors: meta.authors, kind: 'book',
+    schema: SCHEMA.source, id: sid, title: meta.title, authors: meta.authors, kind: meta.kind || 'book',
     ...(meta.edition ? { edition: meta.edition } : {}), fields: meta.fields, lang: 'ko', units,
     legacy: Object.assign({}, existing && existing.legacy, legacyMap),
   });
-  if (!library.sources.some(s => s.id === sid)) library.sources.push({ id: sid, title: meta.title, authors: meta.authors, kind: 'book', group: '전공서' });
+  if (!library.sources.some(s => s.id === sid)) library.sources.push({ id: sid, title: meta.title, authors: meta.authors, kind: meta.kind || 'book', group: meta.group || '전공서' });
 }
 writeJSON(libPath, library);
 if (totalReport.length) { console.log('\n변환 보고:'); for (const r of totalReport) console.log(' - ' + r); }

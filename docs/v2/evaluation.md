@@ -7,13 +7,13 @@
 
 | 분야 | 자료 | 구간 | 고른 이유 | 상태 |
 |---|---|---|---|---|
-| 그래프 이론 | Diestel | §2.1 Matching in bipartite graphs | 짧은 조합적 논증, 상태 변화(증가 경로)를 그림으로 보여 줄 여지 | 대기 |
+| 그래프 이론 | Kim 강의 노트(11/30 판) | 2장 Basic concepts → 5장 Matchings | 짧은 조합적 논증, 상태 변화(증가 경로)를 그림으로 보여 줄 여지. Diestel §2.1 손 데모(`pipeline/work/diestel/ch2`)와 비교 | 진행 중 |
 | 대수적 위상 | Hatcher | §1.1 Basic constructions (기본군) | 추상 정의 + 호모토피 시각화, 긴 증명 | 대기 |
 | 해석학 | Stein–Shakarchi | §2.1–2.2 Goursat, 국소 원시함수 | 엡실론 논증·도형 분할 증명 | 대기 |
 | 이산 기하 | Ziegler | §1.1–1.2 Main theorem, Fourier–Motzkin | V/H 표현, 계산 과정의 단계 표시 | 대기 |
-| 대수기하 | (원문 필요) | 예: 아핀 다양체·Nullstellensatz 장 | 가장 추상적인 분야에서 "구체 먼저" 원칙 검증 | **원문 PDF 필요** |
+| 대수기하 | Park 강의 노트(V1 이관본 `park-ag`) | 예: 아핀 다양체·Nullstellensatz 장 | 가장 추상적인 분야에서 "구체 먼저" 원칙 검증 | **원문 PDF 필요**(이 PC에 없음) |
 
-실행: `node pipeline/run.mjs diestel/ch2 --sections 2.1` 등. 시범 구간은 단원의 일부만 다루므로 게시할 때
+실행: `node pipeline/run.mjs kim-gt/ch5` 등. 시범 구간은 단원의 일부만 다루므로 게시할 때
 `--as`로 시범용 id를 쓰거나(예: `ch2-pilot`), 장 전체를 만든 뒤 교체한다.
 
 ## 측정 항목

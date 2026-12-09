@@ -39,13 +39,13 @@
       "group": "전공서"
     },
     {
-      "id": "diestel",
-      "title": "Graph Theory",
+      "id": "park-ag",
+      "title": "Introduction to Algebraic Geometry",
       "authors": [
-        "Reinhard Diestel"
+        "Jinhyung Park"
       ],
-      "kind": "book",
-      "group": "전공서"
+      "kind": "notes",
+      "group": "강의 노트"
     }
   ]
 }

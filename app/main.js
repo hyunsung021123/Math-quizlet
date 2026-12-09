@@ -70,6 +70,7 @@ async function route() {
     return;
   }
   const src = S.sources.get(sid);
+  if (!src.units.length) return renderState('empty', '아직 단원이 없습니다', '이 자료는 등록만 되어 있습니다.');
   if (!uid || !src.units.some(u => u.id === uid)) uid = src.units[0].id;
   try {
     if (S.sid !== sid || S.uid !== uid) await openUnit(sid, uid);
@@ -291,7 +292,7 @@ function showPeek(a) {
   peek.style.top = (below + h < window.innerHeight - 70 ? below : Math.max(8, rect.top - h - 8)) + 'px';
 }
 function parseRefAttr(s) { const k = s.indexOf(':'); return k > 0 ? { source: s.slice(0, k), id: s.slice(k + 1) } : { source: null, id: s }; }
-function hidePeek() { $('peek').hidden = true; }
+function hidePeek() { const p = $('peek'); if (p) p.hidden = true; }
 
 function jump(hash) {
   const x = cur();
@@ -396,7 +397,7 @@ function wireStatic() {
     if (ref) { ev.preventDefault(); showPeek(ref); return; }
     const pg = t.closest('[data-peek-go]');
     if (pg) { hidePeek(); jump(pg.dataset.peekGo); return; }
-    if (t.closest('[data-peek-close]') || (!$('peek').hidden && !t.closest('#peek'))) hidePeek();
+    if (t.closest('[data-peek-close]') || ($('peek') && !$('peek').hidden && !t.closest('#peek'))) hidePeek();
 
     const f = t.closest('[data-fold]');
     if (f) {

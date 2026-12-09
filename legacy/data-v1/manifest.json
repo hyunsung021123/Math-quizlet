@@ -79,22 +79,88 @@
       "book": "Shakarchi — Complex Analysis"
     },
     {
-      "id": "1_the_basics",
-      "title": "1. The Basics",
-      "file": "1_the_basics.json",
-      "book": "Diestel — Graph Theory"
-    },
-    {
       "id": "chapter_3_cohomology",
       "title": "Chapter 3. Cohomology",
       "file": "chapter_3_cohomology.json",
       "book": "Hatcher — Algebraic Topology"
     },
     {
-      "id": "2_matching_covering_and_packing",
-      "title": "2. Matching, Covering and Packing",
-      "file": "2_matching_covering_and_packing.json",
-      "book": "Diestel — Graph Theory"
+      "id": "1_affine_varieties",
+      "title": "1. Affine Varieties",
+      "file": "1_affine_varieties.json",
+      "book": "Park — Introduction to Algebraic Geometry"
+    },
+    {
+      "id": "2_functions_on_affine_varieties",
+      "title": "2. Functions on Affine Varieties",
+      "file": "2_functions_on_affine_varieties.json",
+      "book": "Park — Introduction to Algebraic Geometry"
+    },
+    {
+      "id": "3_projective_varieties",
+      "title": "3. Projective Varieties",
+      "file": "3_projective_varieties.json",
+      "book": "Park — Introduction to Algebraic Geometry"
+    },
+    {
+      "id": "4_classical_projective_embeddings",
+      "title": "4. Classical Projective Embeddings",
+      "file": "4_classical_projective_embeddings.json",
+      "book": "Park — Introduction to Algebraic Geometry"
+    },
+    {
+      "id": "5_dimension_theory",
+      "title": "5. Dimension Theory",
+      "file": "5_dimension_theory.json",
+      "book": "Park — Introduction to Algebraic Geometry"
+    },
+    {
+      "id": "chapter_8_shellability_and_the_upper_bou",
+      "title": "Chapter 8. Shellability and the Upper Bound Theorem",
+      "file": "chapter_8_shellability_and_the_upper_bou.json",
+      "book": "Ziegler — Lectures on Polytopes"
+    },
+    {
+      "id": "1_course_overview",
+      "title": "1. Course overview",
+      "file": "1_course_overview.json",
+      "book": "Kim — Introduction to Graph Theory"
+    },
+    {
+      "id": "2_basic_concepts",
+      "title": "2. Basic concepts",
+      "file": "2_basic_concepts.json",
+      "book": "Kim — Introduction to Graph Theory"
+    },
+    {
+      "id": "3_connections_in_graphs",
+      "title": "3. Connections in graphs",
+      "file": "3_connections_in_graphs.json",
+      "book": "Kim — Introduction to Graph Theory"
+    },
+    {
+      "id": "4_graph_search_algorithms",
+      "title": "4. Graph search algorithms",
+      "file": "4_graph_search_algorithms.json",
+      "book": "Kim — Introduction to Graph Theory"
+    },
+    {
+      "id": "5_matchings",
+      "title": "5. Matchings",
+      "file": "5_matchings.json",
+      "book": "Kim — Introduction to Graph Theory"
+    },
+    {
+      "id": "6_connectivity_and_cycles",
+      "title": "6. Connectivity and cycles",
+      "file": "6_connectivity_and_cycles.json",
+      "book": "Kim — Introduction to Graph Theory"
+    },
+    {
+      "id": "7_colorings",
+      "title": "7. Colorings",
+      "file": "7_colorings.json",
+      "book": "Kim — Introduction to Graph Theory"
     }
   ]
 }

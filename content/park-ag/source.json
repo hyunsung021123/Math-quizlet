@@ -1,0 +1,52 @@
+{
+  "schema": "mq/source@2",
+  "id": "park-ag",
+  "title": "Introduction to Algebraic Geometry",
+  "authors": [
+    "Jinhyung Park"
+  ],
+  "kind": "notes",
+  "fields": [
+    "algebraic geometry"
+  ],
+  "lang": "ko",
+  "units": [
+    {
+      "id": "ch1",
+      "title": "1. Affine Varieties",
+      "file": "ch1.json",
+      "status": "complete"
+    },
+    {
+      "id": "ch2",
+      "title": "2. Functions on Affine Varieties",
+      "file": "ch2.json",
+      "status": "complete"
+    },
+    {
+      "id": "ch3",
+      "title": "3. Projective Varieties",
+      "file": "ch3.json",
+      "status": "complete"
+    },
+    {
+      "id": "ch4",
+      "title": "4. Classical Projective Embeddings",
+      "file": "ch4.json",
+      "status": "complete"
+    },
+    {
+      "id": "ch5",
+      "title": "5. Dimension Theory",
+      "file": "ch5.json",
+      "status": "complete"
+    }
+  ],
+  "legacy": {
+    "1_affine_varieties": "ch1",
+    "2_functions_on_affine_varieties": "ch2",
+    "3_projective_varieties": "ch3",
+    "4_classical_projective_embeddings": "ch4",
+    "5_dimension_theory": "ch5"
+  }
+}
