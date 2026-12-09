@@ -136,7 +136,7 @@ function buildContext(T) {
 
 /* ------------------------------------------------------------ engines */
 
-function quotaLike(s) { return /usage limit|rate limit|quota|limit reached|resets? (at|in)|spend limit|Claude AI usage/i.test(s || ''); }
+function quotaLike(s) { return /usage limit|rate limit|quota|limit reached|resets? (at|in)|spend limit|Claude AI usage|hour limit|weekly limit|hit your .{0,20}limit/i.test(s || ''); }
 
 async function runEngine({ engine, model, effort, prompt, T, label, resume }) {
   const logs = path.join(T.work, 'logs');
