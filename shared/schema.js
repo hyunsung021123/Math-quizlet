@@ -329,7 +329,7 @@ const BLOCK_KEYS = {
   text: ['md'],
   box: ['tone', 'title', 'md', 'collapsed'],
   statement: ['ref', 'show'],
-  proof: ['ref', 'steps', 'notes', 'title'],
+  proof: ['ref', 'steps', 'notes', 'figs', 'title'],
   figure: ['viz', 'caption', 'explains'],
   question: ['kind', 'prompt', 'hint', 'answer', 'key'],
   table: ['head', 'rows', 'caption'],
@@ -377,9 +377,21 @@ function validateBlock(ctx, b, path, entityOf, covered, legacy) {
             if (!isStr(v)) ctx.err(`${path}.notes.${sid}`, '문자열이어야 합니다'); else checkMd(ctx, v, `${path}.notes.${sid}`);
           }
         }
+        if (b.figs !== undefined) {
+          if (!isObj(b.figs)) ctx.err(`${path}.figs`, '{stepId: {viz, caption?}} 객체여야 합니다');
+          else for (const [sid, f] of Object.entries(b.figs)) {
+            const fp = `${path}.figs.${sid}`;
+            if (!have.has(sid)) ctx.err(fp, `entity ${b.ref}에 step "${sid}"가 없습니다`);
+            if (!isObj(f)) { ctx.err(fp, '{viz, caption?} 객체여야 합니다'); continue; }
+            keys(ctx, f, fp, ['viz', 'caption']);
+            optStr(ctx, f, 'caption', fp, { md: true });
+            for (const x of validateViz(f.viz, { path: `${fp}.viz`, strict: !legacy })) ctx.issues.push(x);
+          }
+        }
       } else {
         validateSteps(ctx, b.steps, `${path}.steps`, { requireIds: false });
         if (b.notes !== undefined) ctx.err(`${path}.notes`, 'notes는 ref가 있는 proof에서만 씁니다');
+        if (b.figs !== undefined) ctx.err(`${path}.figs`, 'figs는 ref가 있는 proof에서만 씁니다');
       }
       break;
     }

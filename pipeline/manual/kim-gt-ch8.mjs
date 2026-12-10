@@ -645,6 +645,512 @@ const figFlaw = {
   ],
 };
 
+/* ───────────────────────── figures inside proofs (step figures) ───────────────────────── */
+const sf = (viz, caption) => Object.assign({ viz }, caption ? { caption } : {});
+const lerp = (p, q, t) => [r3(p[0] + (q[0] - p[0]) * t), r3(p[1] + (q[1] - p[1]) * t)];
+const scale = (pts, k) => pts.map(p => [r3(p[0] * k), r3(p[1] * k)]);
+const ring = (outer, inner) => [...outer, outer[0], inner[0], ...inner.slice(1).reverse(), inner[0]]; // keyhole band
+const mov = (p, q) => [`${p[0]}+s*(${r3(q[0] - p[0])})`, `${p[1]}+s*(${r3(q[1] - p[1])})`]; // p → q as s: 0 → 1
+
+// prop-8.2 s2: a chord splits the inside; a conflicting chord must go outside
+const cA = pol(1, 120), cB = pol(1, -60), cCc = pol(1, 30), cDd = pol(1, 210);
+const figChord = {
+  kind: 'plane', view: [-1.7, 1.7, -1.35, 1.6], axes: false,
+  elements: [
+    F('R1', arcPts(1, -60, 120), { color: 'accent', hidden: true }), F('R2', arcPts(1, 120, 300), { color: 'blue', hidden: true }),
+    { type: 'circle', id: 'C', center: [0, 0], r: 1, color: 'gray', width: 2.2 },
+    S('ab', 'a', 'b', { color: 'ink', width: 2.5 }),
+    S('cdIn', 'c', 'd', { color: 'red', width: 2.5, dash: true, hidden: true }),
+    P('X', [0, 0], '', { color: 'red', size: 7, hidden: true }),
+    L('cdOut', [cCc, ...arcPts(1.4, 30, 210), cDd], { color: 'green', width: 2.5, hidden: true }),
+    P('a', cA, '$a$', { labelPos: 'nw' }), P('b', cB, '$b$', { labelPos: 'se' }), P('c', cCc, '$c$', { labelPos: 'e', color: 'green' }), P('d', cDd, '$d$', { labelPos: 'w', color: 'green' }),
+  ],
+  frames: [
+    { caption: R`현 $ab$를 원 안에 그리면 안쪽이 두 칸(주황·파랑)으로 갈린다.`, show: ['R1', 'R2'] },
+    { caption: R`$ab$와 충돌하는 현 $cd$: 끝점 $c,d$가 서로 다른 칸의 경계에 있다. 안으로 이으면 $ab$를 건넌다.`, show: ['R1', 'R2', 'cdIn', 'X'] },
+    { caption: R`그래서 $cd$는 바깥쪽에 그려야 한다. **충돌하는 두 현은 서로 다른 쪽**에 놓인다.`, show: ['cdOut'] },
+  ],
+};
+
+// a convex pentagon used by the Jordan-curve proofs
+const pent = [90, 18, -54, -126, 162].map(g => pol(1.2, g));
+// lem-8.4 s1: the collar and its two sides
+const figCollar = {
+  kind: 'plane', view: [-1.75, 1.75, -1.4, 1.6], axes: false,
+  elements: [
+    F('out', ring(scale(pent, 1.22), pent), { color: 'accent', hidden: true }),
+    F('in', ring(pent, scale(pent, 0.78)), { color: 'green', hidden: true }),
+    F('o1', scale(pent, 1.22), { color: 'gray', fill: 'none', dash: true, width: 1.5, hidden: true }),
+    F('o2', scale(pent, 0.78), { color: 'gray', fill: 'none', dash: true, width: 1.5, hidden: true }),
+    F('C', pent, { color: 'blue', fill: 'none', width: 2.6 }),
+    T('lC', [0, 0], '$C$'),
+  ],
+  frames: [
+    { caption: R`단순 닫힌 다각형 $C$.` },
+    { caption: R`$C$에 바짝 붙은 얇은 띠(점선 사이)를 잡는다. 꼭짓점에서는 작은 원판, 모서리에서는 얇은 직사각형을 이어 붙인 것이다.`, show: ['o1', 'o2'] },
+    { caption: R`띠에서 $C$를 빼면 정확히 두 조각: 안쪽 조각(초록)과 바깥쪽 조각(주황). $C$의 왼쪽과 오른쪽이다.`, show: ['in', 'out'] },
+  ],
+};
+
+// lem-8.4 s2: rotating the ray past a vertex changes the count by 0 or 2
+const triV = [[1, 0], [3, -1], [3, 1]];
+function rayHits(th) {
+  const d = [Math.cos(th), Math.sin(th)], out = [];
+  for (let i = 0; i < 3; i++) {
+    const p = triV[i], q = triV[(i + 1) % 3], e = [q[0] - p[0], q[1] - p[1]];
+    const den = d[0] * -e[1] - d[1] * -e[0];
+    if (Math.abs(den) < 1e-9) continue;
+    const t = (p[0] * -e[1] - p[1] * -e[0]) / den, u = (d[0] * p[1] - d[1] * p[0]) / den;
+    if (t > 1e-6 && u >= -1e-9 && u <= 1 + 1e-9) out.push([r3(t * d[0]), r3(t * d[1])]);
+  }
+  return out.filter((p, i, a) => a.findIndex(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 1e-3) === i);
+}
+const rayTh = [0.17, 0, -0.17, Math.atan(1 / 3), 0.42];
+const figRayTurn = {
+  kind: 'plane', view: [-0.4, 3.9, -1.5, 1.7], axes: false, params: { th: rayTh[0] },
+  elements: [
+    F('T', triV, { color: 'blue', width: 2.4 }),
+    { type: 'ray', id: 'ray', from: [0, 0], dir: ['cos(th)', 'sin(th)'], color: 'accent', width: 2, dash: true },
+    P('p', [0, 0], '$p$', { color: 'accent', size: 6, labelPos: 'w' }),
+    ...rayTh.flatMap((th, k) => rayHits(th).map((h, j) => P(`h${k}_${j}`, h, '', { color: 'red', size: 6, hidden: true }))),
+  ],
+  frames: rayTh.map((th, k) => {
+    const n = rayHits(th).length;
+    const cap = [
+      R`반직선을 $p$ 둘레로 돌려 본다. 지금 교점은 ${n}개.`,
+      R`꼭짓점을 지나는 순간: 교점이 한 모서리에서 **이웃 모서리로 옮겨 갈** 뿐이다.`,
+      R`반대편으로 넘어가도 교점은 ${n}개 그대로.`,
+      R`이 꼭짓점에서는 두 모서리가 같은 쪽에 있어, 두 교점이 **함께** 꼭짓점으로 모인다.`,
+      R`넘어가면 두 교점이 함께 사라진다(${n}개). 개수는 0이나 2만큼만 변하므로 **홀짝은 그대로**.`,
+    ][k];
+    return { caption: cap, params: { th: r3(th) }, show: rayHits(th).map((_, j) => `h${k}_${j}`) };
+  }),
+};
+
+// thm-8.5 s1: the two collar sides have different parity
+const pM = lerp(pent[1], pent[2], 0.5), nrm = pol(0.13, -18);
+const qIn = [r3(pM[0] - nrm[0]), r3(pM[1] - nrm[1])], qOut = [r3(pM[0] + nrm[0]), r3(pM[1] + nrm[1])];
+const figParitySides = {
+  kind: 'plane', view: [-1.6, 2.4, -1.4, 1.55], axes: false,
+  elements: [
+    F('C', pent, { color: 'blue', fill: 'none', width: 2.6 }),
+    { type: 'ray', id: 'rIn', from: qIn, dir: [1, 0], color: 'green', width: 2, dash: true, hidden: true },
+    { type: 'ray', id: 'rOut', from: qOut, dir: [1, 0], color: 'accent', width: 2, dash: true, hidden: true },
+    P('qi', qIn, '', { color: 'green', size: 6 }), P('qo', qOut, '', { color: 'accent', size: 6 }),
+    T('ti', [0.35, -0.75], '안쪽 조각: 교점 1개(홀수)', { color: 'green', hidden: true }),
+    T('to', [1.6, -0.75], '바깥쪽: 0개(짝수)', { color: 'accent', hidden: true }),
+  ],
+  frames: [
+    { caption: R`모서리 하나를 사이에 두고 마주 보는 두 점: 띠의 안쪽 조각(초록)과 바깥쪽 조각(주황).` },
+    { caption: R`오른쪽으로 반직선을 쏘면 교점 수의 홀짝이 다르다. 홀짝은 $C$를 피해 움직이는 동안 변하지 않으므로, 두 조각은 $C$를 건너지 않고는 이어지지 않는다.`, show: ['rIn', 'rOut', 'ti', 'to'] },
+  ],
+};
+// thm-8.5 s2: the shortest segment from p to C ends in one of the collar pieces
+function nearestOn(poly, p) {
+  let best = null;
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i], b = poly[(i + 1) % poly.length], e = [b[0] - a[0], b[1] - a[1]];
+    let t = ((p[0] - a[0]) * e[0] + (p[1] - a[1]) * e[1]) / (e[0] * e[0] + e[1] * e[1]);
+    t = Math.max(0, Math.min(1, t));
+    const q = [a[0] + t * e[0], a[1] + t * e[1]], d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if (!best || d < best.d) best = { q: [r3(q[0]), r3(q[1])], d };
+  }
+  return best.q;
+}
+const pFar = [-1.55, -1.15], pNear = [0.25, 0.35];
+const figShortest = {
+  kind: 'plane', view: [-1.9, 1.75, -1.45, 1.6], axes: false,
+  elements: [
+    F('out', ring(scale(pent, 1.22), pent), { color: 'accent', opacity: 0.5 }),
+    F('in', ring(pent, scale(pent, 0.78)), { color: 'green', opacity: 0.5 }),
+    F('C', pent, { color: 'blue', fill: 'none', width: 2.6 }),
+    S('sp', pFar, nearestOn(pent, pFar), { color: 'accent', width: 2.4, arrow: 'end' }),
+    S('sq', pNear, nearestOn(pent, pNear), { color: 'green', width: 2.4, arrow: 'end', hidden: true }),
+    P('p', pFar, '$p$', { color: 'accent', size: 6, labelPos: 'w' }),
+    P('q', pNear, '$q$', { color: 'green', size: 6, labelPos: 'n', hidden: true }),
+  ],
+  frames: [
+    { caption: R`$C$ 밖의 아무 점 $p$에서 $C$까지 가장 짧은 선분을 긋는다. 끝부분이 띠의 한 조각(여기선 바깥쪽)에 들어간다.` },
+    { caption: R`어느 점이든 이렇게 두 조각 중 하나에 이어진다. 그러니 $C$의 여집합은 **많아야 두 덩어리**, 앞 단계와 합치면 정확히 둘.`, show: ['sq', 'q'] },
+  ],
+};
+
+// thm-8.10 s2–s3: a small circle around a vertex crosses the bond's edges an even number of times
+const figCircleBond = {
+  kind: 'plane', view: [-0.95, 1.55, -0.55, 1.5], axes: false,
+  elements: [
+    F('bg', [[-0.95, -0.55], [1.55, -0.55], [1.55, 1.5], [-0.95, 1.5]], { color: 'blue', opacity: 0.12, hidden: true }),
+    F('F1', [A, B, Cc], { color: 'accent', hidden: true }), F('F2', [A, Cc, D], { color: 'blue', hidden: true }),
+    ...exampleG(false).filter(e => e.type === 'segment'),
+    { type: 'circle', id: 'ring', center: [0, 0], r: 0.3, color: 'purple', width: 2, dash: true, hidden: true },
+    P('x1', [0.3, 0], '', { color: 'red', size: 6, hidden: true }), P('x5', pol(0.3, 45), '', { color: 'red', size: 6, hidden: true }),
+    P('x4', [0, 0.3], '', { color: 'gray', size: 5, hidden: true }),
+    ...exampleG(false).filter(e => e.type === 'point'),
+    T('cls', [0.3, 1.3], '면의 두 부류: $\\{F_1\\}$ | $\\{F_0,F_2\\}$', { hidden: true }),
+  ],
+  frames: [
+    { caption: R`본드 $B^*=\{e_1^*,e_2^*,e_5^*\}$를 끊으면 면이 두 부류로 갈린다: $F_1$(주황) 대 $F_0, F_2$(파랑).`, show: ['bg', 'F1', 'F2', 'cls'], highlight: { accent: ['e1', 'e2', 'e5'] } },
+    { caption: R`꼭짓점 $a$ 둘레로 작은 원을 돈다. 부류가 바뀌는 곳은 $B$의 모서리($e_1, e_5$, 빨간 점)를 건널 때뿐이다.`, show: ['bg', 'F1', 'F2', 'ring', 'x1', 'x5', 'x4'], highlight: { accent: ['e1', 'e2', 'e5'] } },
+    { caption: R`원은 출발한 면으로 돌아오므로 $B$의 모서리를 **짝수 번** 건넌다. 즉 $B$만 남기면 모든 꼭짓점의 차수가 짝수 → $B$는 사이클들의 합.`, show: ['bg', 'F1', 'F2', 'ring', 'x1', 'x5'], highlight: { accent: ['e1', 'e2', 'e5'] }, labels: { a: '$a$: 2', b: '$b$: 2', c: '$c$: 2', d: '$d$: 0' } },
+  ],
+};
+
+// ex-8.11: flow from face potentials
+const mid = (p, q) => lerp(p, q, 0.5);
+const figFlow = {
+  kind: 'plane', view: [-1.05, 1.6, -0.6, 1.5], axes: false,
+  elements: [
+    S('e1', 'a', 'b', { arrow: 'end' }), S('e2', 'b', 'c', { arrow: 'end' }), S('e3', 'c', 'd', { arrow: 'end' }),
+    S('e4', 'd', 'a', { arrow: 'end' }), S('e5', 'a', 'c', { arrow: 'end' }),
+    P('D0', F0c, '$p(F_0)=0$', { color: 'purple', size: 6, labelPos: 's', hidden: true }),
+    P('D1', F1c, '$1$', { color: 'purple', size: 6, labelPos: 'e', hidden: true }),
+    P('D2', F2c, '$3$', { color: 'purple', size: 6, labelPos: 'w', hidden: true }),
+    T('f1', add(mid(A, B), [0, -0.13]), '$f=1$', { color: 'red', hidden: true }), T('f2', add(mid(B, Cc), [0.2, 0]), '$1$', { color: 'red', hidden: true }),
+    T('f3', add(mid(Cc, D), [0, 0.13]), '$3$', { color: 'red', hidden: true }), T('f4', add(mid(D, A), [-0.13, 0]), '$3$', { color: 'red', hidden: true }),
+    T('f5', add(mid(A, Cc), [0.12, -0.08]), '$2$', { color: 'red', hidden: true }),
+    P('a', A, '$a$', { labelPos: 'sw' }), P('b', B, '$b$', { labelPos: 'se' }), P('c', Cc, '$c$', { labelPos: 'ne' }), P('d', D, '$d$', { labelPos: 'nw' }),
+  ],
+  sets: { pot: ['D0', 'D1', 'D2'], val: ['f1', 'f2', 'f3', 'f4', 'f5'] },
+  frames: [
+    { caption: R`모서리에 방향을 주고, 면(쌍대 꼭짓점)에 퍼텐셜 $p(F_0)=0,\ p(F_1)=1,\ p(F_2)=3$을 준다.`, show: ['pot'] },
+    { caption: R`$f(e)=p(\text{왼쪽 면})-p(\text{오른쪽 면})$. 예: $e_5$의 왼쪽은 $F_2$(3), 오른쪽은 $F_1$(1)이라 $f(e_5)=2$.`, show: ['pot', 'val'], highlight: { accent: ['e5'] } },
+    { caption: R`꼭짓점 $a$: 나가는 값 $1+2$ = 들어오는 값 $3$. 모든 꼭짓점에서 이렇게 맞으므로 $f$는 **흐름**이다.`, show: ['pot', 'val'], highlight: { accent: ['e1', 'e5'], blue: ['e4'] } },
+  ],
+};
+
+// def-8.12: contraction in a multigraph keeps parallel edges and loops
+const figContract = {
+  kind: 'graph', layout: 'given', aspect: 1.2,
+  vertices: [{ id: 'a', at: [0, 0], label: '$a$' }, { id: 'b', at: [1, 0], label: '$b$' }, { id: 'c', at: [1, 1], label: '$c$' }, { id: 'd', at: [0, 1], label: '$d$' },
+    { id: 'ab', at: [0.5, 0], label: '$a{=}b$', hidden: true }, { id: 'abc', at: [0.7, 0.5], label: '$a{=}b{=}c$', hidden: true }],
+  edges: [
+    { id: 'e1', from: 'a', to: 'b', label: '$e_1$' }, { id: 'e2', from: 'b', to: 'c', label: '$e_2$' }, { id: 'e3', from: 'c', to: 'd', label: '$e_3$' },
+    { id: 'e4', from: 'd', to: 'a', label: '$e_4$' }, { id: 'e5', from: 'a', to: 'c', label: '$e_5$' },
+    { id: 'g2', from: 'ab', to: 'c', label: '$e_2$', hidden: true }, { id: 'g5', from: 'ab', to: 'c', label: '$e_5$', hidden: true },
+    { id: 'g3', from: 'c', to: 'd', label: '$e_3$', hidden: true }, { id: 'g4', from: 'd', to: 'ab', label: '$e_4$', hidden: true },
+    { id: 'h2', from: 'abc', to: 'abc', label: '$e_2$', hidden: true }, { id: 'h3', from: 'abc', to: 'd', label: '$e_3$', hidden: true }, { id: 'h4', from: 'd', to: 'abc', label: '$e_4$', hidden: true },
+  ],
+  sets: { G0: ['a', 'b', 'e1', 'e2', 'e3', 'e4', 'e5'], G1: ['ab', 'g2', 'g5', 'g3', 'g4'], G2: ['abc', 'h2', 'h3', 'h4'] },
+  frames: [
+    { caption: R`$e_1=ab$를 축약한다.`, highlight: { accent: ['e1'] } },
+    { caption: R`$a,b$가 합쳐진다. 공통 이웃 $c$로 가던 $e_2, e_5$는 **평행 모서리**로 남는다.`, hide: ['G0'], show: ['G1'], highlight: { accent: ['g2', 'g5'] } },
+    { caption: R`이제 $e_5$를 축약하면 평행했던 $e_2$는 **루프**가 된다. 매번 꼭짓점과 모서리가 하나씩 준다.`, hide: ['G0', 'g3', 'g4', 'g2', 'g5', 'ab'], show: ['G2'], highlight: { accent: ['h2'] } },
+  ],
+};
+
+// thm-8.13 s2: a loop separates its two sides
+const figLoops = {
+  kind: 'plane', view: [-0.55, 1.6, -0.5, 1.5], axes: false,
+  elements: [
+    F('A2', loop2, { color: 'accent' }), F('A4', loop4, { color: 'blue' }),
+    L('l2', loop2, { label: '$\\ell_1$', labelPos: 'se' }), L('l4', loop4, { label: '$\\ell_2$', labelPos: 'nw' }),
+    P('O', O, '', { size: 6 }),
+    T('cnt', [0.5, 1.38], '루프 {{2-h}}개 → 면 {{3-h}}개'),
+  ],
+  params: { h: 0 },
+  frames: [
+    { caption: R`꼭짓점 하나에 루프 둘: 면은 셋(주황, 파랑, 바깥).`, params: { h: 0 } },
+    { caption: R`루프 $\ell_2$의 안과 밖은 조르당 정리에 의해 **다른** 면이다. $\ell_2$를 지우면 그 두 면이 하나로 합쳐진다.`, params: { h: 1 }, hide: ['l4', 'A4'] },
+  ],
+};
+
+// cor-8.14: contract until every component is a single vertex
+const figComp = {
+  kind: 'graph', layout: 'given', aspect: 1.6,
+  vertices: [{ id: 'p', at: [0, 0] }, { id: 'q', at: [1, 0] }, { id: 'r', at: [0.5, 0.85] }, { id: 's', at: [2, 0.4] }, { id: 't', at: [2.8, 0.4] },
+    { id: 'pq', at: [0.5, 0.3], hidden: true }, { id: 'st', at: [2.4, 0.4], hidden: true }],
+  edges: [{ id: 'pq0', from: 'p', to: 'q' }, { id: 'qr', from: 'q', to: 'r' }, { id: 'rp', from: 'r', to: 'p' }, { id: 'st0', from: 's', to: 't' },
+    { id: 'L1', from: 'pq', to: 'pq', hidden: true }],
+  vertexShape: 'dot',
+  sets: { before: ['p', 'q', 'r', 's', 't', 'pq0', 'qr', 'rp', 'st0'], after: ['pq', 'st', 'L1'] },
+  frames: [
+    { caption: R`성분 2개: $n-m+f=5-4+2=3=1+c$.` },
+    { caption: R`루프 아닌 모서리를 모두 축약하면 성분마다 점 하나. 루프 1개, 면 2개: $2-1+2=3$. 축약은 $n-m$도 $f$도 $c$도 바꾸지 않는다.`, hide: ['before'], show: ['after'] },
+  ],
+};
+
+// lem-8.15: theta graph
+const thX = [-1.2, 0], thY = [1.2, 0];
+const P1 = bez2(thX, [0, 1.6], thY), P3 = bez2(thX, [0, -1.6], thY);
+const figTheta = {
+  kind: 'plane', view: [-1.7, 1.7, -1.05, 1.1], axes: false,
+  elements: [
+    F('U', [...P1, thX], { color: 'accent', hidden: true }), F('Dn', [...P3, thX], { color: 'blue', hidden: true }),
+    L('P1', P1, { width: 2.4, label: '$P_1$', labelPos: 'n' }), S('P2', thX, thY, { width: 2.4, label: '$P_2$', labelPos: 'n' }), L('P3', P3, { width: 2.4, label: '$P_3$', labelPos: 's' }),
+    P('x', thX, '$x$', { labelPos: 'w' }), P('y', thY, '$y$', { labelPos: 'e' }),
+    T('tU', [0, 0.42], '$P_1\\cup P_2$', { hidden: true }), T('tD', [0, -0.42], '$P_2\\cup P_3$', { hidden: true }),
+    T('tO', [1.25, 0.85], '바깥: $P_1\\cup P_3$', { hidden: true }),
+  ],
+  frames: [
+    { caption: R`같은 두 끝점 $x,y$를 잇고 그 밖에는 만나지 않는 세 호.` },
+    { caption: R`평면이 정확히 세 면으로 나뉜다. 각 면의 경계는 호 두 개의 합이다.`, show: ['U', 'Dn', 'tU', 'tD', 'tO'] },
+  ],
+};
+
+// lem-8.16 s2–s3: adding an ear splits a face into two faces bounded by cycles
+const hx6 = [120, 60, 0, -60, -120, 180].map(g => pol(1.2, g)); // x = hx6[0], y = hx6[3]
+const earMid = [0.1, 0.05];
+const figEar = {
+  kind: 'plane', view: [-1.6, 1.6, -1.35, 1.45], axes: false,
+  elements: [
+    F('Fa', hx6, { color: 'gray', opacity: 0.35 }),
+    F('Fr1', [hx6[0], hx6[1], hx6[2], hx6[3], earMid], { color: 'accent', hidden: true }),
+    F('Fr2', [hx6[3], hx6[4], hx6[5], hx6[0], earMid], { color: 'blue', hidden: true }),
+    F('CF', hx6, { color: 'ink', fill: 'none', width: 2.2 }),
+    L('R1', [hx6[0], hx6[1], hx6[2], hx6[3]], { color: 'accent', width: 3, hidden: true }),
+    L('R2', [hx6[3], hx6[4], hx6[5], hx6[0]], { color: 'blue', width: 3, hidden: true }),
+    L('Pe', [hx6[0], earMid, hx6[3]], { color: 'red', width: 2.8, hidden: true, label: '$P$', labelPos: 'e' }),
+    P('m', earMid, '', { color: 'red', size: 4, hidden: true }),
+    ...hx6.map((p, i) => P('h' + i, p, i === 0 ? '$x$' : i === 3 ? '$y$' : '', { labelPos: i === 0 ? 'nw' : 'se' })),
+    T('tF', [-0.55, -0.35], '$F$'),
+  ],
+  frames: [
+    { caption: R`귀납 가정: $H_{i-1}$의 면 $F$(회색)는 사이클 $C_F$로 둘러싸여 있다.` },
+    { caption: R`다음 귀 $P$(빨강)는 $H_{i-1}$과 끝점 $x,y$에서만 만나므로 한 면 $F$ 안을 지나간다.`, show: ['Pe', 'm'] },
+    { caption: R`$x,y$가 $C_F$를 두 길 $R_1$(주황), $R_2$(파랑)로 나눈다.`, show: ['Pe', 'm', 'R1', 'R2'] },
+    { caption: R`세타 보조정리: $F$는 사이클 $R_1\cup P$와 $R_2\cup P$로 둘러싸인 두 면으로 쪼개진다. 다른 면은 그대로. 그래서 모든 면의 경계가 계속 사이클이다.`, show: ['Pe', 'm', 'Fr1', 'Fr2'], hide: ['Fa', 'tF'] },
+  ],
+};
+
+// prop-8.23 s1: contracting an edge of a plane drawing keeps it plane
+const figShrink = {
+  kind: 'plane', view: [-0.45, 1.45, -0.4, 1.4], axes: false, params: { s: 0 },
+  controls: [{ type: 'slider', param: 's', min: 0, max: 1, step: 0.05, value: 0, label: '모서리 $cd$ 줄이기' }],
+  elements: [
+    S('e1', 'a', 'b'), S('e2', 'b', 'c'), S('e5', 'a', 'c'), S('e4', 'dd', 'a'),
+    S('e3', 'c', 'dd', { color: 'accent', width: 3 }),
+    P('a', A, '$a$', { labelPos: 'sw' }), P('b', B, '$b$', { labelPos: 'se' }), P('c', Cc, '$c$', { labelPos: 'ne' }),
+    P('dd', mov(D, Cc), '$d$', { labelPos: 'nw' }),
+  ],
+  frames: [
+    { caption: R`평면 그림에서 모서리 $cd$를 고른다.`, params: { s: 0 } },
+    { caption: R`$d$를 모서리를 따라 $c$ 쪽으로 미끄러뜨린다. 다른 모서리는 따라올 뿐 새 교차는 생기지 않는다.`, params: { s: 0.6 } },
+    { caption: R`$c=d$가 되면 $da$와 $ca$가 겹친다(평행 모서리). 하나만 남기면 단순그래프의 평면 그림이다.`, params: { s: 1 } },
+  ],
+};
+
+// thm-8.32 s1 / thm-8.33 s2: shrink the subdivided paths back to single edges
+const subd = [['a1', 'b2'], ['a2', 'b3'], ['a3', 'b1'], ['a1', 'b1'], ['b1', 'a2']];
+const figUnsub = {
+  kind: 'plane', view: [-1.45, 1.45, -1.3, 1.35], axes: false, params: { s: 0 },
+  controls: [{ type: 'slider', param: 's', min: 0, max: 1, step: 0.05, value: 0, label: '세분 점 줄이기' }],
+  elements: [
+    ...['a1', 'b1', 'a2', 'b2', 'a3', 'b3'].map((k, i, arr) => {
+      const n = arr[(i + 1) % 6];
+      return subd.some(([u, v]) => (u === k && v === n)) ? null : S(`c${k}${n}`, k, n);
+    }).filter(Boolean),
+    ...subd.flatMap(([u, v], i) => {
+      const m = lerp(hx[u], hx[v], 0.5);
+      return [S(`su${i}`, u, `m${i}`, { color: 'accent', width: 2.4 }), S(`sv${i}`, `m${i}`, v, { color: 'accent', width: 2.4 }),
+        P(`m${i}`, mov(m, hx[u]), '', { color: 'gray', size: 4.5 })];
+    }),
+    ...Object.keys(hx).map(k => P(k, hx[k], lab6[k], { labelPos: hexAng[k] > 0 ? 'n' : 's', color: k[0] === 'a' ? 'primary' : 'teal' })),
+  ],
+  frames: [
+    { caption: R`$K_{3,3}$의 세분: 주황 모서리들이 차수 2인 점(회색)으로 쪼개져 있다.`, params: { s: 0 } },
+    { caption: R`세분된 길마다 모서리 하나만 남기고 축약한다.`, params: { s: 0.5 } },
+    { caption: R`$K_{3,3}$ 자체가 나온다. 세분이 평면 그림을 가지면 $K_{3,3}$도 가지므로 모순(정방향). 같은 축약이 Wagner 정리의 마이너를 준다.`, params: { s: 1 }, hide: ['m0', 'm1', 'm2', 'm3', 'm4'] },
+  ],
+};
+
+// def-8.25: S-lobes
+const figLobes = {
+  kind: 'graph', layout: 'given', aspect: 1.6, vertexShape: 'dot',
+  vertices: [{ id: 'x', at: [0, 1], label: '$x$' }, { id: 'y', at: [0, -1], label: '$y$' },
+    { id: 'p1', at: [-1, 0.45] }, { id: 'p2', at: [-1, -0.45] }, { id: 'q1', at: [0.9, 0] }, { id: 'r1', at: [1.9, 0.5] }, { id: 'r2', at: [1.9, -0.5] }, { id: 'r3', at: [2.5, 0] }],
+  edges: [['x', 'p1'], ['p1', 'p2'], ['p2', 'y'], ['x', 'p2'], ['x', 'q1'], ['q1', 'y'], ['x', 'r1'], ['r1', 'r2'], ['r2', 'y'], ['r1', 'r3'], ['r3', 'r2'], ['x', 'y']].map(([u, v]) => ({ id: `${u}-${v}`, from: u, to: v })),
+  sets: { L1: ['p1', 'p2', 'x-p1', 'p1-p2', 'p2-y', 'x-p2', 'x-y'], L2: ['q1', 'x-q1', 'q1-y', 'x-y'], L3: ['r1', 'r2', 'r3', 'x-r1', 'r1-r2', 'r2-y', 'r1-r3', 'r3-r2', 'x-y'] },
+  frames: [
+    { caption: R`$S=\{x,y\}$를 지우면 성분이 셋 남는다.`, highlight: { accent: ['x', 'y'] }, dim: ['x-y'] },
+    { caption: R`$S$-로브 하나 = 성분 하나 + $S$ (그 사이의 모서리 포함).`, highlight: { accent: ['L1'] } },
+    { caption: R`두 번째 로브.`, highlight: { accent: ['L2'] } },
+    { caption: R`세 번째 로브. 로브들은 $S$에서만 겹친다.`, highlight: { accent: ['L3'] } },
+  ],
+};
+
+// lem-8.26: any face can be made the outer face, rotation system kept
+const k4a = { a: [-1, -0.7], b: [1, -0.7], c: [0, 1.1], d: [0, -0.05] };
+const k4b = { a: [1, -0.7], b: [-1, -0.7], d: [0, 1.1], c: [0, -0.05] };
+const k4E = [['a', 'b'], ['b', 'c'], ['c', 'a'], ['a', 'd'], ['b', 'd'], ['c', 'd']];
+const figOuterFace = {
+  kind: 'plane', view: [-1.5, 1.5, -1.05, 1.4], axes: false,
+  elements: [
+    F('Fa', [k4a.a, k4a.b, k4a.d], { color: 'accent' }),
+    ...k4E.map(([u, v]) => S(`${u}${v}_0`, `${u}_0`, `${v}_0`)),
+    ...Object.entries(k4a).map(([k, p]) => P(`${k}_0`, p, `$${k}$`, { labelPos: k === 'c' ? 'n' : k === 'd' ? 'n' : k === 'a' ? 'sw' : 'se' })),
+    T('tF', [0, -0.45], '$F$'),
+    ...k4E.map(([u, v]) => S(`${u}${v}_1`, `${u}_1`, `${v}_1`, { hidden: true, color: (u + v === 'ab' || u + v === 'ad' || u + v === 'bd') ? 'accent' : 'primary', width: (u + v === 'ab' || u + v === 'ad' || u + v === 'bd') ? 2.8 : 1.8 })),
+    ...Object.entries(k4b).map(([k, p]) => P(`${k}_1`, p, `$${k}$`, { hidden: true, labelPos: k === 'd' ? 'n' : k === 'c' ? 's' : k === 'a' ? 'se' : 'sw' })),
+    T('tF1', [1.05, 0.75], '$F$ = 이제 바깥 면', { hidden: true, color: 'accent' }),
+  ],
+  sets: {
+    S0: ['Fa', 'tF', ...k4E.map(([u, v]) => `${u}${v}_0`), ...Object.keys(k4a).map(k => `${k}_0`)],
+    S1: ['tF1', ...k4E.map(([u, v]) => `${u}${v}_1`), ...Object.keys(k4b).map(k => `${k}_1`)],
+  },
+  frames: [
+    { caption: R`안쪽 면 $F=abd$(주황)를 바깥 면으로 만들고 싶다.` },
+    { caption: R`그림을 구면에 올리고, $F$ 안의 한 점에서 다시 평면으로 펼친다. $F$의 경계 $abd$(주황)가 바깥을 둘러싸고, 각 꼭짓점에서 모서리의 순환 순서는 그대로다.`, hide: ['S0'], show: ['S1'] },
+  ],
+};
+
+// lem-8.27 s2: glue the lobes at a cut vertex inside disjoint wedges
+const lobeAt = (k, phi) => {
+  const off = pol(0.75, phi), sh = p => mov(add(p, off), p);
+  const p1 = pol(1, phi - 32), p2 = pol(1, phi + 32), p3 = pol(0.6, phi);
+  return [
+    ...[['v', 'p1'], ['v', 'p2'], ['v', 'p3'], ['p1', 'p2'], ['p1', 'p3'], ['p2', 'p3']].map(([u, w]) => S(`${k}${u}${w}`, `${k}${u}`, `${k}${w}`, { color: ['accent', 'blue', 'green'][k] })),
+    P(`${k}v`, sh([0, 0]), k === 0 ? '$v$' : '', { size: 5, labelPos: 'e' }),
+    P(`${k}p1`, sh(p1), ''), P(`${k}p2`, sh(p2), ''), P(`${k}p3`, sh(p3), ''),
+    T(`${k}t`, mov(pol(1.95, phi), pol(1.4, phi)), `$G_${k + 1}$`),
+  ];
+};
+const figGlueCut = {
+  kind: 'plane', view: [-2.05, 2.05, -1.95, 2.25], axes: false, params: { s: 0 },
+  controls: [{ type: 'slider', param: 's', min: 0, max: 1, step: 0.05, value: 0, label: '로브 붙이기' }],
+  elements: [
+    ...[30, 150, 270].map((g, i) => S(`w${i}`, [0, 0], pol(2.2, g), { color: 'gray', dash: true, width: 1.2, hidden: true })),
+    ...lobeAt(0, 90), ...lobeAt(1, 210), ...lobeAt(2, 330),
+  ],
+  frames: [
+    { caption: R`$v$에서 갈라지는 로브 $G_1,G_2,G_3$. 극소성에 의해 각각 평면적이고, $v$가 바깥 면에 오도록 그린다(8.26).`, params: { s: 0 } },
+    { caption: R`$v$에서만 만나는 서로소인 부채꼴(점선) 안에 하나씩 넣고 $v$의 사본들을 합친다. $G$의 평면 그림이 되므로 모순.`, params: { s: 1 }, show: ['w0', 'w1', 'w2'] },
+  ],
+};
+
+// lem-8.28: petals glued at x, y
+const pX = [0, 1], pY = [0, -1];
+const pc = h => bez2(pX, [2 * h, 0], pY, 18);
+const petals = [[-0.05, -1.0], [0.05, 0.8], [0.95, 1.75]];
+const figPetals = {
+  kind: 'plane', view: [-1.3, 2.05, -1.2, 1.25], axes: false,
+  elements: [
+    ...petals.map(([h1, h2], i) => F(`pt${i}`, [...pc(h2), ...pc(h1).reverse()], { color: ['accent', 'blue', 'green'][i] })),
+    ...petals.map(([h1], i) => L(`xy${i}`, pc(h1), { color: 'red', dash: true, width: 2 })),
+    ...petals.flatMap(([h1, h2], i) => {
+      const m = pc((h1 + h2) / 2), u = m[6], w = m[12];
+      return [L(`g${i}`, m, { width: 2 }), P(`u${i}`, u, '', { size: 4 }), P(`w${i}`, w, '', { size: 4 })];
+    }),
+    P('x', pX, '$x$', { labelPos: 'n', size: 5.5 }), P('y', pY, '$y$', { labelPos: 's', size: 5.5 }),
+  ],
+  frames: [
+    { caption: R`모든 $H_i=G_i+xy$가 평면적이라 하자. 각각을 인공 모서리 $xy$(빨간 점선)가 경계에 오도록 원판(꽃잎)에 그린다.` },
+    { caption: R`꽃잎들은 $x, y$에서만 만난다. 인공 모서리 사본을 지우면($xy\in E(G)$이면 하나는 남김) $G$의 평면 그림이 된다. 모순.`, hide: ['xy0', 'xy1', 'xy2'] },
+  ],
+};
+
+// lem-8.29 s3: replace the virtual edge xy by an x,y-path through another lobe
+const kq = { x: [0, 1], a2: [1, 1], a3: [2, 1], y: [0, -1], b2: [1, -1], b3: [2, -1] };
+const figVirtual = {
+  kind: 'plane', view: [-1.45, 2.4, -1.35, 1.35], axes: false,
+  elements: [
+    ...['x', 'a2', 'a3'].flatMap(u => ['y', 'b2', 'b3'].filter(v => !(u === 'x' && v === 'y')).map(v => S(`${u}${v}`, u, v, { color: 'accent', width: 2 }))),
+    S('xy', 'x', 'y', { color: 'red', width: 2.6, dash: true }),
+    L('path', [kq.x, [-0.95, 0.4], [-0.95, -0.4], kq.y], { color: 'blue', width: 2.6, hidden: true }),
+    P('p', [-0.95, 0.4], '', { color: 'blue', hidden: true }), P('q', [-0.95, -0.4], '', { color: 'blue', hidden: true }),
+    ...Object.entries(kq).map(([k, p]) => P(k, p, k === 'x' || k === 'y' ? `$${k}$` : '', { labelPos: k === 'x' ? 'n' : 's' })),
+    T('tl', [-1.0, 0.95], '다른 로브', { color: 'blue', hidden: true }),
+  ],
+  frames: [
+    { caption: R`$H=G'+xy$ 안의 Kuratowski 부분그래프 $K$가 인공 모서리 $xy$(빨간 점선)를 쓴다고 하자.` },
+    { caption: R`$xy$를 다른 로브를 지나는 $x,y$-길(파랑)로 바꾼다. 내부가 $K$와 겹치지 않으므로 $G$ 안의 Kuratowski 부분그래프가 된다. 모순.`, hide: ['xy'], show: ['path', 'p', 'q', 'tl'] },
+  ],
+};
+
+// lem-8.30 Claim 1 (K5 case): splitting z gives a K3,3 subdivision
+const c1 = { u1: pol(1.2, 162), u2: pol(1.2, 234), v1: pol(1.2, 306), v2: pol(1.2, 18) };
+const figClaim1 = {
+  kind: 'plane', view: [-1.75, 1.75, -1.35, 1.75], axes: false, params: { s: 0 },
+  elements: [
+    S('xu1', 'x', 'u1'), S('xu2', 'x', 'u2'), S('yv1', 'y', 'v1'), S('yv2', 'y', 'v2'),
+    S('u1u2', 'u1', 'u2'), S('v1v2', 'v1', 'v2'), S('u1v1', 'u1', 'v1'), S('u1v2', 'u1', 'v2'), S('u2v1', 'u2', 'v1'), S('u2v2', 'u2', 'v2'),
+    S('xy', 'x', 'y', { color: 'red', width: 3 }),
+    P('x', ['-0.35*s', 1.2], '$z$', { labelPos: 'n', size: 5.5 }), P('y', ['0.35*s', 1.2], '', { labelPos: 'n', size: 5.5 }),
+    ...Object.entries(c1).map(([k, p]) => P(k, p, `$${k[0]}_${k[1]}$`, { labelPos: k[0] === 'u' ? 'w' : 'e' })),
+  ],
+  frames: [
+    { caption: R`$G/xy$의 $K_5$ 세분에서 $z$가 가지 꼭짓점이다.`, params: { s: 0 } },
+    { caption: R`$G$에서는 $z$가 $x, y$로 갈라져 있다. 나쁜 경우: $x$에서 둘($u_1,u_2$), $y$에서 둘($v_1,v_2$).`, params: { s: 1 }, labels: { x: '$x$', y: '$y$' } },
+    { caption: R`$u_1u_2$ 길과 $v_1v_2$ 길을 지우고 $xy$를 쓰면 $\{y,u_1,u_2\}$(주황) | $\{x,v_1,v_2\}$(파랑)인 $K_{3,3}$ 세분.`, params: { s: 1 }, labels: { x: '$x$', y: '$y$' }, hide: ['u1u2', 'v1v2'],
+      style: { y: { color: 'accent' }, u1: { color: 'accent' }, u2: { color: 'accent' }, x: { color: 'blue' }, v1: { color: 'blue' }, v2: { color: 'blue' } } },
+  ],
+};
+
+// lem-8.30 Claim 2: the cycle C around z, X and Y, the bad cases, and the split
+const oc = Array.from({ length: 8 }, (_, k) => pol(1.3, 90 - 45 * k));
+const ocIds = oc.map((_, k) => 'c' + k);
+const Xs = [0, 3, 5], Ys = [1, 2];
+const zx = [-0.28, -0.1], zy = [0.28, -0.1];
+const figClaim2 = {
+  kind: 'plane', view: [-1.75, 1.75, -1.6, 1.7], axes: false,
+  elements: [
+    ...oc.map((p, k) => S(`C${k}`, ocIds[k], ocIds[(k + 1) % 8], { color: 'gray', width: 2 })),
+    ...[...Xs, ...Ys].map(k => S(`z${k}`, 'z', ocIds[k], { color: 'gray' })),
+    // case (2): y→{c1,c4}, x→{c0,c3}
+    ...[0, 3].map(k => S(`a${k}`, 'x2', ocIds[k], { color: 'blue', width: 2.2, hidden: true })),
+    ...[1, 4].map(k => S(`b${k}`, 'y2', ocIds[k], { color: 'accent', width: 2.2, hidden: true })),
+    S('xy2', 'x2', 'y2', { color: 'red', width: 2.6, hidden: true }),
+    // case (1): common neighbours c0, c3, c5
+    ...[0, 3, 5].flatMap(k => [S(`p${k}`, 'x1', ocIds[k], { color: 'blue', width: 2.2, hidden: true }), S(`q${k}`, 'y1', ocIds[k], { color: 'accent', width: 2.2, hidden: true })]),
+    S('xy1', 'x1', 'y1', { color: 'red', width: 2.6, hidden: true }),
+    P('z', [0, 0], '$z$', { labelPos: 's', size: 5.5 }),
+    P('x2', zx, '$x$', { labelPos: 'w', hidden: true, color: 'blue' }), P('y2', zy, '$y$', { labelPos: 'e', hidden: true, color: 'accent' }),
+    P('x1', zx, '$x$', { labelPos: 'w', hidden: true, color: 'blue' }), P('y1', zy, '$y$', { labelPos: 'e', hidden: true, color: 'accent' }),
+    ...oc.map((p, k) => P(ocIds[k], p, '', { size: 4.5 })),
+  ],
+  sets: {
+    H: ['z', ...[...Xs, ...Ys].map(k => `z${k}`)],
+    case2: ['x2', 'y2', 'xy2', 'a0', 'a3', 'b1', 'b4'],
+    case1: ['x1', 'y1', 'xy1', ...[0, 3, 5].flatMap(k => [`p${k}`, `q${k}`])],
+    Ci: ['C0', 'C1', 'C2'],
+  },
+  frames: [
+    { caption: R`$H=G/xy$의 볼록 매장. $z$를 지운 자리의 면은 사이클 $C$(회색)로 둘러싸이고, $z$의 이웃은 모두 $C$ 위에 있다.` },
+    { caption: R`$x$의 이웃 $X$(파랑)가 $C$를 구간 $C_i$로 자른다. 좋은 경우: $y$의 이웃 $Y$(주황)가 모두 한 구간 $C_i$(굵게) 안에 있다.`,
+      style: { c0: { color: 'blue' }, c3: { color: 'blue' }, c5: { color: 'blue' }, c1: { color: 'accent' }, c2: { color: 'accent' } }, highlight: { accent: ['Ci'] } },
+    { caption: R`나쁜 경우 (2): $y$의 이웃 $u,v$가 $x$의 이웃 $x',x''$와 $C$ 위에서 번갈아 놓이면, $C$ + 이 네 모서리 + $xy$ = $K_{3,3}$ 세분.`, hide: ['H'], show: ['case2'],
+      style: { c0: { color: 'blue' }, c3: { color: 'blue' }, c1: { color: 'accent' }, c4: { color: 'accent' } } },
+    { caption: R`나쁜 경우 (1): $x,y$의 공통 이웃이 셋이면 $C$ + 여섯 모서리 + $xy$ = $K_5$ 세분. 둘 다 불가능하니 좋은 경우뿐이다.`, hide: ['H'], show: ['case1'],
+      style: { c0: { color: 'purple' }, c3: { color: 'purple' }, c5: { color: 'purple' } } },
+  ],
+};
+const ySplit = pol(0.38, 22.5);
+const figSplit = {
+  kind: 'plane', view: [-1.75, 1.75, -1.6, 1.7], axes: false,
+  elements: [
+    F('W', [[0, 0], oc[0], oc[1], oc[2], oc[3]], { color: 'accent', opacity: 0.35 }),
+    ...oc.map((p, k) => S(`C${k}`, ocIds[k], ocIds[(k + 1) % 8], { color: 'gray', width: 2 })),
+    ...[...Xs, ...Ys].map(k => S(`z${k}`, [0, 0], ocIds[k], { color: 'gray' })),
+    ...Xs.map(k => S(`x${k}`, 'x', ocIds[k], { color: 'blue', width: 2.2, hidden: true })),
+    ...Ys.map(k => S(`y${k}`, 'y', ocIds[k], { color: 'accent', width: 2.2, hidden: true })),
+    S('xy', 'x', 'y', { color: 'red', width: 2.6, hidden: true }),
+    P('x', [0, 0], '$z$', { labelPos: 'sw', size: 5.5 }), P('y', ySplit, '$y$', { labelPos: 'n', size: 5.5, color: 'accent', hidden: true }),
+    ...oc.map((p, k) => P(ocIds[k], p, '', { size: 4.5, color: Xs.includes(k) ? 'blue' : Ys.includes(k) ? 'accent' : 'primary' })),
+    T('tW', [0.75, 0.2], '$W$'),
+  ],
+  sets: { zs: [...Xs, ...Ys].map(k => `z${k}`), xs: Xs.map(k => `x${k}`), ys: Ys.map(k => `y${k}`) },
+  frames: [
+    { caption: R`$Y$를 담은 구간 쪽, $zx_i$와 $zx_{i+1}$ 사이의 영역이 $W$(주황)다.` },
+    { caption: R`$x$는 $z$ 자리에 두고, $y$는 $W$ 안에서 $z$ 바로 옆에 둔다. 모든 모서리를 선분으로 그린다.`, hide: ['zs'], show: ['xs', 'ys', 'xy', 'y'], labels: { x: '$x$' } },
+    { caption: R`$W$ 밖은 그대로이고, $W$ 안의 면은 모퉁이가 조금 옮겨질 뿐 볼록하다(8.31). $G$의 볼록 매장 완성.`, hide: ['zs', 'W', 'tW'], show: ['xs', 'ys', 'xy', 'y'], labels: { x: '$x$' } },
+  ],
+};
+
+// thm-8.44 s2: a Kempe chain that misses v_j can be swapped
+const figSwap = kempeGraph({
+  frames: [
+    { caption: R`$v_1$(색 1)을 포함하는 1–4 사슬: $v_1$의 이웃 중 색 4인 점이 없으므로 $\{v_1\}$ 혼자다. $v_4$에 닿지 않는다.`, focus: ['v1', 'v', 'v4'] },
+    { caption: R`그 사슬에서 1과 4를 맞바꾼다. 여전히 적절한 색칠이고, $v$의 이웃에서 색 1이 사라졌다.`, labels: { v1: '4' }, style: { v1: { fill: 'purple' } } },
+    { caption: R`$v$에 색 1을 준다. 그래서 막히는 경우는 **모든** 사슬이 반대편 이웃까지 닿을 때뿐이다.`, labels: { v1: '4', v: '1' }, style: { v1: { fill: 'purple' }, v: { fill: 'red' } } },
+  ],
+});
+const figTrap = kempeGraph({
+  sets: { cyc: ['v-v1', 'v1-x', 'x-y', 'y-v3', 'v-v3'], c24: ['v2-z'] },
+  frames: [
+    { caption: R`사이클 $C=v\,v_1P_{1,3}v_3\,v$(주황). $v_2$는 안, $v_4$는 밖이다.`, highlight: { accent: ['cyc'] } },
+    { caption: R`2–4 사슬은 색 2·4 점만 지나고 $C$의 점은 색 1·3뿐이라 $C$를 건널 수 없다. 그래서 $v_2$의 2–4 사슬(파랑)은 $v_4$에 닿지 못한다.`, highlight: { accent: ['cyc'], blue: ['c24'] }, focus: ['cyc', 'c24', 'v2', 'z', 'v4'] },
+  ],
+});
+
 /* ───────────────────────── pages ───────────────────────── */
 const pages1 = [
   { id: 'p-ch8-planar', title: '교차 없이 그릴 수 있는가',
@@ -666,7 +1172,7 @@ const pages1 = [
       fig(figK33, R`$K_{3,3}$의 세 현은 서로 엇갈리므로 안과 밖, 두 칸에 나눠 담을 수 없다.`),
       fig(figK5, R`$K_5$의 현 다섯 개 가운데 한쪽에 들어가는 것은 많아야 2개다. 그래서 하나가 남는다.`),
       st('prop-8.2'),
-      pf('prop-8.2'),
+      pf('prop-8.2', { figs: { s2: sf(figChord) } }),
       qn(R`$K_{3,3}$에서 모서리 하나를 지운 그래프는 평면적인가?`, R`평면적이다. 지운 모서리가 위 그림의 현 하나라고 해도 된다(모든 모서리가 대칭이므로). 그러면 엇갈리는 현이 둘뿐이라 하나는 안에, 하나는 밖에 두면 된다.`),
     ] },
   { id: 'p-ch8-faces', title: '면: 그림이 평면을 자른 조각',
@@ -679,8 +1185,9 @@ const pages1 = [
       text(R`면이 잘 정의되려면 "닫힌 곡선은 평면을 안과 밖으로 나눈다"가 필요하다. 다각형이면 반직선 하나로 확인된다.`),
       fig(figJordan, R`반직선과 다각형의 교점 수의 홀짝은 $C$를 건너지 않는 한 변하지 않는다. 그래서 홀짝이 안(홀수)과 밖(짝수)을 가른다.`),
       st('thm-8.5'),
-      pf('thm-8.5'),
-      st('lem-8.4', { layer: 'rigor', show: 'full' }),
+      pf('thm-8.5', { figs: { s1: sf(figParitySides), s2: sf(figShortest) } }),
+      st('lem-8.4', { layer: 'rigor' }),
+      pf('lem-8.4', { figs: { s1: sf(figCollar), s2: sf(figRayTurn) } }),
     ] },
   { id: 'p-ch8-dual', title: '쌍대 그래프: 면을 꼭짓점으로',
     goal: '쌍대 그래프를 직접 그려 보고, 면의 길이가 쌍대 꼭짓점의 차수라는 것에서 $2m=\\sum_F\\ell(F)$를 얻는다.',
@@ -702,8 +1209,9 @@ const pages1 = [
       st('def-8.9'),
       fig(figBond, R`사이클 $C$는 면들을 안과 밖으로 가른다. $C$를 건너는 쌍대 모서리를 끊으면 쌍대가 정확히 그 두 덩어리로 갈라지므로 본드다.`),
       st('thm-8.10'),
-      pf('thm-8.10'),
+      pf('thm-8.10', { figs: { s3: sf(figCircleBond) } }),
       st('ex-8.11', { layer: 'example' }),
+      Object.assign(fig(figFlow, R`면의 퍼텐셜 차로 모서리 값을 정하면, 모든 꼭짓점에서 들어오는 값과 나가는 값이 같다. 쌍대의 장력이 원래 그래프의 흐름이 된다.`), { layer: 'example' }),
       st('rem-ch8-contract-dual', { layer: 'example' }),
     ] },
   { id: 'p-ch8-euler', title: '오일러 공식: 줄여도 변하지 않는 수',
@@ -713,9 +1221,11 @@ const pages1 = [
     blocks: [
       fig(figEuler, R`루프가 아닌 모서리를 줄여도 $n-m+f$는 그대로다. 점 하나만 남으면 루프 하나마다 면이 하나씩 생겨 값이 2가 된다.`),
       st('thm-8.13'),
-      pf('thm-8.13'),
+      pf('thm-8.13', { figs: { s2: sf(figLoops) } }),
       st('def-8.12', { layer: 'rigor' }),
-      st('cor-8.14', { layer: 'example', show: 'full' }),
+      Object.assign(fig(figContract, R`다중그래프의 축약은 평행 모서리와 루프를 **지우지 않는다**. 그래서 매번 $n$과 $m$이 정확히 하나씩 준다.`), { layer: 'rigor' }),
+      st('cor-8.14', { layer: 'example' }),
+      pf('cor-8.14', { layer: 'example', figs: { s1: sf(figComp) } }),
     ] },
   { id: 'p-ch8-edge-bound', title: '평면그래프는 모서리가 적다',
     goal: '면마다 둘레가 3 이상이라는 사실과 오일러 공식을 합쳐 $m\\le3n-6$을 얻고, $K_5$·$K_{3,3}$에 다시 적용한다.',
@@ -738,8 +1248,10 @@ const pages1 = [
       st('def-8.18'),
       st('prop-8.19'),
       pf('prop-8.19'),
-      st('lem-8.16', { layer: 'rigor', show: 'full' }),
+      st('lem-8.16', { layer: 'rigor' }),
+      pf('lem-8.16', { figs: { s3: sf(figEar) } }),
       st('lem-8.15', { layer: 'rigor' }),
+      Object.assign(fig(figTheta, R`끝점을 공유하는 세 호는 평면을 세 면으로 나누고, 각 면의 경계는 호 두 개로 이루어진 사이클이다.`), { layer: 'rigor' }),
     ] },
 ];
 const pages2 = [
@@ -761,13 +1273,13 @@ const pages2 = [
     blocks: [
       text(R`지우기와 줄이기는 평면 그림을 망가뜨리지 않는다. 그래서 $K_5$나 $K_{3,3}$을 "품은" 그래프는 평면적일 수 없다.`),
       st('prop-8.23'),
-      pf('prop-8.23'),
+      pf('prop-8.23', { figs: { s1: sf(figShrink) } }),
       box('summary', R`놀라운 점은 **역**이다: 평면적이 아닌 그래프에는 반드시 $K_5$나 $K_{3,3}$이 들어 있다.`),
       fig(figPetersen, R`Petersen 그래프는 $K_{3,3}$의 세분을 부분그래프로 가지고, $K_5$를 마이너로 가진다. 그래서 평면적이 아니다.`),
       st('def-8.24'),
       st('thm-8.32'),
       st('thm-8.33'),
-      pf('thm-8.33'),
+      pf('thm-8.33', { figs: { s2: sf(figUnsub) } }),
     ] },
   { id: 'p-ch8-kuratowski-proof', title: 'Kuratowski 정리의 증명', layer: 'rigor',
     goal: 'Kuratowski 정리의 증명 구조(극소 반례 → 3-연결 → 볼록 매장)를 따라간다.',
@@ -778,13 +1290,14 @@ const pages2 = [
 2. 작으니까 쪼갤 수 없다: 2-연결(8.27), 나아가 3-연결(8.29).
 3. 3-연결이고 Kuratowski 부분그래프가 없으면, 모서리 하나를 줄인 그래프의 볼록 매장에서 그 점을 다시 둘로 갈라 $G$의 볼록 매장을 만든다(8.30). 모순.`),
       st('def-8.25'),
-      st('lem-8.26', { show: 'full' }),
-      st('lem-8.27', { show: 'full' }),
-      st('lem-8.28', { show: 'full' }),
-      st('lem-8.29', { show: 'full' }),
-      st('lem-8.30', { show: 'full' }),
+      fig(figLobes, R`분리 집합 $S$를 지우고 남은 성분 하나에 $S$를 되붙인 것이 $S$-로브다. 로브들은 $S$에서만 겹친다.`),
+      st('lem-8.26'), pf('lem-8.26', { figs: { s1: sf(figOuterFace) } }),
+      st('lem-8.27'), pf('lem-8.27', { figs: { s2: sf(figGlueCut) } }),
+      st('lem-8.28'), pf('lem-8.28', { figs: { s1: sf(figPetals) } }),
+      st('lem-8.29'), pf('lem-8.29', { figs: { s3: sf(figVirtual) } }),
+      st('lem-8.30'), pf('lem-8.30', { figs: { s3: sf(figClaim1), s6: sf(figClaim2), s7: sf(figSplit) } }),
       st('rem-8.31'),
-      pf('thm-8.32', { layer: 'core' }),
+      pf('thm-8.32', { layer: 'core', figs: { s1: sf(figUnsub) } }),
     ] },
 ];
 const pages3 = [
@@ -805,7 +1318,7 @@ const pages3 = [
       fig(figKempe, R`두 색 사슬 하나를 뒤집어도 색칠은 적절하다. 한 사슬이 막히면 그 사슬이 만든 고리가 다른 사슬을 가두어, 그쪽 교환은 반드시 성공한다.`),
       st('def-ch8-kempe'),
       st('thm-8.44'),
-      pf('thm-8.44'),
+      pf('thm-8.44', { figs: { s2: sf(figSwap), s3: sf(figTrap) } }),
     ] },
   { id: 'p-ch8-kempe-flaw', title: '네 색에서 Kempe가 틀린 곳', layer: 'example',
     goal: '같은 아이디어를 네 색에 쓰면 두 교환이 서로 간섭해 실패한다는 것을 원문 그림 8.2의 예로 본다.',

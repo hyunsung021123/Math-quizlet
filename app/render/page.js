@@ -24,11 +24,18 @@ function toggleBtn(target, more, less, cls = 'btn ghost') {
   return `<button type="button" class="${cls}" data-action="toggle" data-target="${target}" data-more="${esc(more)}" data-less="${esc(less)}">${esc(more)}</button>`;
 }
 
-function proofList(steps, notes) {
+function stepFig(f, ctx) {
+  const k = ctx.figures.push(f.viz) - 1;
+  return `<figure class="figure step-fig"><div class="viz-host" data-viz="${k}"></div>` +
+    (f.caption ? `<div class="fig-explains">${md(f.caption)}</div>` : '') + `</figure>`;
+}
+
+function proofList(steps, notes, figs, ctx) {
   return `<ol class="proof-list">` + steps.map(s => {
     const why = s.why ? `<div class="step-why"><span>근거</span>${mdInline(s.why)}</div>` : '';
     const note = notes && notes[s.id] ? `<div class="step-note">${md(notes[s.id])}</div>` : '';
-    return `<li data-step="${esc(s.id || '')}"><div class="prose">${md(s.md)}</div>${why}${note}</li>`;
+    const fg = figs && ctx && figs[s.id] ? stepFig(figs[s.id], ctx) : '';
+    return `<li data-step="${esc(s.id || '')}">${fg}<div class="prose">${md(s.md)}</div>${why}${note}</li>`;
   }).join('') + `</ol>`;
 }
 
@@ -82,7 +89,7 @@ function blockInner(b, ctx) {
         if (!b.title && e) title = `증명 — ${mdInline(entityTitle(e))}`;
         if (b.steps && e) title += ` <span class="proof-part">(${steps.length}/${all.length}단계)</span>`;
       } else steps = b.steps || [];
-      return `<div class="proof"><div class="proof-head">${title}</div>${proofList(steps, b.notes)}</div>`;
+      return `<div class="proof"><div class="proof-head">${title}</div>${proofList(steps, b.notes, b.figs, ctx)}</div>`;
     }
     case 'figure': {
       const k = ctx.figures.push(b.viz) - 1;
