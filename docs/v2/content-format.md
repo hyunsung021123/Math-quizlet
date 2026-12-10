@@ -102,7 +102,7 @@
 | `text` | `md` | 본문 |
 | `box` | `tone`, `title?`, `md`, `collapsed?` | 강조 상자. `tone`: `intuition`(직관) `example`(예) `observation`(관찰) `warning`(흔한 오해·주의) `question`(생각해 볼 물음) `note`(참고) `summary`(정리) `idea`(증명 아이디어). `collapsed:true`면 제목만 보이고 눌러야 펼쳐진다 — "먼저 스스로 생각해 보고 펼치기"에 쓴다 |
 | `statement` | `ref`, `show?` | entity의 진술 상자. `show:"full"`이면 증명 단계도 함께(증명 부분은 rigor 층으로 접힘) |
-| `proof` | `ref?`, `steps?`, `notes?`, `title?` | 증명 단계. `ref`가 있으면 `steps`는 그 entity의 **step ID 배열**(생략 시 전체)이고 `notes:{stepId: md}`로 단계별 해설을 단다. `ref`가 없으면 `steps`는 `[{id?, md, why?}]` 인라인 단계(페이지 안의 작은 주장·계산) |
+| `proof` | `ref?`, `steps?`, `notes?`, `figs?`, `title?` | 증명 단계. `ref`가 있으면 `steps`는 그 entity의 **step ID 배열**(생략 시 전체)이고 `notes:{stepId: md}`로 단계별 해설을, `figs:{stepId: {viz, caption?}}`로 그 단계 안에 그림(단계별 프레임 가능)을 단다. 증명·예시도 그림으로 보여 줄 수 있으면 그림을 단다. `ref`가 없으면 `steps`는 `[{id?, md, why?}]` 인라인 단계(페이지 안의 작은 주장·계산) |
 | `figure` | `viz`, `caption?`, `explains` | 시각화. `explains`: **이 그림이 보여 주는 수학적 사실과, 그것이 지금 논증에서 쓰이는 방식**(V2 콘텐츠 필수). `viz` 규격은 `viz.md` |
 | `question` | `kind`, `prompt`, `hint?`, `answer`, `key?` | 자기 점검. `kind`: `open | truefalse`. `truefalse`면 `key`: `"O" | "X"` |
 | `table` | `head?`, `rows`, `caption?` | 표. 셀은 md 문자열 |

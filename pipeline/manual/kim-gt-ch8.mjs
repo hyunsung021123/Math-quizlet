@@ -761,8 +761,8 @@ const pFar = [-1.55, -1.15], pNear = [0.25, 0.35];
 const figShortest = {
   kind: 'plane', view: [-1.9, 1.75, -1.45, 1.6], axes: false,
   elements: [
-    F('out', ring(scale(pent, 1.22), pent), { color: 'accent', opacity: 0.5 }),
-    F('in', ring(pent, scale(pent, 0.78)), { color: 'green', opacity: 0.5 }),
+    F('out', ring(scale(pent, 1.22), pent), { color: 'accent' }),
+    F('in', ring(pent, scale(pent, 0.78)), { color: 'green' }),
     F('C', pent, { color: 'blue', fill: 'none', width: 2.6 }),
     S('sp', pFar, nearestOn(pent, pFar), { color: 'accent', width: 2.4, arrow: 'end' }),
     S('sq', pNear, nearestOn(pent, pNear), { color: 'green', width: 2.4, arrow: 'end', hidden: true }),
@@ -834,7 +834,7 @@ const figContract = {
   frames: [
     { caption: R`$e_1=ab$를 축약한다.`, highlight: { accent: ['e1'] } },
     { caption: R`$a,b$가 합쳐진다. 공통 이웃 $c$로 가던 $e_2, e_5$는 **평행 모서리**로 남는다.`, hide: ['G0'], show: ['G1'], highlight: { accent: ['g2', 'g5'] } },
-    { caption: R`이제 $e_5$를 축약하면 평행했던 $e_2$는 **루프**가 된다. 매번 꼭짓점과 모서리가 하나씩 준다.`, hide: ['G0', 'g3', 'g4', 'g2', 'g5', 'ab'], show: ['G2'], highlight: { accent: ['h2'] } },
+    { caption: R`이제 $e_5$를 축약하면 평행했던 $e_2$는 **루프**가 된다. 매번 꼭짓점과 모서리가 하나씩 준다.`, hide: ['G0', 'c', 'g3', 'g4', 'g2', 'g5', 'ab'], show: ['G2'], highlight: { accent: ['h2'] } },
   ],
 };
 
@@ -940,7 +940,7 @@ const figUnsub = {
       return subd.some(([u, v]) => (u === k && v === n)) ? null : S(`c${k}${n}`, k, n);
     }).filter(Boolean),
     ...subd.flatMap(([u, v], i) => {
-      const m = lerp(hx[u], hx[v], 0.5);
+      const m = lerp(hx[u], hx[v], 0.32);
       return [S(`su${i}`, u, `m${i}`, { color: 'accent', width: 2.4 }), S(`sv${i}`, `m${i}`, v, { color: 'accent', width: 2.4 }),
         P(`m${i}`, mov(m, hx[u]), '', { color: 'gray', size: 4.5 })];
     }),
