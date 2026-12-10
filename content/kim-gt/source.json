@@ -79,6 +79,12 @@
       "title": "11. Extremal problems",
       "file": "ch11.json",
       "status": "complete"
+    },
+    {
+      "id": "ch12",
+      "title": "12. Spectrum of graphs",
+      "file": "ch12.json",
+      "status": "complete"
     }
   ],
   "legacy": {
