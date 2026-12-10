@@ -67,6 +67,12 @@
       "title": "8. Planar graphs",
       "file": "ch8.json",
       "status": "partial"
+    },
+    {
+      "id": "ch9",
+      "title": "9. Ramsey theory",
+      "file": "ch9.json",
+      "status": "complete"
     }
   ],
   "legacy": {
