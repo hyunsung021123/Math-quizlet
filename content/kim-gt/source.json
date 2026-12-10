@@ -75,6 +75,12 @@
       "status": "complete"
     },
     {
+      "id": "ch10",
+      "title": "10. Probabilistic method",
+      "file": "ch10.json",
+      "status": "complete"
+    },
+    {
       "id": "ch11",
       "title": "11. Extremal problems",
       "file": "ch11.json",
