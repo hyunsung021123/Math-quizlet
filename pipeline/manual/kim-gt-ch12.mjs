@@ -528,7 +528,7 @@ const figInc = {
 };
 // F3: L = D - A (matrix kind)
 const figLap = {
-  kind: 'matrix', rowLabels: ['1', '2', '3', '4'], colLabels: ['1', '2', '3', '4'], rows: GD.map(texRow), left: 'D=',
+  kind: 'matrix', rowLabels: ['1', '2', '3', '4'], colLabels: ['1', '2', '3', '4'], rows: GD.map(texRow),
   frames: [
     { caption: R`차수행렬 $D$: 대각선에 차수 $2,2,3,1$.`, highlight: ['r1c1', 'r2c2', 'r3c3', 'r4c4'] },
     { caption: R`인접행렬 $A$.`, rows: GA.map(texRow) },
