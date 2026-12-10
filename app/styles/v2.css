@@ -93,8 +93,8 @@ body.ink-drawing .blk-ask{ display:none; }
 
 /* figures */
 .figure{ margin-top:0; }
-.fig-explains{ margin-top:8px; font-size:.88rem; color:var(--ink-soft); background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:9px 12px; }
-.fig-explains > span{ display:block; font-family:var(--mono); font-size:.64rem; letter-spacing:.08em; color:var(--ink-faint); margin-bottom:3px; }
+.fig-explains{ margin-top:10px; font-size:.92rem; font-weight:500; color:var(--ink); border-left:3px solid var(--accent, #B77F27); padding:2px 0 2px 12px; }
+.fig-explains p{ margin:0; }
 .viz-error{ padding:20px; text-align:center; color:var(--ink-faint); font-size:.85rem; }
 
 /* questions */

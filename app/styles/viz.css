@@ -78,12 +78,13 @@
   text-align: center;
 }
 .vz-caption {
-  margin-top: 6px;
-  min-height: 1.6em;
+  margin: 8px auto 0;
+  max-width: 40em;
+  min-height: 3.2em; /* frames with 1 or 2 lines: the stepper does not jump */
   text-align: center;
-  font-size: .9rem;
+  font-size: 1rem;
   line-height: 1.6;
-  color: var(--vz-ink-soft);
+  color: var(--vz-ink, #1B2333);
 }
 .vz-caption p { margin: 0; }
 .vz-caption p + p { margin-top: .4em; }

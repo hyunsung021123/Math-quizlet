@@ -61,6 +61,12 @@
       "title": "7. Colorings",
       "file": "ch7.json",
       "status": "complete"
+    },
+    {
+      "id": "ch8",
+      "title": "8. Planar graphs",
+      "file": "ch8.json",
+      "status": "partial"
     }
   ],
   "legacy": {

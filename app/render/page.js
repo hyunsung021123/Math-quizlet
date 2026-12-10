@@ -88,7 +88,7 @@ function blockInner(b, ctx) {
       const k = ctx.figures.push(b.viz) - 1;
       return `<figure class="figure"><div class="viz-host" data-viz="${k}"></div>` +
         (b.caption ? `<figcaption class="figure-caption prose">${md(b.caption)}</figcaption>` : '') +
-        (b.explains ? `<div class="fig-explains"><span>이 그림이 보여 주는 것</span>${md(b.explains)}</div>` : '') + `</figure>`;
+        (b.explains ? `<div class="fig-explains">${md(b.explains)}</div>` : '') + `</figure>`;
     }
     case 'question': return questionHTML(b, ctx);
     case 'table': {
