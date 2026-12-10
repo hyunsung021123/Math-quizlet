@@ -73,6 +73,12 @@
       "title": "9. Ramsey theory",
       "file": "ch9.json",
       "status": "complete"
+    },
+    {
+      "id": "ch11",
+      "title": "11. Extremal problems",
+      "file": "ch11.json",
+      "status": "complete"
     }
   ],
   "legacy": {
