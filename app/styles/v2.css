@@ -181,6 +181,7 @@ a.ref:hover{ background:var(--primary-soft); }
   position:fixed; z-index:85; display:flex; gap:4px; flex-wrap:wrap; max-width:calc(100vw - 16px);
   background:var(--ink); border-radius:12px; padding:5px; box-shadow:0 8px 24px rgba(20,24,35,.28);
 }
+.ask-bar[hidden]{ display:none; }
 .ask-bar button{ border:none; background:transparent; color:#fff; font-size:.82rem; font-weight:600; padding:7px 10px; border-radius:8px; cursor:pointer; min-height:34px; }
 .ask-bar button:hover{ background:rgba(255,255,255,.14); }
 

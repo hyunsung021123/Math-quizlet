@@ -89,6 +89,8 @@ function watchSelection() {
   };
   document.addEventListener('selectionchange', check);
   window.addEventListener('scroll', () => { if (!bar().hidden) hideBar(); }, { passive: true });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !bar().hidden) hideBar(); });
+  document.addEventListener('pointerdown', (e) => { if (!bar().hidden && !bar().contains(e.target)) hideBar(); });
 }
 
 /* ---------------- panel ---------------- */
