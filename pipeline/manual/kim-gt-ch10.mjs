@@ -383,20 +383,20 @@ check(new Set(edgesOf(S4).map(e => k6c[e])).size === 2, 'S4 is mixed');
 const figK6 = knGraph(6, k6c, {
   sets: { S: [...edgesOf(S4), ...S4.map(vid)] },
   frames: [
-    { caption: R`$K_6$의 모서리 15개마다 동전을 던져 빨강/파랑을 정한다. 이것이 무작위 색칠 하나다.` },
-    { caption: R`4점 집합 $S=\{1,2,3,4\}$: 안의 모서리 6개에 두 색이 섞여 있다. 사건 $A_S$(동질)는 일어나지 않았다.`, focus: ['S'], style: Object.fromEntries(edgesOf(S4).map(e => [e, { width: 4 }])) },
-    { caption: R`$A_S$가 일어나려면 6개가 모두 같은 색이어야 한다(모두 빨강 또는 모두 파랑). 확률 $2\cdot2^{-6}=1/32$.`, focus: ['S'], style: Object.fromEntries(edgesOf(S4).map(e => [e, { color: 'red', width: 4 }])) },
-    { caption: R`4점 집합은 $\binom64=15$개. 하나라도 동질일 확률은 많아야 $15/32<1$ (합집합 한계).` },
-    { caption: R`그러니 동질 4점 집합이 **없는** 색칠이 확률 $\ge17/32$로 나온다. 바로 이 색칠이 그렇다: $R(4,4)>6$.` },
+    { caption: R`$K_6$의 모서리 15개에 대해 각각 동전을 던져 빨강과 파랑 중 한 색을 정했다. 그림은 그렇게 얻은 색칠의 한 예다.` },
+    { caption: R`네 꼭짓점 $S=\{1,2,3,4\}$을 잇는 여섯 모서리에는 두 색이 섞여 있다. 따라서 모두 같은 색이 되는 사건 $A_S$은 일어나지 않았다.`, focus: ['S'], style: Object.fromEntries(edgesOf(S4).map(e => [e, { width: 4 }])) },
+    { caption: R`$A_S$가 일어나려면 여섯 모서리가 전부 빨간색이거나 전부 파란색이어야 한다. 그 확률은 $2\cdot2^{-6}=1/32$이다.`, focus: ['S'], style: Object.fromEntries(edgesOf(S4).map(e => [e, { color: 'red', width: 4 }])) },
+    { caption: R`네 꼭짓점을 고르는 방법은 $\binom64=15$가지다. 합집합 한계에 따르면 그중 하나라도 단색일 확률은 $15/32<1$을 넘지 않는다.` },
+    { caption: R`따라서 단색을 이루는 네 꼭짓점이 **없을** 확률은 $17/32$ 이상이다. 그림이 바로 그런 예이므로 $R(4,4)>6$이다.` },
   ],
 });
 const figErdosChain = fx([
   ['P', R`\Pr\Big(\bigcup_S A_S\Big)`], ['r1', R`\le`], ['U', R`\binom nk 2^{1-\binom k2}`], ['r2', '<'], ['B', R`\Big(\frac{en}{k}\Big)^k2^{1-\binom k2}`], ['r3', R`\le`], ['one', '1'],
 ], [
-  { caption: R`$A_S$ 하나의 확률은 $2\cdot2^{-\binom k2}$. 이런 $S$가 $\binom nk$개이므로 더한다(합집합 한계).`, highlight: ['P', 'U'] },
+  { caption: R`각 사건 $A_S$의 확률은 $2\cdot2^{-\binom k2}$이다. 가능한 $S$가 $\binom nk$개이므로 합집합 한계를 적용해 이 확률들을 더한다.`, highlight: ['P', 'U'] },
   { caption: R`$\binom nk\le n^k/k!<(en/k)^k$.`, highlight: ['U', 'B'] },
-  { caption: R`이것이 $1$ 이하가 되게 $n$을 고른다. $k$제곱근을 잡으면 $\frac{en}k\le2^{(k-1)/2-1/k}$.`, highlight: ['B', 'one'] },
-  { caption: R`곧 $n\le2^{-1/k}\frac{k2^{k/2}}{e\sqrt2}$. 이런 $n$이면 동질 $k$-집합 없는 색칠이 있어 $R(k,k)>n$.`, labels: { one: R`1\iff n\le 2^{-1/k}\frac{k2^{k/2}}{e\sqrt2}` }, highlight: ['one'] },
+  { caption: R`앞의 식이 $1$ 이하가 되도록 $n$을 정한다. 양변에 $k$제곱근을 취하면 $\frac{en}k\le2^{(k-1)/2-1/k}$을 얻는다.`, highlight: ['B', 'one'] },
+  { caption: R`즉 $n\le2^{-1/k}\frac{k2^{k/2}}{e\sqrt2}$이다. 이런 $n$에 대해서는 크기가 $k$인 단색 클리크가 없는 색칠이 존재하므로 $R(k,k)>n$이다.`, labels: { one: R`1\iff n\le 2^{-1/k}\frac{k2^{k/2}}{e\sqrt2}` }, highlight: ['one'] },
 ]);
 
 // 2. 3-uniform hypergraph on 5 points
@@ -417,11 +417,11 @@ const figHyper = {
     ...hp.map((p, i) => P('h' + i, p, `$${hpLab[i]}$`, { color: 'gray', size: 6, labelPos: ['n', 'e', 'se', 'sw', 'w'][i] })),
   ],
   frames: [
-    { caption: R`3-균일 초그래프: 모서리는 점 3개짜리 집합(칠한 삼각형). 여기선 모서리 3개.`, show: ['E0', 'E1', 'E2'] },
-    { caption: R`점마다 동전으로 색을 정한다. 모서리 하나가 단색일 확률은 $2\cdot2^{-3}=1/4$.`, show: ['E0', 'E1', 'E2'], style: pStyle(hcol1) },
-    { caption: R`모서리 $3<2^{k-1}=4$개: 단색 모서리가 생길 확률 $\le3/4<1$. 그래서 적절한 2-색칠이 있다(이 색칠).`, show: ['E0', 'E1', 'E2'], style: pStyle(hcol1) },
-    { caption: R`반대로 $[5]$의 3-집합 **전부**($\binom53=10$개)를 모서리로 하면 어떤 색칠도 실패한다.`, style: pStyle(hcol2) },
-    { caption: R`점 5개를 두 색으로 칠하면 한 색이 3개 이상이다. 그 3점(빨강 $1,2,4$)이 단색 모서리다.`, show: ['M'], style: pStyle(hcol2) },
+    { caption: R`3-균일 초그래프에서는 꼭짓점 세 개로 이루어진 집합이 모서리 하나다. 그림의 색칠된 삼각형 세 개가 각각 모서리를 나타낸다.`, show: ['E0', 'E1', 'E2'] },
+    { caption: R`꼭짓점마다 동전을 던져 색을 정하면 한 모서리가 단색일 확률은 $2\cdot2^{-3}=1/4$이다.`, show: ['E0', 'E1', 'E2'], style: pStyle(hcol1) },
+    { caption: R`모서리가 세 개로 $3<2^{k-1}=4$이다. 단색 모서리가 하나라도 생길 확률은 $3/4$ 이하이므로 그림처럼 적절한 2색칠이 존재한다.`, show: ['E0', 'E1', 'E2'], style: pStyle(hcol1) },
+    { caption: R`반대로 $[5]$에서 세 점을 고르는 **모든 경우**를 모서리로 삼으면 모서리가 $\binom53=10$개다. 이때는 두 색으로 단색 모서리를 피할 수 없다.`, style: pStyle(hcol2) },
+    { caption: R`다섯 꼭짓점을 두 색으로 칠하면 적어도 세 꼭짓점이 같은 색이다. 그림에서는 빨간색으로 칠한 $1,2,4$가 단색 모서리를 이룬다.`, show: ['M'], style: pStyle(hcol2) },
   ],
 };
 
@@ -439,9 +439,9 @@ const figBars = {
     T('xl', [4, -0.85], '빨간 점의 수 $r$ (파랑 $8-r$)'),
   ],
   frames: [
-    { caption: R`점 8개를 빨강 $r$개, 파랑 $8-r$개로 고정한다. 무작위 3-집합 $\binom83=56$개 가운데 단색인 것은 $\binom r3+\binom{8-r}3$개(막대).` },
-    { caption: R`가장 적은 것은 고르게 나눈 $r=4$: $8/56=1/7$. 그래서 **어떤** 색칠이든 무작위 모서리가 단색일 확률 $\ge p=1/7$.`, highlight: ['b4'] },
-    { caption: R`이유는 볼록성: $\binom x3$의 계차 $\binom x2$가 커지므로, 한쪽에서 점 하나를 다른 쪽으로 옮겨 고르게 할수록 합이 준다.`, highlight: ['b2', 'b3', 'b4'] },
+    { caption: R`여덟 꼭짓점 중 $r$개를 빨강으로, $8-r$개를 파랑으로 칠한다. 세 꼭짓점을 고르는 $\binom83=56$가지 방법 중 단색인 $\binom r3+\binom{8-r}3$가지를 막대로 표시했다.` },
+    { caption: R`두 색을 똑같이 쓴 $r=4$일 때 단색일 확률이 $8/56=1/7$로 가장 작다. 따라서 어떤 색칠에서나 이 확률은 $p=1/7$ 이상이다.`, highlight: ['b4'] },
+    { caption: R`이는 볼록성 때문이다. $\binom x3$의 계차 $\binom x2$가 증가하므로 꼭짓점이 많은 쪽에서 적은 쪽으로 하나씩 옮겨 두 집합의 크기를 맞추면 합이 줄어든다.`, highlight: ['b2', 'b3', 'b4'] },
   ],
 };
 // n-optimisation of m ∝ n e^{k^2/(2n)}, normalised: x = n/(k^2/2), y = x e^{1/x - 1}
@@ -454,17 +454,17 @@ const figNopt = {
     T('rt', [3.1, 1.85], '점이 너무 많으면 $2^n$개 색칠', { color: 'red' }),
   ],
   frames: [
-    { caption: R`필요한 모서리 수 $m\approx n\ln2/p\propto n\,e^{k^2/(2n)}$. 점이 적으면 $p$가, 많으면 색칠 수 $2^n$이 발목을 잡는다.` },
-    { caption: R`최소는 $n=k^2/2$에서: $m=(1+o(1))\frac{e\ln2}4k^22^k$.`, show: ['min'] },
+    { caption: R`필요한 모서리 수는 $m\approx n\ln2/p\propto n\,e^{k^2/(2n)}$으로 추정된다. 꼭짓점이 너무 적으면 $p$가 작아지고 너무 많으면 가능한 색칠의 수 $2^n$이 커진다.` },
+    { caption: R`이 식은 $n=k^2/2$일 때 최솟값 $m=(1+o(1))\frac{e\ln2}4k^22^k$을 갖는다.`, show: ['min'] },
   ],
 };
 const figHyperChain = fx([
   ['P', R`\Pr(H\ \text{2-colourable})`], ['r1', R`\le`], ['U', '2^n'], ['Q', '(1-p)^m'], ['r2', R`\le`], ['E', R`e^{\,n\ln 2-pm}`], ['r3', '<'], ['one', '1'],
 ], [
-  { caption: R`색칠 하나를 고정: 독립으로 뽑은 모서리 $m$개가 각각 확률 $\ge p$로 단색 ⇒ 하나도 단색이 아닐 확률 $\le(1-p)^m$.`, highlight: ['Q'] },
-  { caption: R`색칠은 $2^n$개: 그중 하나라도 적절할 확률은 합집합 한계로 $2^n(1-p)^m$ 이하.`, highlight: ['U', 'Q'] },
+  { caption: R`색칠을 하나 고정하자. 독립적으로 고른 $m$개의 모서리가 각각 단색일 확률은 $p$ 이상이다. 따라서 단색 모서리가 하나도 없을 확률은 $(1-p)^m$ 이하이다.`, highlight: ['Q'] },
+  { caption: R`가능한 색칠은 $2^n$가지다. 합집합 한계에 따라 그중 하나라도 적절한 색칠일 확률은 $2^n(1-p)^m$ 이하이다.`, highlight: ['U', 'Q'] },
   { caption: R`$1-p\le e^{-p}$.`, highlight: ['E'] },
-  { caption: R`$m>n\ln2/p$이면 $<1$: 2-색칠 불가능한 초그래프가 (확률적으로) 나온다.`, highlight: ['E', 'one'] },
+  { caption: R`$m>n\ln2/p$이면 앞에서 구한 확률의 상한이 1보다 작다. 따라서 두 색으로 적절하게 칠할 수 없는 초그래프가 존재한다.`, highlight: ['E', 'one'] },
 ]);
 
 // 4. expectation as a table: random 2-colouring of a triangle, X = #red edges
@@ -476,11 +476,11 @@ const bigRows = rowsExp.map((r, i) => r[3] >= 2 ? 'r' + (i + 1) : null).filter(B
 const figExpect = {
   kind: 'matrix', rows: rowsExp, brackets: '[', augment: 3, rowLabels: rowLab, colLabels: ['I_{ab}', 'I_{bc}', 'I_{ca}', 'X'],
   frames: [
-    { caption: R`삼각형 $abc$의 세 모서리를 무작위로 칠한 결과 8가지(행, 각 확률 $1/8$). $X$ = 빨간 모서리 수.`, highlight: ['c4'] },
-    { caption: R`$X$는 지시 확률변수 셋의 합이다: 모든 행에서 $I_{ab}+I_{bc}+I_{ca}=X$.`, highlight: { blue: ['c1', 'c2', 'c3'], accent: ['c4'] } },
-    { caption: R`지시변수 열에는 1이 4개씩: $\mathbb E[I_{ab}]=\Pr(ab\text{가 빨강})=4/8=1/2$.`, highlight: ['c1'] },
-    { caption: R`$X$ 열의 평균은 $12/8=3/2=\frac12+\frac12+\frac12$. **기댓값의 선형성**: 합의 평균 = 평균의 합.`, highlight: ['c4'] },
-    { caption: R`평균이 $3/2$이므로 $X\ge3/2$인 결과가 반드시 있다(평균 원리). 여기선 4개.`, highlight: bigRows },
+    { caption: R`삼각형 $abc$의 세 모서리를 무작위로 칠하면 8가지 결과가 나온다. 표의 각 행은 그중 하나이며, 각 결과의 확률은 $1/8$이다. $X$는 빨간 모서리의 수를 나타낸다.`, highlight: ['c4'] },
+    { caption: R`각 모서리가 빨간색인지 나타내는 지시변수를 더하면 빨간 모서리의 수가 된다. 따라서 표의 모든 행에서 $I_{ab}+I_{bc}+I_{ca}=X$이다.`, highlight: { blue: ['c1', 'c2', 'c3'], accent: ['c4'] } },
+    { caption: R`각 지시변수의 열에는 1이 네 번 나온다. 예를 들어 $\mathbb E[I_{ab}]=\Pr(ab\text{가 빨강})=4/8=1/2$이다.`, highlight: ['c1'] },
+    { caption: R`$X$ 열의 평균은 $12/8=3/2=\frac12+\frac12+\frac12$이다. 세 지시변수의 평균을 각각 구해 더한 값과 같다. 이것이 **기댓값의 선형성**이다.`, highlight: ['c4'] },
+    { caption: R`평균이 $3/2$이므로 $X\ge3/2$인 결과가 적어도 하나는 있어야 한다. 이것이 평균 원리이다. 이 표에서는 그 조건을 만족하는 결과가 네 개 있다.`, highlight: bigRows },
   ],
 };
 const figExpIneq = {
@@ -490,7 +490,7 @@ const figExpIneq = {
     { type: 'fn', id: 'lin', y: '1+x', domain: [-1.4, 1.6], color: 'accent', width: 2.5, label: '$1+x$' },
     P('o', [0, 1], '$(0,1)$', { labelPos: 'nw' }),
   ],
-  frames: [{ caption: R`$y=1+x$는 볼록한 $e^x$의 $x=0$에서의 접선이므로 언제나 아래에 있다: $1+x\le e^x$. 그래서 $(1-p)^m\le e^{-pm}$.` }],
+  frames: [{ caption: R`$y=1+x$는 $e^x$의 그래프에 $x=0$에서 접한다. $e^x$는 볼록하므로 모든 $x$에서 $1+x\le e^x$이다. 이를 이용하면 $(1-p)^m\le e^{-pm}$을 얻는다.` }],
 };
 
 // 5. list-colouring toy (s = 2, S = {1,2,3}, t = 3 lists)
@@ -503,28 +503,28 @@ const figListToy = {
   edges: lEdges.map(([a, b]) => ({ id: `${a}-${b}`, from: a, to: b })),
   sets: { Nx: ['x-y1', 'x-y2', 'x-y3'], Nxp: ['xp-y3', 'xp-y4'] },
   frames: [
-    { caption: R`장난감 판: 목록 크기 $s=2$, 색 $S=\{1,2,3\}$, 가능한 목록 $t=\binom32=3$개. 오른쪽($B$)의 점마다 목록을 무작위로 준다.` },
-    { caption: R`$x$의 이웃에는 세 목록이 모두 나타난다: $x$는 **꽉 찼다**.`, highlight: ['Nx', 'x'] },
-    { caption: R`$x'$의 이웃에는 $\{1,3\}$이 없다: 꽉 차지 않았다. 차수가 크면 꽉 차지 않을 확률이 작다.`, highlight: { blue: ['Nxp', 'xp'] } },
-    { caption: R`$B$의 목록에서 색을 하나씩 고른다($f$, 화살표). $x$의 이웃이 쓴 색은 $\{1,2\}$, 빠진 색은 $3$ 하나뿐.`, labels: { y1: R`$\{1,2\}\to1$`, y2: R`$\{1,3\}\to1$`, y3: R`$\{2,3\}\to2$` }, highlight: ['Nx'] },
-    { caption: R`빠진 색이 $s=2$개일 수는 없다: 그 두 색이 이루는 목록을 가진 이웃이 둘 중 하나를 골랐을 테니까. 그래서 $x$를 칠하려면 $L(x)$가 빠진 색(많아야 $s-1$개)을 품어야 한다.`, labels: { y1: R`$\{1,2\}\to1$`, y2: R`$\{1,3\}\to1$`, y3: R`$\{2,3\}\to2$`, x: R`$L(x)\ni3$ ?` }, highlight: ['x'] },
+    { caption: R`목록의 크기가 $s=2$이고 쓸 수 있는 색은 $S=\{1,2,3\}$인 예를 보자. 가능한 목록 $t=\binom32=3$개 중 하나를 오른쪽 집합 $B$의 각 꼭짓점에 무작위로 배정한다.` },
+    { caption: R`$x$의 이웃들에게 세 종류의 목록이 모두 나타난다. 이때 $x$가 **꽉 찼다**고 하자.`, highlight: ['Nx', 'x'] },
+    { caption: R`$x'$의 이웃들에게는 $\{1,3\}$이 나타나지 않으므로 이 꼭짓점은 꽉 차지 않았다. 차수가 커질수록 이런 일이 일어날 확률은 작아진다.`, highlight: { blue: ['Nxp', 'xp'] } },
+    { caption: R`$B$의 각 목록에서 화살표가 가리키는 색을 하나씩 고른다($f$). $x$의 이웃들이 $\{1,2\}$을 썼으므로 남은 색은 $3$뿐이다.`, labels: { y1: R`$\{1,2\}\to1$`, y2: R`$\{1,3\}\to1$`, y3: R`$\{2,3\}\to2$` }, highlight: ['Nx'] },
+    { caption: R`색이 $s=2$개 이상 남았다고 하자. 그 두 색을 목록으로 받은 이웃은 둘 중 하나를 썼어야 하므로 모순이다. 따라서 $x$를 칠하려면 $L(x)$에 이웃들이 쓰지 않은 색이 있어야 하며, 그런 색은 많아야 $s-1$개다.`, labels: { y1: R`$\{1,2\}\to1$`, y2: R`$\{1,3\}\to1$`, y3: R`$\{2,3\}\to2$`, x: R`$L(x)\ni3$ ?` }, highlight: ['x'] },
   ],
 };
 const figFullChain = fx([
   ['P', R`\Pr(x\ \text{not full})`], ['r1', R`\le`], ['A', R`t\,(1-\tfrac1t)^{d/4}`], ['r2', '<'], ['B', R`t\,e^{-d/(4t)}`], ['r3', '<'], ['C', R`t\,e^{-\log(2t)}`], ['r4', '='], ['D', R`\tfrac12`],
 ], [
-  { caption: R`목록 $T$ 하나가 $x$의 이웃 $d_H(x)\ge d/4$개 모두에서 빠질 확률 $(1-1/t)^{d_H(x)}$. 목록이 $t$개이므로 $t$배(합집합 한계).`, highlight: ['P', 'A'] },
+  { caption: R`특정 목록 $T$가 $x$의 이웃 $d_H(x)\ge d/4$개 중 어디에도 나타나지 않을 확률은 $(1-1/t)^{d_H(x)}$이다. 가능한 목록이 $t$개이므로 합집합 한계를 적용할 때 이 값에 $t$를 곱한다.`, highlight: ['P', 'A'] },
   { caption: R`$1-1/t\le e^{-1/t}$.`, highlight: ['B'] },
-  { caption: R`$s$를 $d/4>t\log(2t)$가 되게 골랐다.`, highlight: ['C'] },
-  { caption: R`그래서 꽉 찬 점 수의 기댓값 $\ge|A|/2$이고, 꽉 찬 점이 $|A|/2$개 이상인 배정이 있다.`, highlight: ['D'] },
+  { caption: R`$d/4>t\log(2t)$이 성립하도록 $s$를 정했다.`, highlight: ['C'] },
+  { caption: R`따라서 꽉 찬 꼭짓점 수의 기댓값은 $|A|/2$ 이상이다. 평균 원리에 따라 이런 꼭짓점이 $|A|/2$개 이상인 배정이 존재한다.`, highlight: ['D'] },
 ]);
 const figListUnion = fx([
   ['P', R`\Pr(\exists f\ \text{extends})`], ['r1', '<'], ['N', R`s^{|B|}`], ['Q', R`\Big(\frac{(s-1)\binom{s^4-1}{s-1}}{\binom{s^4}{s}}\Big)^{|A|/2}`], ['r2', R`<`], ['R', R`s^{|B|}\Big(\frac1{s^2}\Big)^{|A|/2}`], ['r3', '='], ['Z', R`s^{|B|-|A|}\le1`],
 ], [
-  { caption: R`$B$ 위의 선택 $f$는 많아야 $s^{|B|}$가지.`, highlight: ['N'] },
-  { caption: R`꽉 찬 $x$마다: 빠진 색 하나를 정하고($\le s-1$가지) 나머지 $s-1$개를 고르는 목록만 통과. 꽉 찬 점 $\ge|A|/2$개의 목록은 독립.`, highlight: ['Q'] },
-  { caption: R`$\binom{s^4-1}{s-1}/\binom{s^4}s=s/s^4$이므로 한 점당 $\frac{s-1}{s^3}<\frac1{s^2}$.`, highlight: ['R'] },
-  { caption: R`$|A|\ge|B|$이므로 $\le1$: 어떤 $A$의 목록에서는 **어떤** $f$도 확장되지 않는다.`, highlight: ['Z'] },
+  { caption: R`$B$에서 색을 고르는 방법 $f$는 많아야 $s^{|B|}$가지다.`, highlight: ['N'] },
+  { caption: R`꽉 찬 꼭짓점 $x$에는 이웃들이 쓰지 않은 색 중 하나가 필요하다. 그런 색을 고르는 방법은 많아야 $s-1$가지이고, 목록의 나머지 $s-1$개를 고르면 된다. 꽉 찬 꼭짓점 $|A|/2$개 이상의 목록은 서로 독립적으로 정한다.`, highlight: ['Q'] },
+  { caption: R`$\binom{s^4-1}{s-1}/\binom{s^4}s=s/s^4$이므로 한 꼭짓점에서 조건을 만족할 확률은 $\frac{s-1}{s^3}<\frac1{s^2}$이다.`, highlight: ['R'] },
+  { caption: R`$|A|\ge|B|$이므로 앞의 상한은 $1$ 이하이다. 따라서 $A$의 목록을 적절히 정하면 **어떤** $f$도 전체 색칠로 확장할 수 없다.`, highlight: ['Z'] },
 ]);
 
 // 6. alteration in K8 (k = 4)
@@ -539,11 +539,11 @@ const nm = Sx => '\\{' + Sx.map(v => v + 1).join(',') + '\\}';
 const figK8 = knGraph(8, k8c, {
   sets: { M1: [...edgesOf(k8m[0]), ...k8m[0].map(vid)], M2: [...edgesOf(k8m[1]), ...k8m[1].map(vid)], DEL: k8delEls },
   frames: [
-    { caption: R`$K_8$을 무작위로 칠했다. 단색 $K_4$의 개수 기댓값은 $\binom84 2^{-5}=70/32\approx2.2$ — 합집합 한계로는 1보다 커서 실패.` },
-    { caption: `단색 $K_4$ 하나: $${nm(k8m[0])}$.`, focus: ['M1'], style: Object.fromEntries(edgesOf(k8m[0]).map(e => [e, { width: 4 }])) },
-    { caption: `또 하나: $${nm(k8m[1])}$. 이 색칠에는 단색 $K_4$가 2개(기댓값 근처)뿐이다.`, focus: ['M2'], style: Object.fromEntries(edgesOf(k8m[1]).map(e => [e, { width: 4 }])) },
+    { caption: R`$K_8$의 모서리를 무작위로 칠했다. 단색 $K_4$의 개수에 대한 기댓값은 $\binom84 2^{-5}=70/32\approx2.2$이다. 이 값이 1보다 크므로 합집합 한계만으로는 단색 클리크를 피할 수 있다고 결론 내릴 수 없다.` },
+    { caption: `첫 번째 단색 $K_4$는 $${nm(k8m[0])}$이다.`, focus: ['M1'], style: Object.fromEntries(edgesOf(k8m[0]).map(e => [e, { width: 4 }])) },
+    { caption: `또 하나는 $${nm(k8m[1])}$이다. 이 색칠에 나타난 단색 $K_4$는 모두 두 개로 기댓값에 가깝다.`, focus: ['M2'], style: Object.fromEntries(edgesOf(k8m[1]).map(e => [e, { width: 4 }])) },
     { caption: `각 단색 $K_4$에서 꼭짓점 하나씩($${k8del.map(v => v + 1).join(', ')}$)을 지운다.`, highlight: { accent: k8del.map(vid) } },
-    { caption: R`남은 $K_6$에는 단색 $K_4$가 없다. 일반적으로 $R(k,k)>n-\mathbb EX$: 나쁜 것을 **피하지 말고 고친다**.`, hide: ['DEL'] },
+    { caption: R`남은 $K_6$에는 단색 $K_4$가 없다. 이처럼 단색 클리크를 없애고 남는 꼭짓점을 세면 일반적으로 $R(k,k)>n-\mathbb EX$를 얻는다.`, hide: ['DEL'] },
   ],
 });
 check(k8m.length === 2, 'two mono K4 in K8');
@@ -559,17 +559,17 @@ const figFx = {
     S('drop', [r3(xStar), r3(xStar)], [r3(xStar), r3(fStar)], { color: 'red', width: 2, dash: true, hidden: true }),
   ],
   frames: [
-    { caption: `$k=${altK}$일 때 $F(n)=n-Cn^k$ ($C=(e/k)^k2^{1-\\binom k2}$): 꼭짓점 $n$개에서 단색 클릭 수의 상한 $Cn^k$만큼 지운 뒤 남는 수.` },
-    { caption: `빨간 점선 = 지우는 양. $n$이 너무 크면 지우는 양이 폭발한다. 최대는 $F'(x)=0$인 $x_*=(kC)^{-1/(k-1)}$.`, show: ['xs', 'drop'] },
+    { caption: `$k=${altK}$일 때 $F(n)=n-Cn^k$을 그린 그래프다. 여기서 $C=(e/k)^k2^{1-\\binom k2}$이다. 처음 꼭짓점 수 $n$에서 지울 꼭짓점 수의 상한 $Cn^k$를 뺀 값이다.` },
+    { caption: `빨간 점선은 지울 꼭짓점 수의 상한이다. $n$을 너무 크게 잡으면 이 값이 급격히 커진다. $F'(x)=0$을 만족하는 $x_*=(kC)^{-1/(k-1)}$에서 남는 수의 하한이 최대가 된다.`, show: ['xs', 'drop'] },
     { caption: R`$Cx_*^k=x_*/k$이므로 $F(x_*)=(1-\frac1k)x_*=(1-o(1))\frac ke2^{k/2}$.`, show: ['xs', 'drop'], highlight: ['xs'] },
   ],
 };
 const figAltChain = fx([
   ['L', R`R(k,k)`], ['r0', '>'], ['n', 'n'], ['m', '-'], ['X', R`\mathbb E X`], ['r1', '='], ['A', R`n-\binom nk2^{1-\binom k2}`], ['r2', R`\ge`], ['B', R`n-\Big(\frac{en}{k}\Big)^k 2^{1-\binom k2}`],
 ], [
-  { caption: R`단색 $K_k$가 $\le\mathbb EX$개인 색칠이 있다(평균 원리). 하나에 한 점씩 지우면 $n-\mathbb EX$개 이상이 남고, 거기엔 단색 $K_k$가 없다.`, highlight: ['L', 'n', 'X'] },
-  { caption: R`$X=\sum_S I_S$, 각 $\mathbb EI_S=2^{1-\binom k2}$: 선형성.`, highlight: ['A'] },
-  { caption: R`$\binom nk\le(en/k)^k$. 이제 $F(n)=n-Cn^k$를 최대화.`, highlight: ['B'] },
+  { caption: R`평균 원리에 따라 단색 $K_k$의 개수가 $\mathbb EX$ 이하인 색칠이 있다. 각각에서 한 꼭짓점씩 지우면 적어도 $n-\mathbb EX$개의 꼭짓점이 남고 단색 $K_k$는 모두 사라진다.`, highlight: ['L', 'n', 'X'] },
+  { caption: R`$X=\sum_S I_S$이고 각 지시변수에 대해 $\mathbb EI_S=2^{1-\binom k2}$이므로 기댓값의 선형성을 적용한다.`, highlight: ['A'] },
+  { caption: R`$\binom nk\le(en/k)^k$이다. 이제 $F(n)=n-Cn^k$가 가장 커지도록 꼭짓점 수를 정하자.`, highlight: ['B'] },
 ]);
 
 // 7. domination on the Petersen graph
@@ -597,19 +597,19 @@ const figDom = {
   edges: petE.map(([a, b]) => ({ id: `${pid(a)}-${pid(b)}`, from: pid(a), to: pid(b) })),
   sets: { S: domS.map(pid), T: domT.map(pid), D: domEdges },
   frames: [
-    { caption: R`Petersen 그래프: $n=10$, 최소 차수 $k=3$. 작은 지배 집합을 무작위로 찾는다.` },
+    { caption: R`Petersen 그래프에서 작은 지배 집합을 찾아보자. 꼭짓점 수는 $n=10$이고 최소 차수는 $k=3$이다.` },
     { caption: `각 점을 확률 $p=\\ln4/4\\approx0.35$로 독립적으로 뽑아 $S$를 만든다(주황, 이번엔 ${domS.length}개).`, highlight: { accent: ['S'] } },
-    { caption: `$S$ 밖에 있으면서 $S$에 이웃이 없는 점들 $T$(파랑, ${domT.length}개): 아직 지배되지 않은 점이다.`, highlight: { accent: ['S'], blue: ['T'] } },
-    { caption: `$S\\cup T$를 쓰면 모든 점이 지배된다(크기 ${dom.length}). 정리의 상한은 $\\frac{1+\\ln4}{4}\\cdot10\\approx${domBound.toFixed(2)}$.`, highlight: { accent: ['S'], blue: ['T'], green: ['D'] } },
+    { caption: `$S$에 속하지 않으면서 $S$ 안에 이웃도 없는 꼭짓점들의 집합 $T$를 파란색으로 표시했다. 이 ${domT.length}개가 아직 지배되지 않은 꼭짓점이다.`, highlight: { accent: ['S'], blue: ['T'] } },
+    { caption: `$S\\cup T$를 택하면 꼭짓점 ${dom.length}개로 그래프 전체를 지배할 수 있다. 정리에서 얻은 상한은 $\\frac{1+\\ln4}{4}\\cdot10\\approx${domBound.toFixed(2)}$이다.`, highlight: { accent: ['S'], blue: ['T'], green: ['D'] } },
   ],
 };
 const figDomChain = fx([
   ['L', R`\mathbb E|S\cup T|`], ['r0', R`\le`], ['A', 'np'], ['p1', '+'], ['B', R`n(1-p)^{k+1}`], ['r1', '<'], ['C', R`np+ne^{-p(k+1)}`], ['r2', '='], ['D', R`\frac{1+\ln(k+1)}{k+1}n`],
 ], [
-  { caption: R`$|S|$ = 점마다의 지시변수 합. 각각 확률 $p$이므로 $\mathbb E|S|=np$.`, highlight: ['A'] },
-  { caption: R`$v\in T$ ⇔ $v$와 이웃($\ge k$개) **모두** $S$ 밖: 확률 $\le(1-p)^{k+1}$. $n$개를 더한다.`, highlight: ['B'] },
+  { caption: R`$|S|$를 각 꼭짓점의 선택 여부를 나타내는 지시변수의 합으로 쓴다. 선택될 확률이 각각 $p$이므로 $\mathbb E|S|=np$이다.`, highlight: ['A'] },
+  { caption: R`$v\in T$이려면 $v$와 그 이웃이 **모두** $S$ 밖에 있어야 한다. 이웃 수가 $k$ 이상이므로 그 확률은 $(1-p)^{k+1}$ 이하이다. 모든 꼭짓점에 대해 이 확률 $n$개를 더한다.`, highlight: ['B'] },
   { caption: R`$1-p<e^{-p}$.`, highlight: ['C'] },
-  { caption: R`$p=\frac{\ln(k+1)}{k+1}$이면 $e^{-p(k+1)}=\frac1{k+1}$. 평균이 이 값 이하이므로 이 이하인 $S$가 있다.`, highlight: ['D'] },
+  { caption: R`$p=\frac{\ln(k+1)}{k+1}$이면 $e^{-p(k+1)}=\frac1{k+1}$이다. 지배 집합의 평균 크기가 앞에서 구한 상한을 넘지 않으므로, 그 상한 이하의 지배 집합을 만드는 선택 $S$가 존재한다.`, highlight: ['D'] },
 ]);
 
 // 8. Markov
@@ -628,9 +628,9 @@ const figMarkov = {
     T('info', [5, -0.75], `$\\Pr(X\\ge t)={{(${cntExpr})/10}}$, $\\ \\mathbb EX/t={{${mkMean}/th}}$`),
   ],
   frames: [
-    { caption: `결과 10개(같은 확률)의 $X$ 값을 막대로 그렸다. 평균 $\\mathbb EX=${mkMean}$.`, params: { th: 4 } },
-    { caption: R`$X\ge t$인 막대에서 높이 $t$까지만 칠한다(주황). 주황 넓이의 평균 $=t\Pr(X\ge t)$.`, params: { th: 4 } },
-    { caption: R`주황 ⊆ 파랑이므로 $t\Pr(X\ge t)\le\mathbb EX$. $t$를 움직여 봐도 언제나 성립한다.`, params: { th: 7 } },
+    { caption: `확률이 같은 열 가지 결과에서 $X$의 값을 막대로 나타냈다. 평균은 $\\mathbb EX=${mkMean}$이다.`, params: { th: 4 } },
+    { caption: R`$X\ge t$인 막대만 높이 $t$까지 주황색으로 칠한다. 주황색 부분의 평균 넓이는 $t\Pr(X\ge t)$이다.`, params: { th: 4 } },
+    { caption: R`주황색 부분이 파란색 부분 안에 들어가므로 $t\Pr(X\ge t)\le\mathbb EX$이다. $t$를 바꾸어도 이 관계는 유지된다.`, params: { th: 7 } },
   ],
 };
 
@@ -672,41 +672,41 @@ const figGirth = {
   edges: gEd.map(([a, b]) => ({ id: eid(a, b), from: vid(a), to: vid(b) })),
   sets: { C1: cycEdges(gShort[0]), C2: cycEdges(gShort[1]), DEL: gDelEls, LONG: cycEdges(gLong) },
   frames: [
-    { caption: `$G(n,p)$의 표본 하나($n=${gN}$, $p=${gP}$). 목표 둘레 $g=${gG}$: 길이 $3,4$인 사이클이 '짧은 사이클'이다.` },
-    { caption: `짧은 사이클은 ${gShort.length}개뿐: 길이 ${gShort[0].length}(빨강)와 ${gShort[1].length}(보라). 기댓값이 $n^{1-1/g}$ 차수라 $n/2$보다 훨씬 적다.`, highlight: { red: ['C1'], purple: ['C2'] } },
+    { caption: `$G(n,p)$에서 얻은 표본이다($n=${gN}$, $p=${gP}$). 목표로 하는 둘레가 $g=${gG}$이므로 길이가 $3,4$인 사이클을 짧은 사이클이라 부른다.` },
+    { caption: `짧은 사이클은 ${gShort.length}개다. 빨간색 사이클의 길이는 ${gShort[0].length}이고 보라색 사이클의 길이는 ${gShort[1].length}이다. 짧은 사이클 수의 기댓값은 $n^{1-1/g}$ 차수로, $n/2$보다 훨씬 작다.`, highlight: { red: ['C1'], purple: ['C2'] } },
     { caption: `짧은 사이클마다 꼭짓점 하나($${gDel.map(v => v + 1).join(', ')}$)를 지운다.`, highlight: { red: ['C1'], purple: ['C2'], accent: gDel.map(vid) } },
-    { caption: `남은 그래프의 가장 짧은 사이클은 길이 ${gLong.length}: 둘레 $\\ge${gG}$. 점은 조금만 잃었으니 $\\alpha$는 여전히 작고 $\\chi\\ge|V|/\\alpha$는 크다.`, hide: ['DEL'], highlight: { green: ['LONG'] } },
+    { caption: `남은 그래프에서 가장 짧은 사이클의 길이는 ${gLong.length}이므로 둘레가 ${gG} 이상이다. 꼭짓점은 충분히 많이 남았고 독립수 $\\alpha$는 여전히 작으므로 $\\chi\\ge|V|/\\alpha$에서 색칠수가 크다는 것을 알 수 있다.`, hide: ['DEL'], highlight: { green: ['LONG'] } },
   ],
 };
 const figGirthX = fx([
   ['E', R`\mathbb E X`], ['r1', R`\le`], ['S', R`\sum_{j=3}^{g-1}\frac{n^j}{2j}\,p^j`], ['r2', '='], ['T', R`\sum_{j=3}^{g-1}\frac{n^{tj}}{2j}`], ['r3', '<'], ['G', R`g\,n^{1-1/g}`],
 ], [
-  { caption: R`$X=\sum_C I_C$ ($C$는 길이 $j<g$인 가능한 사이클). 길이 $j$짜리는 많아야 $n^j/(2j)$개(시작점 $j$·방향 2로 나눔), 각각 확률 $p^j$.`, highlight: ['E', 'S'] },
+  { caption: R`$X=\sum_C I_C$으로 쓰자. 여기서 $C$는 길이가 $j<g$인 가능한 사이클이다. 길이가 $j$인 사이클은 시작점 $j$가지와 두 방향의 중복을 제외하면 많아야 $n^j/(2j)$개이고, 각각 나타날 확률은 $p^j$이다.`, highlight: ['E', 'S'] },
   { caption: R`$p=n^{t-1}$이면 $n^jp^j=n^{tj}$.`, highlight: ['T'] },
-  { caption: R`$tj\le(g-1)/g$이므로 각 항 $<n^{1-1/g}$, 항은 $g$개 미만. Markov: $\Pr(X\ge n/2)\le2\mathbb EX/n<2gn^{-1/g}\to0$.`, highlight: ['G'] },
+  { caption: R`$tj\le(g-1)/g$이므로 각 항은 $n^{1-1/g}$ 미만이고 항의 수는 $g$개 미만이다. Markov 부등식을 적용하면 $\Pr(X\ge n/2)\le2\mathbb EX/n<2gn^{-1/g}\to0$을 얻는다.`, highlight: ['G'] },
 ]);
 const figGirthAlpha = fx([
   ['P', R`\Pr(\alpha(G)\ge r)`], ['r1', R`\le`], ['A', R`\binom nr(1-p)^{\binom r2}`], ['r2', '<'], ['B', R`\big(n\,e^{-p(r-1)/2}\big)^r`], ['r3', R`\le`], ['C', R`\big(e^{1/2}n^{-1/2}\big)^r\to0`],
 ], [
-  { caption: R`크기 $r$인 집합마다 안의 $\binom r2$쌍이 모두 빠져야 독립: 확률 $(1-p)^{\binom r2}$. $\binom nr$개를 더한다.`, highlight: ['P', 'A'] },
+  { caption: R`크기가 $r$인 집합이 독립집합이려면 그 안의 $\binom r2$쌍에 모서리가 하나도 없어야 한다. 그 확률은 $(1-p)^{\binom r2}$이다. 가능한 집합 $\binom nr$개에 대해 이 확률을 더한다.`, highlight: ['P', 'A'] },
   { caption: R`$\binom nr<n^r$, $(1-p)^{\binom r2}\le e^{-pr(r-1)/2}$.`, highlight: ['B'] },
   { caption: R`$r=\lceil3\ln n/p\rceil$이면 $p(r-1)/2\ge\frac32\ln n-\frac p2$.`, highlight: ['C'] },
 ]);
 const figGirthChi = fx([
   ['C', R`\chi(G')`], ['r1', R`\ge`], ['A', R`\frac{|V(G')|}{\alpha(G')}`], ['r2', R`\ge`], ['B', R`\frac{n/2}{n/(2k)}`], ['r3', '='], ['K', 'k'],
 ], [
-  { caption: R`색 하나의 색반은 독립집합이므로 색은 적어도 $|V|/\alpha$개.`, highlight: ['C', 'A'] },
-  { caption: R`짧은 사이클 $<n/2$개에서 점을 하나씩 지워 $\ge n/2$개가 남고, 지워도 $\alpha$는 커지지 않아 $\le n/(2k)$.`, highlight: ['B'] },
-  { caption: R`그래서 $G'$: 둘레 $\ge g$, 색칠수 $\ge k$.`, highlight: ['K'] },
+  { caption: R`같은 색을 칠한 꼭짓점들은 독립집합이므로 적어도 $|V|/\alpha$개의 색이 필요하다.`, highlight: ['C', 'A'] },
+  { caption: R`짧은 사이클의 수가 $n/2$ 미만이므로 각 사이클에서 꼭짓점을 하나씩 지워도 남은 꼭짓점 수는 $n/2$ 이상이다. 이때 독립수 $\alpha$는 증가하지 않으므로 여전히 $n/(2k)$ 이하이다.`, highlight: ['B'] },
+  { caption: R`이렇게 얻은 그래프 $G'$의 둘레는 $g$ 이상이고 색칠수는 $k$ 이상이다.`, highlight: ['K'] },
 ]);
 
 // 10. pairwise but not mutually independent
 const figPair = {
   kind: 'matrix', rows: [[1, 1, 0], [1, 0, 1], [0, 1, 1], [0, 0, 0]], brackets: '[', rowLabels: ['a', 'b', 'c', 'd'], colLabels: ['X', 'Y', 'Z'],
   frames: [
-    { caption: R`균등 공간 $\{a,b,c,d\}$(행)와 세 사건(열, 1 = 속함). 각 열에 1이 2개: 확률 $1/2$.` },
-    { caption: R`$X\cap Y=\{a\}$: 확률 $1/4=\frac12\cdot\frac12$. $X\cap Z=\{b\}$, $Y\cap Z=\{c\}$도 같다. **어느 둘도 독립**.`, highlight: { accent: ['r1c1', 'r1c2'], blue: ['r2c1', 'r2c3'], green: ['r3c2', 'r3c3'] } },
-    { caption: R`그런데 $Y\cap Z=\{c\}$이고 $c\notin X$: $\Pr(X\mid Y\cap Z)=0\ne\frac12$. $X$는 복합 사건 $Y\cap Z$와 독립이 아니다 → 상호 독립 아님.`, highlight: { green: ['r3c2', 'r3c3'], red: ['r3c1'] } },
+    { caption: R`표의 행은 균등한 확률 공간 $\{a,b,c,d\}$의 결과를, 열은 세 사건을 나타낸다. 사건에 속하면 1로 표시했다. 각 열에 1이 두 개씩 있으므로 각 사건의 확률은 $1/2$이다.` },
+    { caption: R`$X\cap Y=\{a\}$이고 그 확률은 $1/4=\frac12\cdot\frac12$이다. $X\cap Z=\{b\}$와 $Y\cap Z=\{c\}$도 같은 방식으로 계산할 수 있다. 따라서 세 사건은 **둘씩 독립**이다.`, highlight: { accent: ['r1c1', 'r1c2'], blue: ['r2c1', 'r2c3'], green: ['r3c2', 'r3c3'] } },
+    { caption: R`하지만 $Y\cap Z=\{c\}$이고 $c\notin X$이므로 $\Pr(X\mid Y\cap Z)=0\ne\frac12$이다. 즉 $X$는 $Y\cap Z$와 독립이 아니므로 세 사건은 상호 독립이 아니다.`, highlight: { green: ['r3c2', 'r3c3'], red: ['r3c1'] } },
   ],
 };
 // K5: events determined by edge colours
@@ -717,9 +717,9 @@ const figIndepK5 = {
   edges: pairs([0, 1, 2, 3, 4]).map(([a, b]) => ({ id: eid(a, b), from: vid(a), to: vid(b), color: 'light' })),
   sets: { A123: edgesOf([0, 1, 2]), A345: edgesOf([2, 3, 4]), A124: [eid(0, 3), eid(1, 3)] },
   frames: [
-    { caption: R`기본 실험 = 모서리 10개 각각의 색(독립인 동전). 사건 $A_{123}$(삼각형 123이 단색)은 모서리 $12,13,23$만 보고 정해진다.`, highlight: { accent: ['A123'] } },
-    { caption: R`$A_{345}$는 모서리 $34,35,45$로 정해진다. 꼭짓점 3을 공유하지만 **모서리(실험)는 겹치지 않는다** → 상호 독립 원리로 독립.`, highlight: { accent: ['A123'], blue: ['A345'] } },
-    { caption: R`$A_{124}$는 모서리 $12$를 함께 본다(빨강). 실험이 겹치므로 의존할 수 있다.`, highlight: { accent: ['A123'], purple: ['A124'], red: [eid(0, 1)] } },
+    { caption: R`열 개의 모서리마다 독립적으로 동전을 던져 색을 정한다. 삼각형 123이 단색이 되는 사건 $A_{123}$는 세 모서리 $12,13,23$의 색으로 결정된다.`, highlight: { accent: ['A123'] } },
+    { caption: R`$A_{345}$는 모서리 $34,35,45$의 색으로 결정된다. 두 삼각형이 꼭짓점 3을 공유해도 **색을 정하는 모서리는 겹치지 않으므로** 두 사건은 독립이다.`, highlight: { accent: ['A123'], blue: ['A345'] } },
+    { caption: R`$A_{124}$는 앞의 사건과 같은 모서리 $12$의 색에 영향을 받는다. 이처럼 실험이 겹치면 앞의 독립성 원리를 바로 적용할 수 없다.`, highlight: { accent: ['A123'], purple: ['A124'], red: [eid(0, 1)] } },
   ],
 };
 
@@ -737,19 +737,19 @@ const figDep = {
   edges: depEdges.map(([a, b]) => ({ id: `${tid(triples[a])}-${tid(triples[b])}`, from: tid(triples[a]), to: tid(triples[b]), color: 'light' })),
   sets: { N0: depEdges.filter(([a, b]) => a === 0 || b === 0).map(([a, b]) => `${tid(triples[a])}-${tid(triples[b])}`), NON: t0non.map(tid) },
   frames: [
-    { caption: R`$K_5$의 삼각형 10개마다 사건 $A_S$(단색) 하나. 두 삼각형이 **모서리를 공유**($|S\cap T|=2$)하면 잇는다: 의존 그래프.` },
-    { caption: R`$A_{123}$의 이웃은 6개: $d=6$. (세는 법: $S$의 쌍 $\binom32=3$개 × 셋째 점 $n-2=3$개, 자기 자신 3번 포함 $\Rightarrow d+1\le9$.)`, highlight: ['N0', 't123'] },
-    { caption: R`이웃이 아닌 $145,245,345$는 $\{1,2,3\}$과 꼭짓점 하나만 공유 → $A_{123}$은 이들 전체와 상호 독립.`, highlight: { accent: ['t123'], blue: ['NON'] } },
-    { caption: R`조건 $ep(d+1)\le1$: 여기선 $p=2^{1-3}=\frac14$라 $e\cdot\frac14\cdot7>1$로 맞지 않는다. $k$가 커지면 $p=2^{1-\binom k2}$가 $d+1\approx\binom k2\binom{n-2}{k-2}$보다 훨씬 빨리 줄어든다.` },
+    { caption: R`$K_5$의 삼각형 열 개마다 단색이 되는 사건 $A_S$을 꼭짓점으로 표시한다. 두 삼각형이 **모서리를 공유**하면($|S\cap T|=2$) 두 꼭짓점을 잇는다. 이렇게 만든 것이 의존 그래프다.` },
+    { caption: R`$A_{123}$의 이웃은 여섯 개이므로 $d=6$이다. 상한을 구할 때는 $S$에서 두 점을 고르는 $\binom32=3$가지 방법에 셋째 점을 고르는 $n-2=3$가지 방법을 곱한다. 자기 자신을 세 번 세는 중복을 허용하면 $d+1\le9$이다.`, highlight: ['N0', 't123'] },
+    { caption: R`이웃이 아닌 삼각형 $145,245,345$는 각각 $\{1,2,3\}$과 한 꼭짓점만 공유한다. 따라서 $A_{123}$은 이 세 사건 전체와 상호 독립이다.`, highlight: { accent: ['t123'], blue: ['NON'] } },
+    { caption: R`이 예에서는 $p=2^{1-3}=\frac14$이고 $e\cdot\frac14\cdot7>1$이므로 조건 $ep(d+1)\le1$을 만족하지 않는다. 하지만 $k$가 커지면 $p=2^{1-\binom k2}$가 매우 작아져 $d+1\approx\binom k2\binom{n-2}{k-2}$와의 곱을 1보다 작게 만들 수 있다.` },
   ],
 };
 const figSpencer = fx([
   ['D', 'd+1'], ['r1', R`\le`], ['A', R`\binom k2\binom{n-2}{k-2}`], ['r2', '<'], ['B', R`\frac{k^2}{2}\Big(\frac{ne}{k-2}\Big)^{k-2}`], ['r3', R`\le`], ['C', R`\frac1{ep}=\frac1{2e}2^{k/2}\big(2^{k/2}\big)^{k-2}`],
 ], [
-  { caption: R`$A_S$가 의존할 수 있는 $A_T$: $|S\cap T|\ge2$. $S$의 쌍 하나 + 다른 $k-2$점으로 모두 얻는다(겹쳐 세어도 상한).`, highlight: ['D', 'A'] },
+  { caption: R`$A_S$와 의존할 수 있는 사건 $A_T$는 $|S\cap T|\ge2$를 만족한다. $S$에서 두 점을 고르고 나머지 $k-2$개를 고르면 모든 경우를 셀 수 있다. 중복이 있어도 상한으로는 충분하다.`, highlight: ['D', 'A'] },
   { caption: R`$\binom k2<k^2/2$, $\binom{n-2}{k-2}<\big(\frac{(n-2)e}{k-2}\big)^{k-2}<\big(\frac{ne}{k-2}\big)^{k-2}$.`, highlight: ['B'] },
-  { caption: R`대칭 LLL 조건 $ep(d+1)\le1$. $p=2^{1-\binom k2}$, $\binom k2=\frac k2+\frac{k(k-2)}2$.`, highlight: ['C'] },
-  { caption: R`$k-2$제곱근을 잡고 $2^{k/2}=2\sqrt2^{\,k-2}$을 쓰면 $n\le c\frac{\sqrt2}ek2^{k/2}$, $c\to1$.`, labels: { C: R`\frac1{ep}\iff n\le c\,\frac{\sqrt2}{e}k2^{k/2}` }, highlight: ['C'] },
+  { caption: R`대칭 국소 보조정리의 조건은 $ep(d+1)\le1$이다. 여기에 $p=2^{1-\binom k2}$을 대입하고 $\binom k2=\frac k2+\frac{k(k-2)}2$를 이용해 지수를 정리한다.`, highlight: ['C'] },
+  { caption: R`양변에 $k-2$제곱근을 취하고 $2^{k/2}=2\sqrt2^{\,k-2}$을 이용하면 $n\le c\frac{\sqrt2}ek2^{k/2}$를 얻는다. 이때 $c\to1$이다.`, labels: { C: R`\frac1{ep}\iff n\le c\,\frac{\sqrt2}{e}k2^{k/2}` }, highlight: ['C'] },
 ]);
 
 // 12. local lemma for lists
@@ -761,10 +761,10 @@ const figLll = {
   vertices: Object.entries(llv).map(([id, at]) => ({ id, at, label: llLab[id], labelPos: { x: 'n', y: 'n', u1: 'w', u2: 'w', w1: 'e', z1: 's', z2: 's' }[id] })),
   edges: llE.map(([a, b]) => ({ id: `${a}-${b}`, from: a, to: b })),
   frames: [
-    { caption: R`모서리 $xy$와 공통 색 $1$: 나쁜 사건 $A_{xy,1}$ = $x,y$가 둘 다 1을 고름. 각자 목록에서 균등하게 고르므로 확률 $k^{-2}$.`, highlight: ['x-y'] },
-    { caption: R`이 사건은 $x$와 $y$의 선택만 본다. $x,y$에 닿지 않는 모서리의 사건(예: $A_{z_1z_2,1}$)과는 상호 독립.`, highlight: { accent: ['x-y'], blue: ['z1-z2'] } },
-    { caption: R`의존할 수 있는 것: $x$나 $y$에 닿는 모서리의 사건. $x$ 쪽: 색 $c'\in L(x)$마다 $c'$을 가진 이웃 $\le k/(2e)$개 → 사건 $\le k\cdot\frac k{2e}$개. 여기선 $A_{xu_1,1},A_{xu_2,2},A_{xy,1}$.`, highlight: { accent: ['x-y', 'x-u1', 'x-u2'] } },
-    { caption: R`$y$ 쪽도 같다($A_{yw_1,3}$). 합쳐서 $d+1\le\frac{k^2}e$이므로 $ep(d+1)\le e\cdot k^{-2}\cdot\frac{k^2}e=1$.`, highlight: { accent: ['x-y', 'x-u1', 'x-u2'], purple: ['y-w1'] } },
+    { caption: R`모서리 $xy$의 두 끝점에 공통으로 허용된 색 $1$을 보자. 사건 $A_{xy,1}$는 $x,y$가 모두 이 색을 고르는 경우다. 각자 목록에서 균등하게 고르므로 그 확률은 $k^{-2}$이다.`, highlight: ['x-y'] },
+    { caption: R`이 사건은 $x$와 $y$의 선택으로만 결정된다. 따라서 $x,y$에 닿지 않는 다른 모서리에서 일어나는 사건들, 예를 들어 $A_{z_1z_2,1}$과는 상호 독립이다.`, highlight: { accent: ['x-y'], blue: ['z1-z2'] } },
+    { caption: R`$x$나 $y$에 닿는 모서리만 살펴보면 된다. $x$ 쪽에서는 색 $c'\in L(x)$마다 $c'$을 목록에 가진 이웃의 수가 $k/(2e)$ 이하이므로 사건 수는 $k\cdot\frac k{2e}$ 이하이다. 그림에서는 $A_{xu_1,1},A_{xu_2,2},A_{xy,1}$이 해당한다.`, highlight: { accent: ['x-y', 'x-u1', 'x-u2'] } },
+    { caption: R`$y$ 쪽에서도 같은 방법으로 센다. 그림에서는 $A_{yw_1,3}$이 해당한다. 두 쪽을 합치면 $d+1\le\frac{k^2}e$이므로 $ep(d+1)\le e\cdot k^{-2}\cdot\frac{k^2}e=1$이다.`, highlight: { accent: ['x-y', 'x-u1', 'x-u2'], purple: ['y-w1'] } },
   ],
 };
 
@@ -783,26 +783,26 @@ const figSplit = {
     P('o1', [5.8, 1.9], '', { color: 'gray' }), P('o2', [5.9, 0.6], '', { color: 'gray' }),
   ],
   frames: [
-    { caption: R`$D_i$(파랑): $A_i$가 의존할 수 있는 사건들의 첨자. $A_i$는 $D_i$ 밖의 사건 전체와 상호 독립.` },
+    { caption: R`파란색으로 표시한 $D_i$는 $A_i$가 의존할 수 있는 사건들의 첨자 집합이다. $A_i$는 $D_i$ 밖의 사건들 전체와 상호 독립이다.` },
     { caption: R`이미 피한 사건들의 첨자 $S$(주황, $i\notin S$)를 $S_1=S\cap D_i$와 $S_2=S\setminus D_i$로 나눈다.`, show: ['Sx', 'lS', 'S1', 'lS1', 'lS2'] },
-    { caption: R`$A_i$는 $B_{S_2}$와 독립: $S_2$를 피했다는 정보는 $A_i$에 아무 영향이 없다. 위험한 건 $S_1$(빨강)뿐.`, show: ['Sx', 'lS', 'S1', 'lS1', 'lS2'], highlight: ['b1', 'b2'] },
-    { caption: R`$S_1$을 하나씩 피할 확률은 귀납 가정으로 $\ge\prod_{S_1}(1-x_j)$. 분모가 이만큼 이상이라 $\Pr(A_i\mid B_S)\le x_i$.`, show: ['Sx', 'lS', 'S1', 'lS1', 'lS2'], highlight: ['a1', 'a2'] },
+    { caption: R`$A_i$는 $B_{S_2}$와 독립이다. 따라서 $S_2$의 사건들을 피했다는 사실을 알아도 $A_i$의 확률은 달라지지 않는다. 따로 살펴봐야 할 것은 빨간색으로 표시한 $S_1$뿐이다.`, show: ['Sx', 'lS', 'S1', 'lS1', 'lS2'], highlight: ['b1', 'b2'] },
+    { caption: R`$S_1$의 사건을 하나씩 피할 조건부 확률에 귀납 가정을 적용하면 그 곱이 $\prod_{S_1}(1-x_j)$ 이상이다. 이로써 분모의 하한을 얻으므로 $\Pr(A_i\mid B_S)\le x_i$가 성립한다.`, show: ['Sx', 'lS', 'S1', 'lS1', 'lS2'], highlight: ['a1', 'a2'] },
   ],
 };
 const figLllChain = fx([
   ['L', R`\Pr(A_i\mid B_S)`], ['r1', '='], ['A', R`\frac{\Pr(A_i\cap B_{S_1}\mid B_{S_2})}{\Pr(B_{S_1}\mid B_{S_2})}`], ['r2', R`\le`], ['B', R`\frac{\Pr(A_i)}{\Pr(B_{S_1}\mid B_{S_2})}`], ['r3', R`\le`], ['C', R`\frac{x_i\prod_{j\in D_i\setminus\{i\}}(1-x_j)}{\prod_{j\in S_1}(1-x_j)}`], ['r4', R`\le`], ['X', 'x_i'],
 ], [
-  { caption: R`$B_S=B_{S_1}\cap B_{S_2}$로 조건부 확률을 쪼갠다.`, highlight: ['L', 'A'] },
-  { caption: R`분자: $A_i\cap B_{S_1}\subseteq A_i$이고 $A_i$는 $B_{S_2}$와 독립.`, highlight: ['B'] },
-  { caption: R`분자는 가정, 분모는 귀납 가정(작은 조건 집합)으로.`, highlight: ['C'] },
+  { caption: R`$B_S=B_{S_1}\cap B_{S_2}$을 이용해 조건부 확률을 분자와 분모로 나누어 살펴본다.`, highlight: ['L', 'A'] },
+  { caption: R`분자에서는 $A_i\cap B_{S_1}\subseteq A_i$이라는 사실과 $A_i$가 $B_{S_2}$와 독립이라는 사실을 이용한다.`, highlight: ['B'] },
+  { caption: R`분자에는 정리의 가정을 적용한다. 분모에서는 조건으로 주어진 사건의 수가 원래보다 적으므로 귀납 가정을 적용할 수 있다.`, highlight: ['C'] },
   { caption: R`$S_1\subseteq D_i\setminus\{i\}$이므로 약분하면 1 이하의 인수만 남는다.`, highlight: ['X'] },
 ]);
 const figSymChain = fx([
   ['L', R`x_i\!\!\prod_{j\in D_i\setminus\{i\}}\!\!(1-x_j)`], ['r1', R`\ge`], ['A', R`\frac1{d+1}\Big(1-\frac1{d+1}\Big)^d`], ['r2', '>'], ['B', R`\frac1{e(d+1)}`], ['r3', R`\ge`], ['P', 'p'],
 ], [
-  { caption: R`모든 가중치를 $x_i=\frac1{d+1}$로. $D_i\setminus\{i\}$는 많아야 $d$개.`, highlight: ['L', 'A'] },
+  { caption: R`모든 가중치를 $x_i=\frac1{d+1}$로 정한다. $D_i\setminus\{i\}$의 개수는 많아야 $d$개다.`, highlight: ['L', 'A'] },
   { caption: R`$\big(1-\frac1{d+1}\big)^d=\big(1+\frac1d\big)^{-d}>e^{-1}$.`, highlight: ['B'] },
-  { caption: R`가정 $ep(d+1)\le1$. 그래서 일반형의 조건이 성립한다.`, highlight: ['P'] },
+  { caption: R`가정에 따라 $ep(d+1)\le1$이므로 일반형에서 요구하는 조건이 성립한다.`, highlight: ['P'] },
 ]);
 
 // 14. R(3,k): triangle events vs independent-set events
@@ -822,10 +822,10 @@ const figR3k = {
   ],
   sets: { GA1: ['a3', 'A1', 'A1e', 'A1f', 'A1g'], GA2: ['c2', 'c3', 'A2a', 'A2b', 'A2c'] },
   frames: [
-    { caption: R`나쁜 사건 두 종류: 3-집합 $A$가 삼각형($T_A$, 확률 $p^3$), $r$-집합 $B$가 독립($I_B$, 확률 $(1-p)^{\binom r2}$).` },
-    { caption: R`삼각형 $A$가 $B$의 두 점을 품으면 둘은 같은 쌍(빨강)의 모서리 변수를 본다 → 의존. 이런 $B$는 $\le3\binom{n-2}{r-2}$개.`, show: ['GA1'] },
-    { caption: R`한 점만 공유하면 공유하는 쌍이 없다 → 상호 독립(명제 10.19).`, show: ['GA2'] },
-    { caption: R`두 종류의 확률이 전혀 달라서($p^3$ vs 지수적으로 작음) **가중치를 다르게** 주는 일반형 LLL을 쓴다: $x=2p^3$, $y=\binom nr^{-11/10}$.`, show: ['GA1', 'GA2'] },
+    { caption: R`피해야 할 사건은 두 가지다. 세 점 $A$가 삼각형을 이루는 사건 $T_A$의 확률은 $p^3$이고, 크기가 $r$인 집합 $B$가 독립집합이 되는 사건 $I_B$의 확률은 $(1-p)^{\binom r2}$이다.` },
+    { caption: R`삼각형 $A$에 $B$의 두 점이 들어 있으면 두 사건 모두 빨간색으로 표시한 모서리의 유무에 따라 달라진다. 이런 $B$의 수는 $3\binom{n-2}{r-2}$ 이하이다.`, show: ['GA1'] },
+    { caption: R`한 점만 공유하면 두 사건을 결정하는 모서리가 겹치지 않으므로 독립이다(명제 10.19).`, show: ['GA2'] },
+    { caption: R`한 사건의 확률은 $p^3$이고 다른 사건의 확률은 지수적으로 작아진다. 따라서 두 사건에 각각 $x=2p^3$과 $y=\binom nr^{-11/10}$라는 **서로 다른 가중치**를 주는 일반형을 적용한다.`, show: ['GA1', 'GA2'] },
   ],
 };
 const figR3kExp = {
@@ -842,8 +842,8 @@ const figR3kExp = {
   frames: [
     { caption: R`독립집합 사건의 조건 $\Pr(I_B)\le y\,(1-x)^{\binom r2n}(1-y)^{\dots}$을 **로그**로 비교한다.` },
     { caption: R`$\log y=-\frac{11}{10}\log\binom nr\approx-\frac{11}{10}\cdot\frac52=-\frac{22}8$.`, show: ['y', 'ly'] },
-    { caption: R`의존하는 삼각형 사건 $\binom r2n$개가 $\frac x{1-x}\binom r2n\approx\frac{25}8$을 더 깎는다. 나머지는 $o(1)$. 오른쪽 $\ge-\frac{47}8$.`, show: ['y', 'ly', 'x', 'lx', 'rhs'] },
-    { caption: R`왼쪽은 $-p\binom r2\approx-\frac{25}4=-\frac{50}8$로 더 작다. 그래서 조건이 성립한다. (5라는 상수가 이 여유를 만든다.)`, show: ['y', 'ly', 'x', 'lx', 'rhs', 'lhs', 'lp'] },
+    { caption: R`삼각형 사건 $\binom r2n$개에 따른 감소량은 $\frac x{1-x}\binom r2n\approx\frac{25}8$이고 나머지 항은 $o(1)$이다. 따라서 오른쪽은 $-\frac{47}8$ 이상이다.`, show: ['y', 'ly', 'x', 'lx', 'rhs'] },
+    { caption: R`왼쪽은 $-p\binom r2\approx-\frac{25}4=-\frac{50}8$로 오른쪽보다 작다. 앞에서 상수를 5로 정했기 때문에 이 부등식이 성립한다.`, show: ['y', 'ly', 'x', 'lx', 'rhs', 'lhs', 'lp'] },
   ],
 };
 
@@ -852,9 +852,9 @@ const figGnp = {
   kind: 'graph', generator: { name: 'gnp', n: 14, p: 'p' }, seed: 3, layout: 'circle', params: { p: 0.1 }, vertexShape: 'dot',
   controls: [{ type: 'slider', param: 'p', min: 0, max: 0.6, step: 0.02, value: 0.1, label: '$p$' }, { type: 'reseed', label: '새 표본' }],
   frames: [
-    { caption: R`$G(14,p)$: 가능한 $\binom{14}2=91$쌍 각각을 동전(앞면 확률 $p$)으로 넣는다. $p=0.1$: 조각나 있다.`, params: { p: 0.1 } },
-    { caption: R`$p=0.2\approx\log n/n$ 근처: 고립점이 사라지고 연결되기 시작한다.`, params: { p: 0.2 } },
-    { caption: R`$p=0.45$: 거의 확실히 연결. 연결성은 모서리를 더해도 깨지지 않는 **단조 증가** 성질이다.`, params: { p: 0.45 } },
+    { caption: R`$G(14,p)$에서는 가능한 $\binom{14}2=91$쌍마다 독립적으로 동전을 던져 앞면이 나오면 모서리를 넣는다. 앞면의 확률은 $p$이다. 그림의 $p=0.1$인 표본은 여러 성분으로 나뉘어 있다.`, params: { p: 0.1 } },
+    { caption: R`$p=0.2\approx\log n/n$ 근처에서 고립점이 사라지고 그래프가 연결되기 시작한다.`, params: { p: 0.2 } },
+    { caption: R`$p=0.45$인 그림에서는 그래프가 연결되어 있다. 한 번 연결되면 모서리를 추가해도 연결이 유지되므로 연결성은 **단조 증가** 성질이다.`, params: { p: 0.45 } },
   ],
 };
 const cutL = [[0, 0.5], [0, -0.5]], cutR = [[2.2, 1.2], [2.4, 0.4], [2.4, -0.4], [2.2, -1.2]];
@@ -871,8 +871,8 @@ const figCut = {
   sets: { CUT: cutL.flatMap((_, i) => cutR.map((_, j) => `c${i}${j}`)) },
   frames: [
     { caption: R`끊긴 그래프에는 바깥으로 모서리가 없는 꼭짓점 집합 $S$가 있다.` },
-    { caption: R`$|S|=k$이면 건너는 쌍 $k(n-k)=8$개(빨간 점선)가 모두 없어야: 확률 $(1-p)^{k(n-k)}$.`, show: ['CUT'] },
-    { caption: R`$S$ 안과 밖의 모서리(검정)는 상관없다. $S$를 $\binom nk$가지로 골라 더하면 $q_n$의 상한.`, show: ['CUT'], highlight: ['in1', 'in2', 'in3', 'in4'] },
+    { caption: R`$|S|=k$이면 빨간 점선으로 표시한 $k(n-k)=8$개의 쌍이 모두 모서리가 아니어야 한다. 그 확률은 $(1-p)^{k(n-k)}$이다.`, show: ['CUT'] },
+    { caption: R`$S$의 내부나 바깥에 있는 검은 모서리는 이 확률에 영향을 주지 않는다. $S$를 고르는 $\binom nk$가지 경우에 대해 확률을 더하면 $q_n$의 상한을 얻는다.`, show: ['CUT'], highlight: ['in1', 'in2', 'in3', 'in4'] },
   ],
 };
 
@@ -888,7 +888,7 @@ const figCheb = {
   ],
   frames: [
     { caption: R`$X=0$이려면 $X$가 평균 $\mathbb EX$에서 $|\mathbb EX|$만큼 떨어져야 한다.`, show: ['dist', 'dl'] },
-    { caption: R`Chebyshev($t=|\mathbb EX|$): 그만큼 벗어날 확률(빨간 꼬리) $\le\mathrm{Var}(X)/(\mathbb EX)^2$. 분산이 평균² 보다 작으면 $X>0$이 거의 확실하다.`, show: ['dist', 'dl', 'far1', 'far2'] },
+    { caption: R`Chebyshev 부등식에 $t=|\mathbb EX|$을 대입하면 빨간색으로 표시한 꼬리 부분의 확률은 $\mathrm{Var}(X)/(\mathbb EX)^2$ 이하이다. 이 상한이 0으로 수렴하면 $X>0$일 확률은 1로 수렴한다.`, show: ['dist', 'dl', 'far1', 'far2'] },
   ],
 };
 const bow = { a: [0, 1], b: [0, -1], c: [1.2, 0], d: [2.4, 1], e: [2.4, -1] };
@@ -906,9 +906,9 @@ const figTriPairs = {
   ],
   sets: { BOW: ['ab', 'bc', 'ca', 'cd', 'de', 'ec', 'a', 'b', 'c', 'd', 'e', 'l1'], DIA: ['ab2', 'ac2', 'bc2', 'ad2', 'bd2', 'a2', 'b2', 'c2', 'd2', 'l2'] },
   frames: [
-    { caption: R`삼각형 $T$(파랑)와 $U$(주황)가 꼭짓점 하나만 공유: 필요한 모서리 6개가 모두 다르다. $\mathbb E[I_TI_U]=p^6=\mathbb EI_T\mathbb EI_U$ → 공분산 0.`, focus: ['BOW'] },
-    { caption: R`모서리 하나(청록)를 공유하면 필요한 모서리는 5개: $\mathbb E[I_TI_U]=p^5$, 공분산 $p^5-p^6$. 분산에 기여하는 건 이런 쌍뿐.`, focus: ['DIA'] },
-    { caption: R`이런 순서쌍의 수: 공유 모서리 $\binom n2$ × 두 꼭대기 $\binom{n-2}2$ × 순서 2 $=12\binom n4$. 그래서 $\mathrm{Var}(X)=\binom n3p^3(1-p^3)+12\binom n4p^5(1-p)$.` },
+    { caption: R`파란 삼각형 $T$와 주황색 삼각형 $U$가 꼭짓점 하나만 공유하면 필요한 여섯 모서리가 모두 다르다. 따라서 $\mathbb E[I_TI_U]=p^6=\mathbb EI_T\mathbb EI_U$이고 공분산은 0이다.`, focus: ['BOW'] },
+    { caption: R`청록색 모서리를 공유하면 두 삼각형에 필요한 모서리는 다섯 개다. 두 삼각형이 모두 나타날 확률은 $\mathbb E[I_TI_U]=p^5$이고 공분산은 $p^5-p^6$이다. 서로 다른 삼각형 중에는 이런 쌍만 분산에 기여한다.`, focus: ['DIA'] },
+    { caption: R`공통 모서리를 고르는 방법은 $\binom n2$가지이고, 나머지 두 꼭짓점을 고르는 방법은 $\binom{n-2}2$가지다. 순서까지 고려하면 두 배이므로 순서쌍의 수는 $12\binom n4$이다. 따라서 $\mathrm{Var}(X)=\binom n3p^3(1-p^3)+12\binom n4p^5(1-p)$이다.` },
   ],
 };
 
@@ -928,8 +928,8 @@ const figIso = {
   ],
   sets: { Q: ['P0', 'q0', 'q1', 'q2'] },
   frames: [
-    { caption: R`$n=1000$, $p=\frac{\log n+c}{n-1}$. 고립점 개수의 기댓값 $\mathbb EX_1=n(1-p)^{n-1}\approx e^{-c}$(파랑).` },
-    { caption: R`고립점이 없을 확률(주황, 극한 $e^{-e^{-c}}$)이 $c=-2$에서 $2$ 사이에 $0$에서 $1$로 솟는다. $p$로는 $4/(n-1)$의 차이다.`, show: ['Q'] },
+    { caption: R`$n=1000$일 때 $p=\frac{\log n+c}{n-1}$로 두었다. 파란색 곡선은 고립점 수의 기댓값 $\mathbb EX_1=n(1-p)^{n-1}\approx e^{-c}$를 나타낸다.` },
+    { caption: R`주황색 곡선은 고립점이 없을 확률의 극한값 $e^{-e^{-c}}$을 나타낸다. $c=-2$에서 $2$까지 변하는 동안 이 값은 $0$ 근처에서 $1$ 근처까지 오른다. 이 구간에서 $p$의 변화량은 $4/(n-1)$뿐이다.`, show: ['Q'] },
   ],
 };
 const twoAt = { u: [0, 0.9], v: [0, -0.9], w1: [2, 1.3], w2: [2.3, 0], w3: [2, -1.3] };
@@ -945,8 +945,8 @@ const figTwoIso = {
   ],
   sets: { V: others.map(w => 'v' + w) },
   frames: [
-    { caption: R`$n=5$. $u$가 고립점이려면 $u$에 닿는 $n-1=4$쌍(빨간 점선)이 모두 없어야: $(1-p)^{n-1}$.` },
-    { caption: R`$u,v$ 둘 다 고립점이려면 $v$의 쌍 3개가 더 필요하다. $uv$는 이미 셌으므로 모두 $2(n-1)-1=2n-3=7$쌍: $(1-p)^{2n-3}$.`, show: ['V'] },
+    { caption: R`$n=5$일 때 $u$가 고립점이 되려면 $u$에 닿는 $n-1=4$개의 빨간 점선이 모두 빠져야 한다. 그 확률은 $(1-p)^{n-1}$이다.` },
+    { caption: R`$u,v$가 모두 고립점이 되려면 $v$에 닿는 나머지 세 모서리도 없어야 한다. $uv$는 앞에서 이미 셌으므로 빠져야 하는 모서리는 모두 $2(n-1)-1=2n-3=7$개이고 그 확률은 $(1-p)^{2n-3}$이다.`, show: ['V'] },
     { caption: R`$\mathbb E[X_1^2]=\sum_v\Pr(v\text{ 고립})+\sum_{u\ne v}\Pr(u,v\text{ 고립})=\mathbb EX_1+n(n-1)(1-p)^{2n-3}$. 겹침이 $uv$ 하나뿐이라 거의 독립이다.`, show: ['V'], highlight: ['uv'] },
   ],
 };
@@ -966,8 +966,8 @@ const figComp = {
   ],
   sets: { TREE: ['t1', 't2'], CUT: cmpIn.flatMap((_, i) => cmpOut.map((_, j) => `x${i}${j}`)) },
   frames: [
-    { caption: R`$k$-집합이 **성분**이려면 두 가지가 필요하다. 첫째, 안에 생성 나무(모서리 $k-1$개, 확률 $p^{k-1}$).`, show: ['TREE'] },
-    { caption: R`둘째, 바깥과의 $k(n-k)$쌍(빨간 점선)이 모두 없음: $(1-p)^{k(n-k)}\le e^{-3pkn/4}$ ($k\le n/4$).`, show: ['TREE', 'CUT'] },
+    { caption: R`꼭짓점 $k$개가 하나의 **연결 성분**을 이루려면 두 조건이 필요하다. 먼저 내부에 생성나무가 있어야 한다. 지정한 나무의 모서리 $k-1$개가 모두 존재할 확률은 $p^{k-1}$이다.`, show: ['TREE'] },
+    { caption: R`둘째, 바깥과 이어질 수 있는 $k(n-k)$개의 모서리가 전부 없어야 한다. $k\le n/4$일 때 이 확률은 $(1-p)^{k(n-k)}\le e^{-3pkn/4}$이다.`, show: ['TREE', 'CUT'] },
     { caption: R`나무는 많아야 $k^{k-1}$개(뿌리를 정하고 나머지 점마다 부모를 적는다). 그래서 $\Pr(X_k>0)\le\binom nkk^{k-1}p^{k-1}e^{-3pkn/4}$.`, show: ['TREE', 'CUT'], highlight: ['t1', 't2'] },
   ],
 };
@@ -981,8 +981,8 @@ const figRegimes = {
     T('e1', [0.5, -1.05], R`정리 10.34`, { color: 'red', hidden: true }), T('e2', [3, -1.05], R`$\sum a_k=O(\frac{\log n}{\sqrt n})$`, { color: 'green', hidden: true }), T('e3', [7.5, -1.05], R`$2^ne^{-3pn^2/16}$`, { color: 'blue', hidden: true }),
   ],
   frames: [
-    { caption: R`끊긴 그래프의 가장 작은 성분은 크기 $k\le n/2$. $k$의 범위를 셋으로 나눠 각각 없앤다.` },
-    { caption: R`각 범위의 확률 상한. 모두 $o(1)$이므로 a.a.s. 연결.`, show: ['e1', 'e2', 'e3'] },
+    { caption: R`그래프가 끊어져 있다면 가장 작은 연결 성분의 크기는 $k\le n/2$이다. $k$의 범위를 셋으로 나누어 각 범위에서 그런 성분이 생길 확률을 추정한다.` },
+    { caption: R`세 범위에서 구한 확률의 상한이 모두 $o(1)$이므로 그래프가 연결될 확률은 1로 수렴한다.`, show: ['e1', 'e2', 'e3'] },
   ],
 };
 const figConnChain = fx([
@@ -990,7 +990,7 @@ const figConnChain = fx([
 ], [
   { caption: R`$\binom nk\le(en/k)^k$.`, highlight: ['A', 'B'] },
   { caption: R`정리하면 $\frac n{knp}(enp\,e^{-3pn/4})^k$.`, highlight: ['C'] },
-  { caption: R`$np=\log n+c$이므로 $e^{-3pn/4}\le n^{-3/4}$: $b_n\to0$. 그래서 $\sum_{k\ge2}a_k\le\frac n{np}O(b_n^2)=O(\log n/\sqrt n)$.`, highlight: ['D'] },
+  { caption: R`$np=\log n+c$이므로 $e^{-3pn/4}\le n^{-3/4}$이다. 따라서 $b_n\to0$이고, 이로부터 $\sum_{k\ge2}a_k\le\frac n{np}O(b_n^2)=O(\log n/\sqrt n)$을 얻는다.`, highlight: ['D'] },
 ]);
 
 // 19. derandomisation on K4 (k = 3)
@@ -1023,77 +1023,77 @@ const figDerand = {
   vertices: [[-1, 1], [1, 1], [1, -1], [-1, -1]].map((p, i) => ({ id: vid(i), at: p, label: `$${i + 1}$` })),
   edges: dOrder.map(([a, b]) => ({ id: eid(a, b), from: vid(a), to: vid(b), color: 'gray', dash: true })),
   frames: [
-    { caption: R`$K_4$, $k=3$: 아직 아무것도 칠하지 않았다. 삼각형 4개 각각이 단색일 확률 $\frac14$이라 $w=\mathbb EX=1$.`, style: styleUpTo(0) },
+    { caption: R`$K_4$, $k=3$일 때 아직 한 모서리도 칠하지 않은 상태다. 삼각형 네 개가 각각 단색일 확률은 $\frac14$이므로 $w=\mathbb EX=1$이다.`, style: styleUpTo(0) },
     ...dSteps.map((s, i) => ({
-      caption: `모서리 $${s.a + 1}${s.b + 1}$: 빨강이면 $w=${fr(s.w1)}$, 파랑이면 $w=${fr(s.w2)}$ (평균 $${fr(s.w0)}$). 작은 쪽(${s.pick === 1 ? '빨강' : '파랑'})을 고른다.`,
+      caption: `모서리 $${s.a + 1}${s.b + 1}$에 빨강을 쓰면 $w=${fr(s.w1)}$이고 파랑으로 칠하면 $w=${fr(s.w2)}$이다. 두 값의 평균은 $${fr(s.w0)}$이다. ${s.w1 === s.w2 ? '어느 색을 골라도 되므로 여기서는' : '두 값 중 작은 쪽인'} ${s.pick === 1 ? '빨강' : '파랑'}을 선택한다.`,
       style: styleUpTo(i + 1), highlight: { accent: [s.e] },
     })),
-    { caption: `다 칠했다. 가중치 = 실제 단색 삼각형 수 $=${dMono}\\le\\binom43 2^{-2}=1$. 무작위 없이 기댓값 이하를 얻었다.`, style: styleUpTo(dOrder.length) },
+    { caption: `모든 모서리를 칠했으므로 가중치는 실제 단색 삼각형 수와 같다. 그 수는 ${dMono}이고 처음 기댓값인 1을 넘지 않는다.`, style: styleUpTo(dOrder.length) },
   ],
 };
 const figDerandTable = {
   kind: 'matrix', grid: true, colLabels: [...dTri.map(Sx => Sx.map(v => v + 1).join('')), 'w(f)'], rowLabels: ['f_0', ...dSteps.map(s => `${s.a + 1}${s.b + 1}\\to${s.pick === 1 ? '\\text{R}' : '\\text{B}'}`)],
   rows: (() => { const out = []; let f = {}; out.push([...dTri.map(Sx => fr(wOf(f, Sx))), fr(wTot(f))]); for (const s of dSteps) { f = { ...f, [s.e]: s.pick }; out.push([...dTri.map(Sx => fr(wOf(f, Sx))), fr(wTot(f))]); } return out; })(),
   frames: [
-    { caption: R`행 = 단계, 열 = 삼각형 $S$의 가중치 $w(S)$(= 지금까지의 색칠 아래 $S$가 단색일 조건부 확률). 마지막 열이 합 $w(f)$.`, highlight: ['c5'] },
-    { caption: R`두 색이 섞이면 그 삼각형의 가중치는 0으로 영영 고정된다. 합은 한 번도 늘지 않는다.`, highlight: ['c5'] },
+    { caption: R`각 행은 한 단계에 해당한다. 삼각형 $S$의 열에는 가중치 $w(S)$을 적었다. 지금까지 칠한 색이 주어졌을 때 $S$가 단색일 조건부 확률이다. 마지막 열은 이 값들의 합 $w(f)$이다.`, highlight: ['c5'] },
+    { caption: R`한 삼각형에 두 색이 모두 나타나면 나머지 모서리를 어떻게 칠해도 단색이 될 수 없으므로 가중치는 계속 0이다. 전체 가중치의 합도 어느 단계에서든 늘어나지 않는다.`, highlight: ['c5'] },
   ],
 };
 check(dTri.length === 4, 'K4 triangles');
 
 /* ───────────────────────── pages ───────────────────────── */
 const pages1 = [
-  { id: 'p-ch10-erdos-ramsey', title: '무작위로 칠하면 좋은 색칠이 나온다',
-    goal: '"무작위 대상이 양의 확률로 성질을 가지면 그런 대상이 존재한다"는 확률적 방법을 $K_6$의 무작위 색칠과 합집합 한계로 익히고, Erdős의 Ramsey 하한을 얻는다.',
-    takeaway: '나쁜 사건 확률의 합 $\\binom nk2^{1-\\binom k2}<1$ ⇒ 동질 $k$-집합 없는 색칠이 존재 ⇒ $R(k,k)>(1-o(1))\\frac{k2^{k/2}}{e\\sqrt2}$.',
+  { id: 'p-ch10-erdos-ramsey', title: '무작위 색칠로 램지 수의 하한 구하기',
+    goal: '$K_6$의 모서리를 무작위로 칠할 때 단색 클리크가 하나라도 생길 확률을 추정한다. 이 확률이 1보다 작으면 단색 클리크를 피하는 색칠이 존재한다. 이 방법으로 Erdős의 램지 수 하한을 구한다.',
+    takeaway: '단색 클리크가 생기는 사건들의 확률을 모두 더해도 $\\binom nk2^{1-\\binom k2}<1$이면 크기가 $k$인 단색 클리크가 없는 색칠이 존재한다. 이로부터 $R(k,k)>(1-o(1))\\frac{k2^{k/2}}{e\\sqrt2}$를 얻는다.',
     about: ['thm-10.2', 'def-10.1', 'rem-ch10-sample-space'],
     blocks: [
-      fig(figK6, R`나쁜 사건(동질 4점 집합)은 15개이고 각각 확률 $1/32$이다. 합이 1보다 작으니 하나도 안 일어나는 색칠이 반드시 있다: 이것이 합집합 한계 + 확률적 방법이다.`),
-      box('idea', R`좋은 대상을 직접 만들기 어려우면 **무작위로 뽑아서** 나쁠 확률이 1보다 작음을 보인다. 그러면 좋은 대상이 적어도 하나 있다.`),
+      fig(figK6, R`네 꼭짓점이 단색을 이루는 사건은 15개이고 각각의 확률은 $1/32$이다. 이 확률을 모두 더해도 1보다 작으므로 열다섯 사건이 하나도 일어나지 않는 색칠이 있다.`),
+      box('idea', R`원하는 대상을 직접 만들기 어렵다면 **무작위로 하나를 골라** 조건을 어길 확률이 1보다 작음을 보이자. 그러면 조건을 만족하는 대상이 적어도 하나 존재한다.`),
       st('def-10.1'),
       st('thm-10.2'),
       pf('thm-10.2', { figs: { s2: sf(figErdosChain) } }),
       st('rem-ch10-sample-space', { layer: 'rigor' }),
-      tf(R`위 논증은 동질 $k$-집합이 없는 색칠을 실제로 하나 찾아 준다.`, 'X', R`존재만 보인다. 실제로 찾는 방법(비무작위화)은 §10.10에서 다룬다.`),
+      tf(R`위 논증은 동질 $k$-집합이 없는 색칠을 실제로 하나 찾아 준다.`, 'X', R`거짓이다. 이 논증은 그런 색칠이 존재한다는 사실만 보인다. 실제로 색을 정하는 비무작위화 방법은 §10.10에서 다룬다.`),
     ] },
-  { id: 'p-ch10-hypergraph-2col', title: '초그래프의 2-색칠: 모서리가 몇 개면 막히나',
-    goal: '$k$-균일 초그래프를 2-색칠할 수 없게 만드는 데 필요한 최소 모서리 수 $f(k)$의 쉬운 상·하한을 그림으로 확인한다.',
-    takeaway: '하한: 모서리 $<2^{k-1}$개면 무작위 색칠이 통한다. 상한: $[2k-1]$의 모든 $k$-집합은 비둘기집으로 막힌다.',
+  { id: 'p-ch10-hypergraph-2col', title: '초그래프의 2색칠이 불가능하려면 모서리가 몇 개 필요할까?',
+    goal: '$k$-균일 초그래프에서 2색칠이 불가능해지는 최소 모서리 수 $f(k)$의 상한과 하한을 예로 살펴본다.',
+    takeaway: '모서리 수가 $2^{k-1}$ 미만이면 무작위로 두 색을 칠해 단색 모서리를 피할 수 있다. 반대로 $[2k-1]$에서 크기가 $k$인 모든 부분집합을 모서리로 삼으면 비둘기집 원리에 따라 반드시 단색 모서리가 생긴다.',
     about: ['def-10.3', 'prop-10.4'],
     blocks: [
-      fig(figHyper, R`모서리가 적으면 무작위 2-색칠이 확률 양수로 적절하다(하한). 점 $2k-1$개의 모든 $k$-집합을 모서리로 하면 비둘기집 원리로 반드시 단색 모서리가 생긴다(상한).`),
+      fig(figHyper, R`모서리 수가 충분히 작으면 단색 모서리를 피할 확률이 양수이므로 하한을 얻는다. 반면 꼭짓점 $2k-1$개 중 $k$개를 고르는 모든 경우를 모서리로 삼으면 단색 모서리가 반드시 생기므로 상한을 얻는다.`),
       st('def-10.3'),
       st('prop-10.4'),
       pf('prop-10.4'),
     ] },
   { id: 'p-ch10-random-hypergraph', title: '무작위 초그래프로 상한 낮추기',
-    goal: '모서리를 무작위로 뽑은 초그래프가 모든 2-색칠을 막는다는 것을 보여, $f(k)$의 상한을 $4^k$ 차수에서 $k^22^k$ 차수로 낮춘다.',
-    takeaway: '어떤 색칠이든 무작위 모서리가 단색일 확률 $\\ge p$(고른 분할이 최악) ⇒ $2^n(1-p)^m<1$ ⇒ $m\\approx\\frac{e\\ln2}4k^22^k$, 최적 $n=k^2/2$.',
+    goal: '모서리를 무작위로 고르면 어떤 2색칠에서도 단색 모서리가 생기는 초그래프를 얻을 수 있다. 이를 이용해 $f(k)$의 상한을 $4^k$ 차수에서 $k^22^k$ 차수로 낮춘다.',
+    takeaway: '어느 색칠에서나 무작위 모서리가 단색일 확률은 $p$ 이상이다. 두 색을 고르게 썼을 때 이 확률이 가장 작다. $2^n(1-p)^m<1$이 되도록 모서리 수를 정하면 $m\\approx\\frac{e\\ln2}4k^22^k$를 얻으며, 이 추정에서 가장 유리한 선택은 $n=k^2/2$이다.',
     about: ['thm-10.5', 'thm-10.6'],
     blocks: [
-      text(R`이번엔 색칠이 아니라 **초그래프**를 무작위로 뽑는다. 색칠 하나하나가 무작위 모서리에 걸릴 확률을 먼저 본다.`),
-      fig(figBars, R`색칠을 고정하면 무작위 $k$-집합이 단색일 확률은 두 색을 고르게 나눌 때 가장 작다. 그래서 어떤 색칠도 확률 $p$ 이상으로 걸린다.`),
+      text(R`이번에는 꼭짓점의 색을 먼저 정하고 **초그래프의 모서리**를 무작위로 고른다. 이때 고른 모서리가 단색일 확률은 얼마일까?`),
+      fig(figBars, R`꼭짓점 $k$개를 무작위로 골랐을 때 모두 같은 색일 확률은 두 색을 고르게 쓴 경우가 가장 작다. 따라서 어떤 색칠을 고정해도 그 확률은 $p$ 이상이다.`),
       st('thm-10.5'),
       pf('thm-10.5', { figs: { s4: sf(figHyperChain), s7: sf(figNopt) } }),
       st('thm-10.6', { layer: 'example' }),
     ] },
 ];
 const pages2 = [
-  { id: 'p-ch10-expectation', title: '기댓값과 선형성: 표 한 장으로',
-    goal: '확률변수·지시변수·기댓값을 표로 보고, 기댓값의 선형성(의존 관계와 무관!)과 평균 원리를 익힌다. 자주 쓰는 두 부등식도 기록한다.',
-    takeaway: '$X=\\sum I_i$ ⇒ $\\mathbb EX=\\sum\\Pr(I_i=1)$. 어떤 결과는 $X\\ge\\mathbb EX$, 어떤 결과는 $X\\le\\mathbb EX$.',
+  { id: 'p-ch10-expectation', title: '표로 살펴보는 기댓값과 선형성',
+    goal: '표를 보며 확률변수, 지시변수, 기댓값의 뜻을 살펴본다. 확률변수들이 서로 독립이 아니어도 기댓값의 선형성이 성립한다는 점과 평균 원리를 익힌다. 이 장에서 자주 쓰는 두 부등식도 함께 확인한다.',
+    takeaway: '$X=\\sum I_i$처럼 지시변수의 합으로 쓰면 $\\mathbb EX=\\sum\\Pr(I_i=1)$이다. 또 $X\\ge\\mathbb EX$인 결과와 $X\\le\\mathbb EX$인 결과가 각각 적어도 하나씩 존재한다.',
     about: ['def-10.7', 'lem-10.8', 'prop-10.10'],
     blocks: [
-      fig(figExpect, R`확률변수는 결과마다 붙은 수(열)이다. 합의 평균은 평균의 합이고, 평균보다 크거나 같은 결과가 반드시 있다.`),
+      fig(figExpect, R`표의 각 행은 한 가지 색칠을 나타낸다. 각 열에는 그 색칠에서 확률변수가 갖는 값을 적었다. 세 지시변수의 값을 행마다 더한 뒤 평균을 구해도, 각 열의 평균을 먼저 구해 더해도 결과는 같다.`),
       st('def-10.7'),
       st('lem-10.8'),
-      box('warning', R`선형성에는 **독립이 필요 없다**. 위 표의 세 지시변수가 독립이 아니어도 $\mathbb EX=\sum\mathbb EI_i$이다.`),
+      box('warning', R`기댓값의 선형성은 확률변수들이 **서로 독립이 아니어도** 성립한다. 세 지시변수 사이에 의존 관계가 있더라도 $\mathbb EX=\sum\mathbb EI_i$이다.`),
       st('prop-10.10'),
-      Object.assign(fig(figExpIneq, R`$1+x\le e^x$는 접선이 볼록 함수 아래에 있다는 사실이다. 이 장에서 $(1-p)^m\le e^{-pm}$ 꼴로 계속 쓰인다.`), { layer: 'example' }),
+      Object.assign(fig(figExpIneq, R`볼록 함수의 그래프는 접선보다 아래로 내려가지 않는다. $e^x$의 $x=0$에서의 접선이 $y=1+x$이므로 $1+x\le e^x$이다. 이 장에서는 이 부등식을 $(1-p)^m\le e^{-pm}$의 형태로 자주 쓴다.`), { layer: 'example' }),
     ] },
-  { id: 'p-ch10-list-lower', title: '리스트 색칠수는 평균 차수와 함께 커진다',
-    goal: 'Alon의 정리 증명을 작은 장난감 예로 따라가며, "꽉 찬 점"과 "빠진 색"이라는 두 아이디어가 어떻게 모든 색 선택을 막는지 본다.',
-    takeaway: '$B$에 무작위 목록 → 꽉 찬 점이 $|A|/2$개 이상. 꽉 찬 $x$는 빠진 색($\\le s-1$개)을 $L(x)$가 품어야 칠해지고, 그 확률 $<1/s^2$ ⇒ $s^{|B|}s^{-|A|}\\le1$.',
+  { id: 'p-ch10-list-lower', title: '평균 차수가 커지면 목록 색칠수의 하한도 커진다',
+    goal: '작은 예로 Alon의 증명을 살펴본다. 이웃들 사이에 가능한 목록이 모두 나타나면 그 이웃들이 쓰지 않은 색이 얼마나 남는지 세어 보자.',
+    takeaway: '$B$에 목록을 무작위로 배정하면 ‘꽉 찬’ 꼭짓점을 $|A|/2$개 이상 확보할 수 있다. 이런 꼭짓점 $x$를 칠하려면 이웃들이 쓰지 않은 색 중 하나가 $L(x)$에 있어야 한다. 남은 색은 많아야 $s-1$개이고, 목록에 그중 하나가 들어갈 확률은 $1/s^2$ 미만이다. 모든 선택을 합쳐도 $s^{|B|}s^{-|A|}\\le1$이다.',
     about: ['thm-10.9', 'rem-ch10-list-bounds'],
     blocks: [
       fig(figListToy, R`꽉 찬 점 $x$의 이웃에는 모든 목록이 나타나므로, $B$에서 어떻게 색을 고르든 빠진 색은 많아야 $s-1$개다. $x$의 목록이 그 색을 피하면 $x$를 칠할 수 없다.`),
@@ -1103,21 +1103,21 @@ const pages2 = [
     ] },
 ];
 const pages3 = [
-  { id: 'p-ch10-alteration-ramsey', title: '변경 방법: 나쁜 것을 피하지 말고 고친다',
-    goal: '무작위 색칠에서 나쁜 구조(단색 $K_k$)를 조금 허용하고 꼭짓점을 지워 고치는 변경 방법으로 Ramsey 하한을 $\\sqrt2$배 개선한다.',
-    takeaway: '$R(k,k)>n-\\mathbb EX$, 여기서 $\\mathbb EX=\\binom nk2^{1-\\binom k2}$. $n-Cn^k$을 최대화하면 $(1-o(1))\\frac ke2^{k/2}$.',
+  { id: 'p-ch10-alteration-ramsey', title: '단색 클리크에서 꼭짓점을 지워 램지 수의 하한 높이기',
+    goal: '무작위 색칠에 단색 $K_k$가 조금 남아도 그 안에서 꼭짓점을 지우면 된다. 이 변경 방법으로 램지 수의 하한을 $\\sqrt2$배 높인다.',
+    takeaway: '$\\mathbb EX=\\binom nk2^{1-\\binom k2}$이라 두면 $R(k,k)>n-\\mathbb EX$이다. 여기서 $n-Cn^k$을 최대화해 하한 $(1-o(1))\\frac ke2^{k/2}$을 얻는다.',
     about: ['thm-10.11'],
     blocks: [
-      fig(figK8, R`합집합 한계는 나쁜 사건이 0개일 확률을 원하지만, 변경 방법은 나쁜 것이 평균 개수 이하인 색칠을 잡고 하나씩 고친다. 그래서 $n$을 더 크게 잡을 수 있다.`),
+      fig(figK8, R`처음부터 단색 클리크가 하나도 없을 필요는 없다. 그 개수가 평균 이하인 색칠을 고른 뒤 꼭짓점을 지워도 되므로 처음의 꼭짓점 수 $n$을 더 크게 잡을 수 있다.`),
       st('thm-10.11'),
       pf('thm-10.11', { figs: { s2: sf(figAltChain), s4: sf(figFx) } }),
     ] },
-  { id: 'p-ch10-domination', title: '무작위 지배 집합',
+  { id: 'p-ch10-domination', title: '무작위 선택으로 작은 지배 집합 만들기',
     goal: '무작위로 고른 $S$에 아직 지배되지 않은 점 $T$를 덧붙이는 변경 방법으로, 최소 차수 $k$인 그래프의 작은 지배 집합을 얻는다.',
-    takeaway: '$S$를 확률 $p$로 뽑고 $T$=지배 안 된 점을 덧붙인다. $\\mathbb E|S\\cup T|\\le np+ne^{-p(k+1)}$, $p=\\frac{\\ln(k+1)}{k+1}$에서 $\\frac{1+\\ln(k+1)}{k+1}n$.',
+    takeaway: '각 꼭짓점을 확률 $p$로 뽑아 $S$를 만들고 아직 지배되지 않은 꼭짓점들의 집합 $T$를 합친다. 그러면 $\\mathbb E|S\\cup T|\\le np+ne^{-p(k+1)}$이다. $p=\\frac{\\ln(k+1)}{k+1}$로 정하면 크기가 $\\frac{1+\\ln(k+1)}{k+1}n$ 이하인 지배 집합을 얻는다.',
     about: ['def-10.12', 'thm-10.13'],
     blocks: [
-      fig(figDom, R`무작위 집합 $S$가 놓친 점들 $T$를 그대로 덧붙이면 지배 집합이 된다. $T$에 들 확률은 자신과 이웃 모두가 빠질 확률이라 작다.`),
+      fig(figDom, R`무작위로 고른 $S$에 아직 지배되지 않은 꼭짓점들의 집합 $T$를 합치면 지배 집합이 된다. 한 꼭짓점이 $T$에 속하려면 자신과 이웃이 모두 선택에서 빠져야 한다.`),
       st('def-10.12'),
       st('thm-10.13'),
       pf('thm-10.13', { figs: { s3: sf(figDomChain) } }),
@@ -1125,44 +1125,44 @@ const pages3 = [
     ] },
   { id: 'p-ch10-girth-chromatic', title: '둘레도 크고 색칠수도 큰 그래프',
     goal: 'Markov 부등식을 익히고, 무작위 그래프에서 짧은 사이클을 지우는 변경 방법으로 둘레 $\\ge g$이고 $\\chi\\ge k$인 그래프를 만든다.',
-    takeaway: '$p=n^{1/g-1}$: 짧은 사이클 수 $X$는 Markov로 a.a.s. $<n/2$, $\\alpha<3\\ln n/p\\le n/(2k)$. 사이클마다 한 점 지우면 $\\chi\\ge\\frac{n/2}{n/(2k)}=k$.',
+    takeaway: '$p=n^{1/g-1}$으로 정하자. Markov 부등식을 적용하면 짧은 사이클 수 $X$가 $n/2$ 미만일 확률이 1로 수렴한다. 동시에 $\\alpha<3\\ln n/p\\le n/(2k)$도 성립하도록 그래프를 고를 수 있다. 짧은 사이클마다 꼭짓점을 하나씩 지우면 $\\chi\\ge\\frac{n/2}{n/(2k)}=k$이다.',
     about: ['lem-10.14', 'thm-10.15'],
     blocks: [
       fig(figMarkov, R`음이 아닌 $X$에서 높이 $t$ 이상인 막대를 $t$로 자른 넓이가 전체 넓이를 넘을 수 없다. 이것이 Markov 부등식 $t\Pr(X\ge t)\le\mathbb EX$이다.`),
       st('lem-10.14'),
       pf('lem-10.14'),
-      fig(figGirth, R`$G(n,p)$에서 짧은 사이클은 드물다. 사이클마다 꼭짓점 하나만 지우면 둘레가 커지고, 독립수는 원래대로 작으니 색칠수는 크게 남는다.`),
+      fig(figGirth, R`$G(n,p)$에서 짧은 사이클마다 꼭짓점을 하나씩 지우면 둘레가 커진다. 이때 독립수는 증가하지 않고 꼭짓점은 충분히 많이 남으므로 색칠수도 크게 유지된다.`),
       st('thm-10.15'),
       pf('thm-10.15', { figs: { s3: sf(figGirthX), s5: sf(figGirthAlpha), s7: sf(figGirthChi) } }),
-      tf(R`둘레가 큰 그래프는 국소적으로 나무처럼 보이므로 색칠수가 작다.`, 'X', R`정리 10.15가 반례를 준다: 국소 구조(둘레)와 전역 색칠수는 서로 독립적으로 클 수 있다.`),
+      tf(R`둘레가 큰 그래프는 국소적으로 나무처럼 보이므로 색칠수가 작다.`, 'X', R`거짓이다. 정리 10.15에 따르면 원하는 만큼 둘레를 크게 하면서 동시에 색칠수도 크게 만들 수 있다.`),
     ] },
 ];
 const pages4 = [
-  { id: 'p-ch10-mutual-independence', title: '상호 독립: 쌍마다 독립보다 강하다',
-    goal: '상호 독립의 정의를 쌍마다 독립인 반례로 구별하고, "서로 다른 기본 실험으로 정해지는 사건은 상호 독립"이라는 원리를 그림으로 본다.',
-    takeaway: '상호 독립 = 다른 사건들의 모든 발생/비발생 조합과 독립. 정하는 기본 실험이 겹치지 않으면 상호 독립(명제 10.19).',
+  { id: 'p-ch10-mutual-independence', title: '둘씩 독립인 사건들이 상호 독립이 아닐 수도 있을까?',
+    goal: '세 사건이 둘씩 독립이지만 상호 독립은 아닌 예를 살펴본다. 이어 서로 겹치지 않는 독립 실험들로 결정되는 사건들이 왜 상호 독립인지 그림으로 확인한다.',
+    takeaway: '상호 독립이려면 다른 사건들이 일어났는지 여부를 어떤 조합으로 알아도 해당 사건의 확률이 달라지지 않아야 한다. 각 사건을 결정하는 독립 실험들이 서로 겹치지 않으면 이 조건이 성립한다(명제 10.19).',
     about: ['def-10.16', 'rem-ch10-pairwise', 'prop-10.19'],
     blocks: [
-      fig(figPair, R`세 사건이 둘씩은 독립이어도, 두 사건의 교집합에 대해서는 세 번째 사건의 확률이 바뀔 수 있다. 상호 독립은 이런 복합 사건까지 요구한다.`),
+      fig(figPair, R`세 사건이 둘씩 독립이어도 그중 두 사건이 모두 일어났다는 사실을 알면 나머지 사건의 확률이 달라질 수 있다. 상호 독립이라면 이 경우에도 확률이 그대로여야 한다.`),
       st('def-10.16'),
       st('rem-ch10-pairwise', { layer: 'example' }),
-      fig(figIndepK5, R`모서리 색이 독립인 기본 실험이면, 모서리를 공유하지 않는 삼각형 사건들은 상호 독립이다. 꼭짓점 공유는 상관없다.`),
+      fig(figIndepK5, R`각 모서리의 색을 독립적으로 정하면 모서리를 공유하지 않는 삼각형들이 각각 단색이 되는 사건은 상호 독립이다. 꼭짓점만 공유하는 것은 무방하다.`),
       st('prop-10.19'),
     ] },
-  { id: 'p-ch10-lll-ramsey', title: 'Lovász 국소 보조정리와 Spencer의 Ramsey 하한',
-    goal: '나쁜 사건이 각각 드물고 서로 조금만 의존하면 모두 피할 수 있다는 대칭 국소 보조정리를 의존 그래프로 이해하고, Ramsey 하한을 다시 $\\sqrt2$배 개선한다.',
-    takeaway: '확률 $\\le p$, 각 사건이 많아야 $d$개에 의존, $ep(d+1)\\le1$ ⇒ 모두 피할 확률 $>0$. Ramsey: $d+1\\le\\binom k2\\binom{n-2}{k-2}$ ⇒ $R(k,k)>(1+o(1))\\frac{\\sqrt2}ek2^{k/2}$.',
+  { id: 'p-ch10-lll-ramsey', title: 'Lovász 국소 보조정리와 Spencer의 램지 수 하한',
+    goal: '각 사건의 확률이 작고 영향을 주고받을 수 있는 사건 수도 적으면 모든 사건을 동시에 피할 수 있다. 의존 그래프로 대칭 국소 보조정리의 조건을 확인하고 램지 수의 하한을 다시 $\\sqrt2$배 높인다.',
+    takeaway: '각 사건의 확률이 $p$ 이하이고 의존 그래프의 최대 차수가 $d$일 때 $ep(d+1)\\le1$이면 모든 사건을 피할 확률은 양수다. 램지 수 문제에서는 $d+1\\le\\binom k2\\binom{n-2}{k-2}$이므로 $R(k,k)>(1+o(1))\\frac{\\sqrt2}ek2^{k/2}$를 얻는다.',
     about: ['lem-10.17', 'thm-10.18'],
     blocks: [
-      fig(figDep, R`나쁜 사건을 점으로, 의존할 수 있는 쌍을 선으로 그린 것이 의존 그래프다. 국소 보조정리는 최대 차수 $d$와 확률 $p$만 보고 모든 사건을 피할 수 있다고 말한다.`),
-      box('intuition', R`합집합 한계는 나쁜 사건 **전체 개수**와 싸운다($\binom nk$). 국소 보조정리는 한 사건의 **이웃 수**($\approx\binom k2\binom{n-2}{k-2}$)하고만 싸운다. 그래서 $n$을 더 크게 잡을 수 있다.`),
+      fig(figDep, R`의존 그래프에서는 각 꼭짓점이 피하고 싶은 사건 하나를 나타내며, 서로 의존할 수 있는 사건들을 모서리로 잇는다. 국소 보조정리는 최대 차수 $d$와 사건의 확률 상한 $p$을 이용해 모든 사건을 피할 수 있는 충분조건을 제시한다.`),
+      box('intuition', R`합집합 한계에서는 **전체 사건 수** $\binom nk$을 고려한다. 국소 보조정리에서는 한 사건의 **이웃 수**에 따라 대략 $\binom k2\binom{n-2}{k-2}$만 고려하면 되므로 $n$을 더 크게 잡을 수 있다.`),
       st('lem-10.17'),
       st('thm-10.18'),
       pf('thm-10.18', { figs: { s2: sf(figDep), s4: sf(figSpencer) } }),
     ] },
-  { id: 'p-ch10-lll-lists', title: '색이 잘 퍼진 목록이면 칠할 수 있다',
-    goal: '모서리–색 쌍마다 나쁜 사건을 두고 그 의존 수를 이웃 안의 색 출현 횟수로 세어, 국소 보조정리로 목록 색칠을 얻는다.',
-    takeaway: '$A_{xy,c}$: 확률 $k^{-2}$, 의존은 $x$나 $y$에 닿는 사건뿐 $\\le k^2/e$개 ⇒ $ep(d+1)\\le1$.',
+  { id: 'p-ch10-lll-lists', title: '같은 색이 이웃의 목록에 드물게 나타날 때의 색칠',
+    goal: '이웃한 두 꼭짓점이 같은 색을 고르는 사건을 모서리와 색에 따라 나눈다. 각 색이 이웃의 목록에 몇 번 나타나는지 세어 의존 그래프의 차수를 제한하고 국소 보조정리를 적용한다.',
+    takeaway: '사건 $A_{xy,c}$의 확률은 $k^{-2}$이다. $x$나 $y$에 닿는 모서리의 사건만 세면 되므로 자신을 포함해 그 수는 $k^2/e$ 이하이다. 따라서 $ep(d+1)\\le1$이 성립한다.',
     about: ['thm-10.20'],
     blocks: [
       fig(figLll, R`사건 $A_{xy,c}$는 $x$와 $y$의 선택만으로 정해지므로, $x$나 $y$에 닿는 모서리의 사건하고만 의존한다. 그 수는 각 색이 이웃 목록에 나타나는 횟수로 제한된다.`),
@@ -1171,18 +1171,18 @@ const pages4 = [
     ] },
   { id: 'p-ch10-lll-general', title: '일반 국소 보조정리와 그 증명',
     goal: '사건마다 가중치 $x_i$를 주는 일반형을 귀납법으로 증명하고, 대칭형을 거기서 유도한다.',
-    takeaway: '핵심 부등식 $\\Pr(A_i\\mid B_S)\\le x_i$: $S$를 $D_i$ 안($S_1$)과 밖($S_2$)으로 나누면, 밖은 무관하고 안은 귀납 가정이 분모를 지켜 준다.',
+    takeaway: '$\\Pr(A_i\\mid B_S)\\le x_i$을 보이기 위해 $S$를 $D_i$에 속하는 $S_1$과 나머지 $S_2$로 나눈다. 전자에는 귀납 가정을 적용해 분모의 하한을 구하고, 후자에는 독립성을 이용한다.',
     about: ['lem-10.21', 'lem-10.17'],
     blocks: [
-      fig(figSplit, R`이미 피한 사건 중 $A_i$와 무관한 것($S_2$)은 조건으로 붙여도 $A_i$의 확률을 바꾸지 않는다. 관련된 것($S_1$)을 피하는 확률은 귀납 가정으로 아래에서 눌린다.`),
+      fig(figSplit, R`이미 피한 사건 중 $A_i$와 무관한 사건들($S_2$)은 조건에 넣어도 $A_i$의 확률을 바꾸지 않는다. 나머지 사건들($S_1$)을 피할 확률의 하한은 귀납 가정으로 구한다.`),
       st('lem-10.21'),
       pf('lem-10.21', { figs: { s4: sf(figSplit), s7: sf(figLllChain) } }),
       text(R`대칭형(보조정리 10.17)은 모든 가중치를 $\frac1{d+1}$로 두면 나온다.`),
       pf('lem-10.17', { figs: { s2: sf(figSymChain) } }),
     ] },
-  { id: 'p-ch10-r3k', title: '$R(3,k)$: 확률이 다른 두 종류의 사건',
+  { id: 'p-ch10-r3k', title: '$R(3,k)$에서 확률이 다른 두 종류의 사건 다루기',
     goal: '삼각형 사건과 독립집합 사건처럼 확률이 크게 다른 사건들에 서로 다른 가중치를 주어 일반 국소 보조정리로 $R(3,k)\\ge ck^2/(\\log k)^2$를 얻는다.',
-    takeaway: '$p=\\frac1{2\\sqrt n}$, $r=\\lceil5\\sqrt n\\log n\\rceil$; 가중치 $x=2p^3$, $y=\\binom nr^{-11/10}$. 로그로 비교: $-\\frac{50}8<-\\frac{47}8$.',
+    takeaway: '$p=\\frac1{2\\sqrt n}$, $r=\\lceil5\\sqrt n\\log n\\rceil$로 두고 두 사건의 가중치를 각각 $x=2p^3$과 $y=\\binom nr^{-11/10}$으로 정한다. 양변에 로그를 취해 비교하면 $-\\frac{50}8<-\\frac{47}8$이다.',
     about: ['thm-10.22', 'rem-ch10-r3k-modern'],
     blocks: [
       fig(figR3k, R`삼각형 사건과 독립집합 사건은 공유하는 쌍(모서리 변수)이 있을 때만 의존한다. 확률의 크기가 전혀 다르므로 가중치도 다르게 준다.`),
@@ -1193,11 +1193,11 @@ const pages4 = [
 ];
 const pages5 = [
   { id: 'p-ch10-gnp', title: '무작위 그래프 $G(n,p)$와 문턱',
-    goal: '$G(n,p)$, $G(n,m)$, a.a.s., 단조 성질, (날카로운) 문턱의 정의를 익히고, $p$가 상수이면 $G(n,p)$가 a.a.s. 연결임을 절단 세기로 보인다.',
-    takeaway: '끊김 ⇔ 어떤 $S$의 절단이 빔. $q_n\\le\\sum_{k\\le n/2}(n(1-p)^{n/2})^k\\to0$ ($p$ 상수).',
+    goal: '$G(n,p)$와 $G(n,m)$의 차이, 점근적으로 거의 확실하다는 뜻(a.a.s.), 단조 성질과 문턱의 정의를 살펴본다. 이어 $p$가 양의 상수이면 $G(n,p)$가 연결될 확률이 1로 수렴함을 절단의 수를 세어 보인다.',
+    takeaway: '그래프가 끊어져 있을 필요충분조건은 공집합도 전체도 아닌 어떤 꼭짓점 집합 $S$에서 바깥으로 나가는 모서리가 없는 것이다. $p$가 양의 상수이면 $q_n\\le\\sum_{k\\le n/2}(n(1-p)^{n/2})^k\\to0$이다.',
     about: ['def-10.23', 'def-10.24', 'def-10.25', 'def-10.26', 'def-10.27', 'def-10.28', 'thm-10.29'],
     blocks: [
-      fig(figGnp, R`$G(n,p)$는 쌍마다 독립적으로 동전을 던져 만든다. $p$를 키우면 연결 같은 단조 증가 성질은 성립할 확률이 커지기만 한다.`),
+      fig(figGnp, R`$G(n,p)$에서는 각 꼭짓점 쌍을 독립적으로 잇는다. $p$를 높이면 연결성과 같은 단조 증가 성질이 성립할 확률은 줄어들지 않는다.`),
       st('def-10.23'),
       st('def-10.24'),
       st('def-10.25', { layer: 'rigor' }),
@@ -1207,9 +1207,9 @@ const pages5 = [
       st('thm-10.29'),
       pf('thm-10.29', { figs: { s2: sf(figCut) } }),
     ] },
-  { id: 'p-ch10-second-moment', title: '이차 모멘트 방법: 분산으로 존재 보이기',
-    goal: 'Chebyshev 부등식에서 이차 모멘트 방법을 얻고, 삼각형 개수의 분산이 모서리를 공유하는 쌍에서만 나온다는 것을 그림으로 확인해 삼각형의 문턱 $1/n$을 얻는다.',
-    takeaway: '$\\Pr(X=0)\\le\\mathrm{Var}X/(\\mathbb EX)^2$. 분산 = 겹치는 쌍의 공분산 합. 삼각형: $O(\\frac1{n^3p^3}+\\frac1{n^2p})$ ⇒ 문턱 $1/n$.',
+  { id: 'p-ch10-second-moment', title: '이차 모멘트 방법으로 삼각형의 존재 보이기',
+    goal: 'Chebyshev 부등식에서 이차 모멘트 방법을 유도한다. 서로 다른 두 삼각형이 모서리를 공유할 때만 공분산이 생기는 이유를 알아보고, 삼각형이 나타나는 문턱 $1/n$을 구한다.',
+    takeaway: '$\\Pr(X=0)\\le\\mathrm{Var}X/(\\mathbb EX)^2$이다. 삼각형 수의 분산은 각 지시변수의 분산과 모서리를 공유하는 서로 다른 두 삼각형의 공분산을 더해 구한다. 분산을 기댓값의 제곱으로 나눈 비율이 $O(\\frac1{n^3p^3}+\\frac1{n^2p})$이므로 문턱은 $1/n$이다.',
     about: ['def-10.30', 'lem-10.31', 'lem-10.32', 'ex-10.33'],
     blocks: [
       fig(figCheb, R`$X=0$은 평균에서 $|\mathbb EX|$만큼 벗어난 사건이다. 분산이 평균의 제곱보다 훨씬 작으면 그렇게 벗어날 확률이 작다.`),
@@ -1218,7 +1218,7 @@ const pages5 = [
       pf('lem-10.31'),
       st('lem-10.32'),
       pf('lem-10.32'),
-      Object.assign(fig(figTriPairs, R`두 삼각형 지시변수의 공분산은 모서리를 공유할 때만 0이 아니다. 분산을 계산하려면 이런 겹치는 쌍만 세면 된다.`), { layer: 'example' }),
+      Object.assign(fig(figTriPairs, R`서로 다른 두 삼각형이 모서리를 공유하지 않으면 두 지시변수의 공분산은 0이다. 따라서 각 지시변수의 분산을 더한 뒤, 모서리를 공유하는 쌍의 공분산만 더하면 된다.`), { layer: 'example' }),
       st('ex-10.33', { layer: 'example' }),
       pf('ex-10.33', { layer: 'example', figs: { s2: sf(figTriPairs) } }),
     ] },
@@ -1227,7 +1227,7 @@ const pages5 = [
     takeaway: '$(n-1)p=\\log n+c$. $c\\to\\infty$: $\\mathbb EX_1\\le e^{-c}\\to0$. $c\\to-\\infty$: $\\mathbb E[X_1^2]/(\\mathbb EX_1)^2\\to1$.',
     about: ['thm-10.34', 'ex-10.35'],
     blocks: [
-      fig(figIso, R`고립점 개수의 기댓값은 $c$에 대해 $e^{-c}$처럼 줄고, 고립점이 하나도 없을 확률은 $c$가 몇 칸 움직이는 사이에 0에서 1로 바뀐다.`),
+      fig(figIso, R`고립점 수의 기댓값은 $c$가 커질수록 $e^{-c}$에 가깝게 감소한다. 그사이 고립점이 하나도 없을 확률은 $c$의 좁은 구간에서 0에 가까운 값에서 1에 가까운 값으로 급격히 변한다.`),
       st('thm-10.34'),
       pf('thm-10.34', { figs: { s4: sf(figTwoIso) } }),
       st('ex-10.35', { layer: 'example' }),
@@ -1236,37 +1236,37 @@ const pages5 = [
     ] },
   { id: 'p-ch10-connectivity', title: '연결성의 날카로운 문턱 $\\log n/n$',
     goal: '작은 성분이 없음을 크기 범위 세 가지로 나눠 보이고, 연결성의 문턱이 고립점의 문턱과 같음을 증명한다.',
-    takeaway: '크기 1: 고립점 정리. $2\\le k\\le n/4$: 나무 $k^{k-1}$개 × 빈 절단. $n/4\\le k\\le n/2$: 빈 절단만. 셋 다 $o(1)$.',
+    takeaway: '크기가 1인 성분은 고립점 정리로 처리한다. $2\\le k\\le n/4$이면 가능한 생성나무 $k^{k-1}$개에 대한 상한과 바깥으로 나가는 모서리가 없을 확률을 함께 이용한다. $n/4\\le k\\le n/2$이면 바깥과 끊길 확률만으로 충분하다. 세 경우 모두 확률은 $o(1)$이다.',
     about: ['thm-10.36', 'rem-ch10-hitting-time'],
     blocks: [
-      fig(figComp, R`작은 성분이 생기려면 안쪽은 이어져 있고(나무) 바깥과는 완전히 끊겨 있어야 한다. 끊김의 비용 $(1-p)^{k(n-k)}$가 나무의 수를 압도한다.`),
+      fig(figComp, R`작은 연결 성분이 생기려면 내부에는 생성나무가 있고 외부로 나가는 모서리는 없어야 한다. 바깥으로 나가는 모서리가 없을 확률 $(1-p)^{k(n-k)}$가 충분히 작아 가능한 생성나무를 모두 고려해도 상한을 얻을 수 있다.`),
       st('thm-10.36'),
       pf('thm-10.36', { figs: { s1: sf(figRegimes), s4: sf(figConnChain) } }),
       st('rem-ch10-hitting-time', { layer: 'example' }),
     ] },
 ];
 const pages6 = [
-  { id: 'p-ch10-derandomization', title: '비무작위화: 조건부 기댓값을 따라 내려가기',
+  { id: 'p-ch10-derandomization', title: '조건부 기댓값을 이용해 모서리의 색 정하기',
     goal: '기댓값 논증을 결정적 다항 시간 알고리즘으로 바꾸는 조건부 확률의 방법을 $K_4$에서 한 모서리씩 따라간다.',
-    takeaway: '$w(f)=\\mathbb E[X\\mid f]$는 두 확장의 평균이므로 작은 쪽을 고르면 줄지 않고 내려간다. 끝에서 $X\\le\\binom nk2^{1-\\binom k2}$.',
+    takeaway: '현재의 조건부 기댓값 $w(f)=\\mathbb E[X\\mid f]$는 다음 모서리를 두 색으로 각각 칠했을 때의 값의 평균이다. 둘 중 작은 값을 택하고, 같으면 어느 쪽이든 고르면 기댓값은 늘지 않는다. 마지막에는 $X\\le\\binom nk2^{1-\\binom k2}$이 성립한다.',
     about: ['prop-10.37'],
     blocks: [
       fig(figDerand, R`조건부 기댓값은 다음 모서리의 두 색에 대한 값의 평균이다. 그래서 언제나 평균 이하인 색이 있고, 그 색을 고르면 기댓값이 늘지 않는다.`),
       st('prop-10.37'),
-      Object.assign(fig(figDerandTable, R`단계마다 삼각형별 조건부 확률을 적은 표. 합 $w(f)$는 단조 감소하고, 끝에서는 실제 단색 삼각형 수가 된다.`), { layer: 'example' }),
+      Object.assign(fig(figDerandTable, R`표에는 단계별로 각 삼각형이 단색일 조건부 확률을 적었다. 그 합 $w(f)$는 증가하지 않으며, 마지막에는 실제 단색 삼각형의 수와 같아진다.`), { layer: 'example' }),
       pf('prop-10.37', { figs: { s3: sf(figDerand) } }),
     ] },
 ];
 
 const unit = {
   schema: 'mq/unit@2', id: 'ch10', source: 'kim-gt', title: '10. Probabilistic method',
-  summary: R`무작위로 뽑은 대상이 양의 확률로 성질을 가지면 그런 대상이 존재한다. 합집합 한계(Erdős의 Ramsey 하한, 초그래프 2-색칠), 기댓값의 선형성(리스트 색칠수의 하한), 나쁜 구조를 지워 고치는 변경 방법(Ramsey, 지배 집합, 둘레와 색칠수), Lovász 국소 보조정리(Spencer의 Ramsey 하한, 목록 색칠, $R(3,k)$), 이차 모멘트 방법과 무작위 그래프의 문턱(삼각형, 고립점, 연결성), 마지막으로 조건부 기댓값으로 무작위를 없애는 방법을 다룬다.`,
+  summary: R`원하는 성질을 가진 그래프를 직접 구성하기 어려울 때는 그런 그래프가 나올 확률이 양수임을 보여도 된다. 먼저 합집합의 확률을 추정해 Erdős의 램지 수 하한과 초그래프의 2색칠 문제를 다룬다. 기댓값의 선형성으로 목록 색칠수의 하한을 구하고, 무작위로 고른 대상에서 문제가 되는 부분을 제거해 램지 수, 지배 집합, 둘레와 색칠수에 관한 결과를 얻는다. 이어 Lovász 국소 보조정리를 Spencer의 램지 수 하한, 목록 색칠, $R(3,k)$에 적용한다. 무작위 그래프에서 삼각형과 고립점이 나타나는 조건과 연결성의 문턱을 살펴본 뒤, 조건부 기댓값을 이용해 무작위 선택을 대신하는 방법을 배운다.`,
   origin: { kind: 'manual', createdAt: '2026-12-11', engine: 'claude-opus-5-5', notes: 'pipeline/manual/kim-gt-ch10.mjs' },
   covers: [{ loc: '§10.1–§10.10', pages: [104, 120] }],
   entities: E,
   parts: [
     { id: 'pt-ch10-basic', title: '10.1–10.2 기본 확률적 방법과 무작위 초그래프', pages: pages1 },
-    { id: 'pt-ch10-expectation', title: '10.3–10.4 기댓값과 리스트 색칠', pages: pages2 },
+    { id: 'pt-ch10-expectation', title: '10.3–10.4 기댓값과 목록 색칠', pages: pages2 },
     { id: 'pt-ch10-alteration', title: '10.5–10.6 변경 방법', pages: pages3 },
     { id: 'pt-ch10-lll', title: '10.7–10.8 Lovász 국소 보조정리', pages: pages4 },
     { id: 'pt-ch10-random-graphs', title: '10.9 이차 모멘트 방법과 문턱', pages: pages5 },

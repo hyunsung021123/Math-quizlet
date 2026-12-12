@@ -506,10 +506,10 @@ const figAdj = {
   kind: 'plane', view: [-0.5, 5.75, -1.3, 1.45], axes: false, sets: adjPair.sets,
   elements: adjPair.els,
   frames: [
-    { caption: R`그래프 $G$와 인접행렬 $A$. 행과 열이 꼭짓점이다.` },
-    { caption: R`꼭짓점 $3$의 행: 이웃 $1,2,4$ 자리에 1.`, highlight: { accent: ['v3', 'R3'], blue: ['e2', 'e3', 'e4'] } },
-    { caption: R`모서리 $34$ ↔ 성분 $A_{3,4}=A_{4,3}=1$. 그래서 $A$는 대칭이다.`, highlight: { accent: ['e4', 'm3_4', 'm4_3'] } },
-    { caption: R`$ij$가 모서리가 아니면 0: $A_{1,4}=0$.`, highlight: { red: ['m1_4', 'm4_1', 'v1', 'v4'] } },
+    { caption: R`그래프 $G$의 인접행렬 $A$에서 각 행과 열은 꼭짓점 하나에 대응한다.` },
+    { caption: R`꼭짓점 $3$에 해당하는 행에서 이웃 $1,2,4$에 해당하는 칸에만 1이 있다.`, highlight: { accent: ['v3', 'R3'], blue: ['e2', 'e3', 'e4'] } },
+    { caption: R`모서리 $34$ 하나가 두 성분 $A_{3,4}=A_{4,3}=1$에 함께 표시된다. 따라서 $A$는 대칭행렬이다.`, highlight: { accent: ['e4', 'm3_4', 'm4_3'] } },
+    { caption: R`$ij$는 모서리가 아니므로 대응하는 성분은 0이다. 즉 $A_{1,4}=0$이다.`, highlight: { red: ['m1_4', 'm4_1', 'v1', 'v4'] } },
   ],
 };
 // F2: signed incidence
@@ -521,18 +521,18 @@ const figInc = {
   kind: 'plane', view: [-0.6, 6.05, -1.3, 1.45], axes: false, sets: incPair.sets,
   elements: incPair.els,
   frames: [
-    { caption: R`모서리에 방향을 준 $G$와 부호 있는 결합행렬 $\widetilde B$. 열이 모서리다.` },
-    { caption: R`모서리 $e_3: 2\to3$의 열: 떠나는 $2$에 $-1$, 들어오는 $3$에 $+1$.`, highlight: { accent: ['e3', 'K3'], blue: ['v2', 'v3'] } },
-    { caption: R`꼭짓점 $3$의 행: 붙은 모서리 $e_2,e_3,e_4$에만 $\pm1$. 개수 = 차수 3.`, highlight: { accent: ['v3', 'R3'], blue: ['e2', 'e3', 'e4'] } },
+    { caption: R`그래프 $G$의 모서리에 방향을 정했다. 부호 있는 결합행렬 $\widetilde B$에서는 각 열이 모서리 하나에 대응한다.` },
+    { caption: R`모서리 $e_3: 2\to3$의 열을 보자. 출발점 $2$의 행에는 $-1$을, 도착점 $3$의 행에는 $+1$을 적는다.`, highlight: { accent: ['e3', 'K3'], blue: ['v2', 'v3'] } },
+    { caption: R`꼭짓점 $3$의 행에서는 이 꼭짓점에 닿는 모서리 $e_2,e_3,e_4$에만 $\pm1$이 적힌다. 0이 아닌 성분이 세 개이므로 차수는 3이다.`, highlight: { accent: ['v3', 'R3'], blue: ['e2', 'e3', 'e4'] } },
   ],
 };
 // F3: L = D - A (matrix kind)
 const figLap = {
   kind: 'matrix', rowLabels: ['1', '2', '3', '4'], colLabels: ['1', '2', '3', '4'], rows: GD.map(texRow),
   frames: [
-    { caption: R`차수행렬 $D$: 대각선에 차수 $2,2,3,1$.`, highlight: ['r1c1', 'r2c2', 'r3c3', 'r4c4'] },
-    { caption: R`인접행렬 $A$.`, rows: GA.map(texRow) },
-    { caption: R`$L=D-A$: 대각선 = 차수, 이웃이면 $-1$. 각 행의 합은 0이다.`, rows: GL.map(texRow), highlight: { accent: ['r3'] } },
+    { caption: R`차수행렬 $D$의 대각선에는 각 꼭짓점의 차수 $2,2,3,1$을 적는다.`, highlight: ['r1c1', 'r2c2', 'r3c3', 'r4c4'] },
+    { caption: R`여기서 인접행렬 $A$를 빼 보자.`, rows: GA.map(texRow) },
+    { caption: R`$L=D-A$에서 대각성분은 각 꼭짓점의 차수이고, 서로 이웃하는 두 꼭짓점에 해당하는 성분은 $-1$이다. 따라서 각 행의 합은 0이다.`, rows: GL.map(texRow), highlight: { accent: ['r3'] } },
   ],
 };
 
@@ -543,18 +543,18 @@ const p3graph = (extra) => Object.assign({ kind: 'graph', layout: 'given', aspec
   edges: [{ id: 'a', from: '1', to: '2' }, { id: 'b', from: '2', to: '3' }] }, extra);
 const figP3 = p3graph({
   frames: [
-    { caption: R`$P_3$의 꼭짓점에 수를 하나씩 적는다: $\mathbf x=(1,\sqrt2,1)$.`, labels: { 1: '$1$', 2: R`$\sqrt2$`, 3: '$1$' } },
-    { caption: R`$A\mathbf x$: 각 꼭짓점에 **이웃의 값의 합**을 적는다. $2$의 이웃 합은 $1+1=2$.`, labels: { 1: R`$\sqrt2$`, 2: '$2$', 3: R`$\sqrt2$` }, highlight: { accent: ['2'], blue: ['a', 'b'] } },
-    { caption: R`새 값은 옛 값의 정확히 $\sqrt2$배다. 그래서 $\sqrt2$는 고유값, $\mathbf x$는 고유벡터.`, labels: { 1: R`$\sqrt2\cdot1$`, 2: R`$\sqrt2\cdot\sqrt2$`, 3: R`$\sqrt2\cdot1$` } },
-    { caption: R`라플라스: $(L\mathbf x)_i=\sum_{j\sim i}(x_i-x_j)$. $\mathbf x=(1,0,-1)$이면 $L\mathbf x=\mathbf x$, 고유값 1.`, labels: { 1: '$1$', 2: '$0$', 3: '$-1$' }, style: { 1: { fill: 'red' }, 3: { fill: 'blue' } } },
-    { caption: R`상수 벡터 $(1,1,1)$: 이웃과의 차가 모두 0이라 $L\mathbf 1=\mathbf 0$, 고유값 0.`, labels: { 1: '$1$', 2: '$1$', 3: '$1$' } },
+    { caption: R`$P_3$의 꼭짓점에 벡터 $\mathbf x=(1,\sqrt2,1)$의 성분을 하나씩 적는다.`, labels: { 1: '$1$', 2: R`$\sqrt2$`, 3: '$1$' } },
+    { caption: R`$A\mathbf x$를 구하려면 각 꼭짓점에 **이웃들의 값을 더한 결과**를 적는다. 예를 들어 $2$에서 이웃 값의 합은 $1+1=2$이다.`, labels: { 1: R`$\sqrt2$`, 2: '$2$', 3: R`$\sqrt2$` }, highlight: { accent: ['2'], blue: ['a', 'b'] } },
+    { caption: R`새 값이 모든 꼭짓점에서 원래 값의 $\sqrt2$배가 된다. 따라서 $\sqrt2$는 고유값이고 $\mathbf x$는 그에 대응하는 고유벡터다.`, labels: { 1: R`$\sqrt2\cdot1$`, 2: R`$\sqrt2\cdot\sqrt2$`, 3: R`$\sqrt2\cdot1$` } },
+    { caption: R`라플라스 행렬을 곱하면 $(L\mathbf x)_i=\sum_{j\sim i}(x_i-x_j)$이다. $\mathbf x=(1,0,-1)$이면 $L\mathbf x=\mathbf x$이므로 고유값이 1이다.`, labels: { 1: '$1$', 2: '$0$', 3: '$-1$' }, style: { 1: { fill: 'red' }, 3: { fill: 'blue' } } },
+    { caption: R`상수 벡터 $(1,1,1)$에서는 이웃과의 차가 모두 0이다. 따라서 $L\mathbf 1=\mathbf 0$이고 고유값은 0이다.`, labels: { 1: '$1$', 2: '$1$', 3: '$1$' } },
   ],
 });
 const figP3mat = {
   kind: 'matrix', rows: [[0, 1, 0], [1, 0, 1], [0, 1, 0]], rowLabels: ['1', '2', '3'], colLabels: ['1', '2', '3'], left: 'A=', right: R`\begin{pmatrix}1\\\sqrt2\\1\end{pmatrix}=\begin{pmatrix}\sqrt2\\2\\\sqrt2\end{pmatrix}`,
   frames: [
-    { caption: R`행 $2$에는 이웃 $1,3$ 자리에 1. 그래서 $(A\mathbf x)_2=x_1+x_3=2$.`, highlight: ['r2'] },
-    { caption: R`$L=D-A$로 바꾸면 행 $2$는 $(-1,2,-1)$: $(L\mathbf x)_2=2x_2-x_1-x_3$.`, rows: [['1', '-1', '0'], ['-1', '2', '-1'], ['0', '-1', '1']], highlight: ['r2'] },
+    { caption: R`$2$행에는 이웃 $1,3$에 해당하는 칸에만 1이 있으므로 $(A\mathbf x)_2=x_1+x_3=2$이다.`, highlight: ['r2'] },
+    { caption: R`$L=D-A$로 바꾸면 $2$행은 $(-1,2,-1)$가 된다. 따라서 $(L\mathbf x)_2=2x_2-x_1-x_3$이다.`, rows: [['1', '-1', '0'], ['-1', '2', '-1'], ['0', '-1', '1']], highlight: ['r2'] },
   ],
 };
 
@@ -572,10 +572,10 @@ const figCn = {
     T('mu', [0, 0], R`$\mu=2\cos\frac{2\pi j}{8}=$ {{2*cos(2*pi*j/8)}}`),
   ],
   frames: [
-    { caption: R`$j=0$: 상수 벡터. 이웃 합 = 2·값, $\mu=2$ (가장 큰 고유값).`, params: { j: 0 } },
-    { caption: R`$j=1$: 한 바퀴에 한 번 출렁이는 파동 $x_k=\cos(2\pi k/8)$. 이웃 둘의 합이 자기 값의 $2\cos(2\pi/8)\approx1.41$배.`, params: { j: 1 } },
-    { caption: R`$j=2$: 더 빨리 출렁일수록 이웃과 어긋나 $\mu$가 작아진다: $\mu=0$.`, params: { j: 2 } },
-    { caption: R`$j=4$: 이웃끼리 부호가 정반대 $(+,-,+,\dots)$. $\mu=-2$ (짝수 사이클은 이분그래프).`, params: { j: 4 } },
+    { caption: R`$j=0$이면 상수 벡터가 된다. 두 이웃의 값을 더하면 자기 값의 두 배이므로 가장 큰 고유값은 $\mu=2$이다.`, params: { j: 0 } },
+    { caption: R`$j=1$이면 한 바퀴에 한 주기를 이루는 파동 $x_k=\cos(2\pi k/8)$을 얻는다. 두 이웃의 합은 자기 값의 $2\cos(2\pi/8)\approx1.41$배다.`, params: { j: 1 } },
+    { caption: R`$j=2$이면 파동이 한 바퀴에 두 주기를 이룬다. 이웃한 값의 차이가 커지면서 고유값 $\mu$가 작아져 $\mu=0$이 된다.`, params: { j: 2 } },
+    { caption: R`$j=4$이면 이웃한 꼭짓점의 부호가 $(+,-,+,\dots)$처럼 번갈아 나타나므로 $\mu=-2$이다. 짝수 사이클이 이분그래프라는 사실과도 연결된다.`, params: { j: 4 } },
   ],
 };
 // F6: P5 standing waves with boundary zeros
@@ -591,9 +591,9 @@ const figPn = {
     T('mu', [3, 1.2], R`$\mu=2\cos\frac{j\pi}{6}=$ {{2*cos(j*pi/6)}}`),
   ],
   frames: [
-    { caption: R`$P_5$ 위의 $x_k=\sin(jk\pi/6)$. 양 끝 밖에 값 0인 유령 꼭짓점을 두면 모든 꼭짓점에서 $x_{k-1}+x_{k+1}=\mu x_k$.`, params: { j: 1 } },
-    { caption: R`$j=2$: 마디가 하나 생긴다. 줄의 정상파와 같은 그림이다.`, params: { j: 2 } },
-    { caption: R`$j=5$: 이웃끼리 부호가 번갈아 $\mu=-\sqrt3$. 스펙트럼은 0에 대해 대칭이다.`, params: { j: 5 } },
+    { caption: R`$P_5$에서 $x_k=\sin(jk\pi/6)$을 생각하자. 양 끝 바로 바깥에 값이 0인 점을 하나씩 더 두면 원래의 모든 꼭짓점에서 $x_{k-1}+x_{k+1}=\mu x_k$가 성립한다.`, params: { j: 1 } },
+    { caption: R`$j=2$이면 중간에 마디가 하나 생긴다. 양 끝이 고정된 줄에서 볼 수 있는 정상파와 같은 모양이다.`, params: { j: 2 } },
+    { caption: R`$j=5$이면 이웃한 값의 부호가 번갈아 나타나고 $\mu=-\sqrt3$이다. 이 그래프의 스펙트럼은 0을 중심으로 대칭이다.`, params: { j: 5 } },
   ],
 };
 // F7: K_{2,3}
@@ -603,10 +603,10 @@ const figKab = {
   edges: ['a1', 'a2'].flatMap(a => ['b1', 'b2', 'b3'].map(b => ({ id: `${a}${b}`, from: a, to: b }))),
   vertexShape: 'dot',
   frames: [
-    { caption: R`$K_{2,3}$: 부분마다 상수 $x$(위 2개), $y$(아래 3개). 위 점의 이웃 합은 $3y$, 아래 점의 이웃 합은 $2x$.`, labels: { a1: '$x$', a2: '$x$', b1: '$y$', b2: '$y$', b3: '$y$' } },
-    { caption: R`$\mu x=3y,\ \mu y=2x$ ⇒ $\mu^2=6$. $x=\sqrt3,\ y=\sqrt2$이면 $\mu=\sqrt6$.`, labels: { a1: R`$\sqrt3$`, a2: R`$\sqrt3$`, b1: R`$\sqrt2$`, b2: R`$\sqrt2$`, b3: R`$\sqrt2$` }, style: { a1: { fill: 'red' }, a2: { fill: 'red' }, b1: { fill: 'red' }, b2: { fill: 'red' }, b3: { fill: 'red' } } },
+    { caption: R`$K_{2,3}$의 위쪽 두 꼭짓점에는 $x$을, 아래쪽 세 꼭짓점에는 $y$를 적는다. 위쪽에서는 이웃들의 합이 $3y$이고 아래쪽에서는 $2x$이다.`, labels: { a1: '$x$', a2: '$x$', b1: '$y$', b2: '$y$', b3: '$y$' } },
+    { caption: R`$\mu x=3y,\ \mu y=2x$을 연립하면 $\mu^2=6$을 얻는다. $x=\sqrt3,\ y=\sqrt2$로 잡으면 $\mu=\sqrt6$이다.`, labels: { a1: R`$\sqrt3$`, a2: R`$\sqrt3$`, b1: R`$\sqrt2$`, b2: R`$\sqrt2$`, b3: R`$\sqrt2$` }, style: { a1: { fill: 'red' }, a2: { fill: 'red' }, b1: { fill: 'red' }, b2: { fill: 'red' }, b3: { fill: 'red' } } },
     { caption: R`아래쪽 부호를 뒤집으면 $\mu=-\sqrt6$.`, labels: { a1: R`$\sqrt3$`, a2: R`$\sqrt3$`, b1: R`$-\sqrt2$`, b2: R`$-\sqrt2$`, b3: R`$-\sqrt2$` }, style: { a1: { fill: 'red' }, a2: { fill: 'red' }, b1: { fill: 'blue' }, b2: { fill: 'blue' }, b3: { fill: 'blue' } } },
-    { caption: R`한 부분 안에서 합이 0인 벡터(위: $1,-1$; 아래: 0)는 모든 이웃 합이 0: 고유값 0. 이런 것이 $a+b-2=3$개.`, labels: { a1: '$1$', a2: '$-1$', b1: '$0$', b2: '$0$', b3: '$0$' }, style: { a1: { fill: 'red' }, a2: { fill: 'blue' } } },
+    { caption: R`위쪽 두 값은 $1,-1$로, 아래쪽은 모두 0으로 두자. 각 부분의 합이 0이므로 모든 꼭짓점에서 이웃 값의 합도 0이다. 고유값 0에 대응하는 일차독립인 고유벡터를 $a+b-2=3$개 찾을 수 있다.`, labels: { a1: '$1$', a2: '$-1$', b1: '$0$', b2: '$0$', b3: '$0$' }, style: { a1: { fill: 'red' }, a2: { fill: 'blue' } } },
   ],
 };
 
@@ -621,9 +621,9 @@ const figQuad = gGraph({
   vertexShape: 'circle',
   frames: [
     { caption: R`꼭짓점마다 값 $\mathbf x=(2,0,1,-1)$을 적는다.`, labels: qLabels },
-    { caption: R`모서리마다 양 끝 값의 차의 제곱 $(x_i-x_j)^2$.`, labels: Object.assign({}, qLabels, qEdge), highlight: { accent: Object.keys(qEdge) } },
-    { caption: R`합 $4+1+1+4=10=\mathbf x^TL\mathbf x$. 제곱의 합이라 언제나 $\ge0$: $L$은 양의 준정부호.`, labels: Object.assign({}, qLabels, qEdge) },
-    { caption: R`값이 모서리를 따라 일정하면(예: 상수) 합은 0. 차가 클수록 "에너지"가 크다.`, labels: { 1: '$1$', 2: '$1$', 3: '$1$', 4: '$1$', 12: '$0$', 13: '$0$', 23: '$0$', 34: '$0$' } },
+    { caption: R`각 모서리에 양 끝점의 값의 차를 제곱한 $(x_i-x_j)^2$를 적는다.`, labels: Object.assign({}, qLabels, qEdge), highlight: { accent: Object.keys(qEdge) } },
+    { caption: R`이를 모두 더하면 $4+1+1+4=10=\mathbf x^TL\mathbf x$이다. 제곱의 합이므로 항상 $0$ 이상이고, 따라서 $L$은 양의 준정부호 행렬이다.`, labels: Object.assign({}, qLabels, qEdge) },
+    { caption: R`모든 모서리에서 양 끝의 값이 같으면 합은 0이다. 값의 차이가 커질수록 에너지도 커진다.`, labels: { 1: '$1$', 2: '$1$', 3: '$1$', 4: '$1$', 12: '$0$', 13: '$0$', 23: '$0$', 34: '$0$' } },
   ],
 });
 // F9: B B^T entry
@@ -631,8 +631,8 @@ const BBT = mul(Binc, Binc[0].map((_, j) => Binc.map(r => r[j])));
 const figBBT = {
   kind: 'matrix', rows: Binc.map(texRow), rowLabels: ['1', '2', '3', '4'], colLabels: ['e_1', 'e_2', 'e_3', 'e_4'], left: R`\widetilde B=`,
   frames: [
-    { caption: R`$(\widetilde B\widetilde B^T)_{3,3}$ = 행 $3$과 자기 자신의 내적: $1+1+1=3=d(3)$.`, highlight: { accent: ['r3'] } },
-    { caption: R`$(\widetilde B\widetilde B^T)_{2,3}$ = 행 $2$와 행 $3$의 내적. 공통 열은 둘을 잇는 $e_3$뿐: $(-1)(+1)=-1$.`, highlight: { accent: ['r2', 'r3'], blue: ['r2c3', 'r3c3'] } },
+    { caption: R`$(\widetilde B\widetilde B^T)_{3,3}$은 $3$행을 자기 자신과 내적한 값이므로 $1+1+1=3=d(3)$이다.`, highlight: { accent: ['r3'] } },
+    { caption: R`$(\widetilde B\widetilde B^T)_{2,3}$은 $2$행과 $3$행의 내적이다. 두 행에서 모두 0이 아닌 열은 두 꼭짓점을 잇는 $e_3$뿐이므로 $(-1)(+1)=-1$이다.`, highlight: { accent: ['r2', 'r3'], blue: ['r2c3', 'r3c3'] } },
     { caption: R`곱한 결과는 정확히 $L=D-A$이다.`, rows: BBT.map(texRow), highlight: { accent: ['r2c3', 'r3c3'] } },
   ],
 };
@@ -640,15 +640,15 @@ const figBBT = {
 const figES = gGraph({
   vertexShape: 'circle',
   frames: [
-    { caption: R`$S_1=\{1,2,3\}$(빨강), $S_2=\{2,3,4\}$(파랑 테두리). 겹치는 곳은 $\{2,3\}$.`, style: { 1: { fill: 'red' }, 2: { fill: 'purple' }, 3: { fill: 'purple' }, 4: { fill: 'blue' } } },
-    { caption: R`한 끝이 $S_1$, 다른 끝이 $S_2$인 모서리: $12,13,34$는 한 번, 두 끝이 모두 겹친 곳에 있는 $23$은 두 번.`, style: { 1: { fill: 'red' }, 2: { fill: 'purple' }, 3: { fill: 'purple' }, 4: { fill: 'blue' } }, labels: { 12: '$1$', 13: '$1$', 23: '$2$', 34: '$1$' }, highlight: { accent: ['12', '13', '34'], purple: ['23'] } },
-    { caption: R`합 $e_G(S_1,S_2)=5=\mathbf 1_{S_1}^TA\mathbf 1_{S_2}$ (행 $1,2,3$, 열 $2,3,4$의 1의 개수).`, style: { 1: { fill: 'red' }, 2: { fill: 'purple' }, 3: { fill: 'purple' }, 4: { fill: 'blue' } }, labels: { 12: '$1$', 13: '$1$', 23: '$2$', 34: '$1$' } },
+    { caption: R`빨간색은 $S_1=\{1,2,3\}$, 파란색 테두리는 $S_2=\{2,3,4\}$을 나타낸다. 두 집합의 교집합은 $\{2,3\}$이다.`, style: { 1: { fill: 'red' }, 2: { fill: 'purple' }, 3: { fill: 'purple' }, 4: { fill: 'blue' } } },
+    { caption: R`한 끝점이 $S_1$에, 다른 끝점이 $S_2$에 있는 모서리를 센다. $12,13,34$는 한 번씩 세지만 두 끝점이 모두 교집합에 있는 $23$은 두 번 센다.`, style: { 1: { fill: 'red' }, 2: { fill: 'purple' }, 3: { fill: 'purple' }, 4: { fill: 'blue' } }, labels: { 12: '$1$', 13: '$1$', 23: '$2$', 34: '$1$' }, highlight: { accent: ['12', '13', '34'], purple: ['23'] } },
+    { caption: R`합은 $e_G(S_1,S_2)=5=\mathbf 1_{S_1}^TA\mathbf 1_{S_2}$이다. 이는 행을 $1,2,3$에서, 열을 $2,3,4$에서 골랐을 때 해당 부분에 나타나는 1의 개수다.`, style: { 1: { fill: 'red' }, 2: { fill: 'purple' }, 3: { fill: 'purple' }, 4: { fill: 'blue' } }, labels: { 12: '$1$', 13: '$1$', 23: '$2$', 34: '$1$' } },
   ],
 });
 const figESmat = {
   kind: 'matrix', rows: GA.map(texRow), rowLabels: ['1', '2', '3', '4'], colLabels: ['1', '2', '3', '4'], left: 'A=',
   blocks: [{ id: 'blk', rows: [1, 3], cols: [2, 4], color: 'accent' }],
-  frames: [{ caption: R`행 $S_1$, 열 $S_2$의 블록의 합 = $1+1+1+1+1=5$.`, highlight: { accent: ['blk', 'r1c2', 'r1c3', 'r2c3', 'r3c2', 'r3c4'] } }],
+  frames: [{ caption: R`행 $S_1$과 열 $S_2$로 이루어진 블록의 성분을 더하면 $1+1+1+1+1=5$이다.`, highlight: { accent: ['blk', 'r1c2', 'r1c3', 'r2c3', 'r3c2', 'r3c4'] } }],
 };
 
 // F11: Rayleigh quotient on K2
@@ -668,9 +668,9 @@ const figRay = {
     T('val', [3.0, 1.38], R`$\frac{\mathbf x^TA\mathbf x}{\mathbf x^T\mathbf x}=2x_1x_2=$ {{sin(2*th)}}`),
   ],
   frames: [
-    { caption: R`$K_2$의 $A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. 단위벡터 $\mathbf x=(\cos\theta,\sin\theta)$를 돌리며 레일리 몫을 잰다.`, params: { th: 0.3 } },
-    { caption: R`최대는 고유벡터 $(1,1)/\sqrt2$ 방향(빨강)에서, 값은 가장 큰 고유값 $1$.`, params: { th: 0.785 }, highlight: { red: ['e1', 'max'] } },
-    { caption: R`최소는 $(1,-1)/\sqrt2$ 방향(파랑)에서, 값은 가장 작은 고유값 $-1$. 고유값 = 레일리 몫의 극값.`, params: { th: 2.356 }, highlight: { blue: ['e2', 'min'] } },
+    { caption: R`$K_2$의 $A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$을 보자. 단위벡터 $\mathbf x=(\cos\theta,\sin\theta)$의 방향을 바꾸면서 레일리 몫을 계산한다.`, params: { th: 0.3 } },
+    { caption: R`빨간색으로 표시한 고유벡터 $(1,1)/\sqrt2$ 방향에서 레일리 몫이 최대가 된다. 그 값은 가장 큰 고유값 $1$이다.`, params: { th: 0.785 }, highlight: { red: ['e1', 'max'] } },
+    { caption: R`파란색으로 표시한 $(1,-1)/\sqrt2$ 방향에서는 레일리 몫이 최소가 된다. 그 값은 가장 작은 고유값 $-1$이다.`, params: { th: 2.356 }, highlight: { blue: ['e2', 'min'] } },
   ],
 };
 const figCF = {
@@ -678,8 +678,8 @@ const figCF = {
   parts: [{ id: 'q', tex: R`\frac{\mathbf x^TM\mathbf x}{\mathbf x^T\mathbf x}` }, '=', { id: 's', tex: R`\sum_{i}\alpha_ia_i^2` }, { id: 'r', tex: R`\ge` }, { id: 'b', tex: R`\alpha_k\sum_ia_i^2=\alpha_k` }],
   frames: [
     { caption: R`$\mathbf x=\sum a_i\mathbf p^i$를 고유벡터로 풀면 레일리 몫은 고유값의 **가중평균**이다(가중치 $a_i^2$, 합 1).`, highlight: ['q', 's'] },
-    { caption: R`$\mathbf x\in V_k=\langle\mathbf p^1,\dots,\mathbf p^k\rangle$이면 쓰인 고유값이 모두 $\ge\alpha_k$: 평균도 $\ge\alpha_k$.`, labels: { s: R`\sum_{i\le k}\alpha_ia_i^2` }, highlight: ['r', 'b'] },
-    { caption: R`$\mathbf x\in\langle\mathbf p^k,\dots,\mathbf p^n\rangle$이면 고유값이 모두 $\le\alpha_k$: 평균도 $\le\alpha_k$. 어떤 $k$차원 $V$도 이 공간과 만난다(차원 $k+(n-k+1)>n$).`, labels: { s: R`\sum_{i\ge k}\alpha_ia_i^2`, r: R`\le` }, highlight: ['r', 'b'] },
+    { caption: R`$\mathbf x\in V_k=\langle\mathbf p^1,\dots,\mathbf p^k\rangle$이면 가중평균에 쓰이는 고유값이 모두 $\alpha_k$ 이상이므로 평균도 $\alpha_k$ 이상이다.`, labels: { s: R`\sum_{i\le k}\alpha_ia_i^2` }, highlight: ['r', 'b'] },
+    { caption: R`$\mathbf x\in\langle\mathbf p^k,\dots,\mathbf p^n\rangle$이면 사용한 고유값이 모두 $\alpha_k$ 이하이므로 평균도 $\alpha_k$ 이하이다. 두 공간의 차원을 더한 값이 $k+(n-k+1)>n$이므로 어떤 $k$차원 부분공간 $V$도 이 공간과 영벡터 이외의 벡터를 공유한다.`, labels: { s: R`\sum_{i\ge k}\alpha_ia_i^2`, r: R`\le` }, highlight: ['r', 'b'] },
   ],
 };
 
@@ -688,18 +688,18 @@ const pv = Gperron.map(f2);
 const figMu1 = gGraph({
   vertexShape: 'dot',
   frames: [
-    { caption: R`$G$의 차수 $2,2,3,1$: $d_{\mathrm{av}}=2$, $\Delta=3$. 계산하면 $\mu_1\approx${f2(Gmu1)}$ — 그 사이에 있다.`, labels: { 1: '$d=2$', 2: '$d=2$', 3: '$d=3$', 4: '$d=1$' } },
-    { caption: R`$\mu_1$의 고유벡터(최대 좌표를 1로): 모든 값이 양수이고 차수가 큰 곳이 크다.`, labels: Object.fromEntries(pv.map((v, i) => [String(i + 1), `$${v}$`])), style: { 1: { fill: 'red' }, 2: { fill: 'red' }, 3: { fill: 'red' }, 4: { fill: 'red' } } },
-    { caption: R`최대 좌표인 꼭짓점 $3$에서: $\mu_1\cdot u_3=u_1+u_2+u_4\le3\cdot u_3$. 이웃 값이 모두 $u_3$ 이하이기 때문. 그래서 $\mu_1\le d(3)\le\Delta$.`, labels: Object.fromEntries(pv.map((v, i) => [String(i + 1), `$${v}$`])), highlight: { accent: ['3'], blue: ['13', '23', '34'] } },
+    { caption: R`$G$의 차수는 $2,2,3,1$이므로 $d_{\mathrm{av}}=2$이고 $\Delta=3$이다. 직접 계산한 가장 큰 고유값 $\mu_1\approx${f2(Gmu1)}$은 두 값 사이에 있다.`, labels: { 1: '$d=2$', 2: '$d=2$', 3: '$d=3$', 4: '$d=1$' } },
+    { caption: R`$\mu_1$에 대응하는 고유벡터의 최대 좌표를 1로 맞췄다. 그림에서는 모든 좌표가 양수이고 차수가 큰 꼭짓점에서 값도 크다.`, labels: Object.fromEntries(pv.map((v, i) => [String(i + 1), `$${v}$`])), style: { 1: { fill: 'red' }, 2: { fill: 'red' }, 3: { fill: 'red' }, 4: { fill: 'red' } } },
+    { caption: R`좌표가 가장 큰 꼭짓점 $3$에서는 각 이웃의 값이 $u_3$ 이하이므로 $\mu_1\cdot u_3=u_1+u_2+u_4\le3\cdot u_3$이다. 따라서 $\mu_1\le d(3)\le\Delta$이다.`, labels: Object.fromEntries(pv.map((v, i) => [String(i + 1), `$${v}$`])), highlight: { accent: ['3'], blue: ['13', '23', '34'] } },
   ],
 });
 // F13: lemma 12.13 propagation on C5 ... use a 3-regular graph: K4
 const figReg = {
   kind: 'graph', generator: { name: 'cycle', n: 6 }, vertexShape: 'dot',
   frames: [
-    { caption: R`$\mu_1=\Delta$이면 (12.1)이 등식: 최대 좌표 꼭짓점의 이웃이 모두 같은 최대값을 가지고 차수가 $\Delta$이다.`, highlight: ['1'], labels: { 1: '$1$' } },
+    { caption: R`$\mu_1=\Delta$이면 식 (12.1)에서 등호가 성립한다. 최대 좌표를 갖는 꼭짓점의 차수는 $\Delta$이고 그 이웃들도 모두 같은 최댓값을 갖는다.`, highlight: ['1'], labels: { 1: '$1$' } },
     { caption: R`그 이웃들에도 같은 논증을 쓴다.`, highlight: ['1', '2', '6', '1-2', '6-1'], labels: { 1: '$1$', 2: '$1$', 6: '$1$' } },
-    { caption: R`연결이므로 모든 꼭짓점으로 번진다: 고유벡터는 상수, 모든 차수가 $\Delta$ — 정규그래프.`, highlight: ['1', '2', '3', '4', '5', '6'], labels: { 1: '$1$', 2: '$1$', 3: '$1$', 4: '$1$', 5: '$1$', 6: '$1$' } },
+    { caption: R`그래프가 연결되어 있으므로 같은 논증을 모든 꼭짓점에 적용할 수 있다. 고유벡터는 상수 벡터이고 모든 꼭짓점의 차수는 $\Delta$이므로 정규그래프다.`, highlight: ['1', '2', '3', '4', '5', '6'], labels: { 1: '$1$', 2: '$1$', 3: '$1$', 4: '$1$', 5: '$1$', 6: '$1$' } },
   ],
 };
 
@@ -716,16 +716,16 @@ const figInter = {
   ],
   sets: { G: ['ga0', 'ga1', 'ga2', 'ga3'], B: ['b0', 'b1', 'b2'] },
   frames: [
-    { caption: R`$P_4$의 고유값 $\alpha_k=2\cos(k\pi/5)$: $1.62,\ 0.62,\ -0.62,\ -1.62$.` },
-    { caption: R`끝 꼭짓점을 지우면 $P_3$: $\beta_k=\sqrt2,0,-\sqrt2$.`, show: ['B'] },
-    { caption: R`점선 칸막이 사이에 $\beta$가 정확히 하나씩 끼어든다: $\alpha_1\ge\beta_1\ge\alpha_2\ge\beta_2\ge\cdots\ge\alpha_4$.`, show: ['B', 'G'], highlight: { blue: ['b0', 'b1', 'b2'] } },
+    { caption: R`$P_4$의 고유값은 $\alpha_k=2\cos(k\pi/5)$이다. 크기순으로 나열하면 약 $1.62,\ 0.62,\ -0.62,\ -1.62$이다.` },
+    { caption: R`끝 꼭짓점을 하나 지우면 $P_3$이 되고 고유값은 $\beta_k=\sqrt2,0,-\sqrt2$로 바뀐다.`, show: ['B'] },
+    { caption: R`점선으로 구분한 구간마다 $\beta$가 하나씩 들어간다. 즉 $\alpha_1\ge\beta_1\ge\alpha_2\ge\beta_2\ge\cdots\ge\alpha_4$이다.`, show: ['B', 'G'], highlight: { blue: ['b0', 'b1', 'b2'] } },
   ],
 };
 const figInterMat = {
   kind: 'matrix', rows: [[0, 1, 0, 0], [1, 0, 1, 0], [0, 1, 0, 1], [0, 0, 1, 0]], rowLabels: ['1', '2', '3', '4'], colLabels: ['1', '2', '3', '4'], left: 'A(P_4)=',
   blocks: [{ id: 'B', rows: [2, 4], cols: [2, 4], label: 'B', color: 'blue' }],
   frames: [
-    { caption: R`꼭짓점 $1$을 지운다 = 행 $1$과 열 $1$을 지운다.`, dim: ['r1', 'c1'] },
+    { caption: R`꼭짓점 $1$을 지우면 인접행렬에서 $1$행과 $1$열을 지우게 된다.`, dim: ['r1', 'c1'] },
     { caption: R`남은 주부분행렬 $B$가 $P_3$(꼭짓점 $2,3,4$)의 인접행렬이다.`, dim: ['r1', 'c1'], highlight: { blue: ['B'] } },
   ],
 };
@@ -733,8 +733,8 @@ const figInterPf = {
   kind: 'formula',
   parts: [{ id: 'b', tex: R`\beta_k` }, '=', { id: 'mx', tex: R`\max_{S\subseteq\mathbb R^{n-1}}\min_{\mathbf x\in S}\frac{\binom0{\mathbf x}^TA\binom0{\mathbf x}}{\mathbf x^T\mathbf x}` }, { id: 'le', tex: R`\le` }, { id: 'a', tex: R`\alpha_k` }],
   frames: [
-    { caption: R`$B$의 레일리 몫 = 첫 좌표를 0으로 고정한 벡터의 $A$-레일리 몫.`, highlight: ['b', 'mx'] },
-    { caption: R`"첫 좌표 0"인 $k$차원 공간들은 $\mathbb R^n$의 $k$차원 공간 중 일부일 뿐이다. 일부 위의 최대는 전체 위의 최대 $\alpha_k$ 이하.`, highlight: ['le', 'a'] },
+    { caption: R`$B$의 레일리 몫은 벡터의 첫 좌표에 0을 덧붙여 계산한 $A$의 레일리 몫과 같다.`, highlight: ['b', 'mx'] },
+    { caption: R`첫 좌표가 0인 벡터로만 이루어진 $k$차원 부분공간은 $\mathbb R^n$의 모든 $k$차원 부분공간 중 일부다. 따라서 이들만 고려해 구한 최댓값은 전체에서 구한 최댓값 $\alpha_k$을 넘지 않는다.`, highlight: ['le', 'a'] },
   ],
 };
 
@@ -750,19 +750,19 @@ const figWilf = {
   edges: wE.map(([u, v]) => ({ id: `${u}-${v}`, from: String(u), to: String(v) })),
   sets: { leaves: ['5', '6', '7', '1-5', '1-6', '1-7'] },
   frames: [
-    { caption: R`$K_4$에 잎 셋을 붙인 그래프. $\Delta=6$이라 탐욕 상한은 7색. 그러나 $\mu_1\approx${f2(wmu)}$이므로 Wilf 상한은 $\lfloor\mu_1\rfloor+1=4$.` },
+    { caption: R`$K_4$에 잎 세 개를 붙였다. $\Delta=6$이므로 최대 차수를 이용하면 일곱 색이면 충분하다. 그런데 $\mu_1\approx${f2(wmu)}$이므로 Wilf 정리를 적용하면 $\lfloor\mu_1\rfloor+1=4$색이면 된다.` },
     { caption: R`$d_{\mathrm{av}}\le\mu_1$이므로 차수 $\le\lfloor\mu_1\rfloor=3$인 꼭짓점이 있다. 잎 $5$(차수 1)를 뺀다. 끼워넣기에 의해 남은 그래프의 $\mu_1$은 커지지 않는다.`, highlight: { accent: ['5', '1-5'] } },
-    { caption: R`되풀이하면 $K_4$만 남는다($\mu_1=3$). 각 꼭짓점의 차수가 3이므로 계속 뺄 수 있다. 바닥까지 간 뒤 거꾸로 칠한다.`, hide: ['leaves'] },
+    { caption: R`이 과정을 반복하면 $K_4$만 남는다($\mu_1=3$). 각 꼭짓점의 차수가 3이므로 계속 지울 수 있다. 이제 지운 순서의 역순으로 꼭짓점을 되돌리며 색칠한다.`, hide: ['leaves'] },
     { caption: R`$K_4$를 4색으로 칠한다.`, hide: ['leaves'], style: wStyle([1, 2, 3, 4]) },
-    { caption: R`잎을 되돌린다. 칠한 이웃이 $\le3$개라 4색 중 하나가 항상 남는다. 결과: $\chi\le4$.`, style: wStyle([1, 2, 3, 4, 5, 6, 7]) },
+    { caption: R`잎을 하나씩 되돌린다. 이미 칠한 이웃의 수는 $3$ 이하이므로 네 색 중 쓸 수 있는 색이 항상 남는다. 따라서 $\chi\le4$이다.`, style: wStyle([1, 2, 3, 4, 5, 6, 7]) },
   ],
 };
 // F16: Perron vector vs second eigenvector on G
 const figPF = gGraph({
   vertexShape: 'dot',
   frames: [
-    { caption: R`$\mu_1$의 고유벡터: 연결 그래프에서는 모든 좌표가 같은 부호(양수)로 고를 수 있다.`, labels: Object.fromEntries(pv.map((v, i) => [String(i + 1), `$${v}$`])), style: { 1: { fill: 'red' }, 2: { fill: 'red' }, 3: { fill: 'red' }, 4: { fill: 'red' } } },
-    { caption: R`$\mu_2\approx${f2(Geig[1].val)}$의 고유벡터는 첫째와 직교하므로 반드시 부호가 섞인다(빨강 +, 파랑 −).`,
+    { caption: R`그래프가 연결되어 있으면 $\mu_1$에 대응하는 고유벡터를 모든 좌표가 양수가 되도록 고를 수 있다.`, labels: Object.fromEntries(pv.map((v, i) => [String(i + 1), `$${v}$`])), style: { 1: { fill: 'red' }, 2: { fill: 'red' }, 3: { fill: 'red' }, 4: { fill: 'red' } } },
+    { caption: R`$\mu_2\approx${f2(Geig[1].val)}$에 대응하는 고유벡터는 첫 번째 고유벡터와 직교하므로 양수와 음수인 좌표가 모두 있다. 빨강은 양수, 파랑은 음수다.`,
       labels: Object.fromEntries(Gv2.map((v, i) => [String(i + 1), `$${f2(v / Math.max(...Gv2.map(Math.abs)))}$`])),
       style: Object.fromEntries(Gv2.map((v, i) => [String(i + 1), { fill: Math.abs(v) < 1e-6 ? 'light' : v > 0 ? 'red' : 'blue' }])) },
   ],
@@ -774,17 +774,17 @@ const figConn = {
   vertices: [{ id: '1', at: [0, 0.6] }, { id: '2', at: [0, -0.6] }, { id: '3', at: [1, 0] }, { id: '4', at: [2.2, 0.6] }, { id: '5', at: [2.2, -0.6] }].map(v => Object.assign(v, { label: `$${v.id}$` })),
   edges: [['1', '2'], ['1', '3'], ['2', '3'], ['4', '5']].map(([u, v]) => ({ id: `${u}${v}`, from: u, to: v })).concat([{ id: '35', from: '3', to: '5', hidden: true }]),
   frames: [
-    { caption: R`비연결: 성분 $\{1,2,3\}$에 1, 다른 성분에 0. 모든 모서리에서 차가 0이므로 $L\mathbf x=0$.`, labels: { 1: '$1$', 2: '$1$', 3: '$1$', 4: '$0$', 5: '$0$' }, style: { 1: { fill: 'red' }, 2: { fill: 'red' }, 3: { fill: 'red' } } },
-    { caption: R`상수 벡터 $\mathbf 1$과 일차독립인 0-고유벡터가 또 있다: $\lambda_2=0$.`, labels: { 1: '$0$', 2: '$0$', 3: '$0$', 4: '$1$', 5: '$1$' }, style: { 4: { fill: 'red' }, 5: { fill: 'red' } } },
-    { caption: R`모서리 $35$를 넣어 연결하면 $\sum(x_i-x_j)^2=0$은 모든 모서리 양 끝 값이 같다는 뜻.`, show: ['35'], labels: { 3: '$c$' }, highlight: { accent: ['3'] } },
-    { caption: R`값 $c$가 모서리를 따라 번져 모두 $c$: 0-고유공간은 상수뿐, $\lambda_2>0$.`, show: ['35'], labels: { 1: '$c$', 2: '$c$', 3: '$c$', 4: '$c$', 5: '$c$' }, highlight: { accent: ['1', '2', '3', '4', '5', '35', '13', '23', '45'] } },
+    { caption: R`그래프가 끊어져 있다면 성분 $\{1,2,3\}$에 1을, 나머지 성분에 0을 적어 보자. 모든 모서리에서 양 끝점의 값이 같으므로 $L\mathbf x=0$이다.`, labels: { 1: '$1$', 2: '$1$', 3: '$1$', 4: '$0$', 5: '$0$' }, style: { 1: { fill: 'red' }, 2: { fill: 'red' }, 3: { fill: 'red' } } },
+    { caption: R`상수 벡터 $\mathbf 1$과 일차독립인 고유벡터가 하나 더 고유값 0에 대응하므로 $\lambda_2=0$이다.`, labels: { 1: '$0$', 2: '$0$', 3: '$0$', 4: '$1$', 5: '$1$' }, style: { 4: { fill: 'red' }, 5: { fill: 'red' } } },
+    { caption: R`모서리 $35$를 추가해 두 성분을 잇는다. 이제 $\sum(x_i-x_j)^2=0$이 성립하려면 새 모서리를 포함한 모든 모서리에서 양 끝점의 값이 같아야 한다.`, show: ['35'], labels: { 3: '$c$' }, highlight: { accent: ['3'] } },
+    { caption: R`한 꼭짓점의 값이 $c$이면 길을 따라 이어진 모든 꼭짓점의 값도 $c$다. 따라서 0의 고유공간에는 상수 벡터만 남고 $\lambda_2>0$이다.`, show: ['35'], labels: { 1: '$c$', 2: '$c$', 3: '$c$', 4: '$c$', 5: '$c$' }, highlight: { accent: ['1', '2', '3', '4', '5', '35', '13', '23', '45'] } },
   ],
 };
 const figConnMat = {
   kind: 'matrix', rows: [[2, -1, -1, 0, 0], [-1, 2, -1, 0, 0], [-1, -1, 2, 0, 0], [0, 0, 0, 1, -1], [0, 0, 0, -1, 1]].map(texRow),
   rowLabels: ['1', '2', '3', '4', '5'], colLabels: ['1', '2', '3', '4', '5'], left: 'L=',
   blocks: [{ id: 'G1', rows: [1, 3], cols: [1, 3], label: 'L_{G_1}', color: 'red' }, { id: 'G2', rows: [4, 5], cols: [4, 5], label: 'L_{G_2}', color: 'blue' }],
-  frames: [{ caption: R`성분별로 번호를 붙이면 $L$은 블록 대각. 각 블록이 자기 상수 벡터를 0으로 보낸다.`, highlight: { red: ['G1'], blue: ['G2'] }, dim: ['r1c4', 'r1c5', 'r2c4', 'r2c5', 'r3c4', 'r3c5', 'r4c1', 'r4c2', 'r4c3', 'r5c1', 'r5c2', 'r5c3'] }],
+  frames: [{ caption: R`연결 성분별로 꼭짓점에 번호를 매기면 $L$은 블록 대각행렬이 된다. 각 블록에 상수 벡터를 곱하면 영벡터가 나온다.`, highlight: { red: ['G1'], blue: ['G2'] }, dim: ['r1c4', 'r1c5', 'r2c4', 'r2c5', 'r3c4', 'r3c5', 'r4c1', 'r4c2', 'r4c3', 'r5c1', 'r5c2', 'r5c3'] }],
 };
 
 // F18: barbell two K4 + bridge
@@ -796,9 +796,9 @@ const figBar = {
   vertices: Object.entries(bbAt).map(([id, at]) => ({ id, at, label: '' })), vertexShape: 'circle',
   edges: bbE.map(([u, v]) => ({ id: `${u}-${v}`, from: String(u), to: String(v) })),
   frames: [
-    { caption: R`$K_4$ 두 개를 모서리 하나로 이었다. 왼쪽에 $+1$, 오른쪽에 $-1$: 합 0, 노름 제곱 $2r=8$.`, labels: { 1: '$+$', 2: '$+$', 3: '$+$', 4: '$+$', 5: '$-$', 6: '$-$', 7: '$-$', 8: '$-$' }, style: { 1: { fill: 'red' }, 2: { fill: 'red' }, 3: { fill: 'red' }, 4: { fill: 'red' }, 5: { fill: 'blue' }, 6: { fill: 'blue' }, 7: { fill: 'blue' }, 8: { fill: 'blue' } } },
-    { caption: R`$(x_u-x_v)^2$는 같은 쪽 모서리에서 0, 다리에서만 $(1-(-1))^2=4$.`, labels: { 1: '$+$', 2: '$+$', 3: '$+$', 4: '$+$', 5: '$-$', 6: '$-$', 7: '$-$', 8: '$-$', '4-5': '$4$' }, highlight: { accent: ['4-5'] }, style: { 1: { fill: 'red' }, 2: { fill: 'red' }, 3: { fill: 'red' }, 4: { fill: 'red' }, 5: { fill: 'blue' }, 6: { fill: 'blue' }, 7: { fill: 'blue' }, 8: { fill: 'blue' } } },
-    { caption: R`레일리 몫 $4/8=1/2$이므로 $\lambda_2\le2/r=0.5$. 실제 값은 $\lambda_2\approx${f2(bbL2)}$. $K_8$이었다면 $\lambda_2=8$.`, labels: { '4-5': '$4$' }, highlight: { accent: ['4-5'] } },
+    { caption: R`$K_4$ 두 개를 모서리 하나로 이었다. 왼쪽에 $+1$, 오른쪽에 $-1$을 적으면 좌표의 합은 0이고 노름의 제곱은 $2r=8$이다.`, labels: { 1: '$+$', 2: '$+$', 3: '$+$', 4: '$+$', 5: '$-$', 6: '$-$', 7: '$-$', 8: '$-$' }, style: { 1: { fill: 'red' }, 2: { fill: 'red' }, 3: { fill: 'red' }, 4: { fill: 'red' }, 5: { fill: 'blue' }, 6: { fill: 'blue' }, 7: { fill: 'blue' }, 8: { fill: 'blue' } } },
+    { caption: R`같은 쪽의 두 꼭짓점을 잇는 모서리에서는 $(x_u-x_v)^2$가 0이다. 두 쪽을 잇는 다리에서만 $(1-(-1))^2=4$가 된다.`, labels: { 1: '$+$', 2: '$+$', 3: '$+$', 4: '$+$', 5: '$-$', 6: '$-$', 7: '$-$', 8: '$-$', '4-5': '$4$' }, highlight: { accent: ['4-5'] }, style: { 1: { fill: 'red' }, 2: { fill: 'red' }, 3: { fill: 'red' }, 4: { fill: 'red' }, 5: { fill: 'blue' }, 6: { fill: 'blue' }, 7: { fill: 'blue' }, 8: { fill: 'blue' } } },
+    { caption: R`레일리 몫이 $4/8=1/2$이므로 $\lambda_2\le2/r=0.5$이다. 실제로 계산하면 $\lambda_2\approx${f2(bbL2)}$이다. 두 부분을 모두 이은 $K_8$이었다면 $\lambda_2=8$이다.`, labels: { '4-5': '$4$' }, highlight: { accent: ['4-5'] } },
   ],
 };
 
@@ -810,16 +810,16 @@ const edgeId = (a, b) => (a < b ? `${a}${b}` : `${b}${a}`);
 const figWalk = gGraph({
   vertexShape: 'circle',
   frames: [
-    { caption: R`$1$에서 $2$로 가는 길이 3인 걷기를 센다. 모두 ${w3.length}개.`, highlight: { accent: ['1'], blue: ['2'] } },
+    { caption: R`$1$에서 $2$로 가는 길이 3인 걷기는 모두 ${w3.length}개다. 다음 단계에서 하나씩 확인한다.`, highlight: { accent: ['1'], blue: ['2'] } },
     ...w3.map((w, i) => ({ caption: `걷기 ${i + 1}: $${w.join('\\to')}$`, highlight: { accent: [...new Set(w.slice(1).map((x, t) => edgeId(w[t], x)))], blue: ['1', '2'] } })),
   ],
 });
 const figWalkMat = {
   kind: 'matrix', rows: wkA.map(texRow), rowLabels: ['1', '2', '3', '4'], colLabels: ['1', '2', '3', '4'], left: 'A=',
   frames: [
-    { caption: R`$A_{1,2}=1$: 길이 1인 걷기 $1\to2$ 하나.`, highlight: ['r1c2'] },
-    { caption: R`$(A^2)_{1,2}=\sum_vA_{1,v}A_{v,2}$: 중간 꼭짓점 $v=3$을 지나는 $1\to3\to2$ 하나. 대각선 $(A^2)_{i,i}=d(i)$.`, rows: wk2.map(texRow), highlight: { accent: ['r1c2'], blue: ['r1c1', 'r2c2', 'r3c3', 'r4c4'] } },
-    { caption: `$(A^3)_{1,2}=${wk3[0][1]}$: 위 그래프에서 하나씩 짚은 걷기 수와 같다. $(A^3)_{1,1}=${wk3[0][0]}$ = 삼각형을 두 방향으로 도는 닫힌 걷기.`, rows: wk3.map(texRow), highlight: { accent: ['r1c2'], blue: ['r1c1'] } },
+    { caption: R`$1$에서 $2$로 가는 길이 1인 걷기는 $1\to2$ 하나이므로 $A_{1,2}=1$이다.`, highlight: ['r1c2'] },
+    { caption: R`$(A^2)_{1,2}=\sum_vA_{1,v}A_{v,2}$는 중간 꼭짓점 $v$를 거쳐 가는 걷기를 모두 더한 것이다. 이 그래프에서는 $v=3$을 거치는 $1\to3\to2$ 하나뿐이다. 한편 대각성분은 $(A^2)_{i,i}=d(i)$이다.`, rows: wk2.map(texRow), highlight: { accent: ['r1c2'], blue: ['r1c1', 'r2c2', 'r3c3', 'r4c4'] } },
+    { caption: `$(A^3)_{1,2}=${wk3[0][1]}$은 위에서 하나씩 확인한 세 걷기에 해당한다. 또한 $(A^3)_{1,1}=${wk3[0][0]}$인데, 이는 $1$에서 출발해 삼각형을 한 바퀴 돌고 돌아오는 두 방향의 닫힌 걷기에 해당한다.`, rows: wk3.map(texRow), highlight: { accent: ['r1c2'], blue: ['r1c1'] } },
   ],
 };
 
@@ -837,8 +837,8 @@ const figBip = {
   ],
   sets: { F: ['f2', 'f4'], Bb: ['b2', 'b4'] },
   frames: [
-    { caption: R`$P_4$(이분: 홀수 번째 / 짝수 번째)의 가장 큰 고유값의 고유벡터 $(\mathbf x,\mathbf y)$.` },
-    { caption: R`한쪽 부분(짝수 번째)의 부호만 뒤집는다: $(\mathbf x,-\mathbf y)$. 모든 이웃 합의 부호가 뒤집혀 고유값 $-\mu$.`, hide: ['Bb', 'mu'], show: ['F', 'mu2'] },
+    { caption: R`$P_4$의 꼭짓점을 홀수 번째와 짝수 번째로 나누었다. 가장 큰 고유값에 대응하는 고유벡터는 $(\mathbf x,\mathbf y)$이다.` },
+    { caption: R`짝수 번째 좌표의 부호만 바꿔 $(\mathbf x,-\mathbf y)$를 만든다. 홀수 번째 꼭짓점에서는 이웃 값의 합만 부호가 바뀌고, 짝수 번째 꼭짓점에서는 자기 값만 부호가 바뀐다. 따라서 새 고유값은 $-\mu$이다.`, hide: ['Bb', 'mu'], show: ['F', 'mu2'] },
   ],
 };
 const specLine = (vals, y, id, color) => vals.map((v, i) => P(`${id}${i}`, [r3(v), y], '', { color, size: 5.5 }));
@@ -853,8 +853,8 @@ const figSym = {
     T('m6', [-1, 1.25], '×2', { color: 'gray' }), T('m6b', [1, 1.25], '×2', { color: 'gray' }), T('m5', [0.62, 0.25], '×2', { color: 'gray' }), T('m5b', [-1.62, 0.25], '×2', { color: 'gray' }),
   ],
   frames: [
-    { caption: R`$C_6$의 스펙트럼 $2,1,1,-1,-1,-2$: 0에 대해 거울 대칭.`, highlight: { teal: ['a0', 'a1', 'a2', 'a3', 'a4', 'a5'] } },
-    { caption: R`$C_5$: $2,\ 0.62^{(2)},\ -1.62^{(2)}$ — 대칭이 아니다. 실제로 $\sum\mu_i^5\ne0$: 길이 5인 닫힌 걷기(사이클을 도는 것)가 있다.`, highlight: { red: ['b0', 'b1', 'b2', 'b3', 'b4'] } },
+    { caption: R`$C_6$의 스펙트럼 $2,1,1,-1,-1,-2$는 0을 중심으로 대칭이다.`, highlight: { teal: ['a0', 'a1', 'a2', 'a3', 'a4', 'a5'] } },
+    { caption: R`$C_5$의 스펙트럼 $2,\ 0.62^{(2)},\ -1.62^{(2)}$은 0을 중심으로 대칭이 아니다. 실제로 $\sum\mu_i^5\ne0$이다. 사이클을 한 바퀴 돌면 길이가 5인 닫힌 걷기가 생긴다.`, highlight: { red: ['b0', 'b1', 'b2', 'b3', 'b4'] } },
   ],
 };
 
@@ -862,17 +862,17 @@ const figBipMat = {
   kind: 'matrix', rows: [[0, 0, 1, 0], [0, 0, 1, 1], [1, 1, 0, 0], [0, 1, 0, 0]], rowLabels: ['1', '3', '2', '4'], colLabels: ['1', '3', '2', '4'], left: 'A(P_4)=',
   blocks: [{ id: 'W', rows: [1, 2], cols: [3, 4], label: 'W', color: 'accent' }, { id: 'WT', rows: [3, 4], cols: [1, 2], label: 'W^T', color: 'blue' }, { id: 'Z1', rows: [1, 2], cols: [1, 2], color: 'gray' }, { id: 'Z2', rows: [3, 4], cols: [3, 4], color: 'gray' }],
   frames: [
-    { caption: R`부분 $\{1,3\}$, $\{2,4\}$ 순서로 놓으면 부분 안의 블록은 0이고 모서리는 $W$, $W^T$에만 있다.`, highlight: { accent: ['W'], blue: ['WT'] } },
-    { caption: R`$A\binom{\mathbf x}{\mathbf y}=\binom{W\mathbf y}{W^T\mathbf x}$: 위 칸은 $\mathbf y$만, 아래 칸은 $\mathbf x$만 본다. 그래서 $\mathbf y\to-\mathbf y$는 위 칸의 부호만 뒤집고, 전체를 $-\mu$배로 만든다.`, highlight: { gray: ['Z1', 'Z2'] } },
+    { caption: R`꼭짓점을 $\{1,3\}$, $\{2,4\}$ 순서로 배열하면 각 부분 안에는 모서리가 없어 대각 블록이 0이다. 모서리는 두 블록 $W$와 $W^T$에만 표시된다.`, highlight: { accent: ['W'], blue: ['WT'] } },
+    { caption: R`$A\binom{\mathbf x}{\mathbf y}=\binom{W\mathbf y}{W^T\mathbf x}$이다. 위쪽은 $\mathbf y$에만, 아래쪽은 $\mathbf x$에만 의존한다. 따라서 $\mathbf y\to-\mathbf y$로 바꾸면 곱의 위쪽만 부호가 바뀐다. 이 결과는 새 벡터의 $-\mu$배다.`, highlight: { gray: ['Z1', 'Z2'] } },
   ],
 };
 const figMSmove = {
   kind: 'formula',
   parts: [{ id: 'd', tex: R`Q_G(\mathbf x')-Q_G(\mathbf x)` }, '=', { id: 'n', tex: R`(x_i+x_j)a_i` }, '-', { id: 'o', tex: R`(x_ia_i+x_ja_j)` }, '=', { id: 'r', tex: R`x_j(a_i-a_j)\ge0` }],
   frames: [
-    { caption: R`$x_i$를 품은 항은 $x_ia_i$뿐이다($ij$가 모서리가 아니라 $x_ix_j$ 항이 없다). $x_j$도 마찬가지.`, highlight: ['o'] },
+    { caption: R`$x_i$가 들어간 항은 $x_ia_i$뿐이다. $ij$가 모서리가 아니므로 $x_ix_j$ 항이 없기 때문이다. $x_j$도 마찬가지다.`, highlight: ['o'] },
     { caption: R`$j$의 질량을 $i$로 옮기면 그 두 항이 $(x_i+x_j)a_i$로 바뀐다. $a_i,a_j$는 $x_i,x_j$와 무관하다.`, highlight: ['n'] },
-    { caption: R`차이는 $x_j(a_i-a_j)$. 이웃 질량이 큰 쪽으로 옮기면 줄지 않는다.`, highlight: ['r'] },
+    { caption: R`옮기기 전후의 차이는 $x_j(a_i-a_j)$이다. 이웃들의 질량 합이 큰 쪽으로 옮기면 이 차이가 음수가 되지 않는다.`, highlight: ['r'] },
   ],
 };
 
@@ -880,18 +880,18 @@ const figMSmove = {
 const figMS = gGraph({
   vertexShape: 'dot',
   frames: [
-    { caption: R`질량 $\mathbf x=(\frac14,\frac14,\frac14,\frac14)$. $Q_G=\sum_{ij\in E}x_ix_j=4\cdot\frac1{16}=\frac14$.`, labels: { 1: R`$\tfrac14$`, 2: R`$\tfrac14$`, 3: R`$\tfrac14$`, 4: R`$\tfrac14$` } },
-    { caption: R`지지집합이 클릭이 아니다: $2$와 $4$는 이웃이 아니다. 이웃 질량 $a_2=x_1+x_3=\frac12\ge a_4=x_3=\frac14$.`, labels: { 1: R`$\tfrac14$`, 2: R`$\tfrac14$`, 3: R`$\tfrac14$`, 4: R`$\tfrac14$` }, highlight: { accent: ['2', '12', '23'], blue: ['4', '34'] } },
-    { caption: R`$4$의 질량을 $2$로 옮긴다: $Q_G$가 $x_4(a_2-a_4)=\frac1{16}$ 늘어 $\frac5{16}$.`, labels: { 1: R`$\tfrac14$`, 2: R`$\tfrac12$`, 3: R`$\tfrac14$`, 4: '$0$' }, highlight: { accent: ['2'] }, style: { 4: { fill: 'light' } } },
-    { caption: R`지지집합 $\{1,2,3\}$은 클릭. 클릭 위에서는 균등 분배 $\frac13$이 최선: $Q_G=\binom32\frac19=\frac13=\frac12(1-\frac13)$, $\omega=3$.`, labels: { 1: R`$\tfrac13$`, 2: R`$\tfrac13$`, 3: R`$\tfrac13$`, 4: '$0$' }, highlight: { accent: ['12', '13', '23'] }, style: { 4: { fill: 'light' } } },
+    { caption: R`처음에 질량을 $\mathbf x=(\frac14,\frac14,\frac14,\frac14)$으로 나누면 $Q_G=\sum_{ij\in E}x_ix_j=4\cdot\frac1{16}=\frac14$이다.`, labels: { 1: R`$\tfrac14$`, 2: R`$\tfrac14$`, 3: R`$\tfrac14$`, 4: R`$\tfrac14$` } },
+    { caption: R`$2$와 $4$가 이웃하지 않으므로 지지집합은 클리크가 아니다. 두 꼭짓점의 이웃에 놓인 질량을 각각 더해 비교하면 $a_2=x_1+x_3=\frac12\ge a_4=x_3=\frac14$이다.`, labels: { 1: R`$\tfrac14$`, 2: R`$\tfrac14$`, 3: R`$\tfrac14$`, 4: R`$\tfrac14$` }, highlight: { accent: ['2', '12', '23'], blue: ['4', '34'] } },
+    { caption: R`$4$의 질량을 $2$로 옮기면 $Q_G$가 $x_4(a_2-a_4)=\frac1{16}$만큼 증가해 $\frac5{16}$가 된다.`, labels: { 1: R`$\tfrac14$`, 2: R`$\tfrac12$`, 3: R`$\tfrac14$`, 4: '$0$' }, highlight: { accent: ['2'] }, style: { 4: { fill: 'light' } } },
+    { caption: R`이제 지지집합 $\{1,2,3\}$은 클리크다. 세 꼭짓점에 각각 $\frac13$씩 나누는 것이 가장 좋다. 이때 $Q_G=\binom32\frac19=\frac13=\frac12(1-\frac13)$이고 $\omega=3$이다.`, labels: { 1: R`$\tfrac13$`, 2: R`$\tfrac13$`, 3: R`$\tfrac13$`, 4: '$0$' }, highlight: { accent: ['12', '13', '23'] }, style: { 4: { fill: 'light' } } },
   ],
 });
 const figMSpf = {
   kind: 'formula',
   parts: [{ id: 'Q', tex: R`Q_G(\mathbf y)` }, '=', { id: 'h', tex: R`\tfrac12\Big[\big(\textstyle\sum y_i\big)^2-\textstyle\sum y_i^2\Big]` }, { id: 'le', tex: R`\le` }, { id: 'r', tex: R`\tfrac12\big(1-\tfrac1s\big)` }],
   frames: [
-    { caption: R`지지집합이 클릭이면 모든 쌍이 모서리: $Q_G$는 쌍곱의 합 = (합의 제곱 − 제곱의 합)/2.`, highlight: ['Q', 'h'] },
-    { caption: R`합이 1이고 Cauchy–Schwarz로 $\sum y_i^2\ge1/s$. 그리고 $s\le r=\omega$.`, highlight: ['le', 'r'] },
+    { caption: R`지지집합이 클리크이면 서로 다른 모든 꼭짓점 쌍이 모서리다. 따라서 $Q_G$는 질량의 합을 제곱한 값에서 각 질량의 제곱합을 빼고 2로 나눈 값이다.`, highlight: ['Q', 'h'] },
+    { caption: R`질량의 합이 1이므로 코시–슈바르츠 부등식에 따라 $\sum y_i^2\ge1/s$이다. 여기에 $s\le r=\omega$을 이용한다.`, highlight: ['le', 'r'] },
   ],
 };
 
@@ -912,27 +912,27 @@ const c5vec = c5min.vec.map(x => x / Math.max(...c5min.vec.map(Math.abs)));
 const figC5H = {
   kind: 'graph', generator: { name: 'cycle', n: 5 }, vertexShape: 'dot',
   frames: [
-    { caption: R`$C_5$의 가장 작은 고유값 $\mu_5=-\frac{1+\sqrt5}2\approx-1.62$의 고유벡터: 이웃끼리 최대한 부호가 엇갈린다.`,
+    { caption: R`$C_5$에서 가장 작은 고유값 $\mu_5=-\frac{1+\sqrt5}2\approx-1.62$에 대응하는 고유벡터를 보자. 서로 이웃한 꼭짓점에서 값의 부호가 어떻게 바뀌는지 살펴보자.`,
       labels: Object.fromEntries(c5vec.map((v, i) => [String(i + 1), `$${f2(v)}$`])), style: Object.fromEntries(c5vec.map((v, i) => [String(i + 1), { fill: v > 1e-6 ? 'red' : v < -1e-6 ? 'blue' : 'light' }])) },
-    { caption: R`그래도 홀수 사이클이라 완전히 엇갈릴 수는 없다($-2$에 못 미친다). Hoffman: $\alpha\le\frac{5\cdot1.62}{2+1.62}=\sqrt5\approx2.24$, 곧 $\alpha\le2$.` },
-    { caption: R`거리 2인 두 꼭짓점 $\{1,3\}$은 독립: $\alpha(C_5)=2$, 그래서 $\chi\ge\lceil5/2\rceil=3$.`, highlight: ['1', '3'] },
+    { caption: R`홀수 사이클에서는 모든 이웃의 부호가 번갈아 나타날 수 없으므로 최소 고유값이 $-2$보다 크다. Hoffman 상한에 따르면 $\alpha\le\frac{5\cdot1.62}{2+1.62}=\sqrt5\approx2.24$이고 독립수는 정수이므로 $\alpha\le2$이다.` },
+    { caption: R`거리가 2인 두 꼭짓점 $\{1,3\}$은 서로 이웃하지 않는다. 따라서 $\alpha(C_5)=2$이고 앞의 상한과 합치면 $\chi\ge\lceil5/2\rceil=3$이다.`, highlight: ['1', '3'] },
   ],
 };
 const figPet = {
   kind: 'graph', generator: { name: 'petersen' }, vertexShape: 'dot',
   frames: [
-    { caption: `Petersen: 3-정규, 스펙트럼 $3,\\ 1^{(5)},\\ (-2)^{(4)}$ (계산: $\\mu_{10}=${f2(pet[9].val)}$).` },
+    { caption: `Petersen 그래프는 3-정규 그래프이고 스펙트럼은 $3,\\ 1^{(5)},\\ (-2)^{(4)}$이다. 계산한 최소 고유값은 $\\mu_{10}=${f2(pet[9].val)}$이다.` },
     { caption: R`Hoffman: $\alpha\le\frac{-\mu_nn}{d-\mu_n}=\frac{2\cdot10}{3+2}=4$.` },
-    { caption: `크기 4인 독립집합 $\\{${petInd.join(',')}\\}$이 있어 상한이 정확하다: $\\alpha=4$, $\\chi\\ge10/4$, 곧 $\\chi\\ge3$.`, highlight: petIndKeys },
+    { caption: `크기가 4인 독립집합 $\\{${petInd.join(',')}\\}$이 있으므로 상한이 정확하다. 따라서 $\\alpha=4$이고 $\\chi\\ge10/4$이다. 색칠수는 정수이므로 $\\chi\\ge3$이다.`, highlight: petIndKeys },
   ],
 };
 // thm 12.25 proof figure: x = 1_S - (|S|/n)1 on C5 with S = {1,3}
 const figGN = {
   kind: 'graph', generator: { name: 'cycle', n: 5 }, vertexShape: 'dot',
   frames: [
-    { caption: R`독립집합 $S=\{1,3\}$, $s=|S|/n=\frac25$. $\mathbf x=\mathbf 1_S-s\mathbf 1$: $S$ 위 $\frac35$, 밖 $-\frac25$.`, labels: { 1: R`$\tfrac35$`, 3: R`$\tfrac35$`, 2: R`$-\tfrac25$`, 4: R`$-\tfrac25$`, 5: R`$-\tfrac25$` }, style: { 1: { fill: 'red' }, 3: { fill: 'red' }, 2: { fill: 'blue' }, 4: { fill: 'blue' }, 5: { fill: 'blue' } } },
-    { caption: R`상수를 빼도 차는 그대로라 $\mathbf x^TL\mathbf x=\mathbf 1_S^TL\mathbf 1_S$. 차가 1인 모서리 = $S$에 붙은 모서리, 그 수는 $d(S)=4$.`, labels: { '1-2': '$1$', '2-3': '$1$', '3-4': '$1$', '5-1': '$1$', '4-5': '$0$' }, highlight: { accent: ['1-2', '2-3', '3-4', '5-1'] }, style: { 1: { fill: 'red' }, 3: { fill: 'red' } } },
-    { caption: R`$\mathbf x^T\mathbf x=2\cdot\frac9{25}+3\cdot\frac4{25}=\frac65=n(s-s^2)$. 그래서 $\lambda_n\ge\frac{4}{6/5}=\frac{10}3$ (실제 $\lambda_5\approx3.62$).` },
+    { caption: R`독립집합을 $S=\{1,3\}$로 두고 $s=|S|/n=\frac25$이라 하자. 시험 벡터 $\mathbf x=\mathbf 1_S-s\mathbf 1$은 $S$ 안에서 $\frac35$, 밖에서 $-\frac25$의 값을 갖는다.`, labels: { 1: R`$\tfrac35$`, 3: R`$\tfrac35$`, 2: R`$-\tfrac25$`, 4: R`$-\tfrac25$`, 5: R`$-\tfrac25$` }, style: { 1: { fill: 'red' }, 3: { fill: 'red' }, 2: { fill: 'blue' }, 4: { fill: 'blue' }, 5: { fill: 'blue' } } },
+    { caption: R`모든 좌표에서 같은 상수를 빼도 두 좌표의 차이는 변하지 않으므로 $\mathbf x^TL\mathbf x=\mathbf 1_S^TL\mathbf 1_S$이다. 양 끝점의 값이 1만큼 다른 모서리는 $S$에 닿는 모서리이고 그 수는 $d(S)=4$이다.`, labels: { '1-2': '$1$', '2-3': '$1$', '3-4': '$1$', '5-1': '$1$', '4-5': '$0$' }, highlight: { accent: ['1-2', '2-3', '3-4', '5-1'] }, style: { 1: { fill: 'red' }, 3: { fill: 'red' } } },
+    { caption: R`$\mathbf x^T\mathbf x=2\cdot\frac9{25}+3\cdot\frac4{25}=\frac65=n(s-s^2)$이므로 레일리 몫을 계산하면 $\lambda_n\ge\frac{4}{6/5}=\frac{10}3$이다. 실제 값은 $\lambda_5\approx3.62$이다.` },
   ],
 };
 
@@ -943,23 +943,23 @@ const C5Ar = ord.map(i => ord.map(j => C5A[i - 1][j - 1]));
 const figHofCol = {
   kind: 'graph', generator: { name: 'cycle', n: 5 },
   vertices: [{ id: '1', fill: 'red' }, { id: '3', fill: 'red' }, { id: '2', fill: 'blue' }, { id: '4', fill: 'blue' }, { id: '5', fill: 'green' }],
-  frames: [{ caption: R`$C_5$의 3-색칠: 색 부류 $\{1,3\},\{2,4\},\{5\}$. 같은 부류 안에는 모서리가 없다.` }],
+  frames: [{ caption: R`$C_5$를 세 색으로 칠하면 그림의 색 부류 $\{1,3\},\{2,4\},\{5\}$을 얻는다. 같은 부류 안에는 모서리가 없다.` }],
 };
 const figHofMat = {
   kind: 'matrix', rows: C5Ar.map(texRow), rowLabels: ord.map(String), colLabels: ord.map(String), left: 'A=',
   blocks: [{ id: 'B1', rows: [1, 2], cols: [1, 2], color: 'red' }, { id: 'B2', rows: [3, 4], cols: [3, 4], color: 'blue' }, { id: 'B3', rows: [5, 5], cols: [5, 5], color: 'green' }],
   frames: [
-    { caption: R`색 부류 순서로 꼭짓점을 놓으면 대각 블록이 모두 $0$이다: $\lambda_{\max}(M_{i,i})=0$.`, highlight: { red: ['B1'], blue: ['B2'], green: ['B3'] } },
-    { caption: R`보조정리 12.28: $(k-1)\mu_n+\mu_1\le0$. $C_5$에서 $1+\frac{2}{1.62}\approx2.24$이므로 $\chi\ge3$.` },
+    { caption: R`같은 색의 꼭짓점끼리 모아 배열하면 대각 블록이 모두 $0$이므로 $\lambda_{\max}(M_{i,i})=0$이다.`, highlight: { red: ['B1'], blue: ['B2'], green: ['B3'] } },
+    { caption: R`보조정리 12.28에 따라 $(k-1)\mu_n+\mu_1\le0$이다. $C_5$에서는 $1+\frac{2}{1.62}\approx2.24$이고 색칠수는 정수이므로 $\chi\ge3$이다.` },
   ],
 };
 const figProp27 = {
   kind: 'formula',
   parts: [{ id: 'l', tex: R`\lambda_{\max}(A)+\lambda_{\min}(A)` }, { id: 'le', tex: R`\le` }, { id: 'xy', tex: R`\mathbf x^TA\mathbf x+\mathbf y^TA\mathbf y` }, '=', { id: 'r', tex: R`\big(1+\tfrac{\|\mathbf z\|^2}{\|\mathbf w\|^2}\big)\mathbf w^TB\mathbf w+\big(1+\tfrac{\|\mathbf w\|^2}{\|\mathbf z\|^2}\big)\mathbf z^TD\mathbf z` }],
   frames: [
-    { caption: R`$\mathbf x=\binom{\mathbf w}{\mathbf z}$는 최대 고유벡터, $\mathbf y$는 두 블록을 다른 비율로 섞고 아래 부호를 뒤집은 단위벡터: $\mathbf y^TA\mathbf y\ge\lambda_{\min}$.`, highlight: ['l', 'le', 'xy'] },
+    { caption: R`$\mathbf x=\binom{\mathbf w}{\mathbf z}$는 가장 큰 고유값에 대응하는 고유벡터다. 두 블록에 서로 다른 계수를 곱하고 아래쪽 부호를 바꿔 단위벡터 $\mathbf y$를 만든다. 이 벡터에 대해 $\mathbf y^TA\mathbf y\ge\lambda_{\min}$이다.`, highlight: ['l', 'le', 'xy'] },
     { caption: R`더하면 비대각 블록 $C$의 항이 정확히 상쇄되고 대각 블록 $B,D$의 항만 남는다.`, highlight: ['xy', 'r'] },
-    { caption: R`$\mathbf w^TB\mathbf w\le\lambda_{\max}(B)\|\mathbf w\|^2$ 등을 쓰면 $\le\lambda_{\max}(B)+\lambda_{\max}(D)$.`, labels: { r: R`\lambda_{\max}(B)+\lambda_{\max}(D)` }, highlight: ['r'] },
+    { caption: R`두 대각 블록에 각각 $\mathbf w^TB\mathbf w\le\lambda_{\max}(B)\|\mathbf w\|^2$와 같은 부등식을 적용하면 합이 $\lambda_{\max}(B)+\lambda_{\max}(D)$를 넘지 않는다.`, labels: { r: R`\lambda_{\max}(B)+\lambda_{\max}(D)` }, highlight: ['r'] },
   ],
 };
 
@@ -978,9 +978,9 @@ const L4 = [[2, -1, 0, -1], [-1, 2, -1, 0], [0, -1, 2, -1], [-1, 0, -1, 2]];
 const figL4 = {
   kind: 'matrix', rows: L4.map(texRow), rowLabels: ['1', '2', '3', '4'], colLabels: ['1', '2', '3', '4'], left: 'L(C_4)=',
   frames: [
-    { caption: R`$C_4$의 라플라스 행렬. 행의 합이 0이라 $\det L=0$: 그대로는 아무것도 세지 않는다.` },
+    { caption: R`$C_4$의 라플라스 행렬은 각 행의 합이 0이므로 $\det L=0$이다. 생성나무를 세려면 여기서 같은 번호의 행과 열을 하나씩 지운다.` },
     { caption: R`행 $4$와 열 $4$를 지운다.`, dim: ['r4', 'c4'] },
-    { caption: R`남은 $3\times3$ 행렬식 $=2(4-1)+1\cdot(-2)=4$ = 생성나무 수. 어느 $i$를 지워도 같다.`, dim: ['r4', 'c4'], highlight: { accent: ['r1c1', 'r1c2', 'r1c3', 'r2c1', 'r2c2', 'r2c3', 'r3c1', 'r3c2', 'r3c3'] } },
+    { caption: R`남은 $3\times3$ 행렬의 행렬식은 $2(4-1)+1\cdot(-2)=4$로 생성나무의 수와 같다. 어느 번호 $i$를 골라도 결과는 같다.`, dim: ['r4', 'c4'], highlight: { accent: ['r1c1', 'r1c2', 'r1c3', 'r2c1', 'r2c2', 'r2c3', 'r3c1', 'r3c2', 'r3c3'] } },
   ],
 };
 // proof figures: a tree gives a triangular block; a cycle gives dependent columns
@@ -989,14 +989,14 @@ const figTreeOrient = {
   vertices: Object.entries(sqAt).map(([id, at]) => ({ id, at, label: `$${id}$` })),
   edges: [{ id: 'a', from: '1', to: '2', label: '$a$' }, { id: 'b', from: '2', to: '3', label: '$b$' }, { id: 'c', from: '3', to: '4', label: '$c$' }],
   frames: [
-    { caption: R`생성나무 $\{12,23,34\}$를 뿌리 $i=4$로. 자식→부모 방향: $1\to2\to3\to4$.`, highlight: { accent: ['4'] } },
+    { caption: R`생성나무 $\{12,23,34\}$에서 $i=4$를 뿌리로 정한다. 모서리가 자식에서 부모로 향하도록 방향을 주면 $1\to2\to3\to4$가 된다.`, highlight: { accent: ['4'] } },
     { caption: R`모서리를 자식 순서(1의 모서리 $a$, 2의 $b$, 3의 $c$)로 놓으면, 열 $a$는 행 $1$(자식)과 그 뒤의 행 $2$(부모)에만 성분이 있다.`, highlight: { accent: ['a', '1', '2'] } },
   ],
 };
 const figTreeMat = {
   kind: 'matrix', rows: [['-1', '0', '0'], ['1', '-1', '0'], ['0', '1', '-1']], rowLabels: ['1', '2', '3'], colLabels: ['a', 'b', 'c'], left: R`\widetilde B_4[:,S]=`, right: R`\Rightarrow\ \det=\pm1`,
   frames: [
-    { caption: R`대각선 위쪽이 모두 0인 삼각행렬, 대각 성분 $\pm1$. 그래서 Cauchy–Binet의 이 항은 $(\pm1)^2=1$.`, highlight: { accent: ['r1c1', 'r2c2', 'r3c3'] }, dim: ['r1c2', 'r1c3', 'r2c3'] },
+    { caption: R`주대각선 위쪽이 모두 0인 삼각행렬이고 대각성분은 $\pm1$이다. 따라서 Cauchy–Binet 공식에서 이 항의 값은 $(\pm1)^2=1$이다.`, highlight: { accent: ['r1c1', 'r2c2', 'r3c3'] }, dim: ['r1c2', 'r1c3', 'r2c3'] },
   ],
 };
 const DE = [[1, 2], [2, 3], [1, 3], [3, 4], [4, 1]];
@@ -1004,7 +1004,7 @@ const figCycleDep = {
   kind: 'matrix', rows: [['-1', '0', '-1'], ['1', '-1', '0'], ['0', '1', '1']], rowLabels: ['1', '2', '3'], colLabels: ['1\\to2', '2\\to3', '1\\to3'], left: R`\widetilde B_4[:,S]=`,
   frames: [
     { caption: R`$S$가 삼각형 $1\to2\to3$, $1\to3$을 포함하면(그림: $C_4$에 대각선 $13$을 더한 그래프), 첫 두 열의 합이 셋째 열과 같다.`, highlight: { accent: ['c1', 'c2'], blue: ['c3'] } },
-    { caption: R`열이 일차종속 ⇒ $\det=0$. 사이클을 품은 $S$는 0을 기여한다.`, highlight: { blue: ['c3'] } },
+    { caption: R`열들이 일차종속이므로 $\det=0$이다. 따라서 사이클이 포함된 $S$에 해당하는 항은 합에 영향을 주지 않는다.`, highlight: { blue: ['c3'] } },
   ],
 };
 
@@ -1017,8 +1017,8 @@ const figWL = {
   kind: 'matrix', rowLabels: ['1', '2', '3', '4'], colLabels: ['1', '2', '3', '4'], left: 'L(C_4;c)=',
   rows: [['c_1+c_4', '-c_1', '0', '-c_4'], ['-c_1', 'c_1+c_2', '-c_2', '0'], ['0', '-c_2', 'c_2+c_3', '-c_3'], ['-c_4', '0', '-c_3', 'c_3+c_4']],
   frames: [
-    { caption: R`가중 라플라스: 대각선 = 붙은 전도도의 합, 이웃이면 $-c_{uv}$.`, highlight: { accent: ['r1'] } },
-    { caption: R`행·열 $4$를 지운 행렬식 $=c_1c_2c_3+c_4(c_1c_2+c_1c_3+c_2c_3)$ = 네 나무의 무게 합.`, dim: ['r4', 'c4'] },
+    { caption: R`가중 라플라스 행렬의 대각성분은 그 꼭짓점에 닿는 모서리들의 전도도를 더한 값이다. 이웃한 두 꼭짓점에 해당하는 성분은 $-c_{uv}$이다.`, highlight: { accent: ['r1'] } },
+    { caption: R`$4$행과 같은 번호의 열을 지우면 남은 행렬의 행렬식은 $c_1c_2c_3+c_4(c_1c_2+c_1c_3+c_2c_3)$이다. 네 생성나무의 무게를 더한 값과 같다.`, dim: ['r4', 'c4'] },
   ],
 };
 
@@ -1039,11 +1039,11 @@ const figCurrent = {
   ],
   sets: { phi: ['p1', 'p2', 'p3', 'p4'], cur: ['i12', 'i14', 'i43', 'i32'] },
   frames: [
-    { caption: R`모든 모서리의 저항이 1인 정사각형. $1$에 전류 1을 넣고 $2$에서 뺀다.` },
-    { caption: R`$1\to2$로 가는 길은 둘: 저항 1인 직선, 저항 3인 우회로 $1432$. 병렬이므로 $R_{\mathrm{eff}}=(1+\frac13)^{-1}=\frac34$.`, highlight: { accent: ['e12'], blue: ['e14', 'e43', 'e32'] } },
-    { caption: R`전위를 적는다: $\phi(1)=\frac34,\ \phi(4)=\frac12,\ \phi(3)=\frac14,\ \phi(2)=0$.`, show: ['phi'] },
-    { caption: R`오옴: 전류 = 전위차. 직선에 $\frac34$, 우회로의 각 모서리에 $\frac14$.`, show: ['phi', 'cur'] },
-    { caption: R`$4$와 $3$에서 들어온 만큼 나간다(키르히호프). $1$에서 나가는 합 $\frac34+\frac14=1$, 전압 강하 $\phi(1)-\phi(2)=\frac34=R_{\mathrm{eff}}$.`, show: ['phi', 'cur'], highlight: { accent: ['v3', 'v4'] } },
+    { caption: R`모든 모서리의 저항이 1인 정사각형 회로에서 $1$로 단위 전류를 흘려보내고 $2$에서 빼낸다.` },
+    { caption: R`$1\to2$로 가는 두 길 중 한 모서리로 곧장 가면 저항이 1이고, 나머지 세 모서리를 따라 $1432$로 돌아가면 저항이 3이다. 두 길은 병렬이므로 $R_{\mathrm{eff}}=(1+\frac13)^{-1}=\frac34$이다.`, highlight: { accent: ['e12'], blue: ['e14', 'e43', 'e32'] } },
+    { caption: R`각 꼭짓점의 전위를 적으면 $\phi(1)=\frac34,\ \phi(4)=\frac12,\ \phi(3)=\frac14,\ \phi(2)=0$이다.`, show: ['phi'] },
+    { caption: R`각 모서리의 저항이 1이므로 옴의 법칙에 따라 전류는 전위차와 같다. 직선에는 $\frac34$, 우회로의 각 모서리에는 $\frac14$가 흐른다.`, show: ['phi', 'cur'] },
+    { caption: R`키르히호프의 법칙에 따라 $4$와 $3$에서는 들어온 만큼 전류가 나간다. $1$에서 나가는 전류의 합은 $\frac34+\frac14=1$이고 두 단자 사이의 전위차는 $\phi(1)-\phi(2)=\frac34=R_{\mathrm{eff}}$이다.`, show: ['phi', 'cur'], highlight: { accent: ['v3', 'v4'] } },
   ],
 };
 const figSeries = {
@@ -1063,9 +1063,9 @@ const figSeries = {
   ],
   sets: { ser: ['s0', 's1', 's2', 'sv0', 'sv1', 'sv2', 'sv3'], par: ['q1', 'q2', 'q3', 'qa', 'qb', 'qc', 'qs', 'qt'], cyc: ['cy', 'cs', 'ct', 'ca', 'cb'] },
   frames: [
-    { caption: R`직렬: 같은 전류가 모두 지나므로 전압이 더해진다. $R_{\mathrm{eff}}=r_1+r_2+r_3$.`, show: ['ser'] },
-    { caption: R`병렬: 전압이 같고 전류가 더해진다. $R_{\mathrm{eff}}=(\frac1{R_1}+\frac1{R_2}+\frac1{R_3})^{-1}$.`, show: ['par'] },
-    { caption: R`사이클 = 길이 $a$, $b$인 두 길의 병렬: $R_{\mathrm{eff}}=\frac{ab}{a+b}$. 이웃한 두 점($a=1,b=n-1$)은 $\frac{n-1}n$.`, show: ['cyc'] },
+    { caption: R`직렬로 연결하면 같은 전류가 흐르고 각 구간의 전위차가 더해지므로 $R_{\mathrm{eff}}=r_1+r_2+r_3$이다.`, show: ['ser'] },
+    { caption: R`병렬로 연결하면 양 끝의 전위차가 같고 각 경로의 전류가 더해지므로 $R_{\mathrm{eff}}=(\frac1{R_1}+\frac1{R_2}+\frac1{R_3})^{-1}$이다.`, show: ['par'] },
+    { caption: R`사이클의 두 꼭짓점을 잇는 두 길의 길이를 $a$와 $b$라 하자. 두 길이 병렬로 연결되므로 $R_{\mathrm{eff}}=\frac{ab}{a+b}$이다. 두 꼭짓점이 이웃하면 $a=1,b=n-1$이므로 유효저항은 $\frac{n-1}n$이다.`, show: ['cyc'] },
   ],
 };
 // F27: Thomson principle on the square with slider a = current on 12
@@ -1083,9 +1083,9 @@ const figThomson = {
     T('E', [3.55, 1.72], R`$\mathcal E(i)=a^2+3(1-a)^2=$ {{a^2+3*(1-a)^2}}`),
   ],
   frames: [
-    { caption: R`단위 흐름은 여러 가지다: 직선에 $a$, 우회로 세 모서리에 $1-a$.`, params: { a: 0.5 } },
-    { caption: R`전부 직선으로 보내면 에너지 1. 반반이면 1.`, params: { a: 1 } },
-    { caption: R`에너지가 가장 작은 흐름은 $a=\frac34$ — 바로 전기적 전류이고, 최소 에너지 $\frac34=R_{\mathrm{eff}}(1,2)$ (Thomson).`, params: { a: 0.75 }, highlight: { red: ['opt'] } },
+    { caption: R`단위 전류를 두 길로 나누어 보자. 직선으로 $a$만큼 보내면 우회로의 세 모서리에는 각각 $1-a$만큼 흐른다.`, params: { a: 0.5 } },
+    { caption: R`직선으로만 보내도, 두 길에 절반씩 나누어 보내도 에너지는 1이다.`, params: { a: 1 } },
+    { caption: R`$a=\frac34$일 때 에너지가 가장 작다. 이때의 흐름이 실제 회로의 전류이고 최소 에너지는 $\frac34=R_{\mathrm{eff}}(1,2)$이다. 이것이 Thomson 원리다.`, params: { a: 0.75 }, highlight: { red: ['opt'] } },
   ],
 };
 const figDirichlet = {
@@ -1094,9 +1094,9 @@ const figDirichlet = {
   edges: [['1', '2'], ['1', '4'], ['4', '3'], ['3', '2']].map(([u, v]) => ({ id: `${u}${v}`, from: u, to: v })),
   vertexShape: 'dot',
   frames: [
-    { caption: R`경계값 $\phi(1)=1$, $\phi(2)=0$을 고정하고 나머지를 움직여 $\mathcal E(\phi)=\sum(\phi(u)-\phi(v))^2$를 최소로.`, labels: { 1: '$1$', 2: '$0$', 3: '$?$', 4: '$?$' } },
-    { caption: R`최소점은 조화: 내부 꼭짓점의 값 = 이웃 평균. $\phi(4)=\frac{1+\phi(3)}2$, $\phi(3)=\frac{\phi(4)+0}2$ ⇒ $\frac23,\frac13$.`, labels: { 1: '$1$', 2: '$0$', 3: R`$\tfrac13$`, 4: R`$\tfrac23$` } },
-    { caption: R`에너지 $1+3\cdot\frac19=\frac43=1/R_{\mathrm{eff}}$ (Dirichlet). 전위를 $\frac34$배하면 앞 그림의 전위가 된다.`, labels: { 1: '$1$', 2: '$0$', 3: R`$\tfrac13$`, 4: R`$\tfrac23$`, 12: '$1$', 14: R`$\tfrac19$`, 43: R`$\tfrac19$`, 32: R`$\tfrac19$` }, highlight: { accent: ['12', '14', '43', '32'] } },
+    { caption: R`경계의 두 값 $\phi(1)=1$과 $\phi(2)=0$을 고정하고 나머지 전위를 조절해 $\mathcal E(\phi)=\sum(\phi(u)-\phi(v))^2$를 최소화한다.`, labels: { 1: '$1$', 2: '$0$', 3: '$?$', 4: '$?$' } },
+    { caption: R`에너지가 최소일 때 각 내부 꼭짓점의 전위는 이웃 전위의 평균과 같다. 따라서 $\phi(4)=\frac{1+\phi(3)}2$와 $\phi(3)=\frac{\phi(4)+0}2$를 연립하면 두 전위는 각각 $\frac23,\frac13$이다.`, labels: { 1: '$1$', 2: '$0$', 3: R`$\tfrac13$`, 4: R`$\tfrac23$` } },
+    { caption: R`Dirichlet 원리에 따라 최소 에너지는 $1+3\cdot\frac19=\frac43=1/R_{\mathrm{eff}}$이다. 지금의 전위에 $\frac34$를 곱하면 앞 그림에서 구한 전위가 된다.`, labels: { 1: '$1$', 2: '$0$', 3: R`$\tfrac13$`, 4: R`$\tfrac23$`, 12: '$1$', 14: R`$\tfrac19$`, 43: R`$\tfrac19$`, 32: R`$\tfrac19$` }, highlight: { accent: ['12', '14', '43', '32'] } },
   ],
 };
 
@@ -1109,18 +1109,18 @@ const reffTri = 2 / 3;
 const figFoster = gGraph({
   vertexShape: 'circle',
   frames: [
-    { caption: R`단위 전도도의 $G$. 삼각형의 모서리: 저항 1과 길이 2 우회로의 병렬, $R_{\mathrm{eff}}=\frac23$.`, labels: { 12: R`$\tfrac23$`, 13: R`$\tfrac23$`, 23: R`$\tfrac23$` }, highlight: { accent: ['12', '13', '23'] } },
-    { caption: R`다리 $34$: 다른 길이 없어 $R_{\mathrm{eff}}=1$ — 모든 생성나무에 들어간다.`, labels: { 12: R`$\tfrac23$`, 13: R`$\tfrac23$`, 23: R`$\tfrac23$`, 34: '$1$' }, highlight: { red: ['34'] } },
-    { caption: `합 $3\\cdot\\tfrac23+1=${3 * reffTri + 1}=|V|-1$: 생성나무의 모서리 수.`, labels: { 12: R`$\tfrac23$`, 13: R`$\tfrac23$`, 23: R`$\tfrac23$`, 34: '$1$' } },
+    { caption: R`$G$의 모든 모서리에서 전도도를 1로 두었다. 삼각형의 한 모서리와 나머지 두 모서리로 이루어진 길은 병렬이므로 $R_{\mathrm{eff}}=\frac23$이다.`, labels: { 12: R`$\tfrac23$`, 13: R`$\tfrac23$`, 23: R`$\tfrac23$` }, highlight: { accent: ['12', '13', '23'] } },
+    { caption: R`다리 $34$의 양 끝점을 잇는 다른 길이 없으므로 $R_{\mathrm{eff}}=1$이다. 이 모서리는 모든 생성나무에 포함된다.`, labels: { 12: R`$\tfrac23$`, 13: R`$\tfrac23$`, 23: R`$\tfrac23$`, 34: '$1$' }, highlight: { red: ['34'] } },
+    { caption: `확률을 모두 더한 값 $3\\cdot\\tfrac23+1=${3 * reffTri + 1}=|V|-1$은 생성나무 하나에 들어가는 모서리의 수와 같다.`, labels: { 12: R`$\tfrac23$`, 13: R`$\tfrac23$`, 23: R`$\tfrac23$`, 34: '$1$' } },
   ],
 });
 const figJacobi = {
   kind: 'formula',
   parts: [{ id: 'pr', tex: R`\Pr(e\in T)` }, '=', { id: 'd', tex: R`c_e\frac{\partial}{\partial c_e}\log\det L_r` }, '=', { id: 'q', tex: R`c_e\,\mathbf b'^T_eL_r^{-1}\mathbf b'_e` }, '=', { id: 'R', tex: R`c_eR_{\mathrm{eff}}(u,v)` }],
   frames: [
-    { caption: R`나무 열거식을 $c_e$로 로그 미분하면 $e$를 품은 나무의 비율이 나온다.`, highlight: ['pr', 'd'] },
-    { caption: R`Jacobi 공식: $\partial_x\log\det M=\operatorname{tr}(M^{-1}M')$, 여기서 $M'=\mathbf b'_e\mathbf b'^T_e$.`, highlight: ['d', 'q'] },
-    { caption: R`$L_r^{-1}\mathbf b'_e$는 $u$로 1 넣고 $v$로 빼는 전위(뿌리에서 0). 그 전위차가 $R_{\mathrm{eff}}$.`, highlight: ['q', 'R'] },
+    { caption: R`생성나무 열거식을 $c_e$에 대해 로그 미분하면 $e$을 포함하는 나무의 비율을 구할 수 있다.`, highlight: ['pr', 'd'] },
+    { caption: R`Jacobi 공식을 적용하면 $\partial_x\log\det M=\operatorname{tr}(M^{-1}M')$이다. 여기서 $M'=\mathbf b'_e\mathbf b'^T_e$이다.`, highlight: ['d', 'q'] },
+    { caption: R`$L_r^{-1}\mathbf b'_e$는 $u$로 단위 전류를 넣고 $v$로 뺄 때 뿌리의 전위를 0으로 정한 전위 벡터다. 두 단자 사이의 전위차가 $R_{\mathrm{eff}}$이다.`, highlight: ['q', 'R'] },
   ],
 };
 
@@ -1143,39 +1143,39 @@ checkViews({ figAdj, figInc, figCn, figPn, figRay, figInter, figBip, figSym, fig
 /* ───────────────────────── pages ───────────────────────── */
 const pages1 = [
   { id: 'p-ch12-matrices', title: '그래프를 행렬로 적기',
-    goal: '인접행렬·결합행렬·차수행렬·라플라스 행렬을 그래프 그림과 나란히 놓고, 꼭짓점·모서리가 행·열·성분의 어디에 적히는지 익힌다.',
-    takeaway: '$A$: 이웃이면 1. $\\widetilde B$: 모서리마다 꼬리 $-1$, 머리 $+1$. $D$: 대각선에 차수. $L=D-A$.',
+    goal: '그래프와 인접행렬, 결합행렬, 차수행렬, 라플라스 행렬을 나란히 놓고 비교한다. 각 행렬에서 꼭짓점과 모서리가 어느 행과 열에 대응하는지 확인한다.',
+    takeaway: '인접행렬 $A$에서는 두 꼭짓점이 이웃하면 해당 성분이 1이다. 부호 있는 결합행렬 $\\widetilde B$에서는 각 모서리의 꼬리에 $-1$, 머리에 $+1$을 적는다. 차수행렬 $D$의 대각성분은 각 꼭짓점의 차수다. 라플라스 행렬은 $L=D-A$로 정의한다.',
     about: ['def-12.1', 'def-12.2', 'def-12.3', 'def-12.4'],
     blocks: [
-      fig(figAdj, R`인접행렬의 $i$행은 꼭짓점 $i$의 이웃 목록이다. 모서리 하나가 대칭인 두 성분이 된다.`),
+      fig(figAdj, R`인접행렬의 $i$행에서 1이 적힌 열을 찾으면 꼭짓점 $i$의 이웃을 알 수 있다. 각 모서리는 주대각선을 기준으로 대칭인 두 칸에 표시된다.`),
       st('def-12.1'),
-      fig(figInc, R`결합행렬의 열은 모서리 하나(꼬리 $-1$, 머리 $+1$), 행은 꼭짓점 하나에 붙은 모서리들이다.`),
+      fig(figInc, R`결합행렬의 한 열을 보면 모서리의 꼬리($-1$)와 머리($+1$)를 알 수 있다. 한 행을 보면 해당 꼭짓점에 어떤 모서리가 닿는지 알 수 있다.`),
       st('def-12.2'),
       st('def-12.3'),
       fig(figLap, R`라플라스 행렬은 대각선에 차수, 이웃 자리에 $-1$을 둔 행렬이며 모든 행의 합이 0이다.`),
       st('def-12.4'),
-      qn(R`위 $G$에서 $L$의 행 $4$는?`, R`$d(4)=1$, 이웃은 $3$뿐이므로 $(0,0,-1,1)$.`),
+      qn(R`위 그래프 $G$에서 $L$의 $4$행을 구하라.`, R`$d(4)=1$이고 유일한 이웃이 $3$이므로 구하는 행은 $(0,0,-1,1)$이다.`),
     ] },
-  { id: 'p-ch12-eigen-on-vertices', title: '고유벡터 = 꼭짓점에 적은 수',
-    goal: '벡터를 꼭짓점 위의 값으로 보고, $A\\mathbf x$가 "이웃 값의 합"이라는 것에서 고유벡터를 그림으로 확인한다.',
-    takeaway: '$(A\\mathbf x)_i=\\sum_{j\\sim i}x_j$. 이웃 합이 자기 값의 $\\mu$배이면 고유값 $\\mu$. $L$은 이웃과의 차의 합.',
+  { id: 'p-ch12-eigen-on-vertices', title: '고유벡터의 성분을 꼭짓점에 적어 보기',
+    goal: '벡터의 각 성분을 꼭짓점에 적어 보자. $A\\mathbf x$의 각 성분이 이웃에 적힌 값의 합이라는 사실을 이용해 고유벡터인지 확인한다.',
+    takeaway: '인접행렬을 곱하면 $(A\\mathbf x)_i=\\sum_{j\\sim i}x_j$이다. 모든 꼭짓점에서 이웃 값의 합이 자기 값의 $\\mu$배이고 $\\mathbf x\\ne0$이면 $\\mathbf x$는 고유값 $\\mu$에 대응하는 고유벡터다. 라플라스 행렬 $L$을 곱할 때는 자기 값에서 각 이웃의 값을 뺀 차이를 모두 더한다.',
     about: ['ex-12.6', 'thm-12.5', 'rem-ch12-spectra'],
     blocks: [
-      fig(figP3, R`벡터를 꼭짓점의 값으로 그리면, $A$를 곱하는 것은 각 꼭짓점이 이웃 값을 더하는 것이고, 고유벡터는 이 연산 뒤에 모든 값이 같은 비율로 커지는 배치이다.`),
+      fig(figP3, R`인접행렬 $A$를 곱하면 각 꼭짓점의 값이 이웃들의 값을 더한 결과로 바뀐다. 처음 벡터가 영벡터가 아니고 계산 결과가 처음 벡터의 상수배라면 처음 벡터는 고유벡터다.`),
       fig(figP3mat, R`행렬의 $i$행과 벡터의 내적이 그래프에서 꼭짓점 $i$의 이웃 합이다.`),
       st('ex-12.6', { layer: 'example' }),
       st('thm-12.5'),
       st('rem-ch12-spectra'),
-      tf(R`$G$가 $d$-정규이면 $A$의 가장 큰 고유값은 $d$이고 $L$의 가장 작은 고유값은 0이다.`, 'O', R`상수 벡터의 이웃 합은 $d$배이므로 $\mu=d$, 그리고 $L=dI-A$에서 $d-d=0$.`),
+      tf(R`$G$가 $d$-정규이면 $A$의 가장 큰 고유값은 $d$이고 $L$의 가장 작은 고유값은 0이다.`, 'O', R`상수 벡터에서 이웃 값의 합은 자기 값의 $d$배이므로 $\mu=d$이다. 또 $L=dI-A$에 따라 $d-d=0$이다.`),
     ] },
-  { id: 'p-ch12-model-spectra', title: '네 가지 표본 스펙트럼',
-    goal: '$C_n$, $P_n$, $K_n$, $K_{a,b}$의 스펙트럼을 꼭짓점 위의 파동과 부분별 상수 벡터로 이해한다.',
-    takeaway: '$C_n$: 파동 $\\cos(2\\pi jk/n)$, $\\mu=2\\cos(2\\pi j/n)$. $P_n$: 양끝이 0인 정상파 $\\sin(jk\\pi/(n+1))$. $K_n$: $n-1$과 $-1$. $K_{a,b}$: $\\pm\\sqrt{ab}$와 0.',
+  { id: 'p-ch12-model-spectra', title: '네 가지 그래프의 스펙트럼 비교하기',
+    goal: '$C_n$와 $P_n$에서는 파동 모양의 고유벡터를, $K_n$와 $K_{a,b}$에서는 각 부분에서 값이 일정한 벡터를 이용해 스펙트럼을 구한다.',
+    takeaway: '$C_n$에서 파동 $\\cos(2\\pi jk/n)$에 대응하는 고유값은 $\\mu=2\\cos(2\\pi j/n)$이다. $P_n$에서는 양 끝 바깥의 값이 0인 정상파 $\\sin(jk\\pi/(n+1))$를 쓴다. $K_n$의 고유값은 $n-1$과 $-1$이고, $K_{a,b}$의 고유값은 $\\pm\\sqrt{ab}$이고, 0의 중복도는 $a+b-2$이다.',
     about: ['ex-12.7'],
     blocks: [
-      fig(figCn, R`사이클 위의 파동 벡터는 이웃 두 값의 합이 자기 값의 $2\cos(2\pi j/n)$배가 되므로 고유벡터다. 빨리 출렁일수록 고유값이 작다.`),
+      fig(figCn, R`사이클에서 각 꼭짓점의 두 이웃 값을 더하면 자기 값의 $2\cos(2\pi j/n)$배가 된다. 따라서 이 파동은 고유벡터다. 그림의 순서대로 주파수가 높아질수록 고유값은 작아진다.`),
       fig(figPn, R`길에서는 양 끝 밖에 값 0인 점을 두면 사이클과 같은 점화식이 성립한다. 그래서 고유벡터는 양 끝이 고정된 줄의 정상파다.`),
-      fig(figKab, R`완전이분그래프에서는 부분마다 상수인 벡터가 $\pm\sqrt{ab}$를, 한 부분 안에서 합이 0인 벡터가 0을 준다.`),
+      fig(figKab, R`완전이분그래프에서 각 부분의 값이 일정한 고유벡터로부터 고유값 $\pm\sqrt{ab}$를 얻는다. 각 부분의 값의 합이 0인 영벡터가 아닌 벡터는 고유값 0에 대응한다.`),
       table(['그래프', '인접 스펙트럼', '라플라스 스펙트럼'], [
         ['$P_n$', R`$2\cos\frac{j\pi}{n+1}$, $1\le j\le n$`, R`$2-2\cos\frac{j\pi}{n}$, $0\le j\le n-1$`],
         ['$C_n$', R`$2\cos\frac{2\pi j}{n}$, $0\le j\le n-1$`, R`$2-2\cos\frac{2\pi j}{n}$, $0\le j\le n-1$`],
@@ -1183,10 +1183,10 @@ const pages1 = [
         ['$K_{a,b}$', R`$\pm\sqrt{ab},\ 0^{(a+b-2)}$`, R`$0,\ a+b,\ b^{(a-1)},\ a^{(b-1)}$`],
       ]),
       st('ex-12.7', { layer: 'rigor' }),
-      qn(R`$K_4$에서 $(1,-1,0,0)$이 고유값 $-1$의 고유벡터임을 이웃 합으로 확인하라.`, R`꼭짓점 1의 이웃 합은 $-1+0+0=-1=(-1)\cdot1$, 꼭짓점 2는 $1+0+0=1=(-1)(-1)$, 꼭짓점 3·4는 $1-1+0=0$. 모두 $-1$배.`),
+      qn(R`$K_4$에서 $(1,-1,0,0)$이 고유값 $-1$의 고유벡터임을 이웃 합으로 확인하라.`, R`꼭짓점 1에서 이웃들의 합은 $-1+0+0=-1=(-1)\cdot1$이고, 꼭짓점 2에서는 $1+0+0=1=(-1)(-1)$이며, 꼭짓점 3과 4에서는 $1-1+0=0$이다. 모두 원래 값의 $-1$배다.`),
     ] },
   { id: 'p-ch12-quadratic-forms', title: '$\\widetilde B\\widetilde B^T=L$과 이차형식',
-    goal: '라플라스 행렬이 결합행렬의 "제곱"임을 보고, 그 이차형식이 모서리마다 차의 제곱을 더한 것임을 그림으로 확인한다. 인접행렬의 이차형식은 모서리를 센다.',
+    goal: '부호 있는 결합행렬에 그 전치행렬을 곱하면 라플라스 행렬이 된다. 이 행렬의 이차형식이 모서리 양 끝의 값의 차를 제곱해 모두 더한 값임을 확인하고, 인접행렬의 이차형식으로 모서리를 세는 방법도 살펴본다.',
     takeaway: '$\\mathbf x^TL\\mathbf x=\\sum_{ij\\in E}(x_i-x_j)^2\\ge0$. $\\mathbf 1_{S_1}^TA\\mathbf 1_{S_2}=e_G(S_1,S_2)$.',
     about: ['prop-12.8', 'rem-ch12-psd', 'not-ch12-charvec', 'prop-12.9'],
     blocks: [
@@ -1200,8 +1200,8 @@ const pages1 = [
       pf('prop-12.9', { figs: { s2: sf(figESmat) } }),
     ] },
   { id: 'p-ch12-rayleigh', title: '레일리 몫과 Courant–Fischer',
-    goal: '방향을 돌리며 레일리 몫을 재면 그 극값이 고유값임을 보고, 중간 고유값을 최대-최소로 잡는 Courant–Fischer 정리를 이해한다.',
-    takeaway: '레일리 몫 = 고유값들의 가중평균. $\\alpha_k=\\max_{\\dim S=k}\\min_{S}$ 레일리 몫.',
+    goal: '벡터의 방향에 따라 레일리 몫이 어떻게 변하는지 살펴보고 최댓값과 최솟값이 각각 어떤 고유값인지 확인한다. 이어 Courant–Fischer 정리로 그 사이의 고유값도 구한다.',
+    takeaway: '레일리 몫은 고유값들의 가중평균이다. $k$번째로 큰 고유값을 구하려면 각 $k$차원 부분공간에서 레일리 몫의 최솟값을 구한 뒤 그중 가장 큰 값을 택한다.',
     about: ['def-12.10', 'thm-12.11'],
     blocks: [
       fig(figRay, R`단위벡터를 돌리면 레일리 몫이 가장 큰 고유값과 가장 작은 고유값 사이를 오가며, 극값은 고유벡터 방향에서 나온다.`),
@@ -1211,9 +1211,9 @@ const pages1 = [
     ] },
 ];
 const pages2 = [
-  { id: 'p-ch12-spectral-radius', title: '$\\mu_1$: 평균 차수와 최대 차수 사이',
-    goal: '가장 큰 고유값이 평균 차수 이상, 최대 차수 이하임을 고유벡터의 최대 좌표에서 보고, 등호가 정규그래프를 강제함을 본다.',
-    takeaway: '$d_{\\mathrm{av}}\\le\\mu_1\\le\\Delta$. 하한은 $\\mathbf 1$의 레일리 몫, 상한은 최대 좌표에서 이웃 합 $\\le d(i)\\cdot$최대값.',
+  { id: 'p-ch12-spectral-radius', title: '가장 큰 고유값 $\\mu_1$은 왜 평균 차수와 최대 차수 사이에 있을까?',
+    goal: '상수 벡터의 레일리 몫으로 하한을, 고유벡터에서 절댓값이 가장 큰 좌표로 상한을 구한다. 등호가 성립할 때 어떤 조건에서 정규그래프가 되는지 살펴본다.',
+    takeaway: '$d_{\\mathrm{av}}\\le\\mu_1\\le\\Delta$이다. 하한은 $\\mathbf 1$의 레일리 몫으로 얻는다. 상한을 구할 때는 이웃 값의 합이 그 꼭짓점의 차수와 최대 좌표의 곱을 넘지 않는다는 사실을 쓴다.',
     about: ['lem-12.12', 'lem-12.13', 'rem-ch12-spectral-radius'],
     blocks: [
       fig(figMu1, R`$\mu_1$의 고유벡터에서 값이 가장 큰 꼭짓점을 보면, 이웃 합이 차수 × 최대값을 넘을 수 없어 $\mu_1\le\Delta$이다.`),
@@ -1223,34 +1223,34 @@ const pages2 = [
       st('lem-12.13'),
       pf('lem-12.13', { figs: { s2: sf(figReg) } }),
     ] },
-  { id: 'p-ch12-interlacing', title: '꼭짓점 하나를 지우면 고유값이 끼어든다',
+  { id: 'p-ch12-interlacing', title: '꼭짓점을 하나 지우면 고유값은 어떻게 달라질까?',
     goal: 'Cauchy 끼워넣기 정리를 $P_4\\to P_3$의 스펙트럼으로 보고, 가장 큰 고유값이 부분그래프에서 커지지 않음을 이해한다.',
     takeaway: '$\\alpha_1\\ge\\beta_1\\ge\\alpha_2\\ge\\cdots\\ge\\beta_{n-1}\\ge\\alpha_n$. 특히 $\\mu_1(G[S])\\le\\mu_1(G)$.',
     about: ['thm-12.14', 'rem-ch12-interlace-dav'],
     blocks: [
-      fig(figInter, R`꼭짓점 하나를 지운 그래프의 고유값은 원래 고유값들 사이의 칸에 하나씩 끼어든다.`),
+      fig(figInter, R`꼭짓점 하나를 지운 뒤의 고유값을 크기순으로 나열하면 각각 원래의 연속한 두 고유값 사이에 놓인다. 양 끝값과 같을 수도 있다.`),
       fig(figInterMat, R`꼭짓점을 지우는 것은 인접행렬에서 같은 번호의 행과 열을 지우는 것, 곧 주부분행렬을 취하는 것이다.`),
       st('thm-12.14'),
       pf('thm-12.14', { figs: { s2: sf(figInterPf) } }),
       st('rem-ch12-interlace-dav'),
     ] },
-  { id: 'p-ch12-wilf-pf', title: 'Wilf: $\\chi\\le\\lfloor\\mu_1\\rfloor+1$, 그리고 Perron–Frobenius',
-    goal: '탐욕 색칠의 $\\Delta$를 $\\mu_1$로 바꾼 Wilf 정리를 그림으로 따라가고, 가장 큰 고유값의 고유벡터가 양수라는 Perron–Frobenius 정리를 본다.',
-    takeaway: '차수 $\\le\\lfloor\\mu_1\\rfloor$인 꼭짓점을 빼고(끼워넣기로 $\\mu_1$ 유지) 귀납 → $\\lfloor\\mu_1\\rfloor+1$색. 연결이면 $\\mu_1$의 고유벡터는 양수.',
+  { id: 'p-ch12-wilf-pf', title: 'Wilf의 색칠수 상한 $\\chi\\le\\lfloor\\mu_1\\rfloor+1$과 Perron–Frobenius 정리',
+    goal: '탐욕 색칠의 상한에서 $\\Delta$를 $\\mu_1$로 바꾸는 Wilf의 논증을 살펴본다. 이어 연결 그래프에서 가장 큰 고유값에 대응하는 고유벡터의 모든 좌표를 양수로 고를 수 있음을 알아본다.',
+    takeaway: '차수가 $\\lfloor\\mu_1\\rfloor$ 이하인 꼭짓점을 지워도 끼워넣기 정리에 따라 가장 큰 고유값은 원래의 $\\mu_1$을 넘지 않는다. 따라서 귀납법으로 $\\lfloor\\mu_1\\rfloor+1$색이면 충분하다. 연결 그래프에서는 $\\mu_1$에 대응하는 고유벡터를 모든 좌표가 양수가 되도록 고를 수 있다.',
     about: ['thm-12.15', 'thm-12.16', 'rem-ch12-pf-converse'],
     blocks: [
       fig(figWilf, R`차수가 $\lfloor\mu_1\rfloor$ 이하인 꼭짓점을 차례로 빼고 거꾸로 칠하면 $\lfloor\mu_1\rfloor+1$색으로 충분하다. 차수 큰 꼭짓점 하나가 $\Delta$를 키워도 $\mu_1$은 별로 커지지 않는다.`),
       st('thm-12.15'),
       pf('thm-12.15', { figs: { s2: sf(figInterMat) } }),
-      fig(figPF, R`연결 그래프에서 가장 큰 고유값의 고유벡터는 모든 좌표가 양수로 잡힌다. 다른 고유벡터는 그것과 직교하므로 부호가 섞인다.`),
+      fig(figPF, R`연결 그래프의 가장 큰 고유값에는 모든 좌표가 양수인 고유벡터가 있다. 다른 고유값에 대응하는 고유벡터는 이 벡터와 직교하므로 양수와 음수인 좌표를 모두 갖는다.`),
       st('thm-12.16'),
       st('rem-ch12-pf-converse', { layer: 'example' }),
     ] },
 ];
 const pages3 = [
-  { id: 'p-ch12-algebraic-connectivity', title: '$\\lambda_2>0$ ⇔ 연결',
-    goal: '라플라스의 0-고유벡터가 "모서리를 따라 일정한 값"임을 보고, 둘째 고유값이 연결성을 판정함을 이해한다.',
-    takeaway: '$L\\mathbf x=0$ ⇔ 모든 모서리에서 $x_i=x_j$ ⇔ 성분마다 상수. 그래서 0의 중복도 = 성분 수, $\\lambda_2>0$ ⇔ 연결.',
+  { id: 'p-ch12-algebraic-connectivity', title: '$\\lambda_2>0$이면 왜 그래프가 연결되어 있을까?',
+    goal: '라플라스 행렬의 고유값 0에 대응하는 벡터가 각 연결 성분에서 일정하다는 사실을 이용해 둘째 고유값으로 연결성을 판정한다.',
+    takeaway: '$L\\mathbf x=0$이 성립할 필요충분조건은 모든 모서리에서 $x_i=x_j$인 것이다. 즉 각 연결 성분에서 값이 일정해야 한다. 따라서 고유값 0의 중복도는 연결 성분의 수이고, $\\lambda_2>0$일 때 그리고 그때에만 그래프가 연결된다.',
     about: ['lem-12.17', 'def-ch12-algebraic-connectivity'],
     blocks: [
       fig(figConn, R`라플라스의 0-고유벡터는 모든 모서리에서 양 끝 값이 같은 벡터, 곧 성분마다 상수인 벡터이다.`),
@@ -1259,9 +1259,9 @@ const pages3 = [
       pf('lem-12.17'),
       st('def-ch12-algebraic-connectivity'),
     ] },
-  { id: 'p-ch12-narrow-cut', title: '좁은 연결은 작은 $\\lambda_2$를 만든다', layer: 'example',
-    goal: '두 덩어리에 $\\pm$ 값을 주는 시험 벡터 하나로 $\\lambda_2$의 상한을 얻는 방법을 본다.',
-    takeaway: '$\\lambda_2=\\min_{\\mathbf x\\perp\\mathbf 1}$ 레일리 몫. 절단 $S$에 $t$, 밖에 $-s$를 주면 $\\lambda_2\\le n\\,e(S,\\bar S)/(st)$.',
+  { id: 'p-ch12-narrow-cut', title: '두 부분을 잇는 모서리가 적을 때 $\\lambda_2$의 상한', layer: 'example',
+    goal: '꼭짓점을 두 집합으로 나누고 각 집합에 서로 다른 상숫값을 주어 만든 시험 벡터로 $\\lambda_2$의 상한을 구한다.',
+    takeaway: '상수 벡터에 직교하는 벡터 중 레일리 몫의 최솟값이 $\\lambda_2$다. $S$ 안에는 $t$를, 밖에는 $-s$를 적은 벡터를 대입하면 $\\lambda_2\\le n\\,e(S,\\bar S)/(st)$이다.',
     about: ['rem-ch12-lambda2-min', 'ex-12.18', 'rem-ch12-cut-bound'],
     blocks: [
       fig(figBar, R`두 덩어리에 $+1$, $-1$을 주면 다리 하나만 이차형식에 기여하므로 레일리 몫이 작고, 따라서 $\lambda_2$가 작다.`),
@@ -1269,35 +1269,35 @@ const pages3 = [
       st('ex-12.18'),
       st('rem-ch12-cut-bound'),
     ] },
-  { id: 'p-ch12-walks', title: '$A^k$는 걷기를 센다',
-    goal: '$A^k$의 성분이 길이 $k$인 걷기의 수임을 그래프 위에서 걷기를 하나씩 짚어 확인하고, 대각합이 고유값의 거듭제곱 합임을 본다.',
-    takeaway: '$(A^k)_{i,j}$ = 길이 $k$인 $i\\to j$ 걷기 수. $\\operatorname{tr}A^k=\\sum\\mu_i^k$ = 닫힌 걷기 수.',
+  { id: 'p-ch12-walks', title: '$A^k$의 성분으로 걷기의 수 구하기',
+    goal: '그래프 위에서 걷기를 하나씩 따라가며, $A^k$의 성분이 길이 $k$인 걷기의 수와 같다는 것을 확인한다. 이어 대각합이 고유값의 $k$제곱을 모두 더한 값과 같다는 것을 살펴본다.',
+    takeaway: '$(A^k)_{i,j}$는 $i$에서 $j$로 가는 길이 $k$인 걷기의 수이다. 대각성분을 모두 더한 $\\operatorname{tr}A^k=\\sum\\mu_i^k$는 시작 꼭짓점을 지정한 길이 $k$인 닫힌 걷기의 수이다.',
     about: ['prop-12.19', 'prop-12.20', 'rem-ch12-closed-walks'],
     blocks: [
-      fig(figWalk, R`$1$에서 $2$로 가는 길이 3인 걷기를 하나씩 짚으면 그 개수가 $(A^3)_{1,2}$와 같다.`),
-      fig(figWalkMat, R`$A$를 한 번 더 곱할 때마다 걷기의 마지막 한 걸음을 붙이는 것이다.`),
+      fig(figWalk, R`$1$에서 출발해 $2$에 도착하는 길이 3인 걷기를 하나씩 따라가 보자. 그 개수는 $(A^3)_{1,2}$와 같다.`),
+      fig(figWalkMat, R`$A$를 한 번 더 곱하면 지금까지 센 각 걷기의 끝에서 한 걸음 더 갈 수 있는 경우를 모두 세게 된다.`),
       st('prop-12.19'),
       pf('prop-12.19'),
       st('prop-12.20'),
       pf('prop-12.20'),
       st('rem-ch12-closed-walks'),
     ] },
-  { id: 'p-ch12-bipartite', title: '이분그래프 ⇔ 스펙트럼이 대칭',
-    goal: '이분그래프에서 한쪽 부분의 부호를 뒤집으면 고유값의 부호가 뒤집힘을 보고, 역은 홀수 닫힌 걷기로 증명한다.',
-    takeaway: '이분: $(\\mathbf x,\\mathbf y)\\mapsto(\\mathbf x,-\\mathbf y)$가 $\\mu\\leftrightarrow-\\mu$. 역: 대칭이면 홀수 $k$에서 $\\operatorname{tr}A^k=0$, 홀수 사이클 없음.',
+  { id: 'p-ch12-bipartite', title: '이분그래프의 스펙트럼은 왜 0을 중심으로 대칭일까?',
+    goal: '이분그래프에서 한쪽 부분의 좌표만 부호를 바꾸면 부호가 반대인 고유값을 얻는다. 역방향은 홀수 길이의 닫힌 걷기를 세어 증명한다.',
+    takeaway: '이분그래프에서 고유벡터를 $(\\mathbf x,\\mathbf y)\\mapsto(\\mathbf x,-\\mathbf y)$와 같이 바꾸면 고유값도 $\\mu\\leftrightarrow-\\mu$로 대응한다. 반대로 스펙트럼이 대칭이면 홀수 $k$에 대해 $\\operatorname{tr}A^k=0$이므로 홀수 사이클이 없다.',
     about: ['thm-12.21'],
     blocks: [
-      fig(figBip, R`이분그래프에서는 한 부분의 값의 부호만 뒤집어도 모든 이웃 합의 부호가 뒤집히므로, 고유값 $\mu$가 있으면 $-\mu$도 있다.`),
+      fig(figBip, R`이분그래프의 한쪽에서만 좌표의 부호를 바꾸자. 그쪽에서는 이웃 값의 합이 그대로이고, 반대쪽에서는 이웃 값의 합만 부호가 바뀐다. 따라서 고유값 $\mu$에 대응하는 벡터로부터 고유값 $-\mu$에 대응하는 벡터를 얻는다.`),
       fig(figSym, R`짝수 사이클의 스펙트럼은 0에 대해 대칭이지만 홀수 사이클은 그렇지 않다.`),
       st('thm-12.21'),
       pf('thm-12.21', { figs: { s1: sf(figBipMat) } }),
     ] },
-  { id: 'p-ch12-motzkin-straus', title: 'Motzkin–Straus: 클릭에 질량 모으기', layer: 'example',
-    goal: '꼭짓점 위의 확률 분포에서 $Q_G$의 최대가 가장 큰 클릭 위의 균등 분포임을 질량 옮기기로 보고, Turán 상한을 얻는다.',
-    takeaway: '이웃 아닌 두 점이 있으면 이웃 질량이 큰 쪽으로 몰아도 $Q_G$가 줄지 않는다 → 지지집합이 클릭 → $\\max Q_G=\\frac12(1-\\frac1\\omega)$.',
+  { id: 'p-ch12-motzkin-straus', title: 'Motzkin–Straus 정리와 클리크 위의 확률분포', layer: 'example',
+    goal: '꼭짓점에 배분한 확률질량을 옮겨 가며 가장 큰 클리크에 균등하게 나눌 때 $Q_G$가 최대가 됨을 보인다. 이어 Turán 상한을 구한다.',
+    takeaway: '지지집합 안에 이웃하지 않는 두 꼭짓점이 있으면 이웃들의 질량 합이 큰 쪽으로 질량을 옮겨도 $Q_G$가 줄지 않는다. 이 과정을 반복해 지지집합을 클리크로 만들면 $\\max Q_G=\\frac12(1-\\frac1\\omega)$을 얻는다.',
     about: ['thm-12.22', 'rem-ch12-ms-turan'],
     blocks: [
-      fig(figMS, R`이웃하지 않는 두 꼭짓점 중 이웃 질량이 큰 쪽으로 질량을 모두 옮기면 $Q_G$가 줄지 않는다. 결국 질량은 클릭 위에 모이고, 클릭 위에서는 균등 분포가 최선이다.`),
+      fig(figMS, R`이웃하지 않는 두 꼭짓점 중 이웃들의 질량 합이 큰 쪽으로 질량을 모아도 $Q_G$는 줄지 않는다. 이 과정을 반복하면 질량이 클리크 위에 모인다. 그 안에서는 균등하게 나눌 때 최댓값을 얻는다.`),
       st('thm-12.22'),
       pf('thm-12.22', { figs: { s2: sf(figMSmove), s4: sf(figMSpf) } }),
       st('rem-ch12-ms-turan', { layer: 'rigor' }),
@@ -1305,8 +1305,8 @@ const pages3 = [
 ];
 const pages4 = [
   { id: 'p-ch12-hoffman', title: 'Hoffman 상한: 독립수와 가장 작은 고유값',
-    goal: '$\\alpha(G)\\le\\frac{-\\mu_nn}{d-\\mu_n}$을 $C_5$와 Petersen에서 확인하고, 시험 벡터 $\\mathbf 1_S-s\\mathbf 1$로 증명한다.',
-    takeaway: '독립집합 $S$의 시험 벡터 $\\mathbf 1_S-\\frac{|S|}n\\mathbf 1$의 라플라스 레일리 몫 $\\le\\lambda_n$ → $|S|\\le n(1-\\bar d(S)/\\lambda_n)$.',
+    goal: '$\\alpha(G)\\le\\frac{-\\mu_nn}{d-\\mu_n}$을 $C_5$와 Petersen 그래프에서 확인한 뒤 시험 벡터 $\\mathbf 1_S-s\\mathbf 1$을 이용해 증명한다.',
+    takeaway: '독립집합 $S$에 대해 시험 벡터 $\\mathbf 1_S-\\frac{|S|}n\\mathbf 1$을 택한다. 라플라스 행렬의 레일리 몫은 $\\lambda_n$ 이하이므로 이를 정리하면 $|S|\\le n(1-\\bar d(S)/\\lambda_n)$을 얻는다.',
     about: ['thm-12.23', 'ex-12.24', 'not-ch12-dbar', 'thm-12.25'],
     blocks: [
       fig(figPet, R`Petersen 그래프에서 Hoffman 상한 4가 정확히 독립수와 같다.`),
@@ -1320,27 +1320,27 @@ const pages4 = [
     ] },
   { id: 'p-ch12-hoffman-chromatic', title: 'Hoffman: $\\chi\\ge1+\\mu_1/(-\\mu_n)$',
     goal: '색 부류 순서로 놓은 인접행렬의 대각 블록이 0이라는 것에서 채색수의 스펙트럼 하한을 얻는다.',
-    takeaway: '$k$-색칠 ⇒ $A$는 대각 블록이 0인 $k\\times k$ 블록 행렬 ⇒ $(k-1)\\mu_n+\\mu_1\\le0$.',
+    takeaway: '$k$색으로 칠한 뒤 같은 색끼리 꼭짓점을 모으면 $A$는 대각 블록이 모두 0인 $k\\times k$ 블록 행렬이 된다. 따라서 $(k-1)\\mu_n+\\mu_1\\le0$이다.',
     about: ['thm-12.26', 'prop-12.27', 'lem-12.28'],
     blocks: [
       fig(figHofCol, R`적절한 색칠의 색 부류는 독립집합이다.`),
-      fig(figHofMat, R`색 부류 순서로 꼭짓점을 놓으면 인접행렬의 대각 블록이 모두 0이 된다. 이것이 $(k-1)\mu_n+\mu_1\le0$을 준다.`),
+      fig(figHofMat, R`같은 색의 꼭짓점끼리 모으면 인접행렬의 대각 블록이 모두 0이 된다. 이 성질을 이용하면 $(k-1)\mu_n+\mu_1\le0$을 얻는다.`),
       st('thm-12.26'),
       pf('thm-12.26'),
       st('prop-12.27', { layer: 'rigor' }),
       pf('prop-12.27', { figs: { s3: sf(figProp27) } }),
       st('lem-12.28', { layer: 'rigor' }),
       pf('lem-12.28'),
-      qn(R`이분그래프($k=2$)에서 이 정리는 무엇을 말하는가?`, R`$\chi=2\ge1+\mu_1/(-\mu_n)$, 곧 $\mu_1\le-\mu_n$. 이분그래프의 스펙트럼은 대칭이므로 등호 $\mu_1=-\mu_n$이다.`),
+      qn(R`이분그래프($k=2$)에서 이 정리는 무엇을 말하는가?`, R`$\chi=2\ge1+\mu_1/(-\mu_n)$이므로 $\mu_1\le-\mu_n$이다. 이분그래프의 스펙트럼은 0을 중심으로 대칭이어서 실제로 $\mu_1=-\mu_n$가 성립한다.`),
     ] },
   { id: 'p-ch12-matrix-tree', title: '행렬–나무 정리',
-    goal: '$C_4$의 생성나무 네 개를 직접 그려 세고, 라플라스 행렬에서 행·열 하나를 지운 행렬식이 같은 수를 줌을 확인한 뒤 증명한다.',
-    takeaway: '$\\tau(G)=\\det L_i=\\frac1n\\prod_{j\\ge2}\\lambda_j$. 증명: $L_i=\\widetilde B_i\\widetilde B_i^T$에 Cauchy–Binet, 나무면 $\\pm1$, 사이클이면 0.',
+    goal: '$C_4$의 생성나무 네 개를 직접 그린다. 라플라스 행렬에서 같은 번호의 행과 열을 하나씩 지운 뒤 행렬식을 구해 이 개수와 같은지 확인하고, 일반적인 경우를 증명한다.',
+    takeaway: '$\\tau(G)=\\det L_i=\\frac1n\\prod_{j\\ge2}\\lambda_j$이다. $L_i=\\widetilde B_i\\widetilde B_i^T$에 Cauchy–Binet 공식을 적용하면 생성나무에 해당하는 부분행렬의 행렬식은 $\\pm1$이고 사이클을 포함하면 0이다.',
     about: ['ex-12.29', 'rem-12.30', 'thm-12.31', 'rem-ch12-cayley'],
     blocks: [
-      fig(figTrees, R`$C_4$의 생성나무는 모서리 하나를 지운 네 개의 길이다(점선 = 지운 모서리, 주황 = 모서리 $12$).`),
+      fig(figTrees, R`$C_4$에서 모서리 하나를 지우면 길이 된다. 지울 모서리를 고르는 방법이 네 가지이므로 생성나무도 네 개다. 점선은 지운 모서리를, 주황색은 모서리 $12$를 나타낸다.`),
       st('ex-12.29', { layer: 'example' }),
-      fig(figL4, R`라플라스 행렬에서 행과 열 하나를 지운 행렬식이 생성나무의 수 4를 준다.`),
+      fig(figL4, R`라플라스 행렬에서 같은 번호의 행과 열을 하나씩 지우면 남은 행렬의 행렬식은 4다. 직접 그려 본 생성나무의 수와 일치한다.`),
       st('thm-12.31'),
       st('rem-12.30', { layer: 'rigor' }),
       pf('thm-12.31', { figs: { s2: sf(figCycleDep), s3: sf(figTreeOrient) } }),
@@ -1350,12 +1350,12 @@ const pages4 = [
     ] },
   { id: 'p-ch12-weighted-trees', title: '가중 생성나무 세기', layer: 'example',
     goal: '모서리에 전도도를 주면 같은 행렬식이 나무 무게의 합을 준다는 것을 $C_4$에서 확인한다.',
-    takeaway: '$\\tau(G;c)=\\sum_T\\prod_{e\\in T}c_e=\\det L_r(G;c)$. 결합행렬의 열에 $\\sqrt{c_e}$를 곱하면 같은 증명.',
+    takeaway: '$\\tau(G;c)=\\sum_T\\prod_{e\\in T}c_e=\\det L_r(G;c)$이다. 결합행렬에서 각 모서리에 해당하는 열에 $\\sqrt{c_e}$를 곱하면 앞의 증명을 그대로 적용할 수 있다.',
     about: ['def-ch12-weighted', 'thm-12.32', 'ex-ch12-c4-weighted'],
     blocks: [
-      fig(figWTrees, R`나무마다 그 모서리 전도도의 곱이 무게이고, 네 무게의 합이 $\tau(C_4;c)$이다.`),
+      fig(figWTrees, R`각 생성나무의 무게는 그 나무에 속한 모서리들의 전도도를 모두 곱한 값이다. 네 나무의 무게를 더하면 $\tau(C_4;c)$이다.`),
       st('def-ch12-weighted'),
-      fig(figWL, R`가중 라플라스 행렬에서 행·열 하나를 지운 행렬식이 나무 무게의 합과 같다.`),
+      fig(figWL, R`가중 라플라스 행렬에서 같은 번호의 행과 열을 지우면 남은 행렬의 행렬식이 모든 생성나무의 무게를 더한 값과 같다.`),
       st('thm-12.32'),
       pf('thm-12.32'),
       st('ex-ch12-c4-weighted'),
@@ -1363,8 +1363,8 @@ const pages4 = [
 ];
 const pages5 = [
   { id: 'p-ch12-electrical', title: '전기 회로: 전위, 전류, 유효저항', layer: 'example',
-    goal: '라플라스 행렬을 "꼭짓점에서 나가는 알짜 전류"로 읽고, 정사각형에서 단위 전류의 전위와 전류를 직접 구해 유효저항을 얻는다.',
-    takeaway: '$i(uv)=c_{uv}(\\phi(u)-\\phi(v))$, $(L\\phi)(v)$ = $v$의 알짜 유출. $R_{\\mathrm{eff}}(s,t)$ = 단위 전류의 전압 강하. 직렬은 더하고 병렬은 역수를 더한다.',
+    goal: '라플라스 행렬을 전위 벡터에 곱하면 각 꼭짓점에서 나가는 전류와 들어오는 전류의 차이를 구할 수 있다. 정사각형 회로에 단위 전류를 흘려 전위와 전류, 유효저항을 계산한다.',
+    takeaway: '옴의 법칙에 따르면 $i(uv)=c_{uv}(\\phi(u)-\\phi(v))$이다. $(L\\phi)(v)$은 꼭짓점 $v$에서 나가는 전류의 합에서 들어오는 전류의 합을 뺀 값이다. $R_{\\mathrm{eff}}(s,t)$은 단위 전류를 흘릴 때 두 점 사이의 전위차다. 직렬에서는 저항을 더하고 병렬에서는 저항의 역수를 더한다.',
     about: ['def-ch12-electrical', 'def-12.33', 'ex-12.34', 'ex-12.35'],
     blocks: [
       fig(figCurrent, R`단위 전류는 저항이 작은 길로 더 많이 흐른다. 정사각형에서 $1\to2$의 유효저항은 $\frac34$이다.`),
@@ -1374,20 +1374,20 @@ const pages5 = [
       st('ex-12.34'),
       st('ex-12.35'),
     ] },
-  { id: 'p-ch12-energy', title: '에너지 최소화: Dirichlet와 Thomson', layer: 'example',
-    goal: '실제 전류가 모든 단위 흐름 중 에너지가 가장 작은 것이고, 실제 전위가 경계값을 가진 전위 중 에너지가 가장 작은 것임을 슬라이더로 본다.',
-    takeaway: '$R_{\\mathrm{eff}}=\\min$ 단위 흐름 에너지, $1/R_{\\mathrm{eff}}=\\min$ 경계값 1·0인 전위 에너지. 교차항이 0이라 "최적 + 나머지"로 갈라진다.',
+  { id: 'p-ch12-energy', title: 'Dirichlet 원리와 Thomson 원리에서 에너지가 최소가 되는 조건', layer: 'example',
+    goal: '슬라이더로 흐름과 전위를 바꿔 보자. 단위 흐름 중에서는 실제 전류가, 경계값이 같은 전위 중에서는 실제 전위가 에너지를 최소화한다는 사실을 확인한다.',
+    takeaway: '단위 흐름의 에너지 최솟값은 $R_{\\mathrm{eff}}$이고 양 끝의 전위를 1과 0으로 고정했을 때 전위 에너지의 최솟값은 $1/R_{\\mathrm{eff}}$이다. 두 경우 모두 교차항이 0이므로 최솟값에서 벗어난 만큼의 에너지가 따로 더해진다.',
     about: ['def-ch12-energy', 'thm-12.36', 'thm-12.37'],
     blocks: [
-      fig(figThomson, R`단위 흐름을 바꿔 가며 에너지를 재면 최소는 전기적 전류에서 나오고 그 값이 유효저항이다.`),
+      fig(figThomson, R`단위 흐름을 바꾸어 가며 에너지를 계산하면 실제 회로에 흐르는 전류에서 최솟값을 얻는다. 이 최솟값은 유효저항과 같다.`),
       st('def-ch12-energy'),
       st('thm-12.36'),
       pf('thm-12.36', { figs: { s2: sf(figDirichlet) } }),
       st('thm-12.37'),
     ] },
   { id: 'p-ch12-kirchhoff', title: '무작위 생성나무와 유효저항', layer: 'example',
-    goal: '모서리가 무작위 생성나무에 들어갈 확률이 그 모서리의 전도도 × 유효저항이라는 Kirchhoff 공식을 정사각형과 $G$에서 확인한다.',
-    takeaway: '$\\Pr(e\\in T)=c_eR_{\\mathrm{eff}}(e)$, 합하면 $n-1$. 다리는 확률 1.',
+    goal: '무작위 생성나무가 특정 모서리를 포함할 확률은 그 모서리의 전도도와 양 끝점 사이의 유효저항을 곱한 값이다. 이 Kirchhoff 공식을 정사각형과 $G$에서 확인한다.',
+    takeaway: '각 모서리에 대해 $\\Pr(e\\in T)=c_eR_{\\mathrm{eff}}(e)$이다. 모든 모서리에 걸쳐 이 확률을 더하면 $n-1$이고, 다리는 모든 생성나무에 포함되므로 확률이 1이다.',
     about: ['def-ch12-random-tree', 'ex-12.38', 'thm-12.39', 'rem-ch12-foster'],
     blocks: [
       fig(figKirch, R`정사각형의 네 생성나무 중 셋이 모서리 $12$를 포함하므로 확률 $\frac34$인데, 이것은 $R_{\mathrm{eff}}(1,2)$와 같다.`),
@@ -1402,14 +1402,14 @@ const pages5 = [
 
 const unit = {
   schema: 'mq/unit@2', id: 'ch12', source: 'kim-gt', title: '12. Spectrum of graphs',
-  summary: R`그래프를 행렬(인접·결합·라플라스)로 적고, 벡터를 꼭짓점 위의 값으로 그려 고유값을 읽는다. 레일리 몫과 Courant–Fischer 정리에서 $d_{\mathrm{av}}\le\mu_1\le\Delta$, 끼워넣기, Wilf의 $\chi\le\lfloor\mu_1\rfloor+1$이 나온다. 라플라스의 $\lambda_2$는 연결성과 좁은 절단을 잡아내고, $A^k$는 걷기를 세어 이분그래프를 스펙트럼 대칭으로 판정한다. Motzkin–Straus, Hoffman의 독립수·채색수 상한, 행렬–나무 정리를 거쳐, 마지막으로 전기 회로(유효저항, 에너지 원리)와 무작위 생성나무를 잇는 Kirchhoff 공식에 이른다.`,
+  summary: R`그래프를 인접행렬, 결합행렬, 라플라스 행렬로 나타내고 각 꼭짓점에 고유벡터의 성분을 적어 그 의미를 살펴본다. 레일리 몫과 Courant–Fischer 정리를 이용해 $d_{\mathrm{av}}\le\mu_1\le\Delta$과 끼워넣기 정리를 증명하고 Wilf의 색칠수 상한 $\chi\le\lfloor\mu_1\rfloor+1$을 구한다. 라플라스 행렬의 둘째 고유값 $\lambda_2$가 연결성과 어떤 관계인지 알아보고, $A^k$로 걷기의 수를 세어 이분그래프의 스펙트럼이 대칭인 이유를 밝힌다. 이어 Motzkin–Straus 정리, Hoffman의 독립수 상한과 색칠수 하한, 행렬–나무 정리를 다룬다. 마지막으로 전기 회로의 에너지를 최소화하는 원리와 유효저항을 배우고 Kirchhoff 공식으로 무작위 생성나무와의 관계를 살펴본다.`,
   origin: { kind: 'manual', createdAt: '2026-12-11', engine: 'claude-opus-5-5', notes: 'pipeline/manual/kim-gt-ch12.mjs' },
   covers: [{ loc: '§12.1–§12.12', pages: [133, 151] }],
   entities: E,
   parts: [
     { id: 'pt-ch12-matrices', title: '12.1 그래프 행렬과 스펙트럼', pages: pages1 },
     { id: 'pt-ch12-largest', title: '12.2–12.3 가장 큰 고유값, 끼워넣기, 색칠', pages: pages2 },
-    { id: 'pt-ch12-laplacian-walks', title: '12.4–12.7 라플라스 연결도, 걷기, 클릭', pages: pages3 },
+    { id: 'pt-ch12-laplacian-walks', title: '12.4–12.7 라플라스 연결도, 걷기, 클리크', pages: pages3 },
     { id: 'pt-ch12-hoffman-trees', title: '12.8–12.10 Hoffman 상한과 생성나무', pages: pages4 },
     { id: 'pt-ch12-electrical', title: '12.11–12.12 전기 회로와 무작위 생성나무', pages: pages5 },
   ],

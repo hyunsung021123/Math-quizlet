@@ -336,7 +336,7 @@ const figMantel = {
     { id: 'x', from: 'a1', to: 'a2', hidden: true, color: 'red', width: 3 }],
   vertexShape: 'dot',
   frames: [
-    { caption: R`$K_{3,3}$: 꼭짓점 6개, 모서리 $9=\lfloor 6^2/4\rfloor$개. 모든 모서리가 왼쪽과 오른쪽을 잇는다.` },
+    { caption: R`$K_{3,3}$에는 꼭짓점이 여섯 개, 모서리가 $9=\lfloor 6^2/4\rfloor$개 있다. 모든 모서리가 왼쪽과 오른쪽을 잇는다.` },
     { caption: R`사이클은 양쪽을 번갈아 다니므로 길이가 짝수다. 그래서 **삼각형이 없다**.`, highlight: { accent: ['a1-b1', 'a2-b1', 'a2-b2', 'a1-b2'] } },
     { caption: R`모서리를 하나 더 넣으면 같은 쪽 두 점이 이어지고, 공통 이웃과 함께 삼각형이 생긴다.`, show: ['x'], highlight: { red: ['x', 'a1-b1', 'a2-b1'] } },
   ],
@@ -363,8 +363,8 @@ const figBalance = {
   sets: { T: tb.vs.map(v => v.id), U: ub.vs.map(v => v.id) },
   compare: true,
   frames: [
-    { caption: R`$T_3(7)$: 부분 $3,2,2$ (균형). 모서리 $3\cdot2+3\cdot2+2\cdot2=${cnt([3, 2, 2])}$개.` },
-    { caption: R`부분 $4,2,1$ (불균형). 모서리 $4\cdot2+4\cdot1+2\cdot1=${cnt([4, 2, 1])}$개로 더 적다.`, hide: ['T'], show: ['U'] },
+    { caption: R`$T_3(7)$에서는 세 부분의 크기가 $3,2,2$로 고르게 나뉜다. 모서리는 $3\cdot2+3\cdot2+2\cdot2=${cnt([3, 2, 2])}$개다.` },
+    { caption: R`세 부분의 크기를 $4,2,1$로 바꾸면 모서리가 $4\cdot2+4\cdot1+2\cdot1=${cnt([4, 2, 1])}$개로 줄어든다.`, hide: ['T'], show: ['U'] },
   ],
 };
 
@@ -379,13 +379,13 @@ const makeT310 = (frames) => ({
   frames,
 });
 const figT310 = makeT310([
-  { caption: R`$T_3(10)$: 부분 크기 $4,3,3$ (주황·파랑·청록). 다른 부분의 두 점은 모두 이웃: $4\cdot3+4\cdot3+3\cdot3=33$.` },
+  { caption: R`$T_3(10)$의 세 부분을 주황색, 파란색, 청록색으로 표시했다. 각 부분의 크기는 $4,3,3$이다. 서로 다른 부분의 두 꼭짓점은 모두 이웃하므로 $4\cdot3+4\cdot3+3\cdot3=33$이다.` },
   { caption: R`꼭짓점 4개를 고르면 부분이 3개뿐이라 둘은 같은 부분에 있다. 그 둘은 이웃하지 않으므로 $K_4$가 없다.`, focus: ['a1', 'a2', 'b1', 'c1'], highlight: { accent: ['k4try'], red: ['ia1-a2'] }, show: ['ia1-a2'], style: { 'ia1-a2': { color: 'red', width: 2.5 } } },
-  { caption: R`여그래프는 부분마다 클릭: $K_4\cup K_3\cup K_3$, 모서리 $6+3+3=12$. 그래서 $45-12=33$.`, hide: ['cross'], show: ['intra'], style: intraStyle },
+  { caption: R`여그래프에서는 각 부분이 클리크를 이루므로 $K_4\cup K_3\cup K_3$이 된다. 여그래프의 모서리 수는 $6+3+3=12$이고, 원래 그래프의 모서리 수는 $45-12=33$이다.`, hide: ['cross'], show: ['intra'], style: intraStyle },
 ]);
 const figT310c = makeT310([
-  { caption: R`$T_r(n)$ ($n=10$, $r=3$, $q=3$, $k=1$): 크기 $q+1=4$인 부분 1개, 크기 $q=3$인 부분 2개.` },
-  { caption: R`여그래프 $\overline{T_3(10)}=K_4\cup K_3\cup K_3$: 모서리 $\binom42+2\binom32=12$개, 독립수 $3=r$.`, hide: ['cross'], show: ['intra'], style: intraStyle },
+  { caption: R`$T_r(n)$에서 $n=10$, $r=3$로 두면 $q=3$이고 $k=1$이다. 따라서 크기가 $q+1=4$인 부분 하나와 크기가 $q=3$인 부분 두 개가 생긴다.` },
+  { caption: R`여그래프 $\overline{T_3(10)}=K_4\cup K_3\cup K_3$의 모서리 수는 $\binom42+2\binom32=12$이고 독립수는 $3=r$이다.`, hide: ['cross'], show: ['intra'], style: intraStyle },
 ]);
 
 // 4. Caro–Wei: random ordering
@@ -405,10 +405,10 @@ const figOrder = {
   vertices: cw.v.map(v => ({ id: v, at: cw.at[v], label: `$${v}$` })),
   edges: cwEdges,
   frames: [
-    { caption: R`그래프 $G$. 꼭짓점에 무작위로 순서 $1,2,\dots,7$을 매겨 본다.` },
-    { caption: R`순서 $\sigma$: 자기의 모든 이웃보다 번호가 작은 점(주황)을 모은다. $U(\sigma)$는 크기 ${U1.length}이고 서로 이웃하지 않는다.`, labels: posLabels(ord1), highlight: { accent: U1 } },
-    { caption: R`다른 순서에서는 $U$가 달라진다(크기 ${U2.length}). 어느 순서든 $U$는 독립집합이다.`, labels: posLabels(ord2), highlight: { accent: U2 } },
-    { caption: R`평균 크기는 $\sum_v\frac1{d(v)+1}=${fx(EX)}>2$. 그래서 $|U(\sigma)|\ge3$인 순서가 꼭 있다.`, labels: Object.fromEntries(cw.v.map(v => [v, `${cwN(v).length}`])) },
+    { caption: R`그래프 $G$의 꼭짓점을 무작위 순서 $1,2,\dots,7$로 배열해 보자.` },
+    { caption: R`$\sigma$의 순서에서 모든 이웃보다 번호가 작은 꼭짓점을 주황색으로 표시했다. 이렇게 고른 $U(\sigma)$의 꼭짓점 ${U1.length}개는 서로 이웃하지 않는다.`, labels: posLabels(ord1), highlight: { accent: U1 } },
+    { caption: R`순서를 바꾸면 $U$의 원소가 달라진다. 이번에도 크기는 ${U2.length}이다. 순서를 어떻게 정하든 $U$는 독립집합이다.`, labels: posLabels(ord2), highlight: { accent: U2 } },
+    { caption: R`크기의 평균이 $\sum_v\frac1{d(v)+1}=${fx(EX)}>2$이므로 $|U(\sigma)|\ge3$인 순서가 적어도 하나 있다.`, labels: Object.fromEntries(cw.v.map(v => [v, `${cwN(v).length}`])) },
   ],
 };
 assert(EX > 2 && Math.max(U1.length, U2.length) >= 3, 'cw example');
@@ -423,9 +423,9 @@ const figProb = {
     P('v', [0, 0], '$v$', { size: 6, color: 'accent', labelPos: 'e' }),
   ],
   frames: [
-    { caption: R`$v$와 이웃 $d(v)=3$개. 이 4점의 상대 순서만 보면 된다.` },
-    { caption: R`$v$가 4점 가운데 맨 앞(1)이면 $v\in U(\sigma)$.`, labels: { v: '$v$: 1', w0: '2', w1: '4', w2: '3' }, highlight: { green: ['v'] } },
-    { caption: R`이웃이 먼저 나오면 $v\notin U(\sigma)$. 4점 각각이 맨 앞일 확률은 같으므로 $\Pr(v\in U)=\frac1{d(v)+1}=\frac14$.`, labels: { v: '$v$: 3', w0: '1', w1: '2', w2: '4' }, highlight: { red: ['v'] } },
+    { caption: R`$v$와 그 이웃 $d(v)=3$개, 이렇게 네 꼭짓점의 상대적인 순서만 살펴보면 된다.` },
+    { caption: R`$v$가 네 꼭짓점 중 맨 앞에 오면 $v\in U(\sigma)$이다.`, labels: { v: '$v$: 1', w0: '2', w1: '4', w2: '3' }, highlight: { green: ['v'] } },
+    { caption: R`이웃 중 하나가 먼저 나오면 $v\notin U(\sigma)$이다. 네 꼭짓점이 각각 맨 앞에 올 확률은 같으므로 $\Pr(v\in U)=\frac1{d(v)+1}=\frac14$이다.`, labels: { v: '$v$: 3', w0: '1', w1: '2', w2: '4' }, highlight: { red: ['v'] } },
   ],
 };
 
@@ -444,9 +444,9 @@ const figBars = {
   sets: { F0: setOf(0), F1: setOf(1), F2: setOf(2) },
   elements: [S('base', [-0.2, 0], [3.7, 0], { color: 'gray' }), ...barEls, T('sum', [1.75, -0.5], '합 $T=9$')],
   frames: [
-    { caption: R`$(5,1,3)$: 합 9, $\sum 1/y={${fx(recip(fams[0]), 3)}}$.` },
-    { caption: R`큰 것에서 1을 떼어 작은 것에 준다: $(4,2,3)$, $\sum 1/y={${fx(recip(fams[1]), 3)}}$. 작은 쪽의 이득이 더 크다.`, hide: ['F0'], show: ['F1'] },
-    { caption: R`더 이상 2 이상 차이 나지 않는다: $(3,3,3)$, $\sum 1/y=1$. 이것이 최솟값 $g(9)$.`, hide: ['F0'], show: ['F2'] },
+    { caption: R`$(5,1,3)$의 세 수를 더하면 9이고 역수의 합은 $\sum 1/y={${fx(recip(fams[0]), 3)}}$이다.` },
+    { caption: R`큰 수를 1만큼 줄이고 작은 수를 1만큼 늘리면 $(4,2,3)$이 되고 $\sum 1/y={${fx(recip(fams[1]), 3)}}$이다. 작은 수의 역수가 줄어드는 폭이 큰 수의 역수가 늘어나는 폭보다 크다.`, hide: ['F0'], show: ['F1'] },
+    { caption: R`$(3,3,3)$에서는 어느 두 수의 차이도 2 이상이 아니다. 이때 $\sum 1/y=1$이며, 이것이 최솟값 $g(9)$이다.`, hide: ['F0'], show: ['F2'] },
   ],
 };
 assert(recip(fams[0]) > recip(fams[1]) && recip(fams[1]) > recip(fams[2]), 'bars');
@@ -456,17 +456,17 @@ const figS = {
   kind: 'formula',
   parts: [{ id: 'S', tex: 'S' }, '=', { id: 'L', tex: R`2\Bigl(k\tbinom{q+1}{2}+(r-k)\tbinom{q}{2}\Bigr)+n` }, '=', { id: 'Rr', tex: R`k(q+1)\cdot(q+1)+(r-k)q\cdot q` }],
   frames: [
-    { caption: R`$S$는 "모서리가 문턱값만큼일 때의 $\sum(d(v)+1)$"이다.`, highlight: ['L'] },
-    { caption: R`$n=k(q+1)+(r-k)q$를 넣으면 $q+1$짜리 $k(q+1)$개와 $q$짜리 $(r-k)q$개의 합, 곧 **균형 족**의 합이다.`, highlight: ['Rr'] },
-    { caption: R`예: $n=10,r=3$ ($q=3,k=1$). $S=2(6+3+3)+10=34=4\cdot4+6\cdot3$.`, labels: { L: R`2(6+3+3)+10`, Rr: R`4+4+4+4+3+3+3+3+3+3` } },
-    { caption: R`그래서 $g(S)=4\cdot\frac14+6\cdot\frac13=3=r$. 일반적으로 $g(S)=k(q+1)\frac1{q+1}+(r-k)q\frac1q=r$.`, labels: { S: 'g(S)', L: R`4\cdot\tfrac14+6\cdot\tfrac13`, Rr: '3=r' }, highlight: ['Rr'] },
+    { caption: R`모서리 수가 문턱값과 같을 때의 $\sum(d(v)+1)$을 $S$라고 하자.`, highlight: ['L'] },
+    { caption: R`$n=k(q+1)+(r-k)q$을 대입하면 크기가 $q+1$인 수 $k(q+1)$개와 크기가 $q$인 수 $(r-k)q$개의 합이 된다. 두 값의 차이가 1이므로 **균형 족**이다.`, highlight: ['Rr'] },
+    { caption: R`예를 들어 $n=10,r=3$이면 $q=3,k=1$이고 $S=2(6+3+3)+10=34=4\cdot4+6\cdot3$이다.`, labels: { L: R`2(6+3+3)+10`, Rr: R`4+4+4+4+3+3+3+3+3+3` } },
+    { caption: R`이 예에서는 $g(S)=4\cdot\frac14+6\cdot\frac13=3=r$이다. 같은 계산을 일반화하면 $g(S)=k(q+1)\frac1{q+1}+(r-k)q\frac1q=r$을 얻는다.`, labels: { S: 'g(S)', L: R`4\cdot\tfrac14+6\cdot\tfrac13`, Rr: '3=r' }, highlight: ['Rr'] },
   ],
 };
 const figCWchain = {
   kind: 'formula',
   parts: [{ id: 'EX', tex: R`\mathbb E[X]` }, '=', { id: 'sum', tex: R`\sum_v \frac{1}{d(v)+1}` }, { id: 'ge', tex: R`\ge` }, { id: 'g1', tex: 'g(2m+n)' }, { id: 'gt', tex: '>' }, { id: 'g2', tex: 'g(S)' }, '=', { id: 'r', tex: 'r' }],
   frames: [
-    { caption: R`$d(v)+1$들은 합이 $2m+n$인 양의 정수 족이다. $g$는 그런 족의 역수 합의 최솟값.`, highlight: ['sum', 'ge', 'g1'] },
+    { caption: R`$d(v)+1$들은 합이 $2m+n$인 양의 정수들이다. 이 조건에서 역수의 합이 가질 수 있는 가장 작은 값이 $g$다.`, highlight: ['sum', 'ge', 'g1'] },
     { caption: R`$m$이 문턱값보다 작으므로 $2m+n<S$이고, $g$는 순감소한다.`, highlight: ['g1', 'gt', 'g2'] },
     { caption: R`평균이 $r$보다 크므로 어떤 순서에서 $|U(\sigma)|\ge r+1$이다.`, highlight: ['EX', 'r'] },
   ],
@@ -484,9 +484,9 @@ const figSwap = {
   vertices: Object.entries(sw).map(([id, at]) => ({ id, at, label: `$${id}$` })),
   edges: swE.map(([a, b]) => ({ id: `${a}-${b}`, from: a, to: b })),
   frames: [
-    { caption: R`$xy,xz$는 모서리, $yz$는 아님. 클릭들의 합집합이 아니면 이런 세 점이 있다.`, highlight: { blue: ['x-y', 'x-z'] } },
-    { caption: R`$\sigma=(x,y,z,\dots)$: 번호를 붙이면 $U(\sigma)=\{${SU1.join(',')}\}$ (주황).`, labels: posLabels(sg1), highlight: { accent: SU1, blue: ['x-y', 'x-z'] } },
-    { caption: R`앞 세 자리만 $(y,z,x)$로 바꾼다: $U(\sigma')=\{${SU2.join(',')}\}$. 나머지 점은 앞에 오는 점의 집합이 같아 그대로. **하나 늘었다.**`, labels: posLabels(sg2), highlight: { accent: SU2, blue: ['x-y', 'x-z'] } },
+    { caption: R`서로소인 클리크들의 합집합이 아닌 그래프에서는 $xy,xz$는 모서리이고 $yz$는 모서리가 아닌 세 꼭짓점을 찾을 수 있다.`, highlight: { blue: ['x-y', 'x-z'] } },
+    { caption: R`순서를 $\sigma=(x,y,z,\dots)$로 정하면 주황색으로 표시한 $U(\sigma)=\{${SU1.join(',')}\}$을 얻는다.`, labels: posLabels(sg1), highlight: { accent: SU1, blue: ['x-y', 'x-z'] } },
+    { caption: R`처음 세 자리만 $(y,z,x)$로 바꾸면 $U(\sigma')=\{${SU2.join(',')}\}$이 된다. 나머지 꼭짓점은 자신보다 앞선 꼭짓점의 집합이 그대로이므로 선택 여부가 바뀌지 않는다. 따라서 독립집합의 크기가 **하나 늘어난다**.`, labels: posLabels(sg2), highlight: { accent: SU2, blue: ['x-y', 'x-z'] } },
   ],
 };
 const figInduced = {
@@ -495,8 +495,8 @@ const figInduced = {
   edges: [['1', '2'], ['1', '4'], ['2', '4'], ['2', '3'], ['4', '3'], ['3', '5']].map(([a, b]) => ({ id: `${a}-${b}`, from: a, to: b })),
   showIds: true,
   frames: [
-    { caption: R`완전그래프가 아닌 연결 성분. 이웃하지 않는 쌍(예: $1,5$)이 있다.` },
-    { caption: R`이웃하지 않는 쌍 가운데 가장 가까운 쌍 $y=1$, $z=3$은 거리 2. 가운데 $x=2$: $xy,xz\in E$, $yz\notin E$.`, highlight: { blue: ['1-2', '2-3'] }, labels: { '1': '$y$', '2': '$x$', '3': '$z$' } },
+    { caption: R`완전그래프가 아닌 연결 성분에서는 $1,5$처럼 서로 이웃하지 않는 두 꼭짓점을 찾을 수 있다.` },
+    { caption: R`이웃하지 않는 쌍 중 거리가 가장 짧은 $y=1$과 $z=3$의 거리는 2다. 중간 꼭짓점을 $x=2$라 하면 $xy,xz\in E$이고 $yz\notin E$이다.`, highlight: { blue: ['1-2', '2-3'] }, labels: { '1': '$y$', '2': '$x$', '3': '$z$' } },
   ],
 };
 
@@ -510,9 +510,9 @@ const figLadder = {
     ...lad.map(([c, y, lb], i) => P('L' + i, [c, r3(y)], lb, { size: 6, color: PARTC[i], labelPos: i === 0 ? 'ne' : 'nw' })),
   ],
   frames: [
-    { caption: R`$\mathrm{ex}(n,F)/\binom n2\to1-\frac1{\chi(F)-1}$. 금지된 그래프의 **색수만** 극한 밀도를 정한다.` },
-    { caption: R`이분그래프($\chi=2$)는 밀도 0: 모서리가 $o(n^2)$개면 충분하다. 이것이 11.3절의 '퇴화된 경우'.`, highlight: { accent: ['L0'] } },
-    { caption: R`$K_3$과 $C_5$는 생김새가 달라도 $\chi=3$이라 같은 극한 $\frac12$.`, highlight: { blue: ['L1'] } },
+    { caption: R`$\mathrm{ex}(n,F)/\binom n2\to1-\frac1{\chi(F)-1}$이다. 극한 밀도를 결정하는 것은 금지한 그래프의 **색수**다.` },
+    { caption: R`이분그래프는 $\chi=2$이므로 극한 밀도가 0이다. 즉 극값수는 $o(n^2)$이다. 11.3절에서는 이 경우에 모서리 수가 실제로 얼마나 빠르게 증가하는지 따로 살핀다.`, highlight: { accent: ['L0'] } },
+    { caption: R`$K_3$과 $C_5$는 모양이 다르지만 둘 다 $\chi=3$이므로 극한 밀도는 $\frac12$로 같다.`, highlight: { blue: ['L1'] } },
   ],
 };
 
@@ -531,9 +531,9 @@ const figEmbed = {
   edges: [...[0, 1, 2, 3, 4].map(i => ({ id: `F${i}`, from: 'f' + (i + 1), to: 'f' + ((i + 1) % 5 + 1) })), ...kbE.map(e => Object.assign(e, { color: 'light' }))],
   sets: { emb: embedIds, Fe: ['F0', 'F1', 'F2', 'F3', 'F4'] },
   frames: [
-    { caption: R`$F=C_5$, $\chi(F)=3$. 적절한 3-색칠의 색 부류 $C_1=\{1,3\}$, $C_2=\{2,4\}$, $C_3=\{5\}$.`, highlight: { ink: ['Fe'] } },
-    { caption: R`완전 blow-up $K_3(2)$: 부분 $A_1,A_2,A_3$ (색), 다른 부분끼리 모두 이웃.`, focus: kb.map(v => v.id) },
-    { caption: R`색 부류 $C_i$를 $A_i$에 넣으면 $F$의 모서리(양 끝 색이 다름)는 모두 $K_3(2)$의 모서리로 간다. 비모서리는 신경 쓰지 않는다.`, highlight: { accent: ['emb'], ink: ['Fe'] } },
+    { caption: R`$F=C_5$이면 $\chi(F)=3$이다. 그림의 3색칠에서 같은 색을 가진 꼭짓점들을 모으면 $C_1=\{1,3\}$, $C_2=\{2,4\}$, $C_3=\{5\}$가 된다.`, highlight: { ink: ['Fe'] } },
+    { caption: R`완전 blow-up $K_3(2)$의 각 부분 $A_1,A_2,A_3$을 색으로 구분했다. 서로 다른 부분에 속한 두 꼭짓점은 모두 이웃한다.`, focus: kb.map(v => v.id) },
+    { caption: R`색 부류 $C_i$를 $A_i$에 넣자. $F$의 각 모서리는 양 끝점의 색이 다르므로 $K_3(2)$의 모서리로 옮겨진다. 부분그래프를 찾는 것이므로 원래 이웃하지 않는 두 점이 옮긴 뒤 이웃해도 괜찮다.`, highlight: { accent: ['emb'], ink: ['Fe'] } },
   ],
 };
 
@@ -562,11 +562,11 @@ const figBlowStep = {
   sets: { uE: uEdge, sel: selIds, Kh: kIds },
   elements: blEls,
   frames: [
-    { caption: R`귀납 가정이 준 $K_r(t)$ ($r=2$, $t=4$): $A_1$, $A_2$는 서로 완전히 이어져 있다(연한 선). 나머지 점들이 $U$.` },
-    { caption: R`$(a_2,b_2)$ 같은 순서쌍 하나는 $U$ 안에 공통 이웃이 많다(최소 차수가 커서): 여기서는 $${common.map(u => u.replace('u', 'u_')).join(',')}$. 이런 $(u,v_1,v_2)$를 모은 것이 $\mathcal W$.`, show: common.flatMap(u => [u + 'a2', u + 'b2']), highlight: { accent: common.flatMap(u => [u + 'a2', u + 'b2']) } },
-    { caption: R`$U$의 모든 이웃(회색). $u_3$은 $A_1$ 안의 이웃이 $h=2$개 미만이라 **나쁘다**. 나쁜 점은 $\mathcal W$에 조금밖에 기여하지 못하므로, 나쁘지 않은 점이 많다.`, show: ['uE'], highlight: { red: ['u3', 'u3a4'] } },
-    { caption: R`나쁘지 않은 $u$마다 $h$-집합 $B_1(u)\subseteq N(u)\cap A_1$, $B_2(u)\subseteq N(u)\cap A_2$를 고른다.`, show: ['sel'] },
-    { caption: R`가능한 $(B_1,B_2)$는 많아야 $\binom th^2$개뿐. 비둘기집: $u_1,u_2$가 같은 $(\{a_1,a_2\},\{b_1,b_2\})$를 고른다 → $K_3(2)$.`, show: ['Kh'], highlight: { accent: ['Kh', 'u1', 'u2', 'a1', 'a2', 'b1', 'b2'] } },
+    { caption: R`귀납 가정으로 $K_r(t)$을 찾았다. 그림에서는 $r=2$, $t=4$이다. $A_1$과 $A_2$ 사이의 모든 모서리를 연한 선으로 그렸다. 나머지 꼭짓점의 집합은 $U$다.` },
+    { caption: R`최소 차수가 크므로 $(a_2,b_2)$처럼 고른 쌍에는 $U$ 안에 공통 이웃이 많다. 그림에서는 $${common.map(u => u.replace('u', 'u_')).join(',')}$가 공통 이웃이다. 이런 $(u,v_1,v_2)$를 모두 모은 집합이 $\mathcal W$다.`, show: common.flatMap(u => [u + 'a2', u + 'b2']), highlight: { accent: common.flatMap(u => [u + 'a2', u + 'b2']) } },
+    { caption: R`$U$에서 나가는 모서리를 회색으로 표시했다. $u_3$은 $A_1$에 있는 이웃 수가 $h=2$보다 적어 **나쁜 꼭짓점**으로 분류한다. 이런 꼭짓점 하나가 $\mathcal W$에 기여하는 항은 적으므로 전체 개수를 채우려면 좋은 꼭짓점이 많이 필요하다.`, show: ['uE'], highlight: { red: ['u3', 'u3a4'] } },
+    { caption: R`좋은 꼭짓점 $u$마다 이웃 중에서 크기가 $h$인 두 집합 $B_1(u)\subseteq N(u)\cap A_1$과 $B_2(u)\subseteq N(u)\cap A_2$를 고른다.`, show: ['sel'] },
+    { caption: R`가능한 $(B_1,B_2)$는 많아야 $\binom th^2$가지다. 비둘기집 원리에 따라 같은 조합을 고른 꼭짓점을 찾을 수 있다. 그림에서는 $u_1,u_2$가 똑같이 $(\{a_1,a_2\},\{b_1,b_2\})$를 고르므로 $K_3(2)$를 얻는다.`, show: ['Kh'], highlight: { accent: ['Kh', 'u1', 'u2', 'a1', 'a2', 'b1', 'b2'] } },
   ],
 };
 
@@ -600,10 +600,10 @@ const figIncidence = {
   sets: { inc: inc.map(([v, p]) => `i${v}_${p}`) },
   elements: incEls,
   frames: [
-    { caption: R`$G$: 꼭짓점 5개, 차수 $${ig.v.map(v => igN(v).length).join(',')}$. 쌍 $(v,S)$, $S\subseteq N(v)$, $|S|=2$를 센다.` },
-    { caption: R`$v=1$의 이웃 $\{${igN('1').join(',')}\}$ 안에는 2-집합이 $\binom{${igN('1').length}}2=${binom(igN('1').length, 2)}$개: $v$에서 나가는 선 ${binom(igN('1').length, 2)}개.`, show: v1inc, highlight: { accent: v1inc } },
-    { caption: R`전부 모으면 선이 $\sum_v\binom{d(v)}2=${sumC}$개인데 오른쪽 칸(2-집합)은 많아야 $\binom52=10$개. 그래서 선 2개를 받는 칸이 있다.`, show: ['inc'] },
-    { caption: R`$S=\{${hot[0]},${hot[1]}\}$은 ${hotV.map(v => '$N(' + v + ')$').join(', ')}에 모두 들어 있다. 그중 두 점 $${hotV[0]},${hotV[1]}$과 $S$가 $K_{2,2}$를 이룬다.`, show: ['inc'], highlight: { accent: [...hotInc, ...hotG] } },
+    { caption: R`$G$에는 꼭짓점이 다섯 개 있고 차수는 차례로 $${ig.v.map(v => igN(v).length).join(',')}$이다. $S\subseteq N(v)$이고 $|S|=2$인 쌍 $(v,S)$를 세어 보자.` },
+    { caption: R`$v=1$의 이웃 집합 $\{${igN('1').join(',')}\}$에는 두 원소를 고르는 방법이 $\binom{${igN('1').length}}2=${binom(igN('1').length, 2)}$가지다. 그림에서 $v$에서 나가는 선 ${binom(igN('1').length, 2)}개가 각각 한 가지 선택을 나타낸다.`, show: v1inc, highlight: { accent: v1inc } },
+    { caption: R`선은 모두 $\sum_v\binom{d(v)}2=${sumC}$개인데 오른쪽의 두 원소 집합은 많아야 $\binom52=10$개다. 따라서 적어도 두 선이 같은 집합에 닿는다.`, show: ['inc'] },
+    { caption: R`$S=\{${hot[0]},${hot[1]}\}$은 ${hotV.map(v => '$N(' + v + ')$').join(', ')}에 모두 포함된다. 그중 두 꼭짓점 $${hotV[0]},${hotV[1]}$을 택하면 이들과 $S$의 두 꼭짓점이 $K_{2,2}$를 이룬다.`, show: ['inc'], highlight: { accent: [...hotInc, ...hotG] } },
   ],
 };
 
@@ -612,9 +612,9 @@ const figBadChain = {
   kind: 'formula',
   parts: [{ id: 'lo', tex: R`(r\eta n-rt)\,t^r` }, { id: 'le1', tex: R`\le` }, { id: 'W', tex: R`|\mathcal W|` }, { id: 'le2', tex: R`\le` }, { id: 'bad', tex: R`n\,h\,t^{r-1}` }, '+', { id: 'good', tex: 'g\\,t^r' }],
   frames: [
-    { caption: R`아래쪽: 모든 순서쌍 $(v_1,\dots,v_r)$이 $U$ 안에 공통 이웃을 $r\eta n-rt$개 이상 가진다.`, highlight: ['lo', 'le1'] },
-    { caption: R`위쪽: 나쁜 $u$ 하나는 $ht^{r-1}$개 미만, 좋은 $u$ 하나는 $t^r$개 이하의 원소에 나타난다.`, highlight: ['bad', 'good'] },
-    { caption: R`$t^r$로 나누고 $h/t\le\eta/4$를 쓰면 $g\ge(r-\frac14)\eta n-rt\ge\eta n/2$.`, labels: { lo: 'g', le1: R`\ge`, W: R`r\eta n-rt-\tfrac{h}{t}n`, le2: R`\ge`, bad: R`\bigl(r-\tfrac14\bigr)\eta n-rt`, good: '' }, highlight: ['lo'] },
+    { caption: R`하한을 구하려면 각 순서쌍 $(v_1,\dots,v_r)$이 $U$ 안에 공통 이웃을 $r\eta n-rt$개 이상 가진다는 사실을 이용한다.`, highlight: ['lo', 'le1'] },
+    { caption: R`상한을 구할 때는 나쁜 꼭짓점 $u$가 등장하는 항은 $ht^{r-1}$개 미만이고 좋은 꼭짓점 $u$가 등장하는 항은 $t^r$개 이하임을 이용한다.`, highlight: ['bad', 'good'] },
+    { caption: R`양변을 $t^r$로 나누고 $h/t\le\eta/4$를 적용하면 $g\ge(r-\frac14)\eta n-rt\ge\eta n/2$를 얻는다.`, labels: { lo: 'g', le1: R`\ge`, W: R`r\eta n-rt-\tfrac{h}{t}n`, le2: R`\ge`, bad: R`\bigl(r-\tfrac14\bigr)\eta n-rt`, good: '' }, highlight: ['lo'] },
   ],
 };
 
@@ -638,10 +638,10 @@ const figCore = {
   edges: coreE.map(([a, b]) => ({ id: `${a}-${b}`, from: a, to: b })),
   vertexShape: 'dot',
   frames: [
-    { caption: R`$\Phi(J)=e(J)-\frac c2|J|^2$ ($c=0.6$). 전체: $\Phi=${coreE.length}-0.3\cdot 8^2=${fx(phis[0])}$.` },
-    { caption: R`차수가 $c(m-\frac12)$보다 작은 점을 빼면 $\Phi$가 커진다. $p_3$ 제거: $\Phi=${fx(phis[1])}$ (증가량 $c(m-\frac12)-d(v)=4.5-1$).`, hide: ['p3'], highlight: { red: ['p2-p3'] } },
-    { caption: R`계속 뺀다: $\Phi=${fx(phis[2])}$, 그다음 $${fx(phis[3])}$.`, hide: ['p3', 'p1'] },
-    { caption: R`$\Phi$ 최대인 $H=K_5$: 모든 점의 차수 $4\ge c(m-\frac12)=2.7$. 조밀한 핵이다.`, hide: ['p3', 'p1', 'p2'], highlight: { accent: coreE.filter(e => e[1][0] === 'c').map(([a, b]) => `${a}-${b}`) } },
+    { caption: R`$c=0.6$로 두고 퍼텐셜 $\Phi(J)=e(J)-\frac c2|J|^2$을 계산해 보자. 전체 그래프에서는 $\Phi=${coreE.length}-0.3\cdot 8^2=${fx(phis[0])}$이다.` },
+    { caption: R`차수가 $c(m-\frac12)$보다 작은 꼭짓점을 빼면 $\Phi$가 커진다. 그림에서 $p_3$를 제거하면 $\Phi=${fx(phis[1])}$이므로 퍼텐셜이 $c(m-\frac12)-d(v)=4.5-1$만큼 증가한다.`, hide: ['p3'], highlight: { red: ['p2-p3'] } },
+    { caption: R`같은 방법으로 차수가 작은 꼭짓점을 계속 제거하면 퍼텐셜이 $\Phi=${fx(phis[2])}$으로 바뀌고 그다음에는 $${fx(phis[3])}$이 된다.`, hide: ['p3', 'p1'] },
+    { caption: R`$\Phi$가 최대가 되는 그래프는 $H=K_5$이다. 모든 꼭짓점의 차수가 $4\ge c(m-\frac12)=2.7$을 만족하므로 이 부분그래프가 조밀한 핵이다.`, hide: ['p3', 'p1', 'p2'], highlight: { accent: coreE.filter(e => e[1][0] === 'c').map(([a, b]) => `${a}-${b}`) } },
   ],
 };
 const figPhiStep = {
@@ -649,8 +649,8 @@ const figPhiStep = {
   parts: [{ id: 'a', tex: R`\Phi(H)-\Phi(H-v)` }, '=', { id: 'b', tex: 'd_H(v)' }, '-', { id: 'c', tex: R`\tfrac c2\bigl(m^2-(m-1)^2\bigr)` }],
   frames: [
     { caption: R`$v$를 빼면 모서리가 $d_H(v)$개 사라진다.`, highlight: ['b'] },
-    { caption: R`벌점 항은 $\frac c2(2m-1)$만큼 준다.`, highlight: ['c'] },
-    { caption: R`$H$가 최대이므로 이 값은 $\ge0$: $d_H(v)\ge c(m-\frac12)$.`, labels: { c: R`c\bigl(m-\tfrac12\bigr)\ \ge 0` }, highlight: ['b', 'c'] },
+    { caption: R`한편 벌점 항은 $\frac c2(2m-1)$만큼 줄어든다.`, highlight: ['c'] },
+    { caption: R`$H$에서 퍼텐셜이 최대이므로 두 퍼텐셜의 차는 $0$ 이상이다. 정리하면 $d_H(v)\ge c(m-\frac12)$를 얻는다.`, labels: { c: R`c\bigl(m-\tfrac12\bigr)\ \ge 0` }, highlight: ['b', 'c'] },
   ],
 };
 
@@ -669,7 +669,7 @@ const figRoad = {
     { id: 'kf', from: 'K', to: 'F', label: R`\text{11.7}` },
   ],
   frames: [
-    { caption: R`모서리가 많으면 최소 차수가 큰 큰 유도 부분그래프(조밀한 핵)가 있다.`, highlight: ['gh'] },
+    { caption: R`모서리가 충분히 많으면 꼭짓점이 많이 남으면서 최소 차수도 큰 유도 부분그래프를 찾을 수 있다. 이를 조밀한 핵이라 부른다.`, highlight: ['gh'] },
     { caption: R`최소 차수가 크면 완전 blow-up이 있다.`, highlight: ['hk'] },
     { caption: R`색칠 덕분에 blow-up 안에 $F$가 들어간다.`, highlight: ['kf'] },
   ],
@@ -694,9 +694,9 @@ const figRegPair = {
     T('la', [0, 3.0], '$A$'), T('lb', [3, 3.0], '$B$'),
   ],
   frames: [
-    { caption: R`쌍 $(A,B)$, 모서리 ${rE.length}개, 밀도 $d(A,B)=${fx(dAB)}$.` },
-    { caption: R`큰 부분집합 $X\subseteq A$, $Y\subseteq B$ 사이의 밀도 $d(X,Y)=${fx(dens(best.X, best.Y))}$: 전체 밀도와 거의 같다. 정칙 쌍은 **모든** 큰 $X,Y$가 이렇다.`, focus: [...best.X.map(i => 'A' + i), ...best.Y.map(j => 'B' + j), ...edgeIn(best.X, best.Y)], highlight: { accent: edgeIn(best.X, best.Y) } },
-    { caption: R`그런데 이 $X,Y$에서는 $d(X,Y)=${fx(dens(worst.X, worst.Y))}$. $|X|=|Y|=3\ge\varepsilon\cdot6$인 $\varepsilon$에 대해 $|d(X,Y)-d(A,B)|=${fx(worst.dd)}$가 $\varepsilon$보다 크면 $\varepsilon$-정칙이 아니다.`, focus: [...worst.X.map(i => 'A' + i), ...worst.Y.map(j => 'B' + j), ...edgeIn(worst.X, worst.Y)], highlight: { red: edgeIn(worst.X, worst.Y) } },
+    { caption: R`두 집합 $(A,B)$ 사이의 모서리는 ${rE.length}개이고 밀도는 $d(A,B)=${fx(dAB)}$이다.` },
+    { caption: R`큰 부분집합 $X\subseteq A$과 $Y\subseteq B$ 사이의 밀도는 $d(X,Y)=${fx(dens(best.X, best.Y))}$로 전체 밀도와 비슷하다. 정칙 쌍이라면 **모든** 충분히 큰 $X,Y$에 대해 이런 조건이 성립한다.`, focus: [...best.X.map(i => 'A' + i), ...best.Y.map(j => 'B' + j), ...edgeIn(best.X, best.Y)], highlight: { accent: edgeIn(best.X, best.Y) } },
+    { caption: R`반면 여기서 고른 $X,Y$에서는 $d(X,Y)=${fx(dens(worst.X, worst.Y))}$이다. $\varepsilon$이 $|X|=|Y|=3\ge\varepsilon\cdot6$를 만족하면서 밀도 차이 $|d(X,Y)-d(A,B)|=${fx(worst.dd)}$가 $\varepsilon$보다 크면 이 쌍은 $\varepsilon$-정칙이 아니다.`, focus: [...worst.X.map(i => 'A' + i), ...worst.Y.map(j => 'B' + j), ...edgeIn(worst.X, worst.Y)], highlight: { red: edgeIn(worst.X, worst.Y) } },
   ],
 };
 
@@ -719,8 +719,8 @@ const figPartition = {
   sets: { reg: regIds, irr: irrIds, sp: spIds },
   elements: clEls,
   frames: [
-    { caption: R`정칙성 분할: 작은 예외 집합 $V_0$ ($|V_0|\le\varepsilon n$)과 크기가 같은 클러스터 $V_1,\dots,V_k$.` },
-    { caption: R`클러스터 쌍은 거의 모두 $\varepsilon$-정칙이다(실선·점선). 정칙이 아닌 쌍(빨강)은 많아야 $\varepsilon k^2$개.`, show: ['reg', 'irr', 'sp'] },
+    { caption: R`정칙성 보조정리를 적용해 작은 예외 집합 $V_0$과 크기가 같은 클러스터 $V_1,\dots,V_k$로 나눴다. 예외 집합은 $|V_0|\le\varepsilon n$을 만족한다.` },
+    { caption: R`실선과 점선으로 표시한 클러스터 쌍은 모두 $\varepsilon$-정칙이다. 빨간색으로 표시한 정칙이 아닌 쌍은 많아야 $\varepsilon k^2$개다.`, show: ['reg', 'irr', 'sp'] },
     { caption: R`정칙이고 밀도 $\ge d$인 쌍만 남기면 **축소 그래프** $R$이 된다.`, show: ['reg'] },
   ],
 };
@@ -729,9 +729,9 @@ const figReduced = {
   sets: { reg: regIds, irr: irrIds, sp: spIds },
   elements: clEls,
   frames: [
-    { caption: R`버리는 모서리: $V_0$에 닿는 것, 클러스터 내부, 정칙이 아닌 쌍(빨강), 밀도 $<d$인 쌍(회색 점선). 합쳐서 $\gamma n^2/4$ 미만.`, show: ['irr', 'sp'], highlight: { red: ['irr', 'V0'] } },
-    { caption: R`남은 모서리는 $R$의 모서리(쌍마다 $\le m^2$개) 안에 있으므로 $e(R)>(1-\frac1r)\frac{k^2}2\ge t_r(k)$.`, show: ['reg'] },
-    { caption: R`Turán 정리: $R$ 안에 $K_{r+1}$ (여기서 $r=2$, 삼각형 $V_1V_3V_5$). 이 세 클러스터에 보조정리 11.12를 쓰면 $K_3(h)\supseteq F$.`, show: ['reg'], highlight: { accent: [...tri, 'C0', 'C2', 'C4'] } },
+    { caption: R`$V_0$에 닿는 모서리, 클러스터 내부의 모서리, 정칙이 아닌 쌍의 모서리와 밀도가 $d$ 미만인 쌍의 모서리를 제외한다. 모두 합쳐도 $\gamma n^2/4$개 미만이다.`, show: ['irr', 'sp'], highlight: { red: ['irr', 'V0'] } },
+    { caption: R`남은 모서리는 모두 $R$의 모서리에 대응하는 쌍 안에 있다. 한 쌍의 모서리 수는 $m^2$ 이하이므로 $e(R)>(1-\frac1r)\frac{k^2}2\ge t_r(k)$이다.`, show: ['reg'] },
+    { caption: R`Turán 정리에 따라 $R$ 안에 $K_{r+1}$이 있다. 그림에서는 $r=2$이고 $V_1V_3V_5$가 그 삼각형이다. 이 세 클러스터에 보조정리 11.12를 적용하면 $K_3(h)\supseteq F$를 얻는다.`, show: ['reg'], highlight: { accent: [...tri, 'C0', 'C2', 'C4'] } },
   ],
 };
 assert(tri.length === 3, 'triangle in R');
@@ -761,10 +761,10 @@ const figGreedy = {
   sets: { S1: [...C2.map(j => `s1_${j}`), ...C3a.map(k => `s2_${k}`)], S2: C3.map(k => `s3_${k}`), tri: ['t12', 't13', 't23'] },
   elements: gEls,
   frames: [
-    { caption: R`세 부분 $V_1,V_2,V_3$ (크기 $m=6$), 쌍마다 정칙이고 밀도 $\ge d$. 처음 후보 집합은 각 부분 전체.` },
-    { caption: R`$V_1$에서 점 하나를 고른다. 후보 집합이 그 이웃으로 줄어든다: $V_2$에서 ${C2.length}개, $V_3$에서 ${C3a.length}개 (대략 $d$ 비율).`, show: ['S1'], highlight: { accent: ['V0_' + x1] } },
-    { caption: R`$V_2$의 후보 중 "나쁘지 않은" 점(남은 후보 안에 이웃이 많은 점)을 고르면 $V_3$의 후보가 ${C3.length}개로 줄어든다. 정칙성 덕분에 나쁜 점은 아주 적다.`, show: ['S2'], highlight: { accent: ['V0_' + x1, 'V1_' + x2] } },
-    { caption: R`$V_3$의 남은 후보에서 고르면 $K_3(1)$ 완성. 후보는 매번 $d/2$ 비율 이상 남으므로 $qh$번 뒤에도 $(d/2)^{qh}m$ 이상이다.`, show: ['tri'], highlight: { green: ['tri'] } },
+    { caption: R`세 부분 $V_1,V_2,V_3$의 크기는 각각 $m=6$이다. 어느 두 부분도 정칙 쌍을 이루고 밀도는 $d$ 이상이다. 처음에는 각 부분의 모든 꼭짓점을 후보로 둔다.` },
+    { caption: R`$V_1$에서 꼭짓점 하나를 고르면 다른 부분에서는 그 이웃만 후보로 남는다. $V_2$에는 ${C2.length}개, $V_3$에는 ${C3a.length}개가 남는다. 각각 처음의 약 $d$에 해당한다.`, show: ['S1'], highlight: { accent: ['V0_' + x1] } },
+    { caption: R`$V_2$에서 다른 부분의 후보들과 충분히 많이 이웃하는 꼭짓점을 고르면 $V_3$의 후보가 ${C3.length}개로 줄어든다. 정칙성 덕분에 이런 선택을 방해하는 꼭짓점은 드물다.`, show: ['S2'], highlight: { accent: ['V0_' + x1, 'V1_' + x2] } },
+    { caption: R`$V_3$에 남은 후보 중 하나를 고르면 $K_3(1)$이 완성된다. 매 단계에서 후보가 적어도 $d/2$의 비율로 남으므로 $qh$번 선택한 뒤에도 후보 수는 $(d/2)^{qh}m$ 이상이다.`, show: ['tri'], highlight: { green: ['tri'] } },
   ],
 };
 
@@ -773,10 +773,10 @@ const figKST = {
   kind: 'formula',
   parts: [{ id: 'a', tex: R`\sum_v\binom{d(v)}{s}` }, { id: 'g1', tex: R`\ge` }, { id: 'b', tex: R`n\binom{\lfloor 2e/n\rfloor}{s}` }, { id: 'g2', tex: R`\ge` }, { id: 'c', tex: R`\frac{(tn)^s}{s!}` }, { id: 'g3', tex: R`\ge` }, { id: 'd', tex: R`t\binom ns` }],
   frames: [
-    { caption: R`왼쪽 = 쌍 $(v,S)$, $S\subseteq N(v)$, $|S|=s$의 개수.`, highlight: ['a'] },
-    { caption: R`차수를 고르게 맞추면 합이 줄어든다($\binom xs$의 볼록성). 평균 차수 $2e/n\ge2tn^{1-1/s}$.`, highlight: ['g1', 'b'] },
-    { caption: R`분자의 인수 $s$개가 모두 $tn^{1-1/s}$ 이상: $n\cdot(tn^{1-1/s})^s/s!=(tn)^s/s!$.`, highlight: ['g2', 'c'] },
-    { caption: R`$\binom ns\le n^s/s!$. 그래서 $s$-집합 하나가 평균 $t$개 이상의 이웃에 들어간다 → $K_{s,t}$.`, highlight: ['g3', 'd'] },
+    { caption: R`왼쪽 식은 $S\subseteq N(v)$이고 $|S|=s$인 쌍 $(v,S)$의 수를 나타낸다.`, highlight: ['a'] },
+    { caption: R`$\binom xs$은 볼록하므로 차수를 고르게 하면 합이 줄어든다. 여기서 평균 차수는 $2e/n\ge2tn^{1-1/s}$이다.`, highlight: ['g1', 'b'] },
+    { caption: R`분자에 있는 $s$개의 인수가 각각 $tn^{1-1/s}$ 이상이므로 $n\cdot(tn^{1-1/s})^s/s!=(tn)^s/s!$이다.`, highlight: ['g2', 'c'] },
+    { caption: R`$\binom ns\le n^s/s!$이다. 따라서 각 $s$-집합을 포함하는 이웃 집합의 수는 평균 $t$개 이상이다. 이 중 하나를 고르면 $K_{s,t}$를 얻는다.`, highlight: ['g3', 'd'] },
   ],
 };
 
@@ -804,10 +804,10 @@ const figDeletion = {
   edges: dG.E2.map(([a, b]) => ({ id: eid(a, b), from: 'v' + a, to: 'v' + b })),
   sets: { del: delIds, c4: c4Ids },
   frames: [
-    { caption: R`무작위 그래프: 각 쌍이 확률 $p$로 모서리. 여기서 $X=${dG.E2.length}$개.` },
-    { caption: R`$K_{2,2}$($=C_4$)의 복사본 $Y=${dG.c4.length}$개(주황). $p$가 작으면 $\mathbb E[Y]$는 $\mathbb E[X]$보다 훨씬 작다.`, highlight: { accent: ['c4'] } },
+    { caption: R`각 꼭짓점 쌍을 독립적으로 확률 $p$로 잇는다. 그림에서 얻은 모서리는 $X=${dG.E2.length}$개다.` },
+    { caption: R`주황색으로 표시한 $K_{2,2}$($=C_4$)의 개수는 $Y=${dG.c4.length}$이다. $p$가 작으면 복사본 수의 기댓값 $\mathbb E[Y]$는 모서리 수의 기댓값 $\mathbb E[X]$보다 훨씬 작다.`, highlight: { accent: ['c4'] } },
     { caption: R`복사본마다 모서리 하나(빨강)를 지운다.`, highlight: { accent: ['c4'], red: ['del'] } },
-    { caption: R`남은 그래프에는 $K_{2,2}$가 없고 모서리는 $X-Y$개 이상(${dG.E2.length - delIds.length}개).`, hide: ['del'] },
+    { caption: R`남은 그래프에는 $K_{2,2}$가 없다. 모서리는 적어도 $X-Y$개가 남으며 그림에서는 ${dG.E2.length - delIds.length}개다.`, hide: ['del'] },
   ],
 };
 const figExpect = {
@@ -815,7 +815,7 @@ const figExpect = {
   parts: [{ id: 'a', tex: R`\mathbb E[X-Y]` }, '=', { id: 'b', tex: R`p\binom n2` }, '-', { id: 'c', tex: R`\tfrac12\binom ns\binom{n-s}{s}p^{s^2}` }, { id: 'ge', tex: R`\ge` }, { id: 'd', tex: R`\tfrac15 n^{2s/(s+1)}` }],
   frames: [
     { caption: R`$\mathbb E[X]=p\binom n2\approx\frac12 n^{2s/(s+1)}$ ($p=n^{-2/(s+1)}$).`, highlight: ['b'] },
-    { caption: R`$\mathbb E[Y]\le\frac{n^{2s}p^{s^2}}{2(s!)^2}=\frac{n^{2s/(s+1)}}{2(s!)^2}\le\frac18n^{2s/(s+1)}$ ($s\ge2$). 같은 차수지만 상수가 작다.`, highlight: ['c'] },
+    { caption: R`$s\ge2$일 때 $\mathbb E[Y]\le\frac{n^{2s}p^{s^2}}{2(s!)^2}=\frac{n^{2s/(s+1)}}{2(s!)^2}\le\frac18n^{2s/(s+1)}$이다. 두 기댓값의 차수는 같지만 복사본 수의 상한에 붙는 계수가 더 작다.`, highlight: ['c'] },
     { caption: R`$\frac12-\frac18>\frac15$. $p$는 바로 이 두 항의 차수를 맞추도록 고른 값이다.`, highlight: ['d'] },
   ],
 };
@@ -838,10 +838,10 @@ const figPolLines = {
   kind: 'plane', view: [-0.8, 4.6, -0.75, 4.55], axes: false,
   elements: gridEls,
   frames: [
-    { caption: R`$\mathbb F_5^2$의 점 24개(원점 제외)가 꼭짓점. $(a,b)\sim(x,y)$ $\iff$ $ax+by=1$.` },
-    { caption: R`$u=(1,2)$(보라)의 이웃 = 직선 $x+2y=1$ 위의 점 5개(주황).`, highlight: { accent: Lu.map(gid), purple: [gid(uu)] } },
-    { caption: R`$v=(2,1)$(보라)의 이웃 = 직선 $2x+y=1$ 위의 점 5개(파랑).`, highlight: { blue: Lv.map(gid), purple: [gid(vv)] } },
-    { caption: R`서로 다른 두 직선은 많아야 한 점에서 만난다: 공통 이웃은 $(${commonUV[0].join(',')})$ 하나뿐. 그래서 $K_{2,2}$가 없다.`, highlight: { accent: Lu.map(gid), blue: Lv.map(gid), red: commonUV.map(gid) } },
+    { caption: R`원점을 제외한 $\mathbb F_5^2$의 24개 점을 꼭짓점으로 삼는다. 서로 다른 두 점은 $ax+by=1$을 만족할 때, 그리고 그때에만 이웃한다. 즉 $(a,b)\sim(x,y)\iff ax+by=1$이다.` },
+    { caption: R`보라색 꼭짓점 $u=(1,2)$의 이웃은 직선 $x+2y=1$ 위에 있는 다섯 점이다. 그림에서는 주황색으로 표시했다.`, highlight: { accent: Lu.map(gid), purple: [gid(uu)] } },
+    { caption: R`이번에는 보라색 꼭짓점 $v=(2,1)$의 이웃을 파란색으로 표시했다. 다섯 점 모두 직선 $2x+y=1$ 위에 있다.`, highlight: { blue: Lv.map(gid), purple: [gid(vv)] } },
+    { caption: R`두 직선은 많아야 한 점에서 만난다. 그림에서 공통 이웃은 $(${commonUV[0].join(',')})$ 하나뿐이다. 어느 두 꼭짓점도 공통 이웃을 두 개 가질 수 없으므로 $K_{2,2}$가 없다.`, highlight: { accent: Lu.map(gid), blue: Lv.map(gid), red: commonUV.map(gid) } },
   ],
 };
 // p = 3 polarity graph itself
@@ -857,8 +857,8 @@ const figPolGraph = {
   vertices: p3V.map(([a, b], i) => ({ id: `w${a}${b}`, at: pol(1.4, 90 - 45 * i), label: `$(${a},${b})$`, fill: p3loop[i] ? 'light' : 'primary' })),
   edges: p3E.map(([i, j]) => ({ id: `w${p3V[i].join('')}-w${p3V[j].join('')}`, from: `w${p3V[i].join('')}`, to: `w${p3V[j].join('')}` })),
   frames: [
-    { caption: R`$p=3$의 극성 그래프: 꼭짓점 8개, 모서리 ${p3E.length}개. 차수는 $3$ 또는 $2$(옅은 점: 루프 $(a,b)\sim(a,b)$를 지운 점, $a^2+b^2=1$).` },
-    { caption: R`어떤 두 점도 공통 이웃이 둘 이상이 아니다: $C_4$가 없다. 모서리 수는 대략 $\frac12p^3\approx\frac12 n^{3/2}$.` },
+    { caption: R`$p=3$인 극성 그래프에는 꼭짓점이 여덟 개, 모서리가 ${p3E.length}개 있다. 차수는 $3$ 또는 $2$이다. 옅은 색의 점은 $a^2+b^2=1$을 만족해 루프 $(a,b)\sim(a,b)$를 제거한 곳이다.` },
+    { caption: R`두 꼭짓점의 공통 이웃이 많아야 하나이므로 $C_4$가 없다. 모서리 수는 대략 $\frac12p^3\approx\frac12 n^{3/2}$이다.` },
   ],
 };
 
@@ -877,9 +877,9 @@ const figWeights = {
   ],
   sets: { WL: ['wl0', 'wl1', 'wl2', 'sl'], WR: ['wr0', 'wr1', 'wr2', 'sr'] },
   frames: [
-    { caption: R`$K_n$의 모서리를 두 색으로 칠한다(빨강 = $G$, 파랑 = $\overline G$). 꼭짓점을 공유하는 모서리 쌍(각)에 무게를 준다: 같은 색 $+2$, 다른 색 $-1$.` },
-    { caption: R`단색 삼각형: 세 각 모두 같은 색, $2+2+2=6$.`, show: ['WL'] },
-    { caption: R`단색이 아닌 삼각형: 같은 색 각 하나, 다른 색 각 둘, $2-1-1=0$. 그래서 각 무게의 총합 $=6\,(k_3(G)+k_3(\overline G))$.`, show: ['WL', 'WR'] },
+    { caption: R`$K_n$에서 $G$의 모서리는 빨강으로, $\overline G$의 모서리는 파랑으로 칠한다. 한 꼭짓점에서 만나는 모서리 쌍을 각이라 부르고, 두 색이 같으면 $+2$, 다르면 $-1$의 가중치를 준다.` },
+    { caption: R`단색 삼각형에서는 세 각 모두 같은 색의 두 모서리로 이루어지므로 $2+2+2=6$이다.`, show: ['WL'] },
+    { caption: R`단색이 아닌 삼각형에서는 한 각만 두 모서리의 색이 같고 나머지 두 각에서는 색이 다르므로 $2-1-1=0$이다. 따라서 모든 각의 가중치를 합하면 $6\,(k_3(G)+k_3(\overline G))$이다.`, show: ['WL', 'WR'] },
   ],
 };
 const stAng = [90, 150, 210, 270, 330];
@@ -891,9 +891,9 @@ const figStar = {
     P('sv', [0, 0], '$v$', { size: 6, labelPos: 'e' }),
   ],
   frames: [
-    { caption: R`$n=6$, $v$에 $G$의 모서리 $d=3$개(빨강), $\overline G$의 모서리 $n-1-d=2$개(파랑).` },
-    { caption: R`같은 색 각: $\binom32+\binom22=4$개 → $+8$. 다른 색 각: $3\cdot2=6$개 → $-6$. 합 $2$.`, highlight: { red: ['se0', 'se1', 'se2'], blue: ['se3', 'se4'] } },
-    { caption: R`공식: $2\binom{n-1}2-3d(n-1-d)=20-18=2$. $v$의 기여는 **차수만으로** 정해진다.` },
+    { caption: R`$n=6$일 때 꼭짓점 $v$에 닿는 빨간 모서리는 $G$에서 온 $d=3$개이고 파란 모서리는 $\overline G$에서 온 $n-1-d=2$개다.` },
+    { caption: R`같은 색끼리 이루는 각은 $\binom32+\binom22=4$개로 가중치의 합이 $+8$이다. 서로 다른 색이 이루는 각은 $3\cdot2=6$개로 합이 $-6$이다. 둘을 더하면 $2$가 된다.`, highlight: { red: ['se0', 'se1', 'se2'], blue: ['se3', 'se4'] } },
+    { caption: R`공식은 $2\binom{n-1}2-3d(n-1-d)=20-18=2$이다. 이 식에서 꼭짓점 $v$에 해당하는 항은 **차수만으로** 정해진다.` },
   ],
 };
 // circulant C9(1,2)
@@ -912,9 +912,9 @@ const figCirc = {
   edges: [...cEd, ...cEdc],
   sets: { G: cEd.map(e => e.id), Gc: cEdc.map(e => e.id) },
   frames: [
-    { caption: R`$n=9=4\cdot2+1$: 순환 거리 $1,2$인 점끼리 잇는다. 모든 차수가 $4=(n-1)/2$.` },
-    { caption: R`$G$의 삼각형: $\{i,i+1,i+2\}$ 꼴 ${kG}개.`, highlight: { accent: ['c0-1', 'c1-2', 'c0-2'] } },
-    { caption: R`$\overline G$(거리 $3,4$)의 삼각형: $\{i,i+3,i+6\}$ 꼴 ${kGc}개. 합 $${kG + kGc}=\frac{9\cdot8\cdot4}{24}$: 하계와 정확히 같다.`, hide: ['G'], show: ['Gc'], highlight: { accent: ['c0-3', 'c3-6', 'c0-6'] } },
+    { caption: R`$n=9=4\cdot2+1$일 때 순환 거리가 $1,2$인 꼭짓점끼리 잇는다. 모든 꼭짓점의 차수가 $4=(n-1)/2$이다.` },
+    { caption: R`$G$에는 $\{i,i+1,i+2\}$ 꼴의 삼각형이 ${kG}개 있다.`, highlight: { accent: ['c0-1', 'c1-2', 'c0-2'] } },
+    { caption: R`거리 $3,4$인 점을 이은 $\overline G$에는 $\{i,i+3,i+6\}$ 꼴의 삼각형이 ${kGc}개 있다. 두 그래프의 삼각형을 합하면 $${kG + kGc}=\frac{9\cdot8\cdot4}{24}$로 하한과 정확히 일치한다.`, hide: ['G'], show: ['Gc'], highlight: { accent: ['c0-3', 'c3-6', 'c0-6'] } },
   ],
 };
 
@@ -933,9 +933,9 @@ const figMM = {
     ...turPts.map((o, i) => P('tp' + i, [o.m, o.t], `$${o.nm}(10)$`.replace('$K_{10}(10)$', '$K_{10}$'), { color: o.tight ? 'green' : 'blue', size: 5.5, labelPos: i === 0 ? 'ne' : 'nw' })),
   ],
   frames: [
-    { caption: R`$n=10$. Moon–Moser 하계(주황)는 $m=n^2/4=25$ (Mantel 문턱)에서 0이고, 그 뒤로 커진다.` },
-    { caption: R`$r$이 $n$을 나누면 $T_r(n)$이 하계에 정확히 놓인다(초록: $T_2,T_5,K_{10}$).`, highlight: { green: ['tp0', 'tp3', 'tp4'] } },
-    { caption: R`$T_3(10)$: $${turPts[1].t}$개 > 하계 $${fx(bound(turPts[1].m), 1)}$. 일반적으로는 정확하지 않다(Erdős–Rademacher 문제).`, highlight: { blue: ['tp1', 'tp2'] } },
+    { caption: R`$n=10$인 경우를 보자. 주황색으로 표시한 Moon–Moser 하한은 Mantel 정리의 문턱값 $m=n^2/4=25$에서 0이고 그 뒤로 증가한다.` },
+    { caption: R`$r$이 $n$의 약수이면 $T_r(n)$에서 등호가 성립한다. 초록색 점 $T_2,T_5,K_{10}$이 그 예다.`, highlight: { green: ['tp0', 'tp3', 'tp4'] } },
+    { caption: R`$T_3(10)$의 삼각형은 $${turPts[1].t}$개로 하한 $${fx(bound(turPts[1].m), 1)}$보다 많다. 이처럼 하한이 항상 정확한 최솟값을 주지는 않는다. 정확한 최솟값을 묻는 것이 Erdős–Rademacher 문제다.`, highlight: { blue: ['tp1', 'tp2'] } },
   ],
 };
 const figMMchain = {
@@ -943,8 +943,8 @@ const figMMchain = {
   parts: [{ id: 'a', tex: 'k_3(G)' }, { id: 'ge', tex: R`\ge` }, { id: 'b', tex: R`\binom n3-(n-2)m'` }, '+', { id: 'c', tex: R`\tfrac23\sum_v\binom{d'(v)}2` }],
   frames: [
     { caption: R`(11.5)를 $\overline G$에 쓰고, $k_3(\overline G)\le\frac13\sum\binom{d'(v)}2$를 뺀다.`, highlight: ['c'] },
-    { caption: R`볼록성(Jensen): $\sum\binom{d'(v)}2\ge n\binom{2m'/n}2$.`, labels: { c: R`\tfrac23\, n\binom{2m'/n}{2}` }, highlight: ['c'] },
-    { caption: R`$m'=\binom n2-m$을 넣어 정리하면 Moon–Moser 하계.`, labels: { b: R`\frac{m}{3n}(4m-n^2)`, c: '' }, highlight: ['b'] },
+    { caption: R`Jensen 부등식을 적용하면 $\sum\binom{d'(v)}2\ge n\binom{2m'/n}2$이다.`, labels: { c: R`\tfrac23\, n\binom{2m'/n}{2}` }, highlight: ['c'] },
+    { caption: R`$m'=\binom n2-m$을 대입하고 식을 정리하면 Moon–Moser 하한을 얻는다.`, labels: { b: R`\frac{m}{3n}(4m-n^2)`, c: '' }, highlight: ['b'] },
   ],
 };
 
@@ -965,51 +965,51 @@ const figHom = {
     T('hl', [-1.6, 1.5], '$P_3$'), T('gl', [1.9, 1.5], '$G$'),
   ],
   frames: [
-    { caption: R`$P_3=xyz$에서 $G$로의 준동형: 모서리를 모서리로 보내는 사상.` },
-    { caption: R`$x\mapsto a$, $y\mapsto c$, $z\mapsto b$: 두 모서리 $xy,yz$가 $ac,cb$로 간다.`, show: ['m1'], highlight: { accent: ['gac', 'gbc'] } },
-    { caption: R`단사일 필요가 없다: $x,z\mapsto a$, $y\mapsto c$도 준동형. 그래서 $\hom(P_3,G)=\sum_v d(v)^2$ (여기서 $4+4+9+1=18$).`, show: ['m2'], highlight: { accent: ['gac'] } },
+    { caption: R`$P_3=xyz$에서 $G$로 가는 준동형은 이웃한 두 꼭짓점을 이웃한 두 꼭짓점으로 보내는 사상이다.` },
+    { caption: R`$x\mapsto a$, $y\mapsto c$, $z\mapsto b$로 정하면 두 모서리 $xy,yz$가 각각 $ac,cb$로 옮겨진다.`, show: ['m1'], highlight: { accent: ['gac', 'gbc'] } },
+    { caption: R`준동형은 단사일 필요가 없으므로 $x,z\mapsto a$, $y\mapsto c$로 정해도 된다. 이를 포함해 모든 경우를 세면 $\hom(P_3,G)=\sum_v d(v)^2$이고, 이 그림에서는 $4+4+9+1=18$이다.`, show: ['m2'], highlight: { accent: ['gac'] } },
   ],
 };
 const figSid = {
   kind: 'formula',
   parts: [{ id: 'a', tex: 't(P_3,G)' }, '=', { id: 'b', tex: R`\frac{\sum_v d(v)^2}{n^3}` }, { id: 'ge', tex: R`\ge` }, { id: 'c', tex: R`\frac{(\sum_v d(v))^2}{n^4}` }, '=', { id: 'd', tex: 'p^2' }],
   frames: [
-    { caption: R`가운데 점의 상 $v$를 정하면 양 끝은 $N(v)$에서 자유롭게: $d(v)^2$가지.`, highlight: ['b'] },
-    { caption: R`코시–슈바르츠: $\sum d(v)^2\ge\frac1n(\sum d(v))^2$.`, highlight: ['ge', 'c'] },
-    { caption: R`$\sum d(v)=2e(G)=pn^2$. 위 그림의 $G$: $\frac{18}{64}\ge\frac{16}{64}=(\frac12)^2$.`, highlight: ['d'] },
+    { caption: R`가운데 꼭짓점의 상 $v$를 정하면 양 끝점의 상은 각각 $N(v)$에서 독립적으로 고를 수 있다. 가능한 방법은 $d(v)^2$가지다.`, highlight: ['b'] },
+    { caption: R`코시–슈바르츠 부등식을 적용하면 $\sum d(v)^2\ge\frac1n(\sum d(v))^2$이다.`, highlight: ['ge', 'c'] },
+    { caption: R`$\sum d(v)=2e(G)=pn^2$이다. 그림의 그래프 $G$에 대입하면 $\frac{18}{64}\ge\frac{16}{64}=(\frac12)^2$가 된다.`, highlight: ['d'] },
   ],
 };
 
 /* ───────────────────────── pages ───────────────────────── */
 const pagesA = [
-  { id: 'p-ch11-turan-graph', title: '삼각형 없이, 그리고 $K_{r+1}$ 없이',
-    goal: '금지된 부분그래프가 있을 때 모서리를 최대 몇 개 넣을 수 있는지($\\mathrm{ex}(n,F)$)를 묻고, 답이 균형 완전 다분할 그래프임을 그림으로 본다.',
-    takeaway: '$K_{r+1}$-없는 그래프의 최대는 부분을 고르게 나눈 완전 $r$-분할 그래프 $T_r(n)$: $\\mathrm{ex}(n,K_{r+1})=t_r(n)$.',
+  { id: 'p-ch11-turan-graph', title: '삼각형이나 $K_{r+1}$을 피하면서 모서리를 몇 개까지 넣을 수 있을까?',
+    goal: '특정 부분그래프를 금지했을 때 모서리 수의 최댓값 $\\mathrm{ex}(n,F)$을 구하는 문제를 살펴본다. 클리크를 금지한 경우에는 왜 꼭짓점을 고르게 나눈 완전 다분할 그래프가 유리한지 그림으로 확인한다.',
+    takeaway: '$K_{r+1}$을 포함하지 않는 그래프 중 모서리가 가장 많은 그래프는 꼭짓점을 최대한 고르게 나눈 완전 $r$-분할 그래프 $T_r(n)$다. 따라서 $\\mathrm{ex}(n,K_{r+1})=t_r(n)$이다.',
     about: ['rem-ch11-mantel', 'def-11.1', 'thm-11.2', 'ex-11.3'],
     blocks: [
       fig(figMantel, R`완전 이분그래프는 삼각형이 없으면서 모서리가 $\lfloor n^2/4\rfloor$개다. 같은 쪽에 모서리를 더하면 곧바로 삼각형이 생긴다.`),
       st('rem-ch11-mantel'),
       st('def-11.1'),
-      fig(figBalance, R`부분 수가 같으면 크기를 고르게 나눌수록 모서리가 많다. 그래서 극값 그래프 후보는 **균형** 다분할 그래프다.`),
+      fig(figBalance, R`부분의 수가 같을 때는 꼭짓점을 고르게 나눌수록 모서리가 많아진다. 그래서 먼저 **균형** 완전 다분할 그래프를 살펴본다.`),
       st('thm-11.2'),
-      fig(figT310, R`$T_3(10)$은 $K_4$가 없고(네 점 중 둘은 같은 부분) 모서리가 33개다. 여그래프는 부분마다의 클릭이다.`),
+      fig(figT310, R`$T_3(10)$에서 네 꼭짓점을 고르면 적어도 둘이 같은 부분에 속하므로 $K_4$가 없다. 여그래프에서 각 부분이 클리크가 된다는 점을 이용하면 원래 모서리 수가 33임을 확인할 수 있다.`),
       ex(st('ex-11.3')),
-      tf(R`$K_4$-없는 꼭짓점 10개 그래프는 모서리가 많아야 33개이고, 33개인 것은 $T_3(10)$뿐이다.`, 'O', R`Turán 정리와 예 11.3. 등호 조건이 유일성을 준다.`),
+      tf(R`꼭짓점이 열 개이고 $K_4$를 포함하지 않는 그래프의 모서리는 많아야 33개다. 이 최댓값을 달성하는 그래프는 동형을 제외하면 $T_3(10)$뿐이다.`, 'O', R`Turán 정리의 등호 조건을 예 11.3에 적용하면 최댓값을 달성하는 그래프가 유일하다는 사실까지 알 수 있다.`),
     ] },
-  { id: 'p-ch11-caro-wei', title: '무작위 순서가 독립집합을 준다',
-    goal: '여그래프로 보면 Turán 정리는 "모서리가 적으면 독립집합이 크다"가 된다. 무작위 순서로 그 독립집합을 찾는 Caro–Wei 논증을 따라간다.',
-    takeaway: '자기 이웃보다 먼저 나오는 점들은 독립. 평균 크기 $\\sum 1/(d(v)+1)$은 차수가 고를 때 최소이고, 문턱값에서 정확히 $r$.',
+  { id: 'p-ch11-caro-wei', title: '꼭짓점을 무작위로 배열해 독립집합 찾기',
+    goal: '여그래프에서 Turán 정리는 모서리가 충분히 적으면 큰 독립집합이 존재한다는 뜻이 된다. 꼭짓점을 무작위로 배열해 이런 독립집합을 찾는 Caro–Wei의 논증을 살펴본다.',
+    takeaway: '모든 이웃보다 먼저 나온 꼭짓점들을 모으면 독립집합이 된다. 이 집합의 평균 크기 $\\sum 1/(d(v)+1)$은 차수가 최대한 고를 때 가장 작다. 모서리 수가 문턱값일 때 이 최솟값은 $r$이다.',
     about: ['thm-11.4'],
     blocks: [
-      box('idea', R`$G$에 $K_{r+1}$이 없다 $\iff$ $\overline G$에 크기 $r+1$인 독립집합이 없다. 그래서 "모서리가 많으면 $K_{r+1}$"은 여그래프에서 "모서리가 적으면 큰 독립집합"이 된다.`),
+      box('idea', R`$G$에 $K_{r+1}$이 없다는 것은 $\overline G$에 크기가 $r+1$인 독립집합이 없다는 뜻이다. 따라서 모서리가 충분히 많으면 $K_{r+1}$이 생긴다는 명제를 여그래프로 옮기면 모서리가 충분히 적으면 큰 독립집합이 생긴다는 명제가 된다.`),
       fig(figOrder, R`무작위 순서에서 자기 이웃보다 먼저 나온 점들은 독립집합을 이룬다. 그 평균 크기가 $\sum_v 1/(d(v)+1)$이다.`),
       st('thm-11.4'),
       pf('thm-11.4', { figs: { s2: sf(figProb), s3: sf(figBars), s5: sf(figS), s6: sf(figCWchain) } }),
-      qn(R`정리 11.4를 $r=1$에 쓰면 무엇을 말하는가?`, R`$n=q$, $k=0$이므로 문턱값은 $\binom n2$이다. 모서리가 $\binom n2$개보다 적으면(곧 $K_n$이 아니면) 이웃하지 않는 두 점이 있다는 당연한 말이다.`),
+      qn(R`정리 11.4에서 $r=1$인 경우 결론은 무엇인가?`, R`$n=q$이고 $k=0$이므로 문턱값은 $\binom n2$이다. 모서리 수가 $\binom n2$보다 적은 그래프, 즉 $K_n$이 아닌 그래프에는 이웃하지 않는 두 꼭짓점이 있다는 뜻이다.`),
     ] },
-  { id: 'p-ch11-turan-proof', title: '등호의 모양, 그리고 Turán 정리의 증명',
-    goal: '문턱값에서 독립수가 $r$이면 그래프가 클릭들의 합집합임을 보고(세 점의 순서 바꾸기), 이를 여그래프로 옮겨 Turán 정리와 유일성을 증명한다.',
-    takeaway: '클릭 합집합이 아니면 $y\\,x\\,z$ 순서 바꾸기로 $|U|$가 1 늘어나 모순. 여그래프로 옮기면 $e(G)\\le t_r(n)$, 등호는 $T_r(n)$뿐.',
+  { id: 'p-ch11-turan-proof', title: 'Turán 정리의 증명과 등호가 성립하는 조건',
+    goal: '모서리 수가 문턱값이고 독립수가 $r$이면 그래프가 서로소인 클리크들의 합집합임을 세 꼭짓점의 순서를 바꿔 보며 증명한다. 여그래프로 돌아가면 Turán 정리와 극값 그래프의 유일성을 얻는다.',
+    takeaway: '그래프가 서로소인 클리크들의 합집합이 아니라면 세 꼭짓점 $y\\,x\\,z$의 순서를 바꿔 $|U|$를 1만큼 늘릴 수 있어 모순이다. 여그래프로 옮기면 $e(G)\\le t_r(n)$이고 등호는 $T_r(n)$에서만 성립한다.',
     about: ['prop-11.5', 'thm-11.2'],
     blocks: [
       fig(figSwap, R`$xy,xz\in E$, $yz\notin E$이면 앞 세 자리를 $(x,y,z)$에서 $(y,z,x)$로 바꿀 때 $U$가 정확히 하나 커진다. 그래서 $X$가 상수일 수 없다.`),
@@ -1018,30 +1018,30 @@ const pagesA = [
       text(R`이제 여그래프로 돌아가면 Turán 정리가 바로 나온다.`),
       pf('thm-11.2', { layer: 'core', figs: { s2: sf(figT310c) } }),
     ] },
-  { id: 'p-ch11-ess', title: 'Erdős–Stone–Simonovits: 색수가 밀도를 정한다',
-    goal: '임의의 $F$에 대해 $\\mathrm{ex}(n,F)$의 점근적 값이 $\\chi(F)$만으로 정해진다는 정리와, 그 증명의 세 단계를 본다.',
-    takeaway: '$\\mathrm{ex}(n,F)=(1-\\frac1{\\chi(F)-1}+o(1))\\frac{n^2}2$. 하계는 $T_r(n)$, 상계는 "조밀한 핵 → 완전 blow-up → $F$".',
+  { id: 'p-ch11-ess', title: '금지한 그래프의 색수가 극한 밀도를 결정하는 이유',
+    goal: '임의의 그래프 $F$에 대해 $\\mathrm{ex}(n,F)$의 주된 항이 $\\chi(F)$만으로 정해진다는 Erdős–Stone–Simonovits 정리를 세 단계로 나누어 증명한다.',
+    takeaway: '$\\mathrm{ex}(n,F)=(1-\\frac1{\\chi(F)-1}+o(1))\\frac{n^2}2$이다. 하한은 $T_r(n)$로 얻는다. 상한은 조밀한 부분그래프에서 완전 다분할 그래프를 찾고 그 안에 $F$가 들어감을 보여 얻는다.',
     about: ['thm-11.6', 'rem-ch11-ess-limit', 'ex-11.7'],
     blocks: [
       fig(figLadder, R`극한 밀도 $\mathrm{ex}(n,F)/\binom n2$는 $1-\frac1{\chi(F)-1}$이다. 이분그래프는 밀도 0이라 따로 다뤄야 한다.`),
       st('thm-11.6'),
       st('rem-ch11-ess-limit'),
-      fig(figEmbed, R`$F$의 색 부류를 blow-up의 부분에 하나씩 넣으면 $F$의 모든 모서리가 서로 다른 부분 사이로 간다. 그래서 $K_{r+1}(h)$를 찾으면 $F$가 따라온다.`),
+      fig(figEmbed, R`$F$에서 같은 색을 가진 꼭짓점들을 blow-up의 한 부분에 배치한다. $F$의 모든 모서리는 서로 다른 부분을 잇게 되므로 $K_{r+1}(h)$가 있으면 그 안에 $F$를 부분그래프로 넣을 수 있다.`),
       st('ex-11.7'),
-      fig(figRoad, R`정리 11.6의 증명: 모서리가 많은 $G$에서 최소 차수가 큰 $H$를 뽑고(11.9), $H$에서 blow-up을 찾고(11.8), blow-up에 $F$를 넣는다(11.7).`),
+      fig(figRoad, R`정리 11.6을 세 단계로 증명한다. 먼저 $G$에서 최소 차수가 큰 $H$를 찾는다(11.9). 다음으로 $H$ 안에서 완전 blow-up을 찾고(11.8), 그 안에 $F$를 매장한다(11.7).`),
     ] },
   { id: 'p-ch11-blowup', title: '최소 차수가 크면 완전 blow-up이 있다',
-    goal: '보조정리 11.8을 $r$에 대한 귀납법으로 증명한다: 이웃 속 $h$-집합 세기(비둘기집)로 시작해, 공통 이웃 세기로 한 단계씩 부분을 늘린다.',
-    takeaway: '$r=1$: $\\sum\\binom{d(v)}h$가 $(h-1)\\binom nh$보다 크면 $K_{h,h}$. 귀납 단계: $K_r(t)$ 밖의 점 대부분이 각 부분에 이웃 $h$개 이상 → 같은 $(B_1,\\dots,B_r)$을 고른 $h$개 점이 새 부분.',
+    goal: '보조정리 11.8을 $r$에 대한 귀납법으로 증명한다. 먼저 각 꼭짓점의 이웃에 포함된 $h$-집합을 세어 비둘기집 원리를 적용한다. 이어 공통 이웃을 세어 부분을 하나씩 늘린다.',
+    takeaway: '$r=1$일 때 $\\sum\\binom{d(v)}h$가 $(h-1)\\binom nh$보다 크면 $K_{h,h}$가 존재한다. 귀납 단계에서는 $K_r(t)$ 밖에서 각 부분에 이웃이 $h$개 이상인 꼭짓점을 충분히 많이 찾는다. 이 중 같은 $(B_1,\\dots,B_r)$을 고른 $h$개의 꼭짓점이 새 부분을 이룬다.',
     about: ['lem-11.8'],
     blocks: [
-      fig(figBlowStep, R`귀납 단계: 이미 찾은 $K_r(t)$ 밖의 점들이 각 부분에 $h$개 이상 이웃을 가지면, 그 $h$-집합들의 조합은 유한하므로 같은 조합을 고른 $h$개 점이 새 부분이 된다.`),
+      fig(figBlowStep, R`$K_r(t)$ 밖에서 각 부분에 이웃이 $h$개 이상인 꼭짓점을 충분히 많이 찾는다. 각 부분에서 고를 수 있는 $h$-집합의 조합 수가 제한되어 있으므로 같은 조합을 선택한 $h$개의 꼭짓점으로 새 부분을 만들 수 있다.`),
       st('lem-11.8'),
       pf('lem-11.8', { figs: { s4: sf(figIncidence), s7: sf(figBadChain) } }),
     ] },
-  { id: 'p-ch11-dense-core', title: '조밀한 핵, 그리고 정리 11.6의 증명',
-    goal: '모서리가 많은 그래프에서 퍼텐셜 $\\Phi$를 최대로 하는 유도 부분그래프가 최소 차수가 큰 큰 그래프임을 보고, 정리 11.6의 증명을 완성한다.',
-    takeaway: '$\\Phi(J)=e(J)-\\frac c2|J|^2$를 최대로 하는 $H$에서는 어떤 점을 빼도 $\\Phi$가 늘지 않는다 ⇒ $\\delta(H)\\ge c(m-\\frac12)$. 그리고 $\\Phi(H)>0$이 $H$를 크게 만든다.',
+  { id: 'p-ch11-dense-core', title: '조밀한 부분그래프를 찾아 정리 11.6 증명하기',
+    goal: '퍼텐셜 $\\Phi$를 최대로 하는 유도 부분그래프를 고르면 꼭짓점이 충분히 많이 남고 최소 차수도 커진다. 이 사실로 정리 11.6의 증명을 마무리한다.',
+    takeaway: '$\\Phi(J)=e(J)-\\frac c2|J|^2$를 최대로 하는 $H$에서는 어떤 꼭짓점을 빼도 $\\Phi$가 늘지 않는다. 이로부터 $\\delta(H)\\ge c(m-\\frac12)$을 얻는다. 또한 원래 그래프에서 얻은 퍼텐셜의 하한과 $\\Phi(H)>0$을 이용하면 $H$의 꼭짓점 수가 충분히 크다는 것을 알 수 있다.',
     about: ['lem-11.9', 'thm-11.6'],
     blocks: [
       fig(figCore, R`차수가 작은 점을 빼면 $\Phi$가 커진다. $\Phi$가 최대인 유도 부분그래프에서는 그런 점이 없으므로 최소 차수가 크다.`),
@@ -1052,8 +1052,8 @@ const pagesA = [
 ];
 const pagesB = [
   { id: 'p-ch11-regularity', title: '정칙 쌍과 정칙성 보조정리', layer: 'rigor',
-    goal: '무작위처럼 고르게 퍼진 쌍($\\varepsilon$-정칙)의 정의와, 모든 그래프가 그런 쌍들로 거의 쪼개진다는 정칙성 보조정리, 그리고 정칙 쌍 안에서 탐욕적으로 $K_q(h)$를 찾는 매장 보조정리를 본다.',
-    takeaway: '정칙 쌍: 큰 $X,Y$에서도 밀도가 거의 같다. 정칙성 보조정리: 모든 그래프는 크기가 같은 클러스터들로, 거의 모든 쌍이 정칙이게 쪼개진다. 정칙 쌍들에서는 후보 집합이 매번 $d/2$ 비율 이상 남아 탐욕 매장이 된다.',
+    goal: '충분히 큰 부분집합을 골라도 밀도가 거의 달라지지 않는 $\\varepsilon$-정칙 쌍을 정의한다. 이어 정칙성 보조정리로 그래프를 분할하고, 매장 보조정리를 이용해 $K_q(h)$를 한 꼭짓점씩 찾아간다.',
+    takeaway: '정칙 쌍에서는 충분히 큰 부분집합 $X,Y$를 골라도 밀도가 거의 달라지지 않는다. 정칙성 보조정리에 따르면 작은 예외 집합을 제외하고 꼭짓점을 크기가 같은 집합들로 나누어 거의 모든 쌍이 정칙이 되게 할 수 있다. 매장할 때는 매 단계마다 후보가 적어도 $d/2$의 비율로 남는다.',
     about: ['def-11.10', 'lem-11.11', 'lem-11.12'],
     blocks: [
       fig(figRegPair, R`$\varepsilon$-정칙 쌍은 큰 부분집합 쌍마다 밀도가 전체 밀도와 $\varepsilon$ 이내다. 밀도가 크게 다른 큰 부분집합 쌍이 하나라도 있으면 정칙이 아니다.`),
@@ -1063,57 +1063,57 @@ const pagesB = [
       st('lem-11.12'),
       pf('lem-11.12', { figs: { s1: sf(figGreedy) } }),
     ] },
-  { id: 'p-ch11-regularity-proof', title: '축소 그래프에서 Turán을 쓴다', layer: 'rigor',
+  { id: 'p-ch11-regularity-proof', title: '축소 그래프에 Turán 정리 적용하기', layer: 'rigor',
     goal: '정칙성 보조정리로 얻은 축소 그래프가 Turán 문턱값을 넘는다는 것을 보이고, 그 안의 $K_{r+1}$에 매장 보조정리를 써서 정리 11.6을 다시 증명한다.',
-    takeaway: '버리는 모서리는 $\\gamma n^2/4$ 미만 ⇒ $e(R)>t_r(k)$ ⇒ $R\\supseteq K_{r+1}$ ⇒ 그 클러스터들에 $K_q(h)\\supseteq F$.',
+    takeaway: '제거한 모서리 수가 $\\gamma n^2/4$ 미만이므로 $e(R)>t_r(k)$이다. Turán 정리에 따라 $R\\supseteq K_{r+1}$이고, 해당 클러스터들에 매장 보조정리를 적용하면 $K_q(h)\\supseteq F$을 얻는다.',
     about: ['rem-ch11-ess-regularity'],
     blocks: [
-      fig(figReduced, R`정칙이 아니거나 성긴 쌍의 모서리를 버려도 조금밖에 잃지 않는다. 그래서 축소 그래프 $R$이 Turán 문턱값을 넘어 $K_{r+1}$을 가지고, 그 클러스터들 안에서 $F$를 찾는다.`),
+      fig(figReduced, R`정칙이 아니거나 밀도가 낮은 쌍을 제외해도 충분히 많은 모서리가 남는다. 따라서 축소 그래프 $R$의 모서리 수가 Turán 정리의 문턱값을 넘어 $K_{r+1}$이 존재한다. 해당 클러스터 안에서 $F$를 찾을 수 있다.`),
       st('rem-ch11-ess-regularity'),
       pf('rem-ch11-ess-regularity', { figs: { s7: sf(figGreedy) } }),
     ] },
 ];
 const pagesC = [
-  { id: 'p-ch11-kst', title: 'Kővári–Sós–Turán: 이웃 속의 $s$-집합 세기',
-    goal: '이분그래프는 극값 밀도가 0이다. $K_{s,t}$에 대해 $n^{2-1/s}$ 상계를 "이웃 속 $s$-집합" 이중 세기로 증명한다.',
-    takeaway: '쌍 $(v,S)$, $S\\subseteq N(v)$의 수 $\\sum\\binom{d(v)}s$가 $(t-1)\\binom ns$를 넘으면 어떤 $S$가 $t$개 이웃에 들어 있어 $K_{s,t}$.',
+  { id: 'p-ch11-kst', title: '이웃 집합을 두 가지로 세어 Kővári–Sós–Turán 상한 구하기',
+    goal: '이분그래프를 금지하면 극한 밀도가 0이 된다. $K_{s,t}$의 경우에는 각 이웃 집합에 들어 있는 $s$-집합을 두 가지 방법으로 세어 $n^{2-1/s}$이라는 상한을 얻는다.',
+    takeaway: '$S\\subseteq N(v)$인 쌍 $(v,S)$의 수는 $\\sum\\binom{d(v)}s$이다. 이 수가 $(t-1)\\binom ns$보다 크면 어떤 $S$가 적어도 $t$개의 꼭짓점에 공통으로 이웃하므로 $K_{s,t}$가 생긴다.',
     about: ['rem-ch11-degenerate', 'thm-11.13', 'rem-ch11-kst-sharp'],
     blocks: [
-      fig(figIncidence, R`모든 꼭짓점 $v$에서 $N(v)$ 안의 $s$-집합으로 선을 긋는다. 선이 $s$-집합 수의 $t-1$배보다 많으면 어떤 $s$-집합이 선을 $t$개 받고, 그것이 $K_{s,t}$다.`),
+      fig(figIncidence, R`각 꼭짓점 $v$에서 $N(v)$ 안에 있는 모든 $s$-집합으로 선을 긋는다. 선의 수가 전체 $s$-집합 수의 $t-1$배보다 많으면 어떤 $s$-집합에는 적어도 $t$개의 선이 닿는다. 이 집합과 선의 출발점들이 $K_{s,t}$를 이룬다.`),
       st('rem-ch11-degenerate'),
       st('thm-11.13'),
       pf('thm-11.13', { figs: { s1: sf(figKST) } }),
       ex(st('rem-ch11-kst-sharp')),
     ] },
-  { id: 'p-ch11-random-lower', title: '아래쪽 경계 1: 무작위 그래프에서 지우기',
-    goal: '$K_{s,s}$-없는 그래프를 무작위 그래프에서 복사본마다 모서리 하나씩 지워 만들고, $n^{2-2/(s+1)}$ 하계를 얻는다.',
-    takeaway: '$p=n^{-2/(s+1)}$이면 $\\mathbb E[\\#\\text{모서리}]-\\mathbb E[\\#K_{s,s}]\\ge\\frac15n^{2-2/(s+1)}$. 복사본마다 하나씩 지운다.',
+  { id: 'p-ch11-random-lower', title: '무작위 그래프에서 모서리를 지워 하한 구하기',
+    goal: '무작위 그래프에 나타난 $K_{s,s}$의 복사본마다 모서리를 하나씩 지운다. 남은 모서리의 수를 세어 $n^{2-2/(s+1)}$이라는 하한을 얻는다.',
+    takeaway: '$p=n^{-2/(s+1)}$으로 두면 $\\mathbb E[\\#\\text{모서리}]-\\mathbb E[\\#K_{s,s}]\\ge\\frac15n^{2-2/(s+1)}$이다. 각 복사본에서 모서리를 하나씩 지워도 이 차이만큼의 모서리가 남는 그래프를 찾을 수 있다.',
     about: ['thm-11.14'],
     blocks: [
-      fig(figDeletion, R`무작위 그래프에는 $K_{s,s}$가 조금 있지만 모서리보다 훨씬 적다. 복사본마다 모서리를 하나씩 지우면 $K_{s,s}$-없는 그래프가 모서리를 대부분 간직한다.`),
+      fig(figDeletion, R`무작위로 고른 그래프에서 $K_{s,s}$의 복사본 수가 모서리 수보다 충분히 적도록 한다. 그러면 복사본마다 모서리를 하나씩 지워도 모서리 대부분을 남기면서 $K_{s,s}$을 모두 없앨 수 있다.`),
       st('thm-11.14'),
       pf('thm-11.14', { figs: { s2: sf(figExpect) } }),
     ] },
-  { id: 'p-ch11-polarity', title: '아래쪽 경계 2: 극성 그래프',
-    goal: '유한체 평면의 점과 직선으로 $C_4$-없는 그래프를 만들어 $\\mathrm{ex}(n,K_{2,2})$의 정확한 차수 $n^{3/2}$를 얻는다.',
-    takeaway: '$(a,b)\\sim(x,y)\\iff ax+by=1$. 이웃 = 직선, 두 직선은 한 점에서만 만난다 ⇒ $C_4$ 없음, 차수 $\\approx\\sqrt n$.',
+  { id: 'p-ch11-polarity', title: '극성 그래프로 하한 구하기',
+    goal: '유한체 위의 평면에서 점과 직선을 이용해 $C_4$를 포함하지 않는 그래프를 만든다. 이로부터 $\\mathrm{ex}(n,K_{2,2})$의 정확한 증가 차수 $n^{3/2}$를 구한다.',
+    takeaway: '인접 관계를 $(a,b)\\sim(x,y)\\iff ax+by=1$로 정하면 각 꼭짓점의 이웃이 한 직선 위에 놓인다. 서로 다른 두 직선은 많아야 한 점에서 만나므로 $C_4$가 없고 각 꼭짓점의 차수는 $\\approx\\sqrt n$이다.',
     about: ['thm-11.15', 'rem-ch11-c2k', 'rem-ch11-k33'],
     blocks: [
-      fig(figPolLines, R`극성 그래프에서 꼭짓점의 이웃은 유한체 평면의 직선이다. 서로 다른 두 직선은 많아야 한 점을 공유하므로 두 꼭짓점의 공통 이웃은 많아야 하나, 곧 $C_4$가 없다.`),
+      fig(figPolLines, R`극성 그래프에서는 각 꼭짓점의 이웃이 유한체 평면의 한 직선 위에 놓인다. 서로 다른 두 직선이 공유하는 점은 많아야 하나이므로 공통 이웃 두 개가 필요한 $C_4$는 생길 수 없다.`),
       st('rem-ch11-c2k'),
       st('thm-11.15'),
       pf('thm-11.15', { figs: { s3: sf(figPolGraph) } }),
       ex(st('rem-ch11-k33')),
-      qn(R`$p=5$일 때 극성 그래프의 꼭짓점 수와 대략의 모서리 수는? KST 상계와 비교하면?`, R`꼭짓점 $p^2-1=24$개, 차수 5 또는 4이므로 모서리는 $\frac12\cdot24\cdot5$에서 루프 수만큼 줄어 약 $55$–$60$개. KST 상계 $2n^{3/2}=2\cdot24^{3/2}\approx235$와 같은 차수 $n^{3/2}$이다(상수만 다르다).`),
+      qn(R`$p=5$일 때 극성 그래프의 꼭짓점 수를 구하고 모서리 수를 추정해 보자. 이 값을 Kővári–Sós–Turán 상한과 비교하면 어떤가?`, R`꼭짓점은 $p^2-1=24$개이고 차수는 5 또는 4다. 모두 차수 5라면 모서리가 $\frac12\cdot24\cdot5$개이지만 루프를 제외해야 하므로 대략 $55$개에서 $60$개 사이다. Kővári–Sós–Turán 상한 $2n^{3/2}=2\cdot24^{3/2}\approx235$와 비교하면 상수는 달라도 증가 차수는 $n^{3/2}$로 같다.`),
     ] },
 ];
 const pagesD = [
   { id: 'p-ch11-goodman', title: '삼각형 세기: Goodman의 공식', layer: 'rigor',
-    goal: '모서리 쌍에 무게를 주는 이중 세기로 $k_3(G)+k_3(\\overline G)$가 차수만으로 정해짐을 보이고, 그 최솟값(Goodman)을 구한다.',
-    takeaway: '같은 색 각 $+2$, 다른 색 각 $-1$: 단색 삼각형만 6을 기여 ⇒ $k_3(G)+k_3(\\overline G)=\\binom n3-\\frac12\\sum d(n-1-d)\\ge\\frac{n(n-1)(n-5)}{24}$.',
+    goal: '한 꼭짓점에서 만나는 두 모서리에 색에 따라 가중치를 주고 두 가지로 센다. 이 방법으로 $k_3(G)+k_3(\\overline G)$가 차수만으로 정해짐을 보이고 Goodman의 하한을 구한다.',
+    takeaway: '두 모서리의 색이 같으면 $+2$, 다르면 $-1$을 부여한다. 삼각형마다 세 값을 더하면 단색일 때만 6이고 나머지는 0이므로 $k_3(G)+k_3(\\overline G)=\\binom n3-\\frac12\\sum d(n-1-d)\\ge\\frac{n(n-1)(n-5)}{24}$이다.',
     about: ['rem-ch11-counting', 'def-11.17', 'rem-ch11-ramsey-mult', 'lem-11.18', 'thm-11.19', 'rem-ch11-erdos-conj'],
     blocks: [
-      fig(figWeights, R`꼭짓점을 공유하는 모서리 쌍에 같은 색이면 $+2$, 다른 색이면 $-1$을 주면 단색 삼각형은 6, 나머지 삼각형은 0을 기여한다.`),
+      fig(figWeights, R`한 꼭짓점에서 만나는 두 모서리의 색이 같으면 $+2$, 다르면 $-1$을 부여한다. 삼각형의 세 각에 붙인 값을 더하면 단색 삼각형에서는 6, 나머지에서는 0이 된다.`),
       st('rem-ch11-counting'),
       st('def-11.17'),
       st('rem-ch11-ramsey-mult'),
@@ -1124,11 +1124,11 @@ const pagesD = [
       ex(st('rem-ch11-erdos-conj')),
     ] },
   { id: 'p-ch11-moon-moser', title: 'Moon–Moser: 모서리가 많으면 삼각형도 많다', layer: 'rigor',
-    goal: 'Goodman의 공식을 여그래프에 쓰고 볼록성을 더해, 모서리 수로 삼각형 수를 아래로 누르는 Moon–Moser 하계를 얻는다.',
-    takeaway: '$k_3(G)\\ge\\frac m{3n}(4m-n^2)$: Mantel 문턱 $n^2/4$를 넘으면 삼각형이 양으로 늘어난다. $r\\mid n$이면 $T_r(n)$에서 등호.',
+    goal: '여그래프에 Goodman의 공식을 적용하고 볼록성을 이용해 모서리 수로부터 삼각형 수의 하한을 구한다. 이것이 Moon–Moser의 부등식이다.',
+    takeaway: '$k_3(G)\\ge\\frac m{3n}(4m-n^2)$이다. 모서리 수가 Mantel 정리의 문턱값 $n^2/4$를 넘으면 이 하한이 양수가 된다. $r\\mid n$이면 $T_r(n)$에서 등호가 성립한다.',
     about: ['thm-11.16', 'rem-ch11-erdos-rademacher'],
     blocks: [
-      fig(figMM, R`Moon–Moser 하계는 $m=n^2/4$에서 0이고 그 뒤로 이차로 커진다. $r$이 $n$을 나누면 Turán 그래프가 하계에 정확히 놓이지만, 그 밖에서는 하계가 정확하지 않다.`),
+      fig(figMM, R`Moon–Moser 하한은 $m=n^2/4$에서 0이고 그 뒤로는 이차함수로 증가한다. $r$이 $n$의 약수일 때는 Turán 그래프에서 등호가 성립한다. 그 밖의 경우에는 실제 최솟값과 차이가 날 수 있다.`),
       st('thm-11.16'),
       pf('thm-11.16', { figs: { s2: sf(figMMchain) } }),
       ex(st('rem-ch11-erdos-rademacher')),
@@ -1136,8 +1136,8 @@ const pagesD = [
 ];
 const pagesE = [
   { id: 'p-ch11-sidorenko', title: '준동형 밀도와 Sidorenko 추측', layer: 'example',
-    goal: '준동형 밀도 $t(H,G)$를 정의하고, 이분 패턴은 무작위 그래프만큼 자주 나타난다는 Sidorenko 추측을 $P_3$에서 확인한다.',
-    takeaway: '$t(H,G)\\ge p^{e(H)}$ (추측). $P_3$에서는 차수 제곱 부등식 그 자체다. 2026년 10월 반례가 보고되었다.',
+    goal: '준동형 밀도 $t(H,G)$를 정의한다. 이분그래프의 준동형 밀도가 같은 모서리 밀도의 무작위 그래프에서 기대하는 값 이상이라는 Sidorenko 추측을 $P_3$의 경우에 확인한다.',
+    takeaway: 'Sidorenko 추측은 $t(H,G)\\ge p^{e(H)}$이라는 부등식으로 표현된다. $P_3$에서는 차수의 제곱합에 코시–슈바르츠 부등식을 적용하면 된다. 강의 노트는 2026년 10월에 반례가 보고되었다고 소개한다.',
     about: ['def-ch11-hom-density', 'conj-ch11-sidorenko', 'ex-ch11-sidorenko-p3', 'rem-ch11-sidorenko-counterexample'],
     blocks: [
       fig(figHom, R`준동형은 모서리를 모서리로 보내는 사상이고 단사일 필요가 없다. 그래서 $P_3$의 준동형 수는 $\sum_v d(v)^2$이다.`),
@@ -1151,13 +1151,13 @@ const pagesE = [
 
 const unit = {
   schema: 'mq/unit@2', id: 'ch11', source: 'kim-gt', title: '11. Extremal problems',
-  summary: R`금지된 부분그래프가 있을 때 모서리를 몇 개까지 넣을 수 있는가($\mathrm{ex}(n,F)$)를 다룬다. Turán 정리($K_{r+1}$의 극값은 균형 다분할 그래프 $T_r(n)$)를 무작위 순서로 독립집합을 찾는 Caro–Wei 논증으로 증명하고, 일반 $F$의 극한 밀도가 $\chi(F)$로 정해진다는 Erdős–Stone–Simonovits 정리를 조밀한 핵과 blow-up으로(또 정칙성 보조정리로) 증명한다. 밀도가 0인 이분그래프에서는 Kővári–Sós–Turán 상계와 무작위·대수적 하계를 보고, 끝으로 삼각형의 개수(Goodman, Moon–Moser)와 Sidorenko 추측을 다룬다.`,
+  summary: R`특정 부분그래프를 포함하지 않으면서 모서리를 최대 몇 개까지 그릴 수 있을까? 이 최댓값을 $\mathrm{ex}(n,F)$로 나타낸다. 먼저 무작위 순서로 독립집합을 찾는 Caro–Wei 논증을 이용해 $K_{r+1}$을 금지하면 균형 완전 다분할 그래프 $T_r(n)$가 최댓값을 달성한다는 Turán 정리를 증명한다. 일반적인 $F$에 대해서는 극한 밀도가 $\chi(F)$로 정해진다는 Erdős–Stone–Simonovits 정리를 두 가지 방법으로 증명한다. 하나는 조밀한 부분그래프를 찾는 방법이고 다른 하나는 정칙성 보조정리를 쓰는 방법이다. 이어 이분그래프의 경우 Kővári–Sós–Turán 상한과 확률적·대수적 방법으로 구한 하한을 비교한다. 마지막으로 삼각형의 개수에 관한 Goodman과 Moon–Moser의 결과, 그리고 Sidorenko 추측을 살펴본다.`,
   origin: { kind: 'manual', createdAt: '2026-12-11', engine: 'claude-opus-5-5', notes: 'pipeline/manual/kim-gt-ch11.mjs' },
   covers: [{ loc: '§11.1–§11.5', pages: [121, 132] }],
   entities: E,
   parts: [
     { id: 'pt-ch11-turan', title: '11.1 극값수', pages: pagesA },
-    { id: 'pt-ch11-regularity', title: '11.2 [A] 정칙성을 쓴 Erdős–Stone–Simonovits의 다른 증명', pages: pagesB },
+    { id: 'pt-ch11-regularity', title: '11.2 [A] 정칙성을 이용한 Erdős–Stone–Simonovits 정리의 또 다른 증명', pages: pagesB },
     { id: 'pt-ch11-degenerate', title: '11.3 퇴화된 극값수', pages: pagesC },
     { id: 'pt-ch11-triangles', title: '11.4 [A] 삼각형 세기', pages: pagesD },
     { id: 'pt-ch11-sidorenko', title: '11.5 [O] 이분 준동형 수와 Sidorenko 추측', pages: pagesE },

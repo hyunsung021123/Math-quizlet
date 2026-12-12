@@ -129,10 +129,10 @@ const figR33 = {
   sets: { star: ['v-v1', 'v-v2', 'v-v3', 'v-v4', 'v-v5'], red3: ['v-v1', 'v-v2', 'v-v3'], inner: ['v1-v2', 'v1-v3', 'v2-v3'] },
   frames: [
     { caption: R`$K_6$의 모서리 15개를 빨강(실선)과 파랑(점선)으로 칠했다. 단색 삼각형을 찾아보자.` },
-    { caption: R`$v$의 모서리는 5개다. 두 색이면 한 색이 적어도 3개다(비둘기집). 여기선 빨강 $vv_1,vv_2,vv_3$.`, focus: ['star'], highlight: { red: ['red3'] } },
+    { caption: R`$v$에서 뻗은 모서리 다섯 개를 두 색으로 칠하면 비둘기집 원리에 따라 적어도 세 개는 같은 색이다. 그림에서는 $vv_1,vv_2,vv_3$이 모두 빨간색이다.`, focus: ['star'], highlight: { red: ['red3'] } },
     { caption: R`이제 $v_1,v_2,v_3$ 사이의 세 모서리만 보면 된다.`, focus: ['red3', 'inner'], highlight: { red: ['red3'] } },
-    { caption: R`하나라도 빨강이면($v_1v_2$) $v$와 함께 **빨간 삼각형**이다.`, focus: ['red3', 'inner'], highlight: { red: ['v-v1', 'v-v2', 'v1-v2'] } },
-    { caption: R`셋 다 파랑이었다면? 그러면 $v_1v_2v_3$ 자체가 **파란 삼각형**이다. 어느 쪽이든 단색 삼각형이 생긴다.`, focus: ['red3', 'inner'], style: { 'v1-v2': { color: 'blue', dash: true } }, highlight: { blue: ['inner'] } },
+    { caption: R`그림의 $v_1v_2$처럼 빨간 모서리가 하나라도 있으면 그 양 끝점과 $v$가 **빨간 삼각형**을 이룬다.`, focus: ['red3', 'inner'], highlight: { red: ['v-v1', 'v-v2', 'v1-v2'] } },
+    { caption: R`세 모서리가 모두 파란색이면 $v_1v_2v_3$이 **파란 삼각형**을 이룬다. 어느 경우든 단색 삼각형이 생긴다.`, focus: ['red3', 'inner'], style: { 'v1-v2': { color: 'blue', dash: true } }, highlight: { blue: ['inner'] } },
   ],
 };
 
@@ -145,11 +145,11 @@ const figC5 = {
   kind: 'graph', layout: 'given', aspect: 1.1, vertices: k5, edges: k5E,
   sets: { red: k5E.filter(e => e.color === 'red').map(e => e.id), blue: k5E.filter(e => e.color === 'blue').map(e => e.id) },
   frames: [
-    { caption: R`$K_5$: 바깥 5-사이클은 빨강, 안쪽 오각별은 파랑.` },
-    { caption: R`빨강만 보면 5-사이클. 삼각형이 없다.`, hide: ['blue'] },
-    { caption: R`파랑만 보면 별 모양의 5-사이클. 역시 삼각형이 없다.`, hide: ['red'] },
-    { caption: R`세 점 $1,2,3$을 골라 보면 빨강 둘, 파랑 하나. 어떤 세 점을 골라도 두 색이 섞인다.`, focus: ['w0-w1', 'w1-w2', 'w0-w2'], highlight: { red: ['w0-w1', 'w1-w2'], blue: ['w0-w2'] } },
-    { caption: R`그러니 점 5개로는 부족하다: $R(3,3)>5$. 앞의 논증과 합치면 $R(3,3)=6$.` },
+    { caption: R`$K_5$를 오각형으로 그린 뒤 바깥쪽 다섯 변은 빨강으로, 안쪽 대각선은 파랑으로 칠한다.` },
+    { caption: R`빨간 모서리만 남기면 5-사이클이므로 삼각형이 없다.`, hide: ['blue'] },
+    { caption: R`파란 모서리도 별 모양의 5-사이클을 이룬다. 선이 교차하는 곳은 꼭짓점이 아니므로 여기에도 삼각형이 없다.`, hide: ['red'] },
+    { caption: R`세 꼭짓점 $1,2,3$을 잇는 모서리 중 두 개는 빨간색이고 하나는 파란색이다. 어떤 세 꼭짓점을 골라도 두 색이 모두 나타난다.`, focus: ['w0-w1', 'w1-w2', 'w0-w2'], highlight: { red: ['w0-w1', 'w1-w2'], blue: ['w0-w2'] } },
+    { caption: R`꼭짓점 다섯 개로는 단색 삼각형을 보장할 수 없으므로 $R(3,3)>5$이다. 앞에서 여섯 개면 충분함을 보였으므로 $R(3,3)=6$이다.` },
   ],
 };
 
@@ -178,12 +178,12 @@ const figSplit = {
     blobs: ['blobA', 'blobB'], names: ['lA', 'lB'], conds: ['cA', 'cB'],
   },
   frames: [
-    { caption: R`$K_N$, $N=R(p-1,q)+R(p,q-1)$. 꼭짓점 $v$ 하나에 주목한다.`, hide: ['vA', 'vB', 'blobs'] },
-    { caption: R`$v$의 모서리 색으로 나머지 $N-1$개 점을 **빨간 이웃 $A$**와 **파란 이웃 $B$**로 나눈다.`, show: ['names'] },
-    { caption: R`$|A|+|B|=N-1$이므로 둘 중 하나는 커야 한다: $|A|\ge R(p-1,q)$ 또는 $|B|\ge R(p,q-1)$.`, show: ['names', 'conds'] },
-    { caption: R`$|A|\ge R(p-1,q)$라 하자. 귀납 가정으로 $A$ 안에 빨간 $K_{p-1}$(그림은 $p=4$)이 있거나 파란 $K_q$가 있다. 파란 $K_q$면 끝.`, show: ['names', 'kA'], highlight: { red: ['kA'] } },
-    { caption: R`빨간 $K_{p-1}$에 $v$를 붙이면 $v$에서 가는 모서리도 모두 빨강이므로 **빨간 $K_p$**.`, show: ['names', 'kA'], highlight: { red: ['kA', 'vA0', 'vA1', 'vA2'] }, focus: ['kA', 'vA0', 'vA1', 'vA2', 'v'] },
-    { caption: R`$B$ 쪽도 대칭: 파란 $K_{q-1}$(그림은 $q=3$)에 $v$를 붙이면 **파란 $K_q$**.`, show: ['names', 'kB01'], highlight: { blue: ['kB01', 'vB0', 'vB1'] }, focus: ['kB01', 'vB0', 'vB1', 'v'] },
+    { caption: R`다음과 같이 $N$을 정하고, 완전그래프 $K_N$의 모서리를 빨강과 파랑으로 칠하자. $$N=R(p-1,q)+R(p,q-1)$$ 꼭짓점 하나를 골라 $v$라고 하자.`, hide: ['vA', 'vB', 'blobs'] },
+    { caption: R`$v$와 빨간 모서리로 이어진 꼭짓점들을 $A$에, 파란 모서리로 이어진 꼭짓점들을 $B$에 모은다. 그러면 $v$를 제외한 $N-1$개의 꼭짓점이 두 집합에 나뉘어 들어간다.`, show: ['names'] },
+    { caption: R`만약 $|A|<R(p-1,q)$이고 $|B|<R(p,q-1)$이라면, 두 집합의 꼭짓점을 모두 합쳐도 많아야 $N-2$개다. 실제로는 $N-1$개이므로 다음 두 조건 중 적어도 하나가 성립한다. $$|A|\ge R(p-1,q)\quad\text{또는}\quad |B|\ge R(p,q-1).$$`, show: ['names', 'conds'] },
+    { caption: R`먼저 $|A|\ge R(p-1,q)$인 경우를 보자. 귀납 가정에 따라 $A$ 안에는 빨간 $K_{p-1}$이나 파란 $K_q$가 있다. 파란 $K_q$를 찾았다면 이미 원하는 결론을 얻었다.`, show: ['names', 'kA'], highlight: { red: ['kA'] } },
+    { caption: R`그림처럼 $p=4$라면 빨간 삼각형에 $v$를 더해 빨간 $K_4$를 만들 수 있다. 일반적으로도 $v$는 $A$의 모든 꼭짓점과 빨간 모서리로 이어져 있으므로, 빨간 $K_{p-1}$에 $v$를 더하면 **빨간 $K_p$**가 된다.`, show: ['names', 'kA'], highlight: { red: ['kA', 'vA0', 'vA1', 'vA2'] }, focus: ['kA', 'vA0', 'vA1', 'vA2', 'v'] },
+    { caption: R`$|B|\ge R(p,q-1)$이면 $B$ 안에 빨간 $K_p$나 파란 $K_{q-1}$이 있다. 후자의 경우에는 $v$를 더하면 **파란 $K_q$**가 된다. 그림에서는 $q=3$이므로 파란 모서리 하나와 $v$가 파란 삼각형을 이룬다.`, show: ['names', 'kB01'], highlight: { blue: ['kB01', 'vB0', 'vB1'] }, focus: ['kB01', 'vB0', 'vB1', 'v'] },
   ],
 };
 
@@ -194,9 +194,9 @@ for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) qE.push(gE('q' + i, 
 const figBase = {
   kind: 'graph', layout: 'given', vertexShape: 'dot', vertices: qv, edges: qE, compare: true,
   frames: [
-    { caption: R`$K_3$를 모두 파랑: 빨간 $K_2$도 파란 $K_4$도 없다. 그래서 $R(2,4)>3$.`, hide: ['q3'] },
-    { caption: R`$K_4$에 빨간 모서리가 하나라도 있으면 그것이 빨간 $K_2$.`, style: { 'q0-q1': { color: 'red', dash: false } }, highlight: { red: ['q0-q1'] } },
-    { caption: R`하나도 없으면 $K_4$ 전체가 파란 $K_4$. 그래서 $R(2,4)=4$.`, highlight: { blue: qE.map(e => e.id) } },
+    { caption: R`$K_3$의 모서리를 모두 파랑으로 칠하면 빨간 $K_2$도 파란 $K_4$도 없다. 따라서 $R(2,4)>3$이다.`, hide: ['q3'] },
+    { caption: R`$K_4$에 빨간 모서리가 하나라도 있으면 그 모서리의 양 끝점이 빨간 $K_2$를 이룬다.`, style: { 'q0-q1': { color: 'red', dash: false } }, highlight: { red: ['q0-q1'] } },
+    { caption: R`빨간 모서리가 없으면 $K_4$ 전체가 파란 $K_4$가 된다. 따라서 $R(2,4)=4$이다.`, highlight: { blue: qE.map(e => e.id) } },
   ],
 };
 
@@ -205,10 +205,10 @@ const figPigeon = {
   kind: 'formula',
   parts: [{ id: 'L', tex: '|A|+|B|' }, { id: 'rel', tex: '=' }, { id: 'Rr', tex: 'N-1' }],
   frames: [
-    { caption: R`$v$를 뺀 점은 모두 $A$ 아니면 $B$에 들어간다.` },
+    { caption: R`$v$를 제외한 꼭짓점은 모두 $A$와 $B$ 중 정확히 한 곳에 속한다.` },
     { caption: R`$N$을 풀어 쓴다.`, labels: { Rr: 'R(p-1,q)+R(p,q-1)-1' }, highlight: ['Rr'] },
-    { caption: R`둘 다 모자라면, 곧 $|A|\le R(p-1,q)-1$이고 $|B|\le R(p,q-1)-1$이면…`, labels: { rel: R`\le`, Rr: R`\bigl(R(p-1,q)-1\bigr)+\bigl(R(p,q-1)-1\bigr)` }, highlight: ['rel', 'Rr'] },
-    { caption: R`…합이 $N-2$ 이하가 되어 $N-1$과 모순. 그러니 $|A|\ge R(p-1,q)$ 또는 $|B|\ge R(p,q-1)$.`, labels: { rel: R`\le`, Rr: 'N-2' }, highlight: ['rel', 'Rr'] },
+    { caption: R`두 집합 모두 필요한 크기에 못 미친다고 가정하자. 즉 $|A|\le R(p-1,q)-1$이고 $|B|\le R(p,q-1)-1$이라고 하자.`, labels: { rel: R`\le`, Rr: R`\bigl(R(p-1,q)-1\bigr)+\bigl(R(p,q-1)-1\bigr)` }, highlight: ['rel', 'Rr'] },
+    { caption: R`그러면 두 집합의 크기를 더해도 $N-2$ 이하이므로 $N-1$과 모순이다. 따라서 $|A|\ge R(p-1,q)$ 또는 $|B|\ge R(p,q-1)$이다.`, labels: { rel: R`\le`, Rr: 'N-2' }, highlight: ['rel', 'Rr'] },
   ],
 };
 
@@ -236,11 +236,11 @@ const figAcase = {
     inA: a6E.map(e => e.id), red3: ['a0a1', 'a1a2', 'a0a2'], blue3: ['a2a3', 'a2a5', 'a3a5'],
   },
   frames: [
-    { caption: R`$p=4,q=3$: $N=R(3,3)+R(4,2)=6+4=10$. $v$의 빨간 이웃 6개, 파란 이웃 3개.` },
-    { caption: R`$|A|=6\ge R(3,3)$이므로 $A$ 안의 칠하기(예 9.2)에는 단색 삼각형이 있다.`, show: ['inA'] },
+    { caption: R`$p=4,q=3$인 경우에는 $N=R(3,3)+R(4,2)=6+4=10$이다. 그림에서 $v$의 빨간 이웃은 여섯 개이고 파란 이웃은 세 개다.` },
+    { caption: R`$|A|=6\ge R(3,3)$이므로 예 9.2에 따라 $A$ 안에는 단색 삼각형이 있다.`, show: ['inA'] },
     { caption: R`여기서는 빨간 삼각형 $a_0a_1a_2$가 있다.`, show: ['inA'], highlight: { red: ['red3'] }, focus: ['red3'] },
     { caption: R`$v$에서 $a_0,a_1,a_2$로 가는 모서리도 빨강이므로 넷이 **빨간 $K_4$**를 이룬다.`, show: ['inA'], highlight: { red: ['red3', 'vA0', 'vA1', 'vA2'] }, focus: ['red3', 'vA0', 'vA1', 'vA2', 'v'] },
-    { caption: R`(파란 삼각형 $a_2a_3a_5$도 있다. 그것은 그 자체로 파란 $K_3=K_q$이다.)`, show: ['inA'], highlight: { blue: ['blue3'] }, focus: ['blue3'] },
+    { caption: R`그림에는 파란 삼각형 $a_2a_3a_5$도 있다. 이 삼각형만으로도 파란 $K_3=K_q$를 찾은 셈이다.`, show: ['inA'], highlight: { blue: ['blue3'] }, focus: ['blue3'] },
   ],
 };
 const cA5 = [1.15, 1.0], cB4 = [1.15, -1.25];
@@ -264,8 +264,8 @@ const figBcase = {
   sets: { inB: bInt.map(e => e.id), redB: bInt.map(e => e.id).filter(id => id !== 'b0b1') },
   frames: [
     { caption: R`이번엔 $|A|=5<R(3,3)$이므로 $|B|=4\ge R(4,2)=4$이다.`, highlight: { blue: ['blobB'] } },
-    { caption: R`$B$ 안에 파란 모서리 $b_0b_1$이 있으면, $v$와 함께 **파란 삼각형** $=$ 파란 $K_q$.`, show: ['inB'], highlight: { blue: ['b0b1', 'vB0', 'vB1'] }, focus: ['b0b1', 'vB0', 'vB1', 'v'] },
-    { caption: R`$B$ 안이 모두 빨강이라면 $B$ 자체가 **빨간 $K_4=K_p$**.`, show: ['inB'], style: { b0b1: { color: 'red', dash: false } }, highlight: { red: ['inB'] }, focus: ['inB'] },
+    { caption: R`$B$ 안에 파란 모서리 $b_0b_1$이 있다면 두 끝점과 $v$가 **파란 삼각형**을 이룬다. 이것이 찾으려던 파란 $K_q$다.`, show: ['inB'], highlight: { blue: ['b0b1', 'vB0', 'vB1'] }, focus: ['b0b1', 'vB0', 'vB1', 'v'] },
+    { caption: R`$B$ 안의 모서리가 모두 빨간색이면 $B$ 자체가 **빨간 $K_4=K_p$**가 된다.`, show: ['inB'], style: { b0b1: { color: 'red', dash: false } }, highlight: { red: ['inB'] }, focus: ['inB'] },
   ],
 };
 
@@ -276,11 +276,11 @@ const figPascal = {
   rows: pq.map(p => pq.map(q => binom(p + q - 2, p - 1))),
   rowLabels: pq.map(p => `p=${p}`), colLabels: pq.map(q => `q=${q}`),
   frames: [
-    { caption: R`칸 $(p,q)$에 상한 $\binom{p+q-2}{p-1}$을 적은 표.` },
-    { caption: R`첫 행과 첫 열은 정확한 값 $R(2,q)=q$, $R(p,2)=p$.`, highlight: { accent: ['r1c1', 'r1c2', 'r1c3', 'r1c4', 'r1c5', 'r2c1', 'r3c1', 'r4c1', 'r5c1'] } },
-    { caption: R`점화식 $R(p,q)\le R(p-1,q)+R(p,q-1)$: 위 칸 + 왼쪽 칸. $(3,3)$: $3+3=6$, 실제로 $R(3,3)=6$.`, highlight: { accent: ['r2c2'], blue: ['r1c2', 'r2c1'] } },
-    { caption: R`$(4,4)$: $10+10=20$. 파스칼 삼각형과 같은 덧셈이라 표 전체가 이항계수가 된다.`, highlight: { accent: ['r3c3'], blue: ['r2c3', 'r3c2'] } },
-    { caption: R`대각선 $R(n,n)\le\binom{2n-2}{n-1}$: $2,6,20,70,252$. $4^n$보다 느리게 큰다.`, highlight: { accent: ['r1c1', 'r2c2', 'r3c3', 'r4c4', 'r5c5'] } },
+    { caption: R`표의 각 칸 $(p,q)$에 램지 수의 상한 $\binom{p+q-2}{p-1}$을 적었다.` },
+    { caption: R`첫 행과 첫 열에는 각각 정확한 값인 $R(2,q)=q$과 $R(p,2)=p$을 적는다.`, highlight: { accent: ['r1c1', 'r1c2', 'r1c3', 'r1c4', 'r1c5', 'r2c1', 'r3c1', 'r4c1', 'r5c1'] } },
+    { caption: R`점화식 $R(p,q)\le R(p-1,q)+R(p,q-1)$에 따라 바로 위 칸과 왼쪽 칸을 더한다. $(3,3)$의 경우 상한은 $3+3=6$이고, 실제로 $R(3,3)=6$이다.`, highlight: { accent: ['r2c2'], blue: ['r1c2', 'r2c1'] } },
+    { caption: R`$(4,4)$에서도 같은 방법으로 $10+10=20$을 얻는다. 파스칼 삼각형과 같은 규칙으로 더하므로 각 칸에 이항계수가 들어간다.`, highlight: { accent: ['r3c3'], blue: ['r2c3', 'r3c2'] } },
+    { caption: R`대각선 $R(n,n)\le\binom{2n-2}{n-1}$에 적힌 값은 $2,6,20,70,252$이다. 이 값은 $4^n$보다 천천히 증가한다.`, highlight: { accent: ['r1c1', 'r2c2', 'r3c3', 'r4c4', 'r5c5'] } },
   ],
 };
 const figBinom = {
@@ -288,16 +288,16 @@ const figBinom = {
   parts: [{ id: 'L', tex: 'R(p,q)' }, { id: 'le', tex: R`\le` }, { id: 'a', tex: 'R(p-1,q)' }, '+', { id: 'b', tex: 'R(p,q-1)' }, { id: 'eq', tex: '' }, { id: 'c', tex: '' }],
   frames: [
     { caption: R`정리 9.3의 점화 부등식에서 출발한다.` },
-    { caption: R`귀납 가정을 첫 항에 쓴다: $(p-1)+q-2=p+q-3$.`, labels: { a: R`\binom{p+q-3}{p-2}` }, highlight: ['a'] },
-    { caption: R`둘째 항에도 쓴다.`, labels: { a: R`\binom{p+q-3}{p-2}`, b: R`\binom{p+q-3}{p-1}` }, highlight: ['b'] },
-    { caption: R`파스칼 항등식으로 합친다.`, labels: { a: R`\binom{p+q-3}{p-2}`, b: R`\binom{p+q-3}{p-1}`, eq: '=', c: R`\binom{p+q-2}{p-1}` }, highlight: ['c'] },
+    { caption: R`첫째 항에 귀납 가정을 적용하면 $(p-1)+q-2=p+q-3$이다.`, labels: { a: R`\binom{p+q-3}{p-2}` }, highlight: ['a'] },
+    { caption: R`같은 귀납 가정을 둘째 항에도 적용한다.`, labels: { a: R`\binom{p+q-3}{p-2}`, b: R`\binom{p+q-3}{p-1}` }, highlight: ['b'] },
+    { caption: R`파스칼 항등식으로 두 이항계수의 합을 하나의 이항계수로 나타낸다.`, labels: { a: R`\binom{p+q-3}{p-2}`, b: R`\binom{p+q-3}{p-1}`, eq: '=', c: R`\binom{p+q-2}{p-1}` }, highlight: ['c'] },
   ],
 };
 const figDiag = {
   kind: 'formula',
   parts: [{ id: 'L', tex: 'R(n,n)' }, { id: 'r1', tex: R`\le` }, { id: 'B', tex: R`\binom{2n-2}{n-1}` }, { id: 'r2', tex: R`\le` }, { id: 'S', tex: R`\sum_{k}\binom{2n-2}{k}` }, { id: 'r3', tex: '=' }, { id: 'P', tex: '2^{2n-2}' }, { id: 'r4', tex: '<' }, { id: 'Q', tex: '4^n' }],
   frames: [
-    { caption: R`$p=q=n$을 넣는다.`, highlight: ['L', 'B'] },
+    { caption: R`이제 $p=q=n$을 대입한다.`, highlight: ['L', 'B'] },
     { caption: R`이항계수 하나는 한 행 전체의 합보다 작거나 같다.`, highlight: ['S'] },
     { caption: R`그 합은 $2^{2n-2}$이고, 이것은 $4^n=2^{2n}$보다 작다.`, highlight: ['P', 'Q'] },
   ],
@@ -314,11 +314,11 @@ const figChv = {
   kind: 'graph', layout: 'given', aspect: 1.9, vertices: chvV, edges: chvE,
   sets: { red: chvRed, blue: chvBlue },
   frames: [
-    { caption: R`$m=4$, $n=3$: 꼭짓점 $(m-1)(n-1)=6$개. 빨간 $K_3$ 두 개, 그 사이는 모두 파랑.` },
-    { caption: R`빨강만 보면 3점짜리 덩어리 둘. 꼭짓점 4개인 나무 $T$는 연결이라 한 덩어리에 들어가야 하는데 자리가 없다.`, hide: ['blue'] },
-    { caption: R`파랑만 보면 두 덩어리 사이 모서리뿐(이분 그래프). 파란 삼각형이 없다.`, hide: ['red'] },
-    { caption: R`세 점을 고르면 둘은 같은 덩어리에 있고(비둘기집), 그 사이는 빨강이다.`, focus: ['a1-a2', 'a1-b1', 'a2-b1'], highlight: { red: ['a1-a2'], blue: ['a1-b1', 'a2-b1'] } },
-    { caption: R`그래서 6점으로는 부족: $R(T,K_3)\ge7$. 정리 9.6은 7점이면 **충분하다**고 말한다.` },
+    { caption: R`$m=4$, $n=3$인 경우를 보자. 꼭짓점 $(m-1)(n-1)=6$개로 빨간 $K_3$ 두 개를 만들고 두 집합 사이의 모서리는 모두 파랑으로 칠한다.` },
+    { caption: R`빨간 연결 성분에는 꼭짓점이 세 개씩만 있다. 앞에서 나무 $T$가 들어갈 수 없었던 것처럼, 길이가 4인 사이클도 들어갈 수 없다.`, hide: ['blue'] },
+    { caption: R`파란 모서리는 두 집합 사이에만 있으므로 파란 그래프는 이분그래프다. 따라서 파란 삼각형이 없다.`, hide: ['red'] },
+    { caption: R`세 꼭짓점을 고르면 비둘기집 원리에 따라 적어도 둘은 같은 집합에 속한다. 그 둘을 잇는 모서리는 빨간색이다.`, focus: ['a1-a2', 'a1-b1', 'a2-b1'], highlight: { red: ['a1-a2'], blue: ['a1-b1', 'a2-b1'] } },
+    { caption: R`앞에서 $R(T,K_3)\ge7$임을 보일 때 쓴 색칠이 여기서도 통한다. 꼭짓점 여섯 개로는 빨간 4-사이클이나 파란 삼각형이 반드시 생기지는 않는다.` },
   ],
 };
 // 10. lower bound m=3, n=4: three red K2's, blue K_{2,2,2}
@@ -333,10 +333,10 @@ const figChvLow = {
   kind: 'graph', layout: 'given', vertexShape: 'dot', aspect: 1.1, vertices: lbV, edges: lbE,
   sets: { red: lbRed, blue: lbBlue },
   frames: [
-    { caption: R`일반형: $K_{m-1}$을 $n-1$개. 여기선 $m=3$, $n=4$: 빨간 $K_2$ 세 개, 나머지는 파랑.` },
-    { caption: R`빨간 덩어리는 2점뿐이라 꼭짓점 3개인 나무가 들어가지 않는다.`, hide: ['blue'] },
-    { caption: R`파랑은 덩어리 사이에만 있다: $(n-1)$-부분 그래프.`, hide: ['red'] },
-    { caption: R`네 점을 고르면 덩어리는 셋뿐이라 둘이 같은 덩어리에 들어간다. 그 사이가 빨강이니 파란 $K_4$는 없다.`, focus: fourEdges, highlight: { red: ['c00-c01'], blue: fourEdges.filter(id => id !== 'c00-c01') } },
+    { caption: R`일반적으로 $K_{m-1}$을 $n-1$개 만든다. 그림에서는 $m=3$, $n=4$이므로 빨간 $K_2$ 세 개를 만들고 나머지 모서리는 파랑으로 칠했다.` },
+    { caption: R`빨간 연결 성분마다 꼭짓점이 두 개뿐이어서 꼭짓점이 세 개인 나무가 들어갈 수 없다.`, hide: ['blue'] },
+    { caption: R`파란 모서리는 서로 다른 집합 사이에만 있으므로 파란 그래프는 $(n-1)$-부분 그래프다.`, hide: ['red'] },
+    { caption: R`네 꼭짓점을 세 집합에서 고르면 적어도 둘은 같은 집합에 속한다. 그 둘을 잇는 모서리가 빨간색이므로 파란 $K_4$는 없다.`, focus: fourEdges, highlight: { red: ['c00-c01'], blue: fourEdges.filter(id => id !== 'c00-c01') } },
   ],
 };
 
@@ -357,10 +357,10 @@ const figCase1 = {
     T('lb', [0.9, 1.4], '파란 이웃 $\\ge (m-1)(n-2)+1=4$'),
   ],
   frames: [
-    { caption: R`$m=4,n=3$, $N=7$. 어떤 $x$의 파란 이웃이 $(m-1)(n-2)+1=4$개 이상이라 하자.` },
-    { caption: R`$4=R(T,K_{n-1})=R(T,K_2)$ (귀납 가정). 그러니 이 이웃들 안에 빨간 $T$나 파란 $K_2$가 있다.`, highlight: { blue: ['blob'] } },
-    { caption: R`파란 $K_{n-1}$(여기선 모서리 $y_2y_3$)에 $x$를 붙이면 **파란 $K_n$**.`, show: ['yy'], highlight: { blue: ['yy', 'xy1', 'xy2'] }, focus: ['yy', 'xy1', 'xy2', 'x'] },
-    { caption: R`빨간 $T$가 나오면 그것으로 끝. 남은 경우는 모든 점의 파란 이웃이 적은 경우다.` },
+    { caption: R`$m=4,n=3$, $N=7$인 경우에 어떤 꼭짓점 $x$의 파란 이웃이 $(m-1)(n-2)+1=4$개 이상이라고 하자.` },
+    { caption: R`귀납 가정에 따라 $4=R(T,K_{n-1})=R(T,K_2)$이다. 따라서 이 이웃들 사이에는 빨간 $T$나 파란 $K_2$가 있다.`, highlight: { blue: ['blob'] } },
+    { caption: R`파란 $K_{n-1}$에 $x$를 더하면 **파란 $K_n$**가 된다. 그림에서 처음 고른 파란 클리크는 모서리 $y_2y_3$이다.`, show: ['yy'], highlight: { blue: ['yy', 'xy1', 'xy2'] }, focus: ['yy', 'xy1', 'xy2', 'x'] },
+    { caption: R`빨간 $T$를 찾았다면 이미 결론을 얻었다. 이제 모든 꼭짓점에서 파란 이웃의 수가 기준에 못 미치는 경우를 살펴보자.` },
   ],
 };
 const figRedDeg = {
@@ -389,11 +389,11 @@ const figGreedy = {
     ...hostEdges.map(([a, b]) => Object.assign({ id: `h${a}-h${b}`, from: 'h' + a, to: 'h' + b }, RED)),
   ],
   frames: [
-    { caption: R`왼쪽: 꼭짓점 $m=4$개인 나무 $T$. 오른쪽: 모든 점의 차수가 $m-1=3$ 이상인 빨간 그래프.` },
-    { caption: R`잎 $\ell_3,\ell_2,\ell_1$을 차례로 떼면 $c$만 남는다. 거꾸로 $c$부터 놓는다: $c\mapsto$ 위쪽 점.`, highlight: { accent: ['tc', 'h1'] }, labels: { h1: '$c$' } },
-    { caption: R`$\ell_1$은 $c$의 상의 이웃 중 빈 곳에. 지켜야 할 것은 이미 놓인 이웃 $c$ 하나뿐이다.`, highlight: { accent: ['tc-t1', 'h0-h1'] }, labels: { h1: '$c$', h0: '$\\ell_1$' } },
-    { caption: R`$\ell_2$도 같은 방식으로.`, highlight: { accent: ['tc-t2', 'h1-h2'] }, labels: { h1: '$c$', h0: '$\\ell_1$', h2: '$\\ell_2$' } },
-    { caption: R`$\ell_3$: $c$의 상은 이웃이 3개인데 둘이 찼다. 쓰인 점은 $m-1$개보다 적으니 빈 이웃이 **반드시** 남는다.`, highlight: { accent: ['tc-t3', 'h1-h5'] }, labels: { h1: '$c$', h0: '$\\ell_1$', h2: '$\\ell_2$', h5: '$\\ell_3$' } },
+    { caption: R`왼쪽은 꼭짓점이 $m=4$개인 나무 $T$이고, 오른쪽은 모든 꼭짓점의 차수가 $m-1=3$ 이상인 빨간 그래프다.` },
+    { caption: R`잎 $\ell_3,\ell_2,\ell_1$을 차례로 떼어 내면 $c$만 남는다. 이번에는 순서를 거슬러 올라가며 $c$를 그림 맨 위의 꼭짓점에 먼저 배치한다.`, highlight: { accent: ['tc', 'h1'] }, labels: { h1: '$c$' } },
+    { caption: R`$\ell_1$은 $c$이 놓인 꼭짓점의 이웃 중 아직 쓰지 않은 곳에 놓는다. 이미 배치한 꼭짓점 가운데 $c$와만 이웃하면 된다.`, highlight: { accent: ['tc-t1', 'h0-h1'] }, labels: { h1: '$c$', h0: '$\\ell_1$' } },
+    { caption: R`$\ell_2$도 같은 방법으로 배치한다.`, highlight: { accent: ['tc-t2', 'h1-h2'] }, labels: { h1: '$c$', h0: '$\\ell_1$', h2: '$\\ell_2$' } },
+    { caption: R`$\ell_3$을 놓을 차례다. $c$이 놓인 꼭짓점의 이웃 세 곳 중 두 곳은 이미 썼다. 사용한 이웃은 $m-1$개보다 적으므로 **빈자리가 남는다**.`, highlight: { accent: ['tc-t3', 'h1-h5'] }, labels: { h1: '$c$', h0: '$\\ell_1$', h2: '$\\ell_2$', h5: '$\\ell_3$' } },
   ],
 };
 
@@ -409,8 +409,8 @@ const figExcept = {
   ],
   sets: { four: ['e0', 'e1', 'e2', 'e3', 'e0-e1', 'e2-e3', 'e0-e2', 'e0-e3', 'e1-e2', 'e1-e3'], five: [...k5.map(v => v.id)] },
   frames: [
-    { caption: R`$m=n=3$에서 공식의 구성: 빨간 $K_2$ 두 개, 사이는 파랑. 4점이므로 공식값은 5.`, show: ['four'], hide: ['five'] },
-    { caption: R`그런데 5점짜리 오각형 칠하기(예 9.2)도 빨간 $C_3$, 파란 $K_3$를 피한다. 그래서 $R(C_3,K_3)=6$: 예외.` },
+    { caption: R`$m=n=3$에서 앞의 방법을 적용하면 빨간 $K_2$ 두 개를 만들고 그 사이를 파랑으로 칠한다. 꼭짓점이 네 개이므로 공식에 대입한 값은 5다.`, show: ['four'], hide: ['five'] },
+    { caption: R`그런데 예 9.2의 오각형처럼 칠하면 꼭짓점이 다섯 개여도 빨간 $C_3$과 파란 $K_3$을 모두 피할 수 있다. 실제로 $R(C_3,K_3)=6$이므로 공식의 예외가 된다.` },
   ],
 };
 
@@ -431,11 +431,11 @@ const figDerived = {
   ],
   sets: { allD: Object.keys(dcol).map(k => 'd' + k), U: ['dab', 'dac', 'dbc'] },
   frames: [
-    { caption: R`$r=3$: 세 점 집합마다 색이 있다. 점 $x$를 하나 고른다.` },
+    { caption: R`$r=3$이면 세 점을 고를 때마다 그 세 점에 색이 하나씩 정해져 있다. 이 중 한 점 $x$를 고정하자.` },
     { caption: R`$\{x,a,b\}$가 빨강이면 쌍 $ab$를 빨강으로 칠한다.`, show: ['Tab', 'dab'], highlight: { red: ['dab'] } },
-    { caption: R`$\{x,c,d\}$가 파랑이면 쌍 $cd$를 파랑으로.`, show: ['Tcd', 'dab', 'dcd'], highlight: { blue: ['dcd'] } },
-    { caption: R`모든 쌍을 이렇게 칠하면 $S\setminus\{x\}$ 위의 **보통 그래프 칠하기**(유도 색칠)가 된다. $r$이 하나 내려갔다.`, show: ['allD'] },
-    { caption: R`$r-1$에 대한 귀납: 유도 색칠에서 빨간 집합 $U$(여기선 $\{a,b,c\}$)나 파란 집합을 찾는다. $r=2$였다면 이것이 정리 9.3의 빨간 이웃/파란 이웃 나누기다.`, show: ['allD'], highlight: { red: ['U'] }, focus: ['U'] },
+    { caption: R`마찬가지로 $\{x,c,d\}$가 파란색이면 $cd$도 파랑으로 칠한다.`, show: ['Tcd', 'dab', 'dcd'], highlight: { blue: ['dcd'] } },
+    { caption: R`모든 쌍을 이렇게 칠하면 $S\setminus\{x\}$ 위의 **완전그래프의 모서리 색칠**을 얻는다. 이 유도 색칠에서는 한 번에 고르는 점의 수 $r$이 하나 줄어든다.`, show: ['allD'] },
+    { caption: R`$r-1$에 대한 귀납 가정을 적용해 유도 색칠에서 빨간 단색 집합 $U$이나 파란 단색 집합을 찾는다. 그림의 빨간 집합은 $\{a,b,c\}$이다. $r=2$이면 정리 9.3에서 이웃을 두 색으로 나누던 과정과 같다.`, show: ['allD'], highlight: { red: ['U'] }, focus: ['U'] },
   ],
 };
 const xE = [0, 1.75];
@@ -452,28 +452,28 @@ const figExtend = {
   ],
   sets: { withX: ['Tu1u2', 'Tu1u3', 'Tu2u3'] },
   frames: [
-    { caption: R`$U$의 모든 쌍이 유도 색칠에서 빨강: 곧 $x$와 $U$의 두 점으로 된 삼중쌍은 모두 빨강이다.` },
-    { caption: R`$|U|=R(p-1,q;3)$. $U$ 안의 **원래** 색칠에서 빨간 단색 $(p-1)$-집합 $W$(여기선 $\{u_1,u_2,u_3\}$, $p=4$)를 찾았다고 하자.`, show: ['Tw'] },
-    { caption: R`$W\cup\{x\}$의 삼중쌍: $x$를 포함하는 셋은 유도 색칠 때문에 빨강, $u_1u_2u_3$은 $W$가 단색이라 빨강. **빨간 단색 $p$-집합**.`, show: ['Tw', 'withX'], focus: ['Tw', 'withX', 'x', 'u1', 'u2', 'u3'] },
-    { caption: R`$U$ 안에 파란 단색 $q$-집합이 나오면 그것으로 끝. 파란 $U$ 쪽은 대칭이다.` },
+    { caption: R`유도 색칠에서 $U$의 모든 쌍이 빨간색이다. 원래 색칠에서는 $x$와 $U$의 두 점으로 이루어진 세 원소 집합이 모두 빨간색이라는 뜻이다.` },
+    { caption: R`$|U|=R(p-1,q;3)$이다. $U$ 안에서 **원래 색칠**을 살펴보니 크기가 $(p-1)$인 빨간 단색 집합 $W$가 있다고 하자. 그림에서는 $\{u_1,u_2,u_3\}$이고 $p=4$이다.`, show: ['Tw'] },
+    { caption: R`$W\cup\{x\}$에서 세 점을 고르자. $x$를 포함하면 유도 색칠의 정의에 따라 빨간색이고, 나머지 $u_1u_2u_3$은 $W$가 단색이므로 빨간색이다. 따라서 **크기가 $p$인 빨간 단색 집합**을 얻는다.`, show: ['Tw', 'withX'], focus: ['Tw', 'withX', 'x', 'u1', 'u2', 'u3'] },
+    { caption: R`$U$ 안에서 크기가 $q$인 파란 단색 집합을 찾았다면 이미 결론을 얻었다. 유도 색칠에서 $U$가 파란색인 경우에는 두 색의 역할을 바꾸면 된다.` },
   ],
 };
 const figPigeon1 = {
   kind: 'plane', view: [-0.6, 4.6, -0.7, 0.9], axes: false,
   elements: [0, 1, 2, 3, 4].map(i => P('z' + i, [i, 0], '', { size: 8, color: ['red', 'blue', 'red', 'blue', 'gray'][i], hidden: i === 4 })),
   frames: [
-    { caption: R`$r=1$: 점 자체를 칠한다. 4점을 빨강 2, 파랑 2로 칠하면 같은 색 3점이 없다.` },
-    { caption: R`5번째 점이 빨강이면 빨강 3점.`, show: ['z4'], style: { z4: { color: 'red' } }, highlight: { red: ['z0', 'z2', 'z4'] } },
-    { caption: R`파랑이면 파랑 3점. 그래서 $R(3,3;1)=5=p+q-1$. 비둘기집 원리 그 자체다.`, show: ['z4'], style: { z4: { color: 'blue' } }, highlight: { blue: ['z1', 'z3', 'z4'] } },
+    { caption: R`$r=1$이면 점에 직접 색을 칠한다. 네 점을 두 개씩 빨강과 파랑으로 나누어 칠하면 같은 색인 세 점을 고를 수 없다.` },
+    { caption: R`다섯 번째 점을 빨강으로 칠하면 빨간 점이 세 개가 된다.`, show: ['z4'], style: { z4: { color: 'red' } }, highlight: { red: ['z0', 'z2', 'z4'] } },
+    { caption: R`파랑으로 칠하면 파란 점이 세 개가 된다. 따라서 비둘기집 원리에 의해 $R(3,3;1)=5=p+q-1$이다.`, show: ['z4'], style: { z4: { color: 'blue' } }, highlight: { blue: ['z1', 'z3', 'z4'] } },
   ],
 };
 const figMulti = {
   kind: 'formula',
   parts: [{ id: 'L', tex: R`R(p_1,\dots,p_k;r)` }, { id: 'rel', tex: R`\le` }, { id: 'Rr', tex: R`R(p_1,M;r)` }, { id: 'w', tex: R`,\qquad M=R(p_2,\dots,p_k;r)` }],
   frames: [
-    { caption: R`색 $2,\dots,k$를 하나의 "파랑"으로 합친다. $M$은 $k$에 대한 귀납으로 존재한다.`, highlight: ['w'] },
-    { caption: R`두 색 정리: 색 1 단색 $p_1$-집합, 또는 "파랑" 단색 $M$-집합.`, highlight: ['Rr'] },
-    { caption: R`그 $M$-집합 안에서는 색 $2,\dots,k$만 쓰이므로, $M$의 정의에 의해 어떤 $i\ge2$에 대해 색 $i$ 단색 $p_i$-집합이 있다.`, highlight: ['L', 'rel', 'Rr'] },
+    { caption: R`색 $2,\dots,k$를 모두 파랑으로 간주한다. $k$에 대한 귀납 가정에 따라 $M$이 존재한다.`, highlight: ['w'] },
+    { caption: R`두 색에 대한 정리를 적용하면 크기가 $p_1$인 색 1의 단색 집합이나 크기가 $M$인 파란 단색 집합이 있다.`, highlight: ['Rr'] },
+    { caption: R`크기가 $M$인 이 집합 안에서는 색 $2,\dots,k$만 쓰인다. 따라서 $M$의 정의에 따라 어떤 $i\ge2$에 대해 색 $i$만 나타나는 크기 $p_i$의 집합을 찾을 수 있다.`, highlight: ['L', 'rel', 'Rr'] },
   ],
 };
 
@@ -494,8 +494,8 @@ const figES4 = {
   ],
   sets: { four: ['h4', 'f0', 'f1', 'f2', 'f3'], five: ['q5', 'g0', 'g1', 'g2', 'g3', 'g4'] },
   frames: [
-    { caption: R`4점: 삼각형과 그 안의 점. 넷이 볼록 위치가 아니다. 그래서 $ES(4)>4$.`, show: ['four'] },
-    { caption: R`5점이면 언제나 넷이 볼록 사각형을 이룬다(초록). 그래서 $ES(4)=5=2^{4-2}+1$.`, show: ['five'] },
+    { caption: R`삼각형의 세 꼭짓점과 그 안의 점 하나는 볼록 사각형을 이루지 않는다. 따라서 $ES(4)>4$이다.`, show: ['four'] },
+    { caption: R`일반 위치의 다섯 점 중에는 그림에서 초록색으로 표시한 것처럼 볼록 사각형을 이루는 네 점이 반드시 있다. 따라서 $ES(4)=5=2^{4-2}+1$이다.`, show: ['five'] },
   ],
 };
 const c1 = [[-1.3, -0.9], [1.3, -1.0], [1.2, 1.0], [-1.1, 1.1], [0.1, 0.1]];
@@ -519,9 +519,9 @@ const figFive = {
   frames: [
     { caption: R`볼록 껍질의 꼭짓점이 넷 이상이면, 그중 넷이 곧 볼록 사각형(초록)이다.`, show: ['one'] },
     { caption: R`아니면 껍질은 삼각형 $ABC$이고 안에 두 점 $p,q$가 있다.`, show: ['two'] },
-    { caption: R`$p$에서 $A,B,C$로 선분을 그으면 삼각형이 세 조각. $q$가 든 조각을 $ABp$라 부르자.`, show: ['two', 'spokes', 'ABp'] },
-    { caption: R`$C$는 $ABp$ 밖, $q$는 안. 그러니 선분 $Cq$는 $Ap$나 $Bp$를 건넌다(여기선 $Ap$).`, show: ['two', 'spokes', 'ABp', 'Cq'], highlight: { accent: ['Cq', 'pA'] } },
-    { caption: R`엇갈리는 두 선분은 볼록 사각형의 대각선이다: 네 점 $A,p,C,q$가 볼록 위치.`, show: ['two', 'quad', 'Cq', 'pA'], highlight: { accent: ['Cq', 'pA'] } },
+    { caption: R`$p$에서 $A,B,C$로 선분을 그으면 삼각형이 세 부분으로 나뉜다. 그중 $q$가 들어 있는 삼각형을 $ABp$라 하자.`, show: ['two', 'spokes', 'ABp'] },
+    { caption: R`$C$는 $ABp$ 밖에 있고 $q$는 그 안에 있다. 따라서 선분 $Cq$는 $Ap$나 $Bp$와 만난다. 그림에서는 $Ap$와 만난다.`, show: ['two', 'spokes', 'ABp', 'Cq'], highlight: { accent: ['Cq', 'pA'] } },
+    { caption: R`서로 교차하는 두 선분을 대각선으로 하는 볼록 사각형이 생긴다. 따라서 네 점 $A,p,C,q$는 볼록 위치에 있다.`, show: ['two', 'quad', 'Cq', 'pA'], highlight: { accent: ['Cq', 'pA'] } },
   ],
 };
 // 16. the interior point forces a non-convex 4-set
@@ -540,76 +540,76 @@ const figTriang = {
     { caption: R`빨강 단색인 $m$점(모든 4-집합이 볼록 위치) 중 $z$가 나머지의 볼록 껍질 안에 있다고 하자.`, highlight: { accent: ['z'] } },
     { caption: R`껍질을 삼각형들로 나눈다.`, show: ['diag'] },
     { caption: R`$z$는 그중 한 삼각형 $P_1P_2P_3$ 안에 있다. 세 점이 한 직선 위에 없으니 변 위는 아니다.`, show: ['diag', 'tri'] },
-    { caption: R`그러면 $\{P_1,P_2,P_3,z\}$는 볼록 위치가 아니다: 파랑인 4-집합. 빨강 단색이라는 데 모순.`, show: ['diag', 'tri'], highlight: { blue: ['tri'], accent: ['z'] } },
+    { caption: R`그러면 $\{P_1,P_2,P_3,z\}$는 볼록 위치에 있지 않으므로 파란색으로 칠해야 한다. 이는 모든 네 점의 조합이 빨간색이라는 가정과 모순이다.`, show: ['diag', 'tri'], highlight: { blue: ['tri'], accent: ['z'] } },
   ],
 };
 
 /* ───────────────────────── pages ───────────────────────── */
 const pages1 = [
-  { id: 'p-ch9-r33', title: '여섯 점이면 단색 삼각형',
-    goal: '램지 수의 정의를 잡고, $R(3,3)=6$을 "한 점의 모서리 → 비둘기집 → 이웃 셋" 논증과 오각형 칠하기로 이해한다.',
-    takeaway: '$K_6$: 한 점에서 같은 색 모서리 셋 → 그 세 이웃 사이가 결정한다. $K_5$: 빨간 오각형 + 파란 오각별은 단색 삼각형이 없다. 그래서 $R(3,3)=6$.',
+  { id: 'p-ch9-r33', title: '꼭짓점이 여섯 개면 왜 단색 삼각형이 생길까?',
+    goal: '램지 수의 뜻을 알아보고 $R(3,3)=6$임을 보인다. 꼭짓점이 여섯 개일 때는 비둘기집 원리를 쓰고, 다섯 개일 때는 오각형의 변과 대각선을 서로 다른 색으로 칠해 본다.',
+    takeaway: '$K_6$에서는 한 꼭짓점에서 뻗은 모서리 중 적어도 세 개가 같은 색이다. 그 세 이웃을 서로 잇는 모서리를 살펴보면 단색 삼각형을 찾을 수 있다. 반면 $K_5$에서는 오각형의 변을 빨강으로, 대각선을 파랑으로 칠하면 단색 삼각형이 생기지 않는다. 따라서 $R(3,3)=6$이다.',
     about: ['def-9.1', 'ex-9.2'],
     blocks: [
-      fig(figR33, R`$K_6$을 어떻게 칠해도 단색 삼각형이 생긴다: 한 점에서 같은 색 모서리 셋을 잡고, 그 끝점들 사이를 본다.`),
+      fig(figR33, R`$K_6$의 모서리를 두 색으로 어떻게 칠해도 단색 삼각형이 생긴다. 한 꼭짓점에서 같은 색의 모서리 세 개를 고른 뒤, 반대편 세 끝점을 잇는 모서리의 색을 살펴보자.`),
       st('def-9.1'),
       st('ex-9.2'),
-      fig(figC5, R`점이 5개뿐이면 단색 삼각형을 피할 수 있다. 빨간 5-사이클과 파란 5-사이클로 나누면 된다.`, R`그래서 6은 가장 작은 값이다.`),
+      fig(figC5, R`꼭짓점이 다섯 개일 때는 모서리를 두 개의 5-사이클로 나누고 각각 다른 색으로 칠하면 단색 삼각형을 피할 수 있다.`, R`단색 삼각형이 반드시 생기는 최소 꼭짓점 수는 6이다.`),
       pf('ex-9.2', { figs: { s1: sf(figR33), s3: sf(figC5) } }),
-      tf(R`$R(3,3)=6$이므로 $K_5$의 모든 2-색칠에는 단색 삼각형이 없다.`, 'X', R`거짓. $R(3,3)=6$은 단색 삼각형이 **없는** $K_5$ 칠하기가 하나 **있다**는 뜻이다(오각형 칠하기). $K_5$를 모두 빨강으로 칠하면 물론 빨간 삼각형이 있다.`),
+      tf(R`$R(3,3)=6$이므로 $K_5$의 모서리를 두 색으로 어떻게 칠해도 단색 삼각형이 생기지 않는다.`, 'X', R`거짓이다. $R(3,3)=6$에서 알 수 있는 것은 $K_5$에서 단색 삼각형을 피하는 색칠이 **적어도 하나** 있다는 점이다. 예를 들어 오각형의 변과 대각선을 서로 다른 색으로 칠하면 된다. 반대로 $K_5$의 모든 모서리를 빨강으로 칠하면 빨간 삼각형이 생긴다.`),
     ] },
-  { id: 'p-ch9-recurrence', title: '한 점으로 쪼개기: $R(p,q)\\le R(p-1,q)+R(p,q-1)$',
-    goal: '한 꼭짓점의 빨간 이웃·파란 이웃 나누기로 램지 수의 존재와 점화 부등식을 증명한다.',
-    takeaway: '$v$의 빨간 이웃 $A$ 또는 파란 이웃 $B$ 중 하나는 충분히 크다. 큰 쪽 안에서 귀납 가정을 쓰고, 필요하면 $v$를 붙인다.',
+  { id: 'p-ch9-recurrence', title: '램지 수의 상한을 구할 때 왜 꼭짓점 하나를 따로 떼어 놓을까?',
+    goal: '한 꼭짓점에서 뻗은 모서리의 색에 따라 이웃을 두 집합으로 나눈다. 이 방법으로 램지 수가 존재함을 보이고, 더 작은 램지 수를 이용해 $R(p,q)$의 상한을 구한다.',
+    takeaway: '두 집합의 크기를 각각의 램지 수와 비교하면 $|A|\\ge R(p-1,q)$이거나 $|B|\\ge R(p,q-1)$이다. 어느 경우든 빨간 $K_p$나 파란 $K_q$를 찾을 수 있으므로 $$R(p,q)\\le R(p-1,q)+R(p,q-1).$$',
     about: ['thm-9.3'],
     blocks: [
-      fig(figSplit, R`한 점 $v$의 모서리 색이 나머지를 $A$(빨강)와 $B$(파랑)로 나눈다. 큰 쪽 안에서 한 단계 작은 문제를 풀고 $v$를 붙인다.`),
+      fig(figSplit, R`빨간 $K_p$를 찾는다고 하자. 꼭짓점 $v$와 빨간 모서리로 이어진 이웃들 사이에서는 빨간 $K_{p-1}$만 찾아도 충분하다. 여기에 $v$를 더하면 빨간 $K_p$가 완성되기 때문이다.`),
       st('thm-9.3'),
-      text(R`예 9.2는 이 논증의 $p=q=3$ 경우다: $N=R(2,3)+R(3,2)=3+3=6$.`),
+      text(R`앞서 예 9.2에서 꼭짓점 여섯 개로 시작한 이유도 여기서 알 수 있다. $p=q=3$을 대입하면 $N=R(2,3)+R(3,2)=3+3=6$이 된다.`),
       pf('thm-9.3', { figs: { s1: sf(figBase), s2: sf(figPigeon), s3: sf(figAcase), s4: sf(figBcase) } }),
-      qn(R`이 증명으로 $R(3,4)$의 상한을 구하라.`, R`$R(3,4)\le R(2,4)+R(3,3)=4+6=10$.`),
+      qn(R`위 부등식에 $p=3$, $q=4$를 대입하면 $R(3,4)$의 상한으로 어떤 값을 얻는가?`, R`$R(3,4)\le R(2,4)+R(3,3)=4+6=10$.`),
     ] },
-  { id: 'p-ch9-binomial', title: '파스칼 표로 위에서 누르기',
-    goal: '점화 부등식을 파스칼 항등식과 맞물려 $R(p,q)\\le\\binom{p+q-2}{p-1}$, 특히 $R(n,n)<4^n$을 얻는다.',
-    takeaway: '점화식이 파스칼 덧셈과 같으니 상한은 이항계수: $R(p,q)\\le\\binom{p+q-2}{p-1}$, $R(n,n)<4^n$.',
+  { id: 'p-ch9-binomial', title: '파스칼 항등식으로 램지 수의 상한 구하기',
+    goal: '점화 부등식에 파스칼 항등식을 적용해 $R(p,q)\\le\\binom{p+q-2}{p-1}$임을 보인다. 특히 두 매개변수가 같을 때는 $R(n,n)<4^n$을 얻는다.',
+    takeaway: '위 칸과 왼쪽 칸의 값을 더하는 규칙은 파스칼 삼각형의 덧셈과 같다. 따라서 이항계수로 램지 수의 상한을 나타낼 수 있다. $R(p,q)\\le\\binom{p+q-2}{p-1}$이고, 특히 $R(n,n)<4^n$이다.',
     about: ['cor-9.4', 'rem-ch9-diagonal'],
     blocks: [
-      fig(figPascal, R`각 칸은 위 칸과 왼쪽 칸의 합 이하다. 파스칼 삼각형과 같은 덧셈이라 상한이 이항계수가 된다.`),
+      fig(figPascal, R`각 램지 수는 바로 위 칸과 왼쪽 칸의 상한을 더한 값 이하이다. 이 덧셈을 반복하면 파스칼 항등식에 따라 각 칸의 상한을 이항계수로 쓸 수 있다.`),
       st('cor-9.4'),
       pf('cor-9.4', { figs: { s2: sf(figBinom), s3: sf(figDiag) } }),
       st('rem-ch9-diagonal', { layer: 'example' }),
     ] },
 ];
 const pages2 = [
-  { id: 'p-ch9-tree-clique', title: '나무 대 클리크: Chvátal 정리',
-    goal: '$R(T,K_n)=(m-1)(n-1)+1$을 하한 구성(빨간 $K_{m-1}$ 조각들)과 상한 논증(파란 이웃이 많으면 귀납, 적으면 탐욕 매장)으로 이해한다.',
-    takeaway: '하한: $K_{m-1}$ 조각 $n-1$개. 상한: 파란 이웃이 많은 점이 있으면 귀납, 없으면 빨간 최소 차수 $\\ge m-1$이라 나무를 탐욕적으로 넣는다.',
+  { id: 'p-ch9-tree-clique', title: '나무와 클리크의 램지 수를 구하는 Chvátal 정리',
+    goal: '$R(T,K_n)=(m-1)(n-1)+1$임을 보이기 위해 먼저 빨간 $K_{m-1}$ 여러 개로 하한을 구한다. 상한을 보일 때는 파란 이웃이 많은 꼭짓점이 있는지에 따라 귀납법을 쓰거나 나무의 꼭짓점을 하나씩 배치한다.',
+    takeaway: '하한을 구할 때는 빨간 $K_{m-1}$을 $n-1$개 만들고 그 사이를 파랑으로 칠한다. 상한을 구할 때는 파란 이웃이 충분히 많은 꼭짓점이 있으면 귀납법을 쓴다. 그런 꼭짓점이 없으면 빨간 그래프의 최소 차수가 $m-1$ 이상이므로 나무를 차례로 매장할 수 있다.',
     about: ['def-9.5', 'thm-9.6'],
     blocks: [
-      fig(figChv, R`빨간 $K_{m-1}$ 조각 $n-1$개에는 빨간 $T$도 파란 $K_n$도 없다. 그래서 $(m-1)(n-1)$점은 부족하다.`),
+      fig(figChv, R`빨간 $K_{m-1}$을 $n-1$개 만들고 서로 다른 집합 사이를 파랑으로 칠하면 빨간 $T$도 파란 $K_n$도 생기지 않는다. 따라서 꼭짓점 $(m-1)(n-1)$개로는 부족하다.`),
       st('def-9.5'),
       st('thm-9.6'),
       pf('thm-9.6', { figs: { s1: sf(figChvLow), s2: sf(figCase1), s3: sf(figRedDeg), s4: sf(figGreedy) } }),
-      qn(R`$T$가 꼭짓점 $m$개인 별 $K_{1,m-1}$이고 $n=2$이면 $R(T,K_2)$는? 직접 확인하라.`, R`공식은 $(m-1)\cdot1+1=m$. $K_m$에 파란 모서리가 있으면 파란 $K_2$, 없으면 $K_m$ 전체가 빨강이라 빨간 별이 있다. $K_{m-1}$을 모두 빨강으로 칠하면 둘 다 없다.`),
+      qn(R`$T$가 꼭짓점이 $m$개인 별 $K_{1,m-1}$이고 $n=2$일 때 $R(T,K_2)$의 값을 구하고, 그 값이 맞는지 직접 확인하라.`, R`공식에 따르면 $(m-1)\cdot1+1=m$이다. $K_m$에 파란 모서리가 있으면 파란 $K_2$가 있다. 없으면 $K_m$ 전체가 빨간색이므로 빨간 별이 있다. 한편 $K_{m-1}$을 모두 빨강으로 칠하면 둘 다 나타나지 않는다.`),
     ] },
   { id: 'p-ch9-cycle-clique', title: '[O] 나무에서 사이클로',
-    goal: '사이클–클리크 램지 수의 최근 결과와 그 하한 구성, 그리고 예외 $(3,3)$을 본다.',
-    takeaway: '$R(C_m,K_n)=(m-1)(n-1)+1$ ($m\\ge n\\ge3$, $(m,n)\\ne(3,3)$). 하한은 나무와 같은 구성. 예외 $R(C_3,K_3)=6$은 오각형 칠하기 때문.',
+    goal: '사이클과 클리크의 램지 수에 관한 최근 결과를 살펴보고, 하한을 구하는 색칠과 $(3,3)$이 예외가 되는 이유를 알아본다.',
+    takeaway: '$m\\ge n\\ge3$이고 $(m,n)\\ne(3,3)$이면 $R(C_m,K_n)=(m-1)(n-1)+1$이다. 하한은 나무의 경우와 같은 색칠로 얻는다. 예외인 $R(C_3,K_3)=6$은 오각형의 변과 대각선을 서로 다른 색으로 칠해 보면 이해할 수 있다.',
     about: ['rem-ch9-cycle-clique'],
     blocks: [
-      fig(figExcept, R`$m=n=3$이면 공식의 구성(4점)보다 오각형 칠하기(5점)가 더 크다. 그래서 $(3,3)$은 예외다.`),
+      fig(figExcept, R`$m=n=3$일 때 앞의 구성으로는 네 꼭짓점만 칠했지만, 오각형을 이용하면 다섯 꼭짓점에서도 단색 삼각형을 피할 수 있다. 이 때문에 $(3,3)$은 예외다.`),
       st('rem-ch9-cycle-clique'),
-      Object.assign(fig(figChv, R`$R(C_4,K_3)\ge7$: 빨간 사이클은 한 조각(3점) 안에 갇혀 $C_4$가 못 되고, 파란 삼각형은 없다.`), { layer: 'example' }),
-      qn(R`하한 구성에서 파란 $K_n$이 없는 이유는?`, R`파란 모서리는 서로 다른 조각 사이에만 있다. $n$개 점을 고르면 조각은 $n-1$개뿐이라 두 점이 같은 조각에 들어가고, 그 사이 모서리는 빨강이다.`),
+      Object.assign(fig(figChv, R`$R(C_4,K_3)\ge7$에서 빨간 사이클은 꼭짓점이 세 개인 한 성분 안에 있으므로 $C_4$가 될 수 없다. 파란 삼각형도 없다.`), { layer: 'example' }),
+      qn(R`하한을 구할 때 사용한 색칠에는 왜 파란 $K_n$이 없을까?`, R`파란 모서리는 서로 다른 집합 사이에만 있다. 꼭짓점 $n$개를 고르면 집합은 $n-1$개뿐이므로 적어도 두 꼭짓점이 같은 집합에 속한다. 그 둘을 잇는 모서리는 빨간색이다.`),
     ] },
 ];
 const pages3 = [
   { id: 'p-ch9-hypergraph', title: '하이퍼그래프 램지 정리',
-    goal: '$r$-집합을 칠하는 램지 수를 정의하고, 한 점 $x$로 만든 유도 색칠로 $r$을 하나 낮추는 Ramsey의 증명을 따라간다.',
-    takeaway: '$x$를 고르고 $(r-1)$-집합 $A$를 $A\cup\{x\}$의 색으로 칠한다. 유도 색칠의 단색 집합 안에서 한 단계 작은 문제를 풀고 $x$를 붙인다. 색이 많으면 색 $2..k$를 하나로 합친다.',
+    goal: '원소가 $r$개인 부분집합을 색칠할 때의 램지 수를 정의한다. 이어 한 점 $x$를 고정해 $r$의 값을 1만큼 줄이는 램지의 증명을 살펴본다.',
+    takeaway: R`$x$를 고정하고 각 $(r-1)$-집합 $A$에 $A\cup\{x\}$의 색을 칠한다. 이렇게 얻은 단색 집합 안에서 더 작은 문제를 푼 뒤 필요하면 $x$를 더한다. 색이 여러 개면 색 $2,\ldots,k$를 한 색으로 묶어 두 색인 경우로 돌아간다.`,
     about: ['def-9.7', 'thm-9.8'],
     blocks: [
-      fig(figDerived, R`삼중쌍 $\{x,a,b\}$의 색을 쌍 $ab$에 옮기면 $r=3$ 문제가 $r=2$ 문제(보통 그래프 칠하기)로 내려간다.`),
+      fig(figDerived, R`세 점 $\{x,a,b\}$의 색을 두 점 $ab$에 옮기면 $r=3$인 문제를 보통 그래프의 모서리를 칠하는 $r=2$인 문제로 바꿀 수 있다.`),
       st('def-9.7'),
       st('thm-9.8'),
       pf('thm-9.8', { figs: { s1: sf(figPigeon1), s4: sf(figExtend), s5: sf(figMulti) } }),
@@ -618,22 +618,22 @@ const pages3 = [
 ];
 const pages4 = [
   { id: 'p-ch9-happy-ending', title: '행복한 결말 정리',
-    goal: '"다섯 점 중 넷은 볼록"이라는 관찰과 4-집합 색칠의 램지 정리로, 충분히 많은 점에는 볼록 $m$-각형이 있음을 보인다.',
-    takeaway: '4-집합을 볼록이면 빨강, 아니면 파랑. 다섯 점이면 파랑 단색이 불가능하므로 $N=R(m,5;4)$점에는 빨강 단색 $m$-집합 = 볼록 위치의 $m$점이 있다.',
+    goal: '일반 위치의 다섯 점 중 네 점이 볼록 사각형을 이룬다는 사실을 먼저 보인다. 이어 네 점씩 묶어 색을 칠하고 램지 정리를 적용해 볼록 $m$각형을 찾는다.',
+    takeaway: '네 점이 볼록 사각형을 이루면 빨강으로, 그렇지 않으면 파랑으로 칠한다. 일반 위치의 다섯 점에서는 모든 네 점의 조합이 파란색일 수 없다. 따라서 $N=R(m,5;4)$개의 점 중 크기가 $m$인 빨간 단색 집합이 있고, 이 $m$개의 점은 볼록 위치에 있다.',
     about: ['def-ch9-convex', 'thm-9.9', 'rem-ch9-es-bounds'],
     blocks: [
-      fig(figES4, R`4점은 볼록 사각형을 피할 수 있지만 5점은 못 피한다. 점이 많아지면 더 큰 볼록 다각형도 피할 수 없다.`),
+      fig(figES4, R`일반 위치의 점이 네 개일 때는 볼록 사각형이 없을 수도 있지만, 다섯 개면 반드시 있다. 점이 충분히 많으면 더 큰 볼록 다각형도 찾을 수 있다.`),
       st('def-ch9-convex'),
       st('thm-9.9'),
       pf('thm-9.9', { figs: { s2: sf(figFive), s4: sf(figTriang) } }),
       st('rem-ch9-es-bounds', { layer: 'example' }),
-      qn(R`위 증명은 $N(4)$로 어떤 값을 주며, 실제 최솟값 $ES(4)$는?`, R`증명의 $N=R(4,5;4)$는 매우 크다. 그러나 증명 첫 단락이 바로 "5점이면 볼록 사각형"이고, 삼각형과 그 안의 점(4점)은 볼록 사각형이 없으므로 $ES(4)=5=2^{4-2}+1$이다.`),
+      qn(R`이 증명에서 얻은 $N(4)$의 값과 실제 최솟값 $ES(4)$는 각각 얼마인가?`, R`이 증명에서는 $N=R(4,5;4)$을 택했다. 하지만 첫 단락에서 이미 다섯 점이면 볼록 사각형이 생긴다는 것을 보였다. 삼각형의 세 꼭짓점과 그 안의 점 하나로는 볼록 사각형을 만들 수 없으므로 $ES(4)=5=2^{4-2}+1$이다.`),
     ] },
 ];
 
 const unit = {
   schema: 'mq/unit@2', id: 'ch9', source: 'kim-gt', title: '9. Ramsey theory',
-  summary: R`충분히 큰 계는 질서 있는 부분을 품는다. $R(3,3)=6$에서 출발해, 한 점의 빨간 이웃·파란 이웃 나누기로 램지 수의 존재와 상한 $R(p,q)\le\binom{p+q-2}{p-1}$을 얻는다. 나무 대 클리크의 정확한 값(Chvátal), 사이클–클리크의 최근 결과, $r$-집합을 칠하는 하이퍼그래프 램지 정리를 거쳐, 볼록 다각형에 관한 행복한 결말 정리로 응용한다.`,
+  summary: R`완전그래프의 모서리를 두 색으로 칠할 때, 꼭짓점이 얼마나 많아야 같은 색의 클리크가 반드시 나타날까? $R(3,3)=6$인 이유를 살펴본 뒤, 한 꼭짓점의 이웃을 모서리 색에 따라 나누어 램지 수가 존재하고 $R(p,q)\le\binom{p+q-2}{p-1}$임을 보인다. 이어 나무와 클리크에 관한 Chvátal의 정리와 사이클과 클리크에 관한 최근 결과를 살펴본다. 마지막으로 원소가 $r$개인 집합에 색을 칠하는 경우로 램지 정리를 확장하고, 이를 이용해 행복한 결말 정리를 증명한다.`,
   origin: { kind: 'manual', createdAt: '2026-12-11', engine: 'claude-opus-5-5', notes: 'pipeline/manual/kim-gt-ch9.mjs' },
   covers: [{ loc: '§9.1–§9.5', pages: [100, 103] }],
   entities: E,
