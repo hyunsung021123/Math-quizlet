@@ -87,6 +87,18 @@
   color: var(--vz-ink, #1B2333);
 }
 .vz-caption p { margin: 0; }
+.vz-lesson {max-width: 580px; margin-inline:auto; padding-bottom:6px;}
+.vz-lesson .vz-caption {display:grid; place-content:center; word-break:keep-all; min-height:3.6em; font-size:1rem; margin:6px auto;}
+.vz-lesson .vz-steps {gap:6px; flex-wrap:wrap; margin-top:10px;}
+.vz-lesson .vz-track {height:3px; background:var(--vz-line); overflow:hidden; border-radius:4px;}
+.vz-lesson .vz-track div {height:100%; background:var(--vz-blue); transform-origin:left center;}
+.vz-lesson .vz-btn.vz-play {background:var(--vz-primary); color:white; min-width:96px; font-size:.84rem;}
+.vz-lesson .vz-speed {border:1px solid var(--vz-line-strong); border-radius:9px; background:white; color:var(--vz-primary); font:inherit; font-size:.86rem; min-height:40px;}
+.vz-lesson .vz-btn.vz-step {padding-inline:8px;}
+@media(max-width:700px){.figure:has(.vz-lesson){margin-inline:0;}}
+.vz-motion {display:flex;gap:6px;align-items:center;justify-content:center;color:var(--vz-ink-soft);font-size:.84rem;margin:8px auto 0;min-height:28px;cursor:pointer;}
+.vz-motion input {accent-color:var(--vz-primary);}
+@media(max-width:480px){.vz-lesson .vz-steps {gap:3px;} .vz-lesson .vz-caption {min-height:4.8em;} .vz-lesson .vz-step-count {min-width:2.5em;} .vz-lesson .vz-btn.vz-play{min-width:76px;padding-inline:5px;}}
 .vz-caption p + p { margin-top: .4em; }
 .vz-panel-caption { font-size: .85rem; }
 

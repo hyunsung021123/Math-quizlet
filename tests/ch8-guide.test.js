@@ -42,9 +42,11 @@ test('chapter 8: four named proof stages and their figures are visible before ex
 });
 
 test('chapter 8: changing the construction, the temporary edge and the cut changes the drawing',()=>{
-  const svg=(id,i,opts)=>renderFrame(visual(id),i,opts).svg;
-  assert.notEqual(svg('restore-preview',0,{params:{s:0}}),svg('restore-preview',0,{params:{s:1}}));
-  for(const i of [0,1,2]) assert.notEqual(svg('test-edge',i),svg('test-edge',i,{toggles:[true]}));
+  const svg=(id,i)=>renderFrame(visual(id),i).svg.replace(/r\d+-/g,'uid-');
+  assert.notEqual(svg('restore-preview',0),svg('restore-preview',1));
+  assert.notEqual(svg('restore-preview',2),svg('restore-preview',3));
+  assert.notEqual(svg('test-edge',0),svg('test-edge',1));
+  assert.notEqual(svg('test-edge',3),svg('test-edge',4));
   assert.notEqual(svg('bond-test',1),svg('bond-test',3));
   assert.equal(visual('bond-pair').compare,true);
 });

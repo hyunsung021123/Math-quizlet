@@ -122,9 +122,14 @@ function blockHTML(b, ctx) {
   const open = blockOpen(layer, ctx.depth);
   let body = blockInner(b, ctx);
   if (!open) {
-    const label = layer === 'rigor'
+    let label = layer === 'rigor'
       ? (b.type === 'proof' ? '엄밀한 증명 펼치기' : '엄밀한 세부 펼치기')
       : (b.type === 'question' ? '연습 문제 펼치기' : '예제·보충 펼치기');
+    if (layer === 'rigor' && ctx.hasRoute && b.ref) {
+      const e = ctx.entityOf(b.ref);
+      const number = e?.label?.match(/\d+\.\d+/)?.[0];
+      if (number) label = esc((KIND_KO[e.kind] || '정리') + ' ' + number + (b.type === 'proof' ? ' 증명' : ''));
+    }
     body = fold(label, body, false, 'layer-fold');
   }
   return `<section class="blk blk-${b.type} layer-${layer}" data-block="${esc(b.id || '')}">` +
@@ -138,6 +143,7 @@ function blockHTML(b, ctx) {
 export function pageHTML(page, ctx) {
   ctx.figures = [];
   ctx.pageTitle = page.title;
+  ctx.hasRoute = page.blocks.some(b => b.waypoint);
   const supp = ctx.supplements || [];
   const placed = new Set();
   let blocks = '';

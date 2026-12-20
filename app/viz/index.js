@@ -10,6 +10,7 @@
 // The page renders figure.caption / figure.explains — mountViz never renders viz.caption.
 // opts: { onFrame(k) } called after the shown frame changes.
 import { mdInline, md, mathHtml } from '../render/markup.js';
+import { mountPlayback } from './playback.js';
 import { VIZ_KINDS, LIMITS } from '../../shared/viz-spec.js';
 import { buildLegacySVG } from './legacy.js';
 import { resolveState, COMPASS } from './core.js';
@@ -380,7 +381,12 @@ function mountScene(root, spec, K, cleanups, api, opts) {
   }
   cleanups.push(() => { if (rafH) caf(rafH); });
 
+  let playback;
   function goTo(k) {
+    jumpTo(k);
+    playback?.manual();
+  }
+  function jumpTo(k) {
     if (compareIdx) return;
     k = Math.max(0, Math.min(frames.length - 1, k | 0));
     if (k === S.frame) return;
@@ -393,6 +399,17 @@ function mountScene(root, spec, K, cleanups, api, opts) {
     if (opts && typeof opts.onFrame === 'function') opts.onFrame(k);
   }
   api.goTo = goTo;
+  if (spec.autoplay && countEl && capEl && typeof IntersectionObserver !== 'undefined') {
+    playback = mountPlayback({
+      root, bar:countEl.parentElement, caption:capEl, frames, state:S, go:jumpTo,
+      draw(values) {
+        Object.assign(S.params, values);
+        syncSliders();
+        renderPanel(panels[0]);
+      }
+    });
+    cleanups.push(() => playback.destroy());
+  }
 
   // keyboard: ← → step through frames when focus is inside the figure (not on a slider)
   const onKey = (e) => {

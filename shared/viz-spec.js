@@ -294,7 +294,7 @@ function resolveRefs(ctx) {
 
 /* ===================== graph ===================== */
 const GRAPH_KEYS = ['kind', 'directed', 'generator', 'vertices', 'edges', 'layout', 'parts', 'layers', 'root', 'direction', 'cols',
-  'showIds', 'vertexShape', 'aspect', 'seed', 'params', 'controls', 'frames', 'compare', 'sets'];
+  'showIds', 'vertexShape', 'aspect', 'seed', 'params', 'controls', 'frames', 'compare', 'sets', 'autoplay'];
 const VERTEX_KEYS = ['id', 'label', 'at', 'hidden', 'labelPos', ...STYLE_FIELDS];
 const EDGE_KEYS = ['id', 'from', 'to', 'label', 'directed', 'bend', 'hidden', ...STYLE_FIELDS];
 const GRAPH_LAYOUTS = ['auto', 'given', 'circle', 'bipartite', 'layered', 'tree', 'grid', 'force'];
@@ -345,6 +345,7 @@ export function graphModel(viz, params = {}, seed) {
 
 function validateGraph(ctx, viz, path) {
   ctx.keys(viz, GRAPH_KEYS, path);
+  checkPlayback(ctx, viz, path);
   const params = collectParams(ctx, viz, path, true);
   const pvars = Object.keys(params);
   if (viz.directed !== undefined && !isBool(viz.directed)) ctx.err(`${path}.directed`, 'true/false');
@@ -449,7 +450,15 @@ function checkAspect(ctx, viz, path) {
 }
 
 /* ===================== plane ===================== */
-const PLANE_KEYS = ['kind', 'view', 'equal', 'axes', 'grid', 'ticks', 'complex', 'elements', 'aspect', 'seed', 'params', 'controls', 'frames', 'compare', 'sets'];
+function checkPlayback(ctx, viz, path) {
+  if (viz.autoplay === undefined) return;
+  if (!isBool(viz.autoplay)) ctx.err(path + '.autoplay', 'boolean이어야 합니다');
+  else if (viz.autoplay && (viz.compare || !Array.isArray(viz.frames) || viz.frames.length < 2 ||
+    viz.frames.some(f => !f || !isStr(f.caption) || !f.caption.trim()))) {
+    ctx.err(path + '.autoplay', '자동 재생에는 자막이 있는 장면이 둘 이상 필요하며 비교 모드와 함께 쓸 수 없습니다.');
+  }
+}
+const PLANE_KEYS = ['kind', 'view', 'equal', 'axes', 'grid', 'ticks', 'complex', 'elements', 'aspect', 'seed', 'params', 'controls', 'frames', 'compare', 'sets', 'autoplay'];
 const EL_COMMON = ['type', 'id', 'hidden', 'when', 'label', 'labelPos', ...STYLE_FIELDS];
 const PLANE_TYPES = {
   point: ['at', 'hollow', 'drag'],
@@ -694,6 +703,7 @@ function vec2(ctx, v, path, vars) {
 
 function validatePlane(ctx, viz, path) {
   ctx.keys(viz, PLANE_KEYS, path);
+  checkPlayback(ctx, viz, path);
   const params = collectParams(ctx, viz, path, true);
   if (viz.view !== undefined) {
     if (!Array.isArray(viz.view) || viz.view.length !== 4 || !viz.view.every(isNum)) ctx.err(`${path}.view`, 'view는 [xmin, xmax, ymin, ymax] 수 4개');
