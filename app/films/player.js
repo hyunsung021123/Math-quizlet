@@ -24,7 +24,7 @@ export function filmHTML(page, before) {
         <button type="button" data-full aria-label="전체 화면" title="전체 화면">⛶</button>
       </div>
     </div>
-    <details class="film-text"><summary>자막으로 읽기</summary>
+    <details class="film-text"><summary title="자막으로 읽기">자막</summary>
       ${cues.map((s,j)=>`<button type="button" data-cue="${4*j}"><span>${seconds(4*j)}</span>${esc(s.replace('\n',' '))}</button>`).join('')}
     </details>
   </figure>`;
@@ -44,7 +44,8 @@ export function mountFilms(card) {
     const ctx=canvas.getContext('2d',{alpha:false});
     const m={stage, time:0, duration, paused:motion.matches, ratio:0, speed};
     m.paint=()=>{
-      renderFilm(ctx,id,m.time);
+      renderFilm(ctx,id,m.time,!document.fullscreenElement);
+      seek.style.setProperty('--played', (100*m.time/duration) + '%');
       seek.value=m.time;
       clock.textContent=seconds(m.time)+' / '+seconds(duration);
       seek.setAttribute('aria-valuetext',clock.textContent);

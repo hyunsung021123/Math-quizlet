@@ -3,6 +3,26 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { pageHTML } from '../app/render/page.js';
 import { lessons, renderFilm } from '../app/films/ch8.js';
+import { readingPlan } from '../app/render/ch8-reading.js';
+
+test('chapter 8 reading order keeps each annotated block and opens all details in rigor',()=>{
+  const unit=JSON.parse(readFileSync(new URL('../content/kim-gt/ch8.json',import.meta.url)));
+  const entities=new Map(unit.entities.map(e=>[e.id,e]));
+  for(const page of unit.parts.flatMap(s=>s.pages)){
+    const groups=readingPlan(page);
+    assert.ok(groups,page.id);
+    const notes=groups.filter(g=>g.title);
+    assert.ok(notes.length>0,page.id);
+    for(const depth of ['study','rigor']){
+      const {html}=pageHTML(page,{depth,entityOf:id=>entities.get(id)});
+      const ids=[...html.matchAll(/data-block="([^"]+)"/g)].map(match=>match[1]);
+      assert.deepEqual(ids.sort(),page.blocks.map(b=>b.id).sort(),page.id);
+      const open=html.match(/class="fold reading-fold"><button[^>]+aria-expanded="true"/g)||[];
+      assert.equal(open.length,depth==='study'?0:notes.length,page.id);
+      assert.ok(!html.includes('class="takeaway"'));
+    }
+  }
+});
 
 test('each chapter 8 page opens with an original short, independent of the step figures',()=>{
   const unit=JSON.parse(readFileSync(new URL('../content/kim-gt/ch8.json',import.meta.url)));

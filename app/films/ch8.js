@@ -1,8 +1,8 @@
 // Self-contained animated lessons. All geometry is evaluated at an absolute
 // time in seconds, so scrubbing and replaying never depend on a previous frame.
 export const lessons = {};
-const TAU=2*Math.PI, O=[500,271], B='#0e192b', W='#f5f7ff', L='#91a7c5', D='#465b77',
- A='#56d9fa', Y='#ffb461', G='#74e4b0', R='#ff758b', V='#bc9bff', palette=[A,Y,G,V,R];
+const TAU=2*Math.PI, O=[500,271], B='#f6f7f9', W='#223449', L='#66798e', D='#aebcc9',
+ A='#2473ad', Y='#c26521', G='#258069', R='#c14058', V='#7957ac', palette=[A,Y,G,V,R];
 const clamp=x=>Math.max(0,Math.min(1,x));
 function ease(x){x=clamp(x);return x*x*(3-2*x);}
 const blend=(a,b,t)=>a.map((n,i)=>n+(b[i]-n)*t);
@@ -23,12 +23,12 @@ function lesson(id,title,script,draw) {
  const cues=script.trim().split('\n').map(s=>s.trim().replace('|','\n'));
  lessons[id]={id,title,cues,draw,duration:cues.length*4};
 }
-export function renderFilm(ctx,id,time){
+export function renderFilm(ctx,id,time,embedded=false){
  const {title,cues,draw,duration}=lessons[id];
  const t=Math.min(duration-.0001,Math.max(0,time)),i=Math.floor(t/4),s=t/4-i;
  const alpha=(x,f)=>{ctx.save();ctx.globalAlpha*=clamp(x);f();ctx.restore();};
  function label([x,y],txt,c=W,size=34,style='sans',align='center'){
-   ctx.font=(style==='math'?'italic 600 '+size+'px Georgia,serif':'600 '+size+'px "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif');
+   ctx.font=(style==='math'?'italic 600 '+size+'px Georgia,serif':'500 '+size+'px Pretendard,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif');
    ctx.fillStyle=c;ctx.textAlign=align;ctx.textBaseline='middle';
    ctx.fillText(txt,x,y,950);
  }
@@ -74,29 +74,26 @@ export function renderFilm(ctx,id,time){
  ctx.save();ctx.scale(ctx.canvas.width/1000,ctx.canvas.height/620);
  ctx.lineJoin=ctx.lineCap='round';
  ctx.fillStyle=B;ctx.fillRect(0,0,1000,620);
- label([36,36],title,A,29,'sans','left');
- const count=cues.length;
- for(let j=0;j<count;j++){
-   const x=968-(count-j)*19;
-   disk([x,35],j===i?6:4,j<=i?A:D);
- }
+ if(!embedded)label([36,36],title,A,29,'sans','left');
+ ctx.save();
+ if(embedded)ctx.translate(0,-22);
  draw({ctx,t,i,s,step,show,label,math,disk,point,nodes,path,trace,edge,fill,alpha,halo,cross});
- edge([36,491],[964,491],D,1.5);
+ ctx.restore();
  const lines=cues[i].split('\n');
  lines.forEach((l,j)=>{
-   const y=555+(j-(lines.length-1)/2)*49;
-   label([500,y],l,W,38);
+   const y=545+(j-(lines.length-1)/2)*50;
+   label([500,y],l,W,embedded && ctx.canvas.clientWidth>530 ? 30 : 39);
  });
  ctx.restore();
  return cues[i];
 }
 
 lesson('kuratowski-proof','축약을 풀 때 무엇이 문제일까?',`
-노란 모서리의 양 끝을 한 점으로 모아 보자.
-꼭짓점이 하나 줄었다.|이 작은 그래프부터 그릴 수 있다면?
+모서리 xy를 줄여 두 점을 하나로 합치자.
+점이 하나 줄었다.|이 작은 그래프부터 그려 보자.
 이제 z를 다시 x와 y로 나눠야 한다.|어느 선을 어느 쪽으로 돌려줄까?
-파란 선은 x로, 주황 선은 y로 간다.|지금은 양쪽이 깔끔하게 갈린다.
-이번에는 아래 두 점의 색을 바꿔 보자.|한 점으로 줄인 그림은 똑같다.
+파란 선은 x로, 주황 선은 y로 간다.|두 색이 한쪽씩 모여 있어 서로 만나지 않는다.
+아래 두 점이 반대쪽에 연결된 경우를 보자.|축약한 그림은 똑같다.
 그런데 다시 나누면 두 선이 만난다.|점을 옮기면 해결될까?
 파란 길이 왼쪽 위와 오른쪽 아래를 잇는다.|이 길을 따라 안쪽이 두 쪽으로 갈린다.
 주황색 두 점은 서로 다른 쪽에 있다.|안을 어떻게 돌아가도 파란 길을 건너야 한다.
@@ -144,7 +141,7 @@ lesson('kuratowski-proof','축약을 풀 때 무엇이 문제일까?',`
  }
 })
 lesson('one-pin','왜 절단점부터 없앨까?',`
-이 그래프가 그릴 수 없는 가장 작은 반례라면|한 점에서 갈라질 수 있을까?
+가장 작은 반례에 절단점 v가 있다고 하자.
 v에서 나눠 보자. 두 조각 모두 더 작다.|그러니 각각 교차 없이 그릴 수 있다.
 두 그림에서 v가 바깥으로 오게 한 다음|그 점만 맞춰 보자.
 원래 그래프가 그대로 그려졌다.|한 점에서 갈라졌다면 반례일 수 없다.
@@ -178,7 +175,7 @@ lesson('two-pin','모서리 하나를 빌려 쓰는 이유',`
 처음부터 점선 xy를 넣고 그려 보자.|그릴 수 있다면 두 점은 같은 면에 놓인다.
 전부 이렇게 그려지면 G까지 그려진다.|반례라면 적어도 한쪽은 그릴 수 없다.
 그쪽만 남기고 나머지를 떼자.|모서리 세 개 대신 하나만 남았다.
-그릴 수 없고 더 작으니 금지된 세분이 있다.|그 세분이 점선을 썼다면 어떻게 할까?
+더 작은 비평면 그래프에는 금지된 세분이 있다.|그 세분에 점선이 들어 있다면?
 떼어 둔 세 모서리를 제자리에 넣는다.|다른 조각을 지나니 겹칠 걱정이 없다.
 결국 원래 그래프에도 그 세분이 있다.|두 점에서 갈라져도 반례가 될 수 없다.`,
 ({t,step,edge,path,point,trace,alpha,fill,nodes,cross,math,label})=>{
@@ -362,7 +359,7 @@ lesson('euler','남는 값은 왜 2일까?',`
 })
 
 lesson('edge-bound','면을 세지 않고도 알 수 있는 것',`
-삼각형마다 세 변에 표시를 남겨 보자.|바깥 면도 잊으면 안 된다.
+삼각형의 세 변에 표시를 하나씩 하자.|바깥 면에서도 같은 방법으로 센다.
 한 모서리에 양쪽에서 하나씩, 표시가 두 개다.|그래서 둘레를 모두 더하면 2m이다.
 면 하나에 적어도 세 표시가 필요하다.|따라서 면은 많아야 2m/3개다.
 오일러 공식에 이 값을 넣어 보자.|이제 점과 선의 수만 남는다.
@@ -451,7 +448,7 @@ lesson('triangulate','면 하나를 둘로 나누면',`
  p.forEach((q,j)=>point(q,W,'abcd'[j],22));
 })
 lesson('tutte','이웃의 평균에 점을 놓으면',`
-이웃들이 당기는 대로 움직이게 두면|모든 점이 한곳에 모여도 균형이다.
+모든 점이 한곳에 모이면|어느 점도 이웃에게 끌려가지 않는다.
 그래서 바깥의 세 점은 움직이지 않게 잡는다.
 안쪽 점만 세 이웃의 평균으로 옮겨 보자.|한쪽으로 당기는 힘이 점점 약해진다.
 평균에 도착하면 세 힘의 합이 0이다.|이것이 Tutte 그림에서 한 점의 조건이다.`,
@@ -784,4 +781,4 @@ lesson('girth-discharging','전하 1이 모자라는 곳',`
 넷째까지는 괜찮다.|다섯째에 보내면 1이 모자란다.
 열 점이 모두 차수 3이라면|꼭짓점에서도 전하를 받을 수 없다.
 그런데 바로 이 배치는 지웠다가 칠할 수 있다.|그래서 가장 작은 반례에는 없다.
-다른 경우에도 음수가 남지 않음을 보이면|전체 합이 −12라는 사실과 모순이다.`,d=>tenFace(d,true))
+다른 경우에도 전하가 모두 0 이상이라면|전체 합이 −12일 수 없다.`,d=>tenFace(d,true))

@@ -37,29 +37,82 @@ body.tutor-open .tutor-btn{ background:var(--primary); color:#fff; }
 .page-goal{ margin-top:6px; color:var(--ink-soft); font-size:.92rem; line-height:1.65; }
 .page-blocks{ display:flex; flex-direction:column; gap:14px; }
 
-/* Chapter 8 animated explanations */
-.proof-film { margin:0 auto 14px; width:100%; max-width:850px; }
-.film-stage { background:#0e192b; border-radius:12px; color:#f5f7ff; overflow:hidden; }
+/* Chapter 8 — diagrams and subtitles share a quiet paper background. */
+.proof-film { margin:0 auto 20px; width:100%; color:#283c52; }
+.film-stage { background:#f6f7f9; border-radius:14px; overflow:hidden; }
 .film-stage canvas { display:block; width:100%; height:auto; cursor:pointer; touch-action:pan-y; }
-.film-controls { display:flex; align-items:center; gap:10px; padding:0 12px 6px; font-size:13px; font-variant-numeric:tabular-nums; white-space:nowrap; }
-.film-controls input { width:0; flex:1; min-width:30px; accent-color:#56d9fa; cursor:pointer; height:32px; }
-.film-controls button,.film-controls select { color:inherit; font:inherit; cursor:pointer; background:#0e192b; border:0; height:38px; padding:0 4px; }
-.film-controls button { font-size:19px; min-width:34px; }
-.film-controls button:hover,.film-controls button:focus-visible { color:#56d9fa; }
+.film-controls { display:flex; align-items:center; gap:12px; margin:0 14px; height:46px; font-size:13px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.film-controls input {
+  appearance:none; width:0; flex:1; min-width:30px; cursor:pointer; height:32px; border:0;
+  background:linear-gradient(to right,#326d99 var(--played,0%),#d7dfe7 var(--played,0%)) center/100% 3px no-repeat;
+}
+.film-controls input::-webkit-slider-thumb { appearance:none; width:11px; height:11px; background:#326d99; border-radius:50%; }
+.film-controls input::-moz-range-thumb { width:11px; height:11px; background:#326d99; border:0; border-radius:50%; }
+.film-controls button,.film-controls select { color:inherit; font:inherit; cursor:pointer; background:transparent; border:0; height:36px; padding:0 3px; }
+.film-controls button { font-size:17px; font-weight:600; min-width:30px; border-radius:7px; }
+.film-controls button:hover,.film-controls button:focus-visible { background:#e4eaf0; }
+.film-stage:not(:fullscreen) select { margin-right:44px; }
 .film-stage:fullscreen { display:flex; flex-direction:column; justify-content:center; border-radius:0; }
 .film-stage:fullscreen canvas { max-height:calc(100dvh - 56px); object-fit:contain; }
-.film-text { margin-top:5px; color:var(--ink-soft); font-size:.85rem; }
-.film-text summary { cursor:pointer; padding:4px 0; width:fit-content; }
-.film-text button { border:0; padding:7px 0; width:100%; background:transparent; text-align:left; display:flex; gap:12px; line-height:1.6; word-break:keep-all; font-size:inherit; color:inherit; cursor:pointer; }
-.film-text button span { color:var(--primary); font-variant-numeric:tabular-nums; }
+.film-text { position:relative; color:var(--ink-soft); font-size:.9rem; }
+.film-text summary { position:absolute; top:-41px; right:50px; padding:0 8px; line-height:36px; list-style:none; cursor:pointer; border-radius:6px; font-size:13px; font-weight:600; }
+.film-text summary::-webkit-details-marker { display:none; }
+.film-text summary:hover,.film-text[open] summary { background:#e4eaf0; color:#214e73; }
+.film-text[open] { padding:10px 0; border-bottom:1px solid var(--line); }
+.film-text button { border:0; padding:7px; width:100%; background:transparent; text-align:left; display:flex; gap:12px; line-height:1.6; word-break:keep-all; font-size:inherit; color:inherit; cursor:pointer; }
+.film-text button span { color:#326d99; font-variant-numeric:tabular-nums; }
 .film-text button:hover { color:var(--primary); }
-.blk:has(.proof-film) .blk-ask { top:auto; bottom:0; }
-@media(max-width:600px){
-  .film-controls { padding:0 5px 2px; gap:3px; font-size:11px; }
-  .film-controls button { min-width:28px; height:34px; }
-  .proof-film { width:calc(100% + 16px); margin-left:-8px; }
+.blk:has(.proof-film) .blk-ask { top:6px; }
+
+/* Keep the main argument continuous. Notes, diagrams and exercises use the same type scale. */
+body:has(.proof-film) { background-image:none; background-color:#f6f6f3; }
+.deck:has(.proof-film) .unit-banner { display:none; }
+.card:has(.proof-film) { --reading-accent:#2c587a; box-shadow:none; border-color:#e2e4e5; word-break:keep-all; overflow-wrap:anywhere; }
+.card:has(.proof-film) .page-title { font-size:clamp(1.22rem,2.2vw,1.55rem); line-height:1.45; letter-spacing:-.032em; }
+.card:has(.proof-film) .page-head { padding:0; margin:0 0 18px; }
+.proof-film + .page-goal { font-size:1.03rem; line-height:1.85; color:var(--ink); margin:0 0 20px; }
+.card:has(.proof-film) .page-blocks { gap:18px; line-height:1.82; }
+.card:has(.proof-film) .prose,.proof-film + .page-goal { text-wrap:pretty; letter-spacing:-.012em; }
+.stage-heading { margin:0 30px 14px 0; font-family:var(--serif); font-size:1.18rem; letter-spacing:-.02em; line-height:1.5; }
+.card:has(.proof-film) .blk:has(.stage-heading) { padding-top:8px; }
+.card:has(.proof-film) .claim { border:none; padding:0; border-radius:0; }
+.card:has(.proof-film) .claim-top { gap:5px; margin-bottom:4px; }
+.card:has(.proof-film) :is(.claim-name,.claim-sub,.claim-type,.proof-head,.tbox-head) {
+  color:var(--reading-accent); background:none; padding:0; font:600 .9rem/1.6 var(--sans); letter-spacing:-.012em;
 }
-.proof-film + .page-goal { margin-bottom:18px; }
+.card:has(.proof-film) .claim-statement { color:#2a394c; }
+.card:has(.proof-film) .tbox { border:0; background:none; padding:0; }
+.card:has(.proof-film) .tbox-head::before { display:none; }
+.card:has(.proof-film) .proof { margin:0; }
+.reading-fold { border-block:1px solid var(--line); }
+.reading-fold > .collapse:not(.open) .reading-notes { visibility:hidden; }
+.card:has(.proof-film) .page-title,.stage-heading { text-wrap:balance; }
+.card:has(.proof-film) .proof-route { margin:0 0 16px; }
+.card:has(.proof-film) .proof-route button { border-radius:0; font-weight:500; }
+.card:has(.proof-film) .proof-route button[aria-current] { background:none; color:var(--reading-accent); font-weight:700; box-shadow:0 2px var(--reading-accent); }
+.card:has(.proof-film) .reading-notes .blk-ask { right:0; }
+.reading-fold + .reading-fold { margin-top:-19px; }
+.reading-fold > .fold-btn { padding:12px 0; border:none; border-radius:0; color:var(--reading-accent); line-height:1.55; font-weight:500; font-size:.93rem; }
+.reading-fold > .fold-btn:hover { color:var(--ink); background:transparent; }
+.reading-fold > .fold-btn .chev { font-size:0; margin:0 7px 0 3px; width:7px; height:7px; border:solid currentColor; border-width:1.5px 1.5px 0 0; transform:rotate(45deg); }
+.reading-fold > .fold-btn.is-open .chev { transform:rotate(135deg); }
+.reading-notes { display:grid; grid-template-columns:minmax(0,1fr); gap:22px; padding:0 3px 22px; }
+.reading-notes .figure { margin:0; }
+.reading-notes .fig-explains { padding:0; border:0; font-weight:400; color:var(--ink-soft); }
+.card:has(.proof-film) .qa { padding:16px 18px; background:#f5f7f9; border-radius:10px; }
+.card:has(.proof-film) .qa-tag { padding:0; font:italic 600 1.08rem/1.65 Georgia,serif; color:var(--reading-accent); background:none; }
+.card:has(.proof-film) .qa-actions { padding-left:24px; }
+.card:has(.proof-film) .qa-actions button { padding:4px 10px; background:white; border:1px solid #d7e1e8; font-weight:500; color:var(--reading-accent); }
+.card:has(.proof-film) .page-marks { border:0; padding:0; margin-top:20px; }
+@media(max-width:600px){
+  .film-controls { margin:0 6px; gap:4px; font-size:11px; height:40px; }
+  .film-controls button { min-width:26px; height:34px; }
+  .film-stage:not(:fullscreen) select { margin-right:36px; }
+  .film-text summary { top:-38px; right:34px; padding:0 6px; font-size:12px; }
+  .proof-film { width:calc(100% + 16px); margin:0 -8px 15px; }
+  .proof-film + .page-goal { font-size:1rem; line-height:1.75; }
+  .card:has(.proof-film) .qa { padding:12px; }
+}
 .proof-route{ position:sticky; top:var(--sticky-h); z-index:12; display:flex; background:var(--surface); padding:6px 0; margin-bottom:10px; border-bottom:1px solid var(--line); }
 .proof-route button{ flex:1; border:0; background:transparent; color:var(--ink-soft); padding:10px 1px; border-radius:7px; font-size:clamp(.74rem,2vw,.9rem); cursor:pointer; word-break:keep-all; }
 .proof-route [aria-current]{ background:var(--primary-soft); color:var(--primary); font-weight:700; }

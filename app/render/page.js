@@ -3,6 +3,7 @@
 import { md, mdInline, escapeHtml as esc } from './markup.js';
 import { blockOpen } from '../depth.js';
 import { filmHTML } from '../films/player.js';
+import { readingPlan } from './ch8-reading.js';
 import { normalizeMath } from '../../shared/tutor-context.js';
 import { KIND_KO, KIND_CLASS, entityTitle } from '../content.js';
 
@@ -43,7 +44,9 @@ function proofList(steps, notes, figs, ctx) {
 function claimHTML(e, ctx, full, hideName) {
   if (!e) return `<div class="claim claim-missing">참조한 정의·정리를 찾을 수 없습니다.</div>`;
   const ko = KIND_KO[e.kind] || e.kind, cls = KIND_CLASS[e.kind] || 'rem';
-  const title = hideName ? '' : e.label && e.name ? `${mdInline(e.label)} <span class="claim-sub">(${mdInline(e.name)})</span>` : mdInline(e.label || e.name || '');
+  const number = ctx.reading && e.label?.match(/8\.\d+/)?.[0];
+  const title = ctx.reading ? [number, hideName ? '' : mdInline(e.name || '')].filter(Boolean).join('　')
+    : hideName ? '' : e.label && e.name ? `${mdInline(e.label)} <span class="claim-sub">(${mdInline(e.name)})</span>` : mdInline(e.label || e.name || '');
   let proof = '';
   if (full && e.proof && e.proof.steps && e.proof.steps.length) {
     proof = fold('증명 보기', `<div class="proof">${proofList(e.proof.steps)}</div>`, blockOpen('rigor', ctx.depth), 'layer-fold');
@@ -120,7 +123,7 @@ function suppHTML(s, isLocal) {
 
 function blockHTML(b, ctx) {
   const layer = b.layer || 'core';
-  const open = blockOpen(layer, ctx.depth);
+  const open = ctx.reading || blockOpen(layer, ctx.depth);
   let body = blockInner(b, ctx);
   if (!open) {
     let label = layer === 'rigor'
@@ -133,7 +136,8 @@ function blockHTML(b, ctx) {
     }
     body = fold(label, body, false, 'layer-fold');
   }
-  if (b.waypoint) body = filmHTML(ctx.filmPage, b.id) + body;
+  if (b.waypoint) body = `<h3 class="stage-heading">${mdInline(b.title)}</h3>` +
+    filmHTML(ctx.filmPage, b.id) + `<div class="prose">${md(b.md)}</div>`;
   return `<section class="blk blk-${b.type} layer-${layer}" data-block="${esc(b.id || '')}">` +
     `<button type="button" class="blk-ask" data-ask="${esc(b.id || '')}" title="이 부분을 튜터에게 묻기" aria-label="튜터에게 묻기">?</button>${body}</section>`;
 }
@@ -146,14 +150,21 @@ export function pageHTML(page, ctx) {
   ctx.figures = [];
   ctx.pageTitle = page.title;
   ctx.filmPage = page;
+  const plan = readingPlan(page);
+  ctx.reading = !!plan;
   ctx.hasRoute = page.blocks.some(b => b.waypoint);
   const supp = ctx.supplements || [];
   const placed = new Set();
-  let blocks = '';
-  for (const b of page.blocks) {
-    blocks += blockHTML(b, ctx);
-    for (const s of supp) if (s.after === b.id && !placed.has(s.id)) { placed.add(s.id); blocks += `<section class="blk blk-supplement local-supp" data-block="${esc(s.id)}">${suppHTML(s, true)}</section>`; }
+  function renderBlock(b) {
+    let html = blockHTML(b, ctx);
+    for (const s of supp) if (s.after === b.id && !placed.has(s.id)) { placed.add(s.id); html += `<section class="blk blk-supplement local-supp" data-block="${esc(s.id)}">${suppHTML(s, true)}</section>`; }
+    return html;
   }
+  let blocks = plan ? plan.map(group => {
+    const html = group.blocks.map(renderBlock).join('');
+    if (!group.title) return html;
+    return fold(esc(group.title), `<div class="reading-notes">${html}</div>`, ctx.depth === 'rigor', 'reading-fold');
+  }).join('') : page.blocks.map(renderBlock).join('');
   for (const s of supp) if (!placed.has(s.id)) blocks += `<section class="blk blk-supplement local-supp" data-block="${esc(s.id)}">${suppHTML(s, true)}</section>`;
 
   const pr = ctx.progress || {};
@@ -161,7 +172,7 @@ export function pageHTML(page, ctx) {
   const goal = page.goal ? `<p class="page-goal">${mdInline(page.goal)}</p>` : '';
   const head = `<header class="page-head"><h2 class="page-title">${mdInline(page.title)}</h2>` +
     (film ? '' : goal) + '</header>' + (film ? film + goal : '');
-  const foot = (page.takeaway ? `<div class="takeaway"><span>핵심</span><div>${mdInline(page.takeaway)}</div></div>` : '') +
+  const foot = (!plan && page.takeaway ? `<div class="takeaway"><span>핵심</span><div>${mdInline(page.takeaway)}</div></div>` : '') +
     `<div class="page-marks"><button type="button" class="mark-btn${pr.ok ? ' is-on' : ''}" data-mark="ok" aria-pressed="${!!pr.ok}">✓ 이해했다</button>` +
     `<button type="button" class="mark-btn flag${pr.flag ? ' is-on' : ''}" data-mark="flag" aria-pressed="${!!pr.flag}">⚑ 다시 보기</button></div>`;
   const stops = page.blocks.filter(b => b.type === 'box' && b.waypoint);
