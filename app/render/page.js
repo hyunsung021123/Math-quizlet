@@ -153,7 +153,10 @@ export function pageHTML(page, ctx) {
   const foot = (page.takeaway ? `<div class="takeaway"><span>핵심</span><div>${mdInline(page.takeaway)}</div></div>` : '') +
     `<div class="page-marks"><button type="button" class="mark-btn${pr.ok ? ' is-on' : ''}" data-mark="ok" aria-pressed="${!!pr.ok}">✓ 이해했다</button>` +
     `<button type="button" class="mark-btn flag${pr.flag ? ' is-on' : ''}" data-mark="flag" aria-pressed="${!!pr.flag}">⚑ 다시 보기</button></div>`;
-  return { html: head + `<div class="page-blocks">${blocks}</div>` + foot, figures: ctx.figures };
+  const stops = page.blocks.filter(b => b.type === 'box' && b.waypoint);
+  const path = stops.length ? '<nav class="proof-route" aria-label="증명 단계">' +
+    stops.map((b,i) => `<button type="button" data-waypoint="${esc(b.id)}">${i+1} ${esc(b.waypoint)}</button>`).join('') + '</nav>' : '';
+  return { html: head + path + `<div class="page-blocks">${blocks}</div>` + foot, figures: ctx.figures };
 }
 
 // Review summary: titles, takeaways and statements of the whole unit on one scroll.

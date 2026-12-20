@@ -2683,5 +2683,7 @@ const unit = {
     { id: 'pt-ch8-girth', title: '8.11 둘레 조건과 확장된 방전 증명', pages: pagesGirth },
   ],
 };
+import { guideChapterEight } from './kim-gt-ch8-guide.mjs';
+guideChapterEight(unit);
 fs.writeFileSync(path.join(root, 'content/kim-gt/ch8.json'), JSON.stringify(unit, null, 1) + '\n');
 console.log('wrote content/kim-gt/ch8.json —', E.length, 'entities,', unit.parts.reduce((s, p) => s + p.pages.length, 0), 'pages');

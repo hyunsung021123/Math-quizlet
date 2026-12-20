@@ -36,6 +36,11 @@ body.tutor-open .tutor-btn{ background:var(--primary); color:#fff; }
 .page-title{ font-family:var(--serif); font-weight:600; font-size:clamp(1.12rem,2.8vw,1.32rem); line-height:1.4; color:var(--ink); }
 .page-goal{ margin-top:6px; color:var(--ink-soft); font-size:.92rem; line-height:1.65; }
 .page-blocks{ display:flex; flex-direction:column; gap:14px; }
+.proof-route{ position:sticky; top:var(--sticky-h); z-index:12; display:flex; background:var(--surface); padding:6px 0; margin-bottom:10px; border-bottom:1px solid var(--line); }
+.proof-route button{ flex:1; border:0; background:transparent; color:var(--ink-soft); padding:10px 1px; border-radius:7px; font-size:clamp(.74rem,2vw,.9rem); cursor:pointer; word-break:keep-all; }
+.proof-route [aria-current]{ background:var(--primary-soft); color:var(--primary); font-weight:700; }
+@media(max-width:960px){ .proof-route{top:calc(var(--sticky-h) + 54px)} }
+@media(max-width:600px){ .blk .vz-panels.vz-compare.vz-n2{ grid-template-columns:1fr; } }
 .blk{ position:relative; }
 .blk-ask{
   position:absolute; top:-6px; right:-8px; z-index:2; width:26px; height:26px; border-radius:50%;

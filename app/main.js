@@ -160,6 +160,7 @@ function renderPage(turned) {
     `<article class="card page-card${turned && !reduced() ? ' is-turning' : ''}" data-page="${esc(x.page.id)}">${html}</article></div>`;
   updateNav();
   const card = $('content').querySelector('.card');
+  mountProofRoute(card);
   mountFigures(card, figures);
   ink.attach(card);
   if (turned) window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
@@ -171,6 +172,37 @@ function sourceLine() {
 }
 
 let vizMod = null;
+// Stay in this page and keep its drawing frames, answers and ink intact.
+function mountProofRoute(card) {
+  const nav = card.querySelector('.proof-route');
+  if (!nav) return;
+  const buttons = [...nav.querySelectorAll('button')];
+  const blocks = new Map([...card.querySelectorAll('[data-block]')].map(el => [el.dataset.block, el]));
+  const targets = buttons.map(b => blocks.get(b.dataset.waypoint));
+  const line = () => nav.getBoundingClientRect().bottom + 12;
+  function update() {
+    const y = line();
+    const index = Math.max(0, targets.findLastIndex(el => el.getBoundingClientRect().top <= y));
+    buttons.forEach((button, i) => {
+      if (index === i) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+    });
+  }
+  buttons.forEach((button, i) => button.addEventListener('click', () => {
+    const offset = parseFloat(getComputedStyle(nav).top) + nav.offsetHeight + 8;
+    window.scrollBy({top: targets[i].getBoundingClientRect().top - offset, behavior: 'instant'});
+    update();
+  }));
+  const observer = new ResizeObserver(update);
+  observer.observe(card);
+  window.addEventListener('scroll', update, {passive:true});
+  S.vizCtrls.push({destroy() {
+    observer.disconnect();
+    window.removeEventListener('scroll', update);
+  }});
+  update();
+}
+
 async function mountFigures(card, figures) {
   if (!figures.length) return;
   try { vizMod = vizMod || await import('./viz/index.js'); }

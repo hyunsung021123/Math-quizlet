@@ -327,7 +327,7 @@ function validatePage(ctx, pg, path, claim, entityOf, covered, legacy) {
 
 const BLOCK_KEYS = {
   text: ['md'],
-  box: ['tone', 'title', 'md', 'collapsed'],
+  box: ['tone', 'title', 'md', 'collapsed', 'waypoint'],
   statement: ['ref', 'show'],
   proof: ['ref', 'steps', 'notes', 'figs', 'title'],
   figure: ['viz', 'caption', 'explains'],
@@ -347,6 +347,7 @@ function validateBlock(ctx, b, path, entityOf, covered, legacy) {
       break;
     case 'box':
       enumField(ctx, b, 'tone', path, BOX_TONES);
+      optStr(ctx, b, 'waypoint', path);
       optStr(ctx, b, 'title', path, { md: true });
       reqStr(ctx, b, 'md', path, { md: true });
       if (b.collapsed !== undefined && typeof b.collapsed !== 'boolean') ctx.err(`${path}.collapsed`, 'boolean이어야 합니다');

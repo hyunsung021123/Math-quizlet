@@ -76,6 +76,10 @@ Exam-prep material is just another source with `kind: "exam"` in `content/` (the
 
 ## Git workflow
 
-Active development happens on the `dev` branch (branched from `main`); commit and push directly to `dev`
-without waiting for confirmation, and don't open a pull request unless explicitly asked. Remember `dev` is the live site:
-run `npm test` and `npm run validate` before pushing.
+Codex leads implementation and publication. Claude reviews by default. Unless the user assigns
+implementation, give feedback with page IDs and concrete suggestions, leaving files and Git unchanged.
+For graph theory, check whether the first picture motivates the next idea, whether a reader can follow
+the argument with proofs folded, and whether the questions leave genuine reasoning to the reader.
+
+The live site tracks `dev`. Run `npm test` and `npm run validate` before publishing.
+For chapter 8, `node pipeline/manual/kim-gt-ch8.mjs` also applies `kim-gt-ch8-guide.mjs`.
