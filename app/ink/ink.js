@@ -13,7 +13,7 @@ const PEN_SEEN = 'pen_seen';
 const ERASE_RADIUS = 16;
 // taps here pass through to the control even in drawing mode (figures stay drawable: annotate them;
 // rotate/drag figures in book mode)
-const INTERACTIVE = 'button, a, select, input, textarea, label, summary, .ref';
+const INTERACTIVE = 'button, a, select, input, textarea, label, summary, .ref, .film-stage';
 
 let getCtx = () => null;     // -> { sid, uid, pid, partPageIds: [] }
 let bookMode = true, erasing = false;

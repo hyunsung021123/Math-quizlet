@@ -36,6 +36,30 @@ body.tutor-open .tutor-btn{ background:var(--primary); color:#fff; }
 .page-title{ font-family:var(--serif); font-weight:600; font-size:clamp(1.12rem,2.8vw,1.32rem); line-height:1.4; color:var(--ink); }
 .page-goal{ margin-top:6px; color:var(--ink-soft); font-size:.92rem; line-height:1.65; }
 .page-blocks{ display:flex; flex-direction:column; gap:14px; }
+
+/* Chapter 8 animated explanations */
+.proof-film { margin:0 auto 14px; width:100%; max-width:850px; }
+.film-stage { background:#0e192b; border-radius:12px; color:#f5f7ff; overflow:hidden; }
+.film-stage canvas { display:block; width:100%; height:auto; cursor:pointer; touch-action:pan-y; }
+.film-controls { display:flex; align-items:center; gap:10px; padding:0 12px 6px; font-size:13px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.film-controls input { width:0; flex:1; min-width:30px; accent-color:#56d9fa; cursor:pointer; height:32px; }
+.film-controls button,.film-controls select { color:inherit; font:inherit; cursor:pointer; background:#0e192b; border:0; height:38px; padding:0 4px; }
+.film-controls button { font-size:19px; min-width:34px; }
+.film-controls button:hover,.film-controls button:focus-visible { color:#56d9fa; }
+.film-stage:fullscreen { display:flex; flex-direction:column; justify-content:center; border-radius:0; }
+.film-stage:fullscreen canvas { max-height:calc(100dvh - 56px); object-fit:contain; }
+.film-text { margin-top:5px; color:var(--ink-soft); font-size:.85rem; }
+.film-text summary { cursor:pointer; padding:4px 0; width:fit-content; }
+.film-text button { border:0; padding:7px 0; width:100%; background:transparent; text-align:left; display:flex; gap:12px; line-height:1.6; word-break:keep-all; font-size:inherit; color:inherit; cursor:pointer; }
+.film-text button span { color:var(--primary); font-variant-numeric:tabular-nums; }
+.film-text button:hover { color:var(--primary); }
+.blk:has(.proof-film) .blk-ask { top:auto; bottom:0; }
+@media(max-width:600px){
+  .film-controls { padding:0 5px 2px; gap:3px; font-size:11px; }
+  .film-controls button { min-width:28px; height:34px; }
+  .proof-film { width:calc(100% + 16px); margin-left:-8px; }
+}
+.proof-film + .page-goal { margin-bottom:18px; }
 .proof-route{ position:sticky; top:var(--sticky-h); z-index:12; display:flex; background:var(--surface); padding:6px 0; margin-bottom:10px; border-bottom:1px solid var(--line); }
 .proof-route button{ flex:1; border:0; background:transparent; color:var(--ink-soft); padding:10px 1px; border-radius:7px; font-size:clamp(.74rem,2vw,.9rem); cursor:pointer; word-break:keep-all; }
 .proof-route [aria-current]{ background:var(--primary-soft); color:var(--primary); font-weight:700; }

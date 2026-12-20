@@ -228,7 +228,7 @@ function twoPins() {
   const pts = {a:[0,0,'sw'],b:[0,4,'nw'],c:[3.4,2.45,'n'],x:[1.06,1.36,'w'],y:[7,1.36,'e'],w:[4.65,1.36,'s']};
   const edges = ['ab','bc','ac','ax','bx','cx','ay','by','cy','xw','wy'];
   return {
-    kind:'plane', autoplay:true, axes:false,view:[-.65,7.7,-.5,4.5],params:{s:0},
+    kind:'plane', axes:false,view:[-.65,7.7,-.5,4.5],params:{s:0},
     elements:[
       ...edges.map(id=>({id,type:'segment',from:id[0],to:id[1],
         ...(['ab','bc','ac'].includes(id)?{color:'blue',width:3}:{}),
@@ -255,7 +255,7 @@ function strategyPreview() {
     x:['2.3-0.74*spread',0],y:['2.3+0.74*spread',0]
   };
   return {
-    kind:'plane',autoplay:true,axes:false,view:[-4.65,4.5,-1.7,1.28],params:{s:0,spread:0},
+    kind:'plane',axes:false,view:[-4.65,4.5,-1.7,1.28],params:{s:0,spread:0},
     elements:[
       ...['ab','bl','la','cd','dr','rc','ef','fg','gh','he','ex','fx','gy','hy','xy'].map(id=>({
         type:'segment', id, from:id[0], to:id[1], ...(id==='xy'?{color:'accent',width:4,when:'spread'}:{})
@@ -359,7 +359,8 @@ function addCaptions(pages) {
     const v = blocks.get(id).viz;
     const captions = lines.trim().split(/\r?\n/);
     if (captions.length !== v.frames.length) throw new Error('Check captions for '+id);
-    v.autoplay = true;
+    // The short film introduces the proof. Its companion figures are for manual study.
+    delete v.autoplay;
     v.frames.forEach((frame,i)=>{ frame.caption = captions[i].trim(); });
     return v;
   }

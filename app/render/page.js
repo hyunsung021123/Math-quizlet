@@ -2,6 +2,7 @@
 // patches can address it. Interactive parts (folds, answers, figures) are wired by hydrate().
 import { md, mdInline, escapeHtml as esc } from './markup.js';
 import { blockOpen } from '../depth.js';
+import { filmHTML } from '../films/player.js';
 import { normalizeMath } from '../../shared/tutor-context.js';
 import { KIND_KO, KIND_CLASS, entityTitle } from '../content.js';
 
@@ -132,6 +133,7 @@ function blockHTML(b, ctx) {
     }
     body = fold(label, body, false, 'layer-fold');
   }
+  if (b.waypoint) body = filmHTML(ctx.filmPage, b.id) + body;
   return `<section class="blk blk-${b.type} layer-${layer}" data-block="${esc(b.id || '')}">` +
     `<button type="button" class="blk-ask" data-ask="${esc(b.id || '')}" title="이 부분을 튜터에게 묻기" aria-label="튜터에게 묻기">?</button>${body}</section>`;
 }
@@ -143,6 +145,7 @@ function blockHTML(b, ctx) {
 export function pageHTML(page, ctx) {
   ctx.figures = [];
   ctx.pageTitle = page.title;
+  ctx.filmPage = page;
   ctx.hasRoute = page.blocks.some(b => b.waypoint);
   const supp = ctx.supplements || [];
   const placed = new Set();
@@ -154,8 +157,10 @@ export function pageHTML(page, ctx) {
   for (const s of supp) if (!placed.has(s.id)) blocks += `<section class="blk blk-supplement local-supp" data-block="${esc(s.id)}">${suppHTML(s, true)}</section>`;
 
   const pr = ctx.progress || {};
+  const film = filmHTML(page);
+  const goal = page.goal ? `<p class="page-goal">${mdInline(page.goal)}</p>` : '';
   const head = `<header class="page-head"><h2 class="page-title">${mdInline(page.title)}</h2>` +
-    (page.goal ? `<p class="page-goal">${mdInline(page.goal)}</p>` : '') + `</header>`;
+    (film ? '' : goal) + '</header>' + (film ? film + goal : '');
   const foot = (page.takeaway ? `<div class="takeaway"><span>핵심</span><div>${mdInline(page.takeaway)}</div></div>` : '') +
     `<div class="page-marks"><button type="button" class="mark-btn${pr.ok ? ' is-on' : ''}" data-mark="ok" aria-pressed="${!!pr.ok}">✓ 이해했다</button>` +
     `<button type="button" class="mark-btn flag${pr.flag ? ' is-on' : ''}" data-mark="flag" aria-pressed="${!!pr.flag}">⚑ 다시 보기</button></div>`;

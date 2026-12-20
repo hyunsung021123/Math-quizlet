@@ -5,6 +5,7 @@ import * as sync from './store/sync.js';
 import { migrateUnitOnce, v1LastPos } from './store/legacy.js';
 import { md, mdInline, escapeHtml as esc, setRefRenderer } from './render/markup.js';
 import { pageHTML, reviewHTML } from './render/page.js';
+import { mountFilms } from './films/player.js';
 import { DEPTHS, step, sequence, inSequence } from './depth.js';
 import * as ink from './ink/ink.js';
 import * as tutor from './tutor/ui.js';
@@ -161,6 +162,8 @@ function renderPage(turned) {
   updateNav();
   const card = $('content').querySelector('.card');
   mountProofRoute(card);
+  const films = mountFilms(card);
+  if (films) S.vizCtrls.push(films);
   mountFigures(card, figures);
   ink.attach(card);
   if (turned) window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
