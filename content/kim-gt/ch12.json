@@ -3,7 +3,7 @@
  "id": "ch12",
  "source": "kim-gt",
  "title": "12. Spectrum of graphs",
- "summary": "그래프를 인접행렬, 결합행렬, 라플라스 행렬로 나타내고 각 꼭짓점에 고유벡터의 성분을 적어 그 의미를 살펴본다. 레일리 몫과 Courant–Fischer 정리를 이용해 $d_{\\mathrm{av}}\\le\\mu_1\\le\\Delta$과 끼워넣기 정리를 증명하고 Wilf의 색칠수 상한 $\\chi\\le\\lfloor\\mu_1\\rfloor+1$을 구한다. 라플라스 행렬의 둘째 고유값 $\\lambda_2$가 연결성과 어떤 관계인지 알아보고, $A^k$로 걷기의 수를 세어 이분그래프의 스펙트럼이 대칭인 이유를 밝힌다. 이어 Motzkin–Straus 정리, Hoffman의 독립수 상한과 색칠수 하한, 행렬–나무 정리를 다룬다. 마지막으로 전기 회로의 에너지를 최소화하는 원리와 유효저항을 배우고 Kirchhoff 공식으로 무작위 생성나무와의 관계를 살펴본다.",
+ "summary": "그래프를 adjacency matrix, incidence matrix, Laplacian matrix로 나타내고 각 vertex에 eigenvector의 성분을 적어 그 의미를 살펴본다. Rayleigh quotient과 Courant–Fischer 정리를 이용해 $d_{\\mathrm{av}}\\le\\mu_1\\le\\Delta$과 interlacing theorem을 증명하고 Wilf의 chromatic number 상한 $\\chi\\le\\lfloor\\mu_1\\rfloor+1$을 구한다. Laplacian matrix의 둘째 eigenvalue $\\lambda_2$가 connectivity와 어떤 관계인지 알아보고, $A^k$로 walk의 수를 세어 bipartite graph의 스펙트럼이 대칭인 이유를 밝힌다. 이어 Motzkin–Straus 정리, Hoffman의 independence number 상한과 chromatic number 하한, Matrix–Tree theorem을 다룬다. 마지막으로 electric circuit의 에너지를 최소화하는 원리와 effective resistance를 배우고 Kirchhoff 공식으로 random spanning tree와의 관계를 살펴본다.",
  "origin": {
   "kind": "manual",
   "createdAt": "2026-12-11",
@@ -24,8 +24,8 @@
    "id": "def-12.1",
    "kind": "definition",
    "label": "Definition 12.1",
-   "name": "인접행렬",
-   "statement": "이 장에서 $G$는 따로 말하지 않으면 꼭짓점 집합이 $[n]$인 단순그래프이다. 그래프 $G$의 **인접행렬**(adjacency matrix) $A=A_G$는 성분이\n$$A_{i,j}=\\begin{cases}1 & ij\\in E(G)\\text{이면}\\\\ 0 & \\text{그 밖}\\end{cases}$$\n인 $n\\times n$ 행렬이다.",
+   "name": "adjacency matrix",
+   "statement": "이 장에서 $G$는 따로 말하지 않으면 vertex set이 $[n]$인 simple graph다. 그래프 $G$의 **adjacency matrix** $A=A_G$는 성분이\n$$A_{i,j}=\\begin{cases}1 & ij\\in E(G)\\text{이면}\\\\ 0 & \\text{그 밖}\\end{cases}$$\n인 $n\\times n$ 행렬이다.",
    "source": {
     "loc": "§12.1",
     "page": 133
@@ -35,8 +35,8 @@
    "id": "def-12.2",
    "kind": "definition",
    "label": "Definition 12.2",
-   "name": "부호 있는 결합행렬",
-   "statement": "$G$의 각 모서리에 임의로 방향을 준다. 이 방향에 대한 $G$의 **부호 있는 결합행렬**(signed incidence matrix) $\\widetilde B=\\widetilde B_G$는 열이 $E(G)$로 첨자 붙은 $n\\times e(G)$ 행렬로, 성분이\n$$\\widetilde B_{i,e}=\\begin{cases}-1 & e\\text{가 }i\\text{에서 나가면},\\\\ +1 & e\\text{가 }i\\text{로 들어오면},\\\\ 0 & \\text{그 밖}\\end{cases}$$\n이다.",
+   "name": "signed incidence matrix",
+   "statement": "$G$의 각 edge에 임의로 방향을 준다. 이 방향에 대한 $G$의 **signed incidence matrix** $\\widetilde B=\\widetilde B_G$는 열이 $E(G)$로 첨자 붙은 $n\\times e(G)$ 행렬로, 성분이\n$$\\widetilde B_{i,e}=\\begin{cases}-1 & e\\text{가 }i\\text{에서 나가면},\\\\ +1 & e\\text{가 }i\\text{로 들어오면},\\\\ 0 & \\text{그 밖}\\end{cases}$$\n이다.",
    "source": {
     "loc": "§12.1",
     "page": 133
@@ -46,8 +46,8 @@
    "id": "def-12.3",
    "kind": "definition",
    "label": "Definition 12.3",
-   "name": "차수행렬",
-   "statement": "그래프 $G$의 **차수행렬**(degree matrix) $D=D_G$는 성분이\n$$D_{i,j}=\\begin{cases}d_G(i) & i=j\\text{이면}\\\\ 0 & \\text{그 밖}\\end{cases}$$\n인 $n\\times n$ 행렬이다.",
+   "name": "degree matrix",
+   "statement": "그래프 $G$의 **degree matrix** $D=D_G$는 성분이\n$$D_{i,j}=\\begin{cases}d_G(i) & i=j\\text{이면}\\\\ 0 & \\text{그 밖}\\end{cases}$$\n인 $n\\times n$ 행렬이다.",
    "source": {
     "loc": "§12.1",
     "page": 133
@@ -57,32 +57,32 @@
    "id": "def-12.4",
    "kind": "definition",
    "label": "Definition 12.4",
-   "name": "라플라스 행렬",
-   "statement": "그래프 $G$의 **라플라스 행렬**(Laplacian matrix) $L_G$는 $n\\times n$ 행렬 $D_G-A_G$이다.",
+   "name": "Laplacian matrix",
+   "statement": "그래프 $G$의 **Laplacian matrix** $L_G$는 $n\\times n$ 행렬 $D_G-A_G$이다.",
    "source": {
     "loc": "§12.1",
     "page": 133
    },
-   "notes": "문맥에서 $G$가 분명하면 아래첨자를 빼고 $A,\\widetilde B,D,L$로 쓴다. 인접행렬과 라플라스 행렬은 실대칭행렬이다."
+   "notes": "문맥에서 $G$가 분명하면 아래첨자를 빼고 $A,\\widetilde B,D,L$로 쓴다. adjacency matrix와 Laplacian matrix는 실대칭행렬이다."
   },
   {
    "id": "thm-12.5",
    "kind": "theorem",
    "label": "Theorem 12.5",
-   "name": "스펙트럼 정리",
-   "statement": "$M$이 $n\\times n$ 실대칭행렬이면 $M$은 실수 고유값 $\\mu_1\\ge\\cdots\\ge\\mu_n$과 서로 직교하는 단위 고유벡터 $\\mathbf u^1,\\dots,\\mathbf u^n$을 가져 $M\\mathbf u^i=\\mu_i\\mathbf u^i$이다.",
+   "name": "spectral theorem",
+   "statement": "$M$이 $n\\times n$ 실대칭행렬이면 $M$은 실수 eigenvalue $\\mu_1\\ge\\cdots\\ge\\mu_n$과 서로 직교하는 단위 eigenvector $\\mathbf u^1,\\dots,\\mathbf u^n$을 가져 $M\\mathbf u^i=\\mu_i\\mathbf u^i$이다.",
    "source": {
     "loc": "§12.1",
     "page": 133
    },
-   "notes": "선형대수의 표준 정리로 원문은 증명하지 않는다. 고유값은 특성다항식 $\\det(xI-M)$의 근이다. 실대칭행렬에서 중복된 고유값의 고유공간 차원은 대수적 중복도와 같으므로, 그 고유공간 안에서 정규직교 고유기저를 고르는 방법은 유일하지 않을 수 있다."
+   "notes": "선형대수의 표준 정리로 원문은 증명하지 않는다. eigenvalue는 characteristic polynomial $\\det(xI-M)$의 근이다. 실대칭행렬에서 중복된 eigenvalue의 고유공간 차원은 대수적 중복도와 같으므로, 그 고유공간 안에서 정규직교 고유기저를 고르는 방법은 유일하지 않을 수 있다."
   },
   {
    "id": "rem-ch12-spectra",
    "kind": "notation",
    "label": "Notation",
-   "name": "인접 스펙트럼과 라플라스 스펙트럼",
-   "statement": "$A_{i,j}$는 $A_G$의 $(i,j)$ 성분이다. 고유벡터는 위첨자로 번호를 붙이고 아래첨자는 좌표에 쓴다: $\\mathbf u^1_i$는 $\\mathbf u^1$의 $i$번째 좌표이다. $\\mu_1\\ge\\cdots\\ge\\mu_n$을 $A_G$의 고유값, $\\mathbf u^1,\\dots,\\mathbf u^n$을 대응하는 고유벡터라 하고, $\\lambda_1\\le\\cdots\\le\\lambda_n$을 $L_G$의 고유값, $\\mathbf v^1,\\dots,\\mathbf v^n$을 대응하는 고유벡터라 하자. $L_G\\mathbf 1=0$이므로 0은 라플라스 행렬의 고유값이다. 아래의 이차형식 항등식은 라플라스 고유값이 모두 음이 아님을 보여 주므로 $0=\\lambda_1\\le\\cdots\\le\\lambda_n$으로 쓴다. $G$가 $d$-정규이면 $L=dI-A$이고 그 고유값은 $d-\\mu_1\\le\\cdots\\le d-\\mu_n$이다. 목록 $\\mu_1\\ge\\cdots\\ge\\mu_n$과 $0=\\lambda_1\\le\\cdots\\le\\lambda_n$을 각각 $G$의 **인접 스펙트럼**과 **라플라스 스펙트럼**이라 한다.",
+   "name": "adjacency spectrum과 Laplacian spectrum",
+   "statement": "$A_{i,j}$는 $A_G$의 $(i,j)$ 성분이다. eigenvector는 위첨자로 번호를 붙이고 아래첨자는 좌표에 쓴다: $\\mathbf u^1_i$는 $\\mathbf u^1$의 $i$번째 좌표이다. $\\mu_1\\ge\\cdots\\ge\\mu_n$을 $A_G$의 eigenvalue, $\\mathbf u^1,\\dots,\\mathbf u^n$을 대응하는 eigenvector라 하고, $\\lambda_1\\le\\cdots\\le\\lambda_n$을 $L_G$의 eigenvalue, $\\mathbf v^1,\\dots,\\mathbf v^n$을 대응하는 eigenvector라 하자. $L_G\\mathbf 1=0$이므로 0은 Laplacian matrix의 eigenvalue이다. 아래의 quadratic form 항등식은 Laplacian eigenvalue가 모두 음이 아님을 보여 주므로 $0=\\lambda_1\\le\\cdots\\le\\lambda_n$으로 쓴다. $G$가 $d$-regular라면 $L=dI-A$이고 그 eigenvalue는 $d-\\mu_1\\le\\cdots\\le d-\\mu_n$이다. 목록 $\\mu_1\\ge\\cdots\\ge\\mu_n$과 $0=\\lambda_1\\le\\cdots\\le\\lambda_n$을 각각 $G$의 **adjacency spectrum**과 **Laplacian spectrum**이라 한다.",
    "source": {
     "loc": "§12.1",
     "page": 134
@@ -97,8 +97,8 @@
    "id": "ex-12.6",
    "kind": "example",
    "label": "Example 12.6",
-   "name": "세 꼭짓점 길의 행렬과 고유벡터",
-   "statement": "꼭짓점 순서가 $1,2,3$인 길 $P_3$을 보자. 인접행렬과 라플라스 행렬은\n$$A=\\begin{pmatrix}0&1&0\\\\1&0&1\\\\0&1&0\\end{pmatrix},\\qquad L=\\begin{pmatrix}1&-1&0\\\\-1&2&-1\\\\0&-1&1\\end{pmatrix}$$\n이다. 벡터 $\\mathbf x=(x_1,x_2,x_3)^T$에 대해 좌표 $(A\\mathbf x)_i$는 $i$의 이웃들에서의 좌표의 합이다. 예컨대\n$$A\\begin{pmatrix}1\\\\\\sqrt2\\\\1\\end{pmatrix}=\\begin{pmatrix}\\sqrt2\\\\2\\\\\\sqrt2\\end{pmatrix}=\\sqrt2\\begin{pmatrix}1\\\\\\sqrt2\\\\1\\end{pmatrix}.$$\n따라서 $\\sqrt2$는 인접 고유값이다: 위 벡터는 $A$를 곱해도 방향이 유지된다. 마찬가지로\n$$L\\begin{pmatrix}1\\\\0\\\\-1\\end{pmatrix}=\\begin{pmatrix}1\\\\0\\\\-1\\end{pmatrix},\\qquad L\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}=\\mathbf 0$$\n이므로 1과 0은 라플라스 고유값이다. 직접 계산하면 $\\det(tI-A)=t(t^2-2)$, $\\det(tI-L)=t(t-1)(t-3)$이다. 따라서 인접 스펙트럼은 $\\{\\sqrt2,0,-\\sqrt2\\}$이고 라플라스 스펙트럼은 $\\{0,1,3\\}$이다.",
+   "name": "세 vertex 길의 행렬과 eigenvector",
+   "statement": "vertex 순서가 $1,2,3$인 길 $P_3$을 보자. adjacency matrix와 Laplacian matrix는\n$$A=\\begin{pmatrix}0&1&0\\\\1&0&1\\\\0&1&0\\end{pmatrix},\\qquad L=\\begin{pmatrix}1&-1&0\\\\-1&2&-1\\\\0&-1&1\\end{pmatrix}$$\n이다. 벡터 $\\mathbf x=(x_1,x_2,x_3)^T$에 대해 좌표 $(A\\mathbf x)_i$는 $i$의 이웃들에서의 좌표의 합이다. 예컨대\n$$A\\begin{pmatrix}1\\\\\\sqrt2\\\\1\\end{pmatrix}=\\begin{pmatrix}\\sqrt2\\\\2\\\\\\sqrt2\\end{pmatrix}=\\sqrt2\\begin{pmatrix}1\\\\\\sqrt2\\\\1\\end{pmatrix}.$$\n따라서 $\\sqrt2$는 인접 eigenvalue이다: 위 벡터는 $A$를 곱해도 방향이 유지된다. 마찬가지로\n$$L\\begin{pmatrix}1\\\\0\\\\-1\\end{pmatrix}=\\begin{pmatrix}1\\\\0\\\\-1\\end{pmatrix},\\qquad L\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}=\\mathbf 0$$\n이므로 1과 0은 Laplacian eigenvalue이다. 직접 계산하면 $\\det(tI-A)=t(t^2-2)$, $\\det(tI-L)=t(t-1)(t-3)$이다. 따라서 adjacency spectrum은 $\\{\\sqrt2,0,-\\sqrt2\\}$이고 Laplacian spectrum은 $\\{0,1,3\\}$이다.",
    "source": {
     "loc": "§12.1",
     "page": 134
@@ -113,7 +113,7 @@
    "kind": "example",
    "label": "Example 12.7",
    "name": "네 가지 표본 스펙트럼",
-   "statement": "비교용으로 쓸 스펙트럼들. 반복되는 값은 표시된 첨자 범위 안에서 그대로 두며, $a^{(m)}$은 고유값 $a$의 중복도가 $m$임을 뜻한다. $P_n,K_n$은 $n\\ge2$, $C_n$은 $n\\ge3$, $a,b\\ge1$이다.\n- $P_n$: 인접 $\\{2\\cos(\\frac{j\\pi}{n+1}):1\\le j\\le n\\}$, 라플라스 $\\{2-2\\cos(\\frac{j\\pi}{n}):0\\le j\\le n-1\\}$.\n- $C_n$: 인접 $\\{2\\cos(\\frac{2\\pi j}{n}):0\\le j\\le n-1\\}$, 라플라스 $\\{2-2\\cos(\\frac{2\\pi j}{n}):0\\le j\\le n-1\\}$.\n- $K_n$: 인접 $\\{n-1,(-1)^{(n-1)}\\}$, 라플라스 $\\{0,n^{(n-1)}\\}$.\n- $K_{a,b}$: 인접 $\\{\\sqrt{ab},-\\sqrt{ab},0^{(a+b-2)}\\}$, 라플라스 $\\{0,a+b,b^{(a-1)},a^{(b-1)}\\}$.\n\n**출처.** $P_n$에서 $k$번째 좌표가 $x_k=\\sin(\\frac{jk\\pi}{n+1})$인 벡터는 경계 조건 $x_0=x_{n+1}=0$ 아래에서 $x_{k-1}+x_{k+1}=2\\cos(j\\pi/(n+1))x_k$를 만족한다. 이것이 $n$개의 인접 고유값을 모두 준다. 같은 점화식에 라플라스 행렬의 끝점 조건을 쓰면 표의 라플라스 스펙트럼이 나온다.\n\n$C_n$에서는 $\\omega=e^{2\\pi i/n}$으로 둔다. 푸리에 벡터 $(1,\\omega^j,\\dots,\\omega^{(n-1)j})^T$는 인접 고유값 $\\omega^j+\\omega^{-j}=2\\cos(2\\pi j/n)$을 가진다. $C_n$은 2-정규이므로 이 값들을 2에서 빼면 라플라스 스펙트럼이다. 복소 벡터를 쓰면 계산이 짧고, 실수부와 허수부가 실수 고유벡터를 준다.\n\n끝으로 $A_{K_n}=J-I$이다. 여기서 $J$(또는 $J_{p\\times q}$)는 해당 크기의 모든 성분이 1인 행렬이다. 모든 성분이 1인 벡터는 고유값 $n-1$을, 그 직교여공간은 고유값 $-1$을 가진다. $K_{a,b}$의 두 부분을 차례로 놓으면\n$$A_{K_{a,b}}=\\begin{pmatrix}0&J_{a\\times b}\\\\J_{b\\times a}&0\\end{pmatrix}$$\n이다. 한 부분 안에서 좌표의 합이 0인 벡터들이 고유값 0을 준다. 각 부분에서 상수인 벡터에서는 고유값 방정식이 $\\mu x=by$, $\\mu y=ax$가 되어 $\\mu=\\pm\\sqrt{ab}$이다. 라플라스 계산도 비슷한데, 첫 부분의 차수는 $b$, 둘째 부분의 차수는 $a$이다.",
+   "statement": "비교용으로 쓸 스펙트럼들. 반복되는 값은 표시된 첨자 범위 안에서 그대로 두며, $a^{(m)}$은 eigenvalue $a$의 중복도가 $m$임을 뜻한다. $P_n,K_n$은 $n\\ge2$, $C_n$은 $n\\ge3$, $a,b\\ge1$이다.\n- $P_n$: 인접 $\\{2\\cos(\\frac{j\\pi}{n+1}):1\\le j\\le n\\}$, Laplacian $\\{2-2\\cos(\\frac{j\\pi}{n}):0\\le j\\le n-1\\}$.\n- $C_n$: 인접 $\\{2\\cos(\\frac{2\\pi j}{n}):0\\le j\\le n-1\\}$, Laplacian $\\{2-2\\cos(\\frac{2\\pi j}{n}):0\\le j\\le n-1\\}$.\n- $K_n$: 인접 $\\{n-1,(-1)^{(n-1)}\\}$, Laplacian $\\{0,n^{(n-1)}\\}$.\n- $K_{a,b}$: 인접 $\\{\\sqrt{ab},-\\sqrt{ab},0^{(a+b-2)}\\}$, Laplacian $\\{0,a+b,b^{(a-1)},a^{(b-1)}\\}$.\n\n**출처.** $P_n$에서 $k$번째 좌표가 $x_k=\\sin(\\frac{jk\\pi}{n+1})$인 벡터는 경계 조건 $x_0=x_{n+1}=0$ 아래에서 $x_{k-1}+x_{k+1}=2\\cos(j\\pi/(n+1))x_k$를 만족한다. 이것이 $n$개의 인접 eigenvalue를 모두 준다. 같은 점화식에 Laplacian matrix의 끝점 조건을 쓰면 표의 Laplacian spectrum이 나온다.\n\n$C_n$에서는 $\\omega=e^{2\\pi i/n}$으로 둔다. 푸리에 벡터 $(1,\\omega^j,\\dots,\\omega^{(n-1)j})^T$는 인접 eigenvalue $\\omega^j+\\omega^{-j}=2\\cos(2\\pi j/n)$을 가진다. $C_n$은 2-regular이므로 이 값들을 2에서 빼면 Laplacian spectrum이다. 복소 벡터를 쓰면 계산이 짧고, 실수부와 허수부가 실수 eigenvector를 준다.\n\n끝으로 $A_{K_n}=J-I$이다. 여기서 $J$(또는 $J_{p\\times q}$)는 해당 크기의 모든 성분이 1인 행렬이다. 모든 성분이 1인 벡터는 eigenvalue $n-1$을, 그 직교여공간은 eigenvalue $-1$을 가진다. $K_{a,b}$의 두 부분을 차례로 놓으면\n$$A_{K_{a,b}}=\\begin{pmatrix}0&J_{a\\times b}\\\\J_{b\\times a}&0\\end{pmatrix}$$\n이다. 한 부분 안에서 좌표의 합이 0인 벡터들이 eigenvalue 0을 준다. 각 부분에서 상수인 벡터에서는 eigenvalue 방정식이 $\\mu x=by$, $\\mu y=ax$가 되어 $\\mu=\\pm\\sqrt{ab}$이다. Laplacian 계산도 비슷한데, 첫 부분의 degree는 $b$, 둘째 부분의 degree는 $a$이다.",
    "source": {
     "loc": "§12.1",
     "page": 134
@@ -128,7 +128,7 @@
    "id": "prop-12.8",
    "kind": "proposition",
    "label": "Proposition 12.8",
-   "statement": "$G$의 모든 방향 주기에 대해 부호 있는 결합행렬은 $\\widetilde B\\widetilde B^T=L_G$를 만족한다.",
+   "statement": "$G$의 모든 방향 주기에 대해 signed incidence matrix는 $\\widetilde B\\widetilde B^T=L_G$를 만족한다.",
    "source": {
     "loc": "§12.1",
     "page": 135
@@ -145,13 +145,13 @@
      },
      {
       "id": "s2",
-      "md": "$i=j$이면 $i$에 붙은 모든 모서리가 $(\\pm1)^2=1$을 기여하고 다른 모서리는 0을 기여하므로 합은 $d_G(i)$이다.",
+      "md": "$i=j$이면 $i$에 붙은 모든 edge가 $(\\pm1)^2=1$을 기여하고 다른 edge는 0을 기여하므로 합은 $d_G(i)$이다.",
       "why": "$\\widetilde B_{i,e}\\neq0$인 것은 $e$가 $i$에 붙어 있을 때뿐이다."
      },
      {
       "id": "s3",
-      "md": "$i\\ne j$이면 $i$와 $j$를 잇는 모서리만 기여할 수 있다. 그 모서리는 둘 중 하나에서 나가 다른 하나로 들어가므로 $(-1)(+1)=-1$을 기여한다. 따라서 $(i,j)$ 성분은 $ij\\in E(G)$일 때 $-1$, 아니면 0이다.",
-      "why": "단순그래프이므로 $i$와 $j$를 잇는 모서리는 많아야 하나다."
+      "md": "$i\\ne j$이면 $i$와 $j$를 잇는 edge만 기여할 수 있다. 그 edge는 둘 중 하나에서 나가 다른 하나로 들어가므로 $(-1)(+1)=-1$을 기여한다. 따라서 $(i,j)$ 성분은 $ij\\in E(G)$일 때 $-1$, 아니면 0이다.",
+      "why": "simple graph이므로 $i$와 $j$를 잇는 edge는 많아야 하나다."
      },
      {
       "id": "s4",
@@ -164,8 +164,8 @@
    "id": "rem-ch12-psd",
    "kind": "remark",
    "label": "Remark",
-   "name": "라플라스 이차형식",
-   "statement": "따라서 $L_G$는 양의 준정부호이다: 모든 $\\mathbf x\\in\\mathbb R^n$에 대해\n$$\\mathbf x^TL_G\\mathbf x=\\|\\widetilde B^T\\mathbf x\\|^2=\\sum_{ij\\in E(G)}(\\mathbf x_i-\\mathbf x_j)^2\\ge0$$\n이다. 모서리 $ij$에서 $\\widetilde B^T\\mathbf x$의 좌표가 $\\pm(\\mathbf x_i-\\mathbf x_j)$이기 때문이다. 특히 $L_G$의 고유값은 모두 음이 아니다.",
+   "name": "Laplacian quadratic form",
+   "statement": "따라서 $L_G$는 양의 준정부호이다: 모든 $\\mathbf x\\in\\mathbb R^n$에 대해\n$$\\mathbf x^TL_G\\mathbf x=\\|\\widetilde B^T\\mathbf x\\|^2=\\sum_{ij\\in E(G)}(\\mathbf x_i-\\mathbf x_j)^2\\ge0$$\n이다. edge $ij$에서 $\\widetilde B^T\\mathbf x$의 좌표가 $\\pm(\\mathbf x_i-\\mathbf x_j)$이기 때문이다. 특히 $L_G$의 eigenvalue는 모두 음이 아니다.",
    "source": {
     "loc": "§12.1",
     "page": 135
@@ -178,8 +178,8 @@
    "id": "not-ch12-charvec",
    "kind": "notation",
    "label": "Notation",
-   "name": "특성벡터와 $e_G(S,T)$",
-   "statement": "$S\\subseteq[n]$에 대해 $\\mathbf 1_S$를 $S$의 특성벡터라 한다. $S,T\\subseteq V(G)$에 대해 $e_G(S,T)$는 $S$와 $T$ 사이의 모서리 수인데, $S\\cap T$ 안의 모서리는 두 번 센다.",
+   "name": "characteristic vector와 $e_G(S,T)$",
+   "statement": "$S\\subseteq[n]$에 대해 $\\mathbf 1_S$를 $S$의 characteristic vector라 한다. $S,T\\subseteq V(G)$에 대해 $e_G(S,T)$는 $S$와 $T$ 사이의 edge 수인데, $S\\cap T$ 안의 edge는 두 번 센다.",
    "source": {
     "loc": "§12.1",
     "page": 135
@@ -202,12 +202,12 @@
     "steps": [
      {
       "id": "s1",
-      "md": "$\\mathbf x^TA_G\\mathbf y=\\sum_{i,j}\\mathbf x_iA_{i,j}\\mathbf y_j$이고 $A_{i,j}=1$인 것은 $ij\\in E(G)$일 때뿐이다. 모서리 $\\{i,j\\}$ 하나는 순서쌍 $(i,j)$와 $(j,i)$로 두 번 나타나 $\\mathbf x_i\\mathbf y_j+\\mathbf x_j\\mathbf y_i$를 기여한다."
+      "md": "$\\mathbf x^TA_G\\mathbf y=\\sum_{i,j}\\mathbf x_iA_{i,j}\\mathbf y_j$이고 $A_{i,j}=1$인 것은 $ij\\in E(G)$일 때뿐이다. edge $\\{i,j\\}$ 하나는 순서쌍 $(i,j)$와 $(j,i)$로 두 번 나타나 $\\mathbf x_i\\mathbf y_j+\\mathbf x_j\\mathbf y_i$를 기여한다."
      },
      {
       "id": "s2",
-      "md": "$\\mathbf x=\\mathbf 1_{S_1}$, $\\mathbf y=\\mathbf 1_{S_2}$로 두면 모서리 $\\{i,j\\}$의 기여는 $[i\\in S_1,j\\in S_2]+[j\\in S_1,i\\in S_2]$이다. 한 끝이 $S_1$에, 다른 끝이 $S_2$에 있으면 1 이상이고, 두 끝이 모두 $S_1\\cap S_2$에 있으면 정확히 2이다. 합은 $e_G(S_1,S_2)$이다.",
-      "why": "$e_G$의 정의에서 $S_1\\cap S_2$ 안의 모서리를 두 번 세는 것이 바로 이 2이다."
+      "md": "$\\mathbf x=\\mathbf 1_{S_1}$, $\\mathbf y=\\mathbf 1_{S_2}$로 두면 edge $\\{i,j\\}$의 기여는 $[i\\in S_1,j\\in S_2]+[j\\in S_1,i\\in S_2]$이다. 한 끝이 $S_1$에, 다른 끝이 $S_2$에 있으면 1 이상이고, 두 끝이 모두 $S_1\\cap S_2$에 있으면 정확히 2이다. 합은 $e_G(S_1,S_2)$이다.",
+      "why": "$e_G$의 정의에서 $S_1\\cap S_2$ 안의 edge를 두 번 세는 것이 바로 이 2이다."
      }
     ]
    },
@@ -217,20 +217,20 @@
    "id": "def-12.10",
    "kind": "definition",
    "label": "Definition 12.10",
-   "name": "레일리 몫",
-   "statement": "영이 아닌 벡터 $\\mathbf x$의 행렬 $M$에 대한 **레일리 몫**(Rayleigh quotient)은 $$\\frac{\\mathbf x^TM\\mathbf x}{\\mathbf x^T\\mathbf x}$$이다.",
+   "name": "Rayleigh quotient",
+   "statement": "영이 아닌 벡터 $\\mathbf x$의 행렬 $M$에 대한 **Rayleigh quotient**은 $$\\frac{\\mathbf x^TM\\mathbf x}{\\mathbf x^T\\mathbf x}$$이다.",
    "source": {
     "loc": "§12.1",
     "page": 136
    },
-   "notes": "$\\mathbf x^TM\\mathbf x$는 이차형식이다. 특성벡터에서는 유도 부분그래프의 모서리 수와 관련된다. 각 행렬은 $\\mathbb R^n$ 위의 선형 연산자이기도 하며, 레일리 몫은 주어진 방향에서 그 작용을 잰다."
+   "notes": "$\\mathbf x^TM\\mathbf x$는 quadratic form이다. characteristic vector에서는 induced subgraph의 edge 수와 관련된다. 각 행렬은 $\\mathbb R^n$ 위의 선형 연산자이기도 하며, Rayleigh quotient은 주어진 방향에서 그 작용을 잰다."
   },
   {
    "id": "thm-12.11",
    "kind": "theorem",
    "label": "Theorem 12.11",
    "name": "Courant–Fischer 정리",
-   "statement": "$M$을 고유값이 $\\alpha_1\\ge\\cdots\\ge\\alpha_n$인 실대칭행렬이라 하자. 그러면\n$$\\alpha_k=\\max_{\\substack{S\\subseteq\\mathbb R^n\\\\\\dim(S)=k}}\\ \\min_{\\mathbf x\\in S\\setminus\\{0\\}}\\frac{\\mathbf x^TM\\mathbf x}{\\mathbf x^T\\mathbf x}=\\min_{\\substack{S\\subseteq\\mathbb R^n\\\\\\dim(S)=n-k+1}}\\ \\max_{\\mathbf x\\in S\\setminus\\{0\\}}\\frac{\\mathbf x^TM\\mathbf x}{\\mathbf x^T\\mathbf x}$$\n이다. 여기서 최대·최소는 표시된 $\\mathbb R^n$의 부분공간들 위에서 취한다.",
+   "statement": "$M$을 eigenvalue가 $\\alpha_1\\ge\\cdots\\ge\\alpha_n$인 실대칭행렬이라 하자. 그러면\n$$\\alpha_k=\\max_{\\substack{S\\subseteq\\mathbb R^n\\\\\\dim(S)=k}}\\ \\min_{\\mathbf x\\in S\\setminus\\{0\\}}\\frac{\\mathbf x^TM\\mathbf x}{\\mathbf x^T\\mathbf x}=\\min_{\\substack{S\\subseteq\\mathbb R^n\\\\\\dim(S)=n-k+1}}\\ \\max_{\\mathbf x\\in S\\setminus\\{0\\}}\\frac{\\mathbf x^TM\\mathbf x}{\\mathbf x^T\\mathbf x}$$\n이다. 여기서 최대·최소는 표시된 $\\mathbb R^n$의 부분공간들 위에서 취한다.",
    "source": {
     "loc": "§12.1",
     "page": 136
@@ -243,11 +243,11 @@
     "steps": [
      {
       "id": "s1",
-      "md": "첫 등식만 증명한다(둘째는 $-M$에 적용하면 같은 방식으로 나온다). 벡터에 영이 아닌 스칼라를 곱해도 레일리 몫은 변하지 않으므로 단위벡터만 보면 충분하다."
+      "md": "첫 등식만 증명한다(둘째는 $-M$에 적용하면 같은 방식으로 나온다). 벡터에 영이 아닌 스칼라를 곱해도 Rayleigh quotient은 변하지 않으므로 단위벡터만 보면 충분하다."
      },
      {
       "id": "s2",
-      "md": "스펙트럼 정리로 얻은 $\\alpha_1\\ge\\cdots\\ge\\alpha_n$의 정규직교 고유벡터를 $\\mathbf p^1,\\dots,\\mathbf p^n$이라 하고, $V_k$를 $\\mathbf p^1,\\dots,\\mathbf p^k$가 생성하는 $k$차원 공간이라 하자. $\\|\\mathbf x\\|^2=\\sum_ia_i^2=1$인 임의의 $\\mathbf x=\\sum_{i\\in[k]}a_i\\mathbf p^i$에 대해\n$$\\frac{\\mathbf x^TM\\mathbf x}{\\mathbf x^T\\mathbf x}=\\sum_{i,j}a_ia_j(\\mathbf p^i)^TM\\mathbf p^j=\\sum_{i,j}a_ia_j\\alpha_j(\\mathbf p^i)^T\\mathbf p^j=\\sum_{i\\in[k]}\\alpha_ia_i^2\\ge\\alpha_k\\sum_{i\\in[k]}a_i^2=\\alpha_k$$\n이다. 따라서 $S=V_k$에서 최소값이 $\\alpha_k$ 이상이므로 $\\alpha_k\\le\\max_{\\dim S=k}\\min_{\\mathbf x\\in S\\setminus\\{0\\}}\\frac{\\mathbf x^TM\\mathbf x}{\\mathbf x^T\\mathbf x}$이다."
+      "md": "spectral theorem으로 얻은 $\\alpha_1\\ge\\cdots\\ge\\alpha_n$의 정규직교 eigenvector를 $\\mathbf p^1,\\dots,\\mathbf p^n$이라 하고, $V_k$를 $\\mathbf p^1,\\dots,\\mathbf p^k$가 생성하는 $k$차원 공간이라 하자. $\\|\\mathbf x\\|^2=\\sum_ia_i^2=1$인 임의의 $\\mathbf x=\\sum_{i\\in[k]}a_i\\mathbf p^i$에 대해\n$$\\frac{\\mathbf x^TM\\mathbf x}{\\mathbf x^T\\mathbf x}=\\sum_{i,j}a_ia_j(\\mathbf p^i)^TM\\mathbf p^j=\\sum_{i,j}a_ia_j\\alpha_j(\\mathbf p^i)^T\\mathbf p^j=\\sum_{i\\in[k]}\\alpha_ia_i^2\\ge\\alpha_k\\sum_{i\\in[k]}a_i^2=\\alpha_k$$\n이다. 따라서 $S=V_k$에서 최소값이 $\\alpha_k$ 이상이므로 $\\alpha_k\\le\\max_{\\dim S=k}\\min_{\\mathbf x\\in S\\setminus\\{0\\}}\\frac{\\mathbf x^TM\\mathbf x}{\\mathbf x^T\\mathbf x}$이다."
      },
      {
       "id": "s3",
@@ -261,8 +261,8 @@
    "id": "rem-ch12-spectral-radius",
    "kind": "remark",
    "label": "Remark",
-   "name": "스펙트럼 반지름과 평균 차수",
-   "statement": "$\\mu$가 단위 고유벡터 $\\mathbf x$를 가지는 인접 고유값이면, $A_G$의 성분이 음이 아니라는 것과 레일리 상한에서\n$$|\\mu|=|\\mathbf x^TA_G\\mathbf x|\\le|\\mathbf x|^TA_G|\\mathbf x|\\le\\mu_1$$\n이다. 따라서 $\\mu_1=\\max_i|\\mu_i|$이고 이것을 $G$의 **스펙트럼 반지름**(spectral radius)이라 한다. 가장 큰 고유값 $\\mu_1$은 대략 그래프가 얼마나 조밀한지를 잰다. 공집합이 아닌 꼭짓점 집합 $X$에 대해 $\\mathbf 1_X$의 레일리 몫은 $2e(G[X])/|X|$, 곧 유도 부분그래프 $G[X]$의 평균 차수이다. $G$의 평균 차수를 $d_{\\mathrm{av}}(G):=\\frac{2e(G)}{|V(G)|}$로 쓴다.",
+   "name": "spectral radius와 average degree",
+   "statement": "$\\mu$가 단위 eigenvector $\\mathbf x$를 가지는 인접 eigenvalue이면, $A_G$의 성분이 음이 아니라는 것과 레일리 상한에서\n$$|\\mu|=|\\mathbf x^TA_G\\mathbf x|\\le|\\mathbf x|^TA_G|\\mathbf x|\\le\\mu_1$$\n이다. 따라서 $\\mu_1=\\max_i|\\mu_i|$이고 이것을 $G$의 **spectral radius**이라 한다. 가장 큰 eigenvalue $\\mu_1$은 대략 그래프가 얼마나 조밀한지를 잰다. 공집합이 아닌 vertex set $X$에 대해 $\\mathbf 1_X$의 Rayleigh quotient은 $2e(G[X])/|X|$, 곧 induced subgraph $G[X]$의 average degree다. $G$의 average degree를 $d_{\\mathrm{av}}(G):=\\frac{2e(G)}{|V(G)|}$로 쓴다.",
    "source": {
     "loc": "§12.2",
     "page": 137
@@ -289,11 +289,11 @@
     "steps": [
      {
       "id": "s1",
-      "md": "하한은 $\\mathbf 1=\\mathbf 1_{[n]}$의 레일리 몫에서 나온다:\n$$\\mu_1=\\max_{\\mathbf x\\ne0}\\frac{\\mathbf x^TA_G\\mathbf x}{\\mathbf x^T\\mathbf x}\\ge\\frac{\\mathbf 1^TA_G\\mathbf 1}{\\mathbf 1^T\\mathbf 1}=\\frac{\\sum_id(i)}{n}=d_{\\mathrm{av}}(G).$$"
+      "md": "하한은 $\\mathbf 1=\\mathbf 1_{[n]}$의 Rayleigh quotient에서 나온다:\n$$\\mu_1=\\max_{\\mathbf x\\ne0}\\frac{\\mathbf x^TA_G\\mathbf x}{\\mathbf x^T\\mathbf x}\\ge\\frac{\\mathbf 1^TA_G\\mathbf 1}{\\mathbf 1^T\\mathbf 1}=\\frac{\\sum_id(i)}{n}=d_{\\mathrm{av}}(G).$$"
      },
      {
       "id": "s2",
-      "md": "상한을 위해 $\\mu_1$의 고유벡터 $\\mathbf u^1$을 잡는다. $|\\mathbf u^1_i|=\\max_j|\\mathbf u^1_j|$인 $i$를 고르고, 필요하면 $\\mathbf u^1$을 $-\\mathbf u^1$로 바꿔 $\\mathbf u^1_i>0$이 되게 한다. 그러면\n$$\\mu_1=\\frac{(A_G\\mathbf u^1)_i}{\\mathbf u^1_i}=\\frac{\\sum_{j\\in N_G(i)}\\mathbf u^1_j}{\\mathbf u^1_i}\\le|N_G(i)|=d(i)\\le\\Delta(G).\\qquad(12.1)$$",
+      "md": "상한을 위해 $\\mu_1$의 eigenvector $\\mathbf u^1$을 잡는다. $|\\mathbf u^1_i|=\\max_j|\\mathbf u^1_j|$인 $i$를 고르고, 필요하면 $\\mathbf u^1$을 $-\\mathbf u^1$로 바꿔 $\\mathbf u^1_i>0$이 되게 한다. 그러면\n$$\\mu_1=\\frac{(A_G\\mathbf u^1)_i}{\\mathbf u^1_i}=\\frac{\\sum_{j\\in N_G(i)}\\mathbf u^1_j}{\\mathbf u^1_i}\\le|N_G(i)|=d(i)\\le\\Delta(G).\\qquad(12.1)$$",
       "why": "각 $\\mathbf u^1_j\\le|\\mathbf u^1_j|\\le\\mathbf u^1_i$이다."
      }
     ]
@@ -303,7 +303,7 @@
    "id": "lem-12.13",
    "kind": "lemma",
    "label": "Lemma 12.13",
-   "statement": "$G$가 연결이고 $\\mu_1=\\Delta(G)$이면 $G$는 정규그래프이다.",
+   "statement": "$G$가 connected이고 $\\mu_1=\\Delta(G)$이면 $G$는 regular graph이다.",
    "source": {
     "loc": "§12.2",
     "page": 137
@@ -319,7 +319,7 @@
      },
      {
       "id": "s2",
-      "md": "그러면 각 $j\\in N(i)$도 최대 좌표를 가지므로 같은 논증을 $j$에 적용해 $d(j)=\\Delta(G)$를 얻는다. 그래프가 연결이므로 이것을 되풀이하면 모든 꼭짓점의 차수가 $\\Delta(G)$이다.",
+      "md": "그러면 각 $j\\in N(i)$도 최대 좌표를 가지므로 같은 논증을 $j$에 적용해 $d(j)=\\Delta(G)$를 얻는다. 그래프가 connected이므로 이것을 되풀이하면 모든 vertex의 degree가 $\\Delta(G)$이다.",
       "why": "(12.1)의 사슬에서 $\\mu_1=\\Delta$이면 각 부등식이 등식이어야 하고, 첫 부등식의 등식은 모든 이웃 좌표가 $\\mathbf u^1_i$와 같다는 뜻이다."
      }
     ]
@@ -329,8 +329,8 @@
    "id": "thm-12.14",
    "kind": "theorem",
    "label": "Theorem 12.14",
-   "name": "Cauchy 끼워넣기 정리",
-   "statement": "$A$를 $n\\times n$ 실대칭행렬, $B$를 차원 $n-1$인 $A$의 주부분행렬(곧 $A$에서 같은 번호의 행과 열을 지워 얻은 행렬)이라 하자. 그러면\n$$\\alpha_1\\ge\\beta_1\\ge\\alpha_2\\ge\\beta_2\\ge\\cdots\\ge\\beta_{n-1}\\ge\\alpha_n$$\n이다. 여기서 $\\alpha_1\\ge\\cdots\\ge\\alpha_n$과 $\\beta_1\\ge\\cdots\\ge\\beta_{n-1}$은 각각 $A$와 $B$의 고유값이다.",
+   "name": "Cauchy interlacing theorem",
+   "statement": "$A$를 $n\\times n$ 실대칭행렬, $B$를 차원 $n-1$인 $A$의 주부분행렬(곧 $A$에서 같은 번호의 행과 열을 지워 얻은 행렬)이라 하자. 그러면\n$$\\alpha_1\\ge\\beta_1\\ge\\alpha_2\\ge\\beta_2\\ge\\cdots\\ge\\beta_{n-1}\\ge\\alpha_n$$\n이다. 여기서 $\\alpha_1\\ge\\cdots\\ge\\alpha_n$과 $\\beta_1\\ge\\cdots\\ge\\beta_{n-1}$은 각각 $A$와 $B$의 eigenvalue이다.",
    "source": {
     "loc": "§12.3",
     "page": 137
@@ -347,12 +347,12 @@
      {
       "id": "s2",
       "md": "그러면\n$$\\beta_k=\\max_{\\substack{S\\subseteq\\mathbb R^{n-1}\\\\\\dim(S)=k}}\\min_{\\mathbf x\\in S\\setminus\\{0\\}}\\frac{\\mathbf x^TB\\mathbf x}{\\mathbf x^T\\mathbf x}=\\max_{\\substack{S\\subseteq\\mathbb R^{n-1}\\\\\\dim(S)=k}}\\min_{\\mathbf x\\in S\\setminus\\{0\\}}\\frac{\\binom{0}{\\mathbf x}^TA\\binom{0}{\\mathbf x}}{\\mathbf x^T\\mathbf x}\\le\\alpha_k$$\n이다. 마지막 부등식은 첫 좌표가 0인 $k$차원 부분공간이라는 더 제한된 부분공간족 위에서 최대를 취하기 때문이다. 따라서 $\\alpha_k\\ge\\beta_k$이다.",
-      "why": "$\\binom0{\\mathbf x}$의 레일리 몫은 $A$에 대해서나 $B$에 대해서나 같고, $\\{\\binom0{\\mathbf x}:\\mathbf x\\in S\\}$는 $\\mathbb R^n$의 $k$차원 부분공간이다."
+      "why": "$\\binom0{\\mathbf x}$의 Rayleigh quotient은 $A$에 대해서나 $B$에 대해서나 같고, $\\{\\binom0{\\mathbf x}:\\mathbf x\\in S\\}$는 $\\mathbb R^n$의 $k$차원 부분공간이다."
      },
      {
       "id": "s3",
       "md": "$-A$와 $-B$를 대신 생각하면 $\\beta_k\\ge\\alpha_{k+1}$도 증명된다.",
-      "why": "$-A$의 고유값은 $-\\alpha_n\\ge\\cdots\\ge-\\alpha_1$, $-B$의 것은 $-\\beta_{n-1}\\ge\\cdots\\ge-\\beta_1$이므로, 앞 단계를 적용하면 $-\\alpha_{k+1}\\ge-\\beta_k$이다(첨자 $n-k$에 적용)."
+      "why": "$-A$의 eigenvalue는 $-\\alpha_n\\ge\\cdots\\ge-\\alpha_1$, $-B$의 것은 $-\\beta_{n-1}\\ge\\cdots\\ge-\\beta_1$이므로, 앞 단계를 적용하면 $-\\alpha_{k+1}\\ge-\\beta_k$이다(첨자 $n-k$에 적용)."
      }
     ]
    }
@@ -361,8 +361,8 @@
    "id": "rem-ch12-interlace-dav",
    "kind": "remark",
    "label": "Remark",
-   "name": "가장 큰 고유값은 꼭짓점을 지워도 커지지 않는다",
-   "statement": "끼워넣기 정리는 가장 큰 고유값이 평균 차수와 다르게 행동함을 말한다. 그래프에서 꼭짓점을 지우면 평균 차수는 커질 수 있지만, 가장 큰 고유값은 결코 커지지 않는다. 실제로 모든 $S\\subseteq V(G)$에 대해 $d_{\\mathrm{av}}(G[S])\\le\\mu_1(G[S])\\le\\mu_1(G)$이고, 이것이 가장 큰 고유값의 하한을 준다. 탐욕적 색칠에서 $\\chi(G)\\le\\Delta(G)+1$은 쉽지만 $\\chi(G)\\le d_{\\mathrm{av}}(G)+1$은 평균 차수에 대해 성립하지 않는다.",
+   "name": "가장 큰 eigenvalue는 vertex를 지워도 커지지 않는다",
+   "statement": "interlacing theorem은 가장 큰 eigenvalue가 average degree와 다르게 행동함을 말한다. 그래프에서 vertex를 지우면 average degree는 커질 수 있지만, 가장 큰 eigenvalue는 결코 커지지 않는다. 실제로 모든 $S\\subseteq V(G)$에 대해 $d_{\\mathrm{av}}(G[S])\\le\\mu_1(G[S])\\le\\mu_1(G)$이고, 이것이 가장 큰 eigenvalue의 하한을 준다. 탐욕적 색칠에서 $\\chi(G)\\le\\Delta(G)+1$은 쉽지만 $\\chi(G)\\le d_{\\mathrm{av}}(G)+1$은 average degree에 대해 성립하지 않는다.",
    "source": {
     "loc": "§12.3",
     "page": 138
@@ -390,12 +390,12 @@
     "steps": [
      {
       "id": "s1",
-      "md": "꼭짓점 수에 대한 귀납법을 쓴다. 기저(꼭짓점 하나)는 쉽다. 모든 $(n-1)$-꼭짓점 그래프에서 정리가 성립한다고 하자."
+      "md": "vertex 수에 대한 귀납법을 쓴다. basis(vertex 하나)는 쉽다. 모든 $(n-1)$-vertex 그래프에서 정리가 성립한다고 하자."
      },
      {
       "id": "s2",
-      "md": "$d_{\\mathrm{av}}(G)\\le\\mu_1$이므로 $G$에는 $d(i)\\le\\lfloor\\mu_1\\rfloor$인 꼭짓점 $i$가 있다. $S=V-\\{i\\}$라 하자. Cauchy 끼워넣기 정리에 의해 $G[S]$의 가장 큰 고유값은 $\\mu_1$ 이하이므로, 귀납 가정에 의해 $G[S]$는 $(\\lfloor\\mu_1\\rfloor+1)$-색칠 가능하다.",
-      "why": "최소 차수는 평균 차수 이하이고 차수는 정수이다. $A_{G[S]}$는 $A_G$에서 $i$번째 행과 열을 지운 주부분행렬이다."
+      "md": "$d_{\\mathrm{av}}(G)\\le\\mu_1$이므로 $G$에는 $d(i)\\le\\lfloor\\mu_1\\rfloor$인 vertex $i$가 있다. $S=V-\\{i\\}$라 하자. Cauchy interlacing theorem에 의해 $G[S]$의 가장 큰 eigenvalue는 $\\mu_1$ 이하이므로, 귀납 가정에 의해 $G[S]$는 $(\\lfloor\\mu_1\\rfloor+1)$-색칠 가능하다.",
+      "why": "minimum degree는 average degree 이하이고 degree는 정수이다. $A_{G[S]}$는 $A_G$에서 $i$번째 행과 열을 지운 주부분행렬이다."
      },
      {
       "id": "s3",
@@ -409,19 +409,19 @@
    "kind": "theorem",
    "label": "Theorem 12.16",
    "name": "Perron–Frobenius 정리",
-   "statement": "$G$를 꼭짓점이 둘 이상인 연결 그래프, $A_G$를 그 인접행렬, $\\mu_1\\ge\\cdots\\ge\\mu_n$을 그 고유값이라 하자. 그러면 고유값 $\\mu_1$은 모든 좌표가 양수인 고유벡터를 가진다. 또한 $\\mu_1\\ge-\\mu_n$이고 $\\mu_1>\\mu_2$이다.",
+   "statement": "$G$를 vertex가 둘 이상인 connected graph, $A_G$를 그 adjacency matrix, $\\mu_1\\ge\\cdots\\ge\\mu_n$을 그 eigenvalue이라 하자. 그러면 eigenvalue $\\mu_1$은 모든 좌표가 양수인 eigenvector를 가진다. 또한 $\\mu_1\\ge-\\mu_n$이고 $\\mu_1>\\mu_2$이다.",
    "source": {
     "loc": "§12.3",
     "page": 138
    },
-   "notes": "원문은 증명을 생략한다. $G$가 연결 $d$-정규이면 $d$가 가장 큰 고유값이고 상수 벡터가 그 고유벡터이다. 일반적으로 고유벡터가 상수일 필요는 없지만, 연결 그래프에서는 항상 순양수로 고를 수 있다는 것이 이 정리이다."
+   "notes": "원문은 증명을 생략한다. $G$가 connected $d$-regular라면 $d$가 가장 큰 eigenvalue이고 상수 벡터가 그 eigenvector이다. 일반적으로 eigenvector가 상수일 필요는 없지만, connected graph에서는 항상 순양수로 고를 수 있다는 것이 이 정리이다."
   },
   {
    "id": "rem-ch12-pf-converse",
    "kind": "remark",
    "label": "Remark",
    "name": "Perron–Frobenius의 역은 거짓",
-   "statement": "특히 연결 그래프는 $\\mu_1>\\mu_2$를 가진다. 역은 거짓이다: 크기가 다른 두 완전그래프의 서로소 합집합 $K_n\\cup K_m$도 가장 큰 고유값이 단순하다.",
+   "statement": "특히 connected graph는 $\\mu_1>\\mu_2$를 가진다. 역은 거짓이다: 크기가 다른 두 complete graph의 서로소 합집합 $K_n\\cup K_m$도 가장 큰 eigenvalue가 단순하다.",
    "source": {
     "loc": "§12.3",
     "page": 138
@@ -435,7 +435,7 @@
    "id": "lem-12.17",
    "kind": "lemma",
    "label": "Lemma 12.17",
-   "statement": "$0=\\lambda_1\\le\\lambda_2\\le\\cdots\\le\\lambda_n$을 $n\\ge2$개 꼭짓점 그래프 $G$의 라플라스 행렬 $L_G$의 고유값이라 하자. 그러면 $\\lambda_2>0$일 필요충분조건은 $G$가 연결인 것이다.",
+   "statement": "$0=\\lambda_1\\le\\lambda_2\\le\\cdots\\le\\lambda_n$을 $n\\ge2$개 vertex 그래프 $G$의 Laplacian matrix $L_G$의 eigenvalue이라 하자. 그러면 $\\lambda_2>0$일 필요충분조건은 $G$가 connected인 것이다.",
    "source": {
     "loc": "§12.4",
     "page": 139
@@ -447,12 +447,12 @@
     "steps": [
      {
       "id": "s1",
-      "md": "$G$가 비연결이면 한 성분이 먼저 오도록 꼭짓점 번호를 다시 붙여, 공집합이 아닌 그래프 $G_1,G_2$에 대해\n$$L=\\begin{pmatrix}L_{G_1}&0\\\\0&L_{G_2}\\end{pmatrix}$$\n로 쓸 수 있다. 그러면 $\\binom{\\mathbf 1}{0}$과 $\\binom{0}{\\mathbf 1}$이 고유값 0의 일차독립인 고유벡터이므로 $\\lambda_2=0$이다."
+      "md": "$G$가 disconnected라면 한 성분이 먼저 오도록 vertex 번호를 다시 붙여, 공집합이 아닌 그래프 $G_1,G_2$에 대해\n$$L=\\begin{pmatrix}L_{G_1}&0\\\\0&L_{G_2}\\end{pmatrix}$$\n로 쓸 수 있다. 그러면 $\\binom{\\mathbf 1}{0}$과 $\\binom{0}{\\mathbf 1}$이 eigenvalue 0의 일차독립인 eigenvector이므로 $\\lambda_2=0$이다."
      },
      {
       "id": "s2",
-      "md": "거꾸로 $G$가 연결이고 $\\mathbf x$가 고유값 0의 $L$의 고유벡터라 하자. 그러면\n$$\\mathbf x^TL\\mathbf x=\\sum_{ij\\in E(G)}(\\mathbf x_i-\\mathbf x_j)^2=0$$\n이므로 모든 $ij\\in E(G)$에 대해 $\\mathbf x_i=\\mathbf x_j$이다. $G$가 연결이므로 $\\mathbf x$는 상수 벡터이고, 고유값 0의 고유공간은 1차원이다. 따라서 $\\lambda_2>0$이다.",
-      "why": "음이 아닌 항들의 합이 0이면 각 항이 0이다. 두 꼭짓점을 잇는 길을 따라 좌표가 같다."
+      "md": "거꾸로 $G$가 connected이고 $\\mathbf x$가 eigenvalue 0의 $L$의 eigenvector라 하자. 그러면\n$$\\mathbf x^TL\\mathbf x=\\sum_{ij\\in E(G)}(\\mathbf x_i-\\mathbf x_j)^2=0$$\n이므로 모든 $ij\\in E(G)$에 대해 $\\mathbf x_i=\\mathbf x_j$이다. $G$가 connected이므로 $\\mathbf x$는 상수 벡터이고, eigenvalue 0의 고유공간은 1차원이다. 따라서 $\\lambda_2>0$이다.",
+      "why": "음이 아닌 항들의 합이 0이면 각 항이 0이다. 두 vertex를 잇는 길을 따라 좌표가 같다."
      }
     ]
    }
@@ -461,8 +461,8 @@
    "id": "def-ch12-algebraic-connectivity",
    "kind": "definition",
    "label": "Definition",
-   "name": "대수적 연결도",
-   "statement": "이 정리 때문에 $\\lambda_2$를 $G$의 **대수적 연결도**(algebraic connectivity)라 부른다.",
+   "name": "algebraic connectivity",
+   "statement": "이 정리 때문에 $\\lambda_2$를 $G$의 **algebraic connectivity**라 부른다.",
    "source": {
     "loc": "§12.4",
     "page": 139
@@ -476,7 +476,7 @@
    "kind": "remark",
    "label": "Remark",
    "name": "$\\lambda_2$의 변분 공식",
-   "statement": "조건 $\\lambda_2>0$은 연결 그래프와 비연결 그래프를 구별하고, 그 크기는 더 많은 정보를 준다. 꼭짓점이 $n\\ge2$개인 그래프에 대해 스펙트럼 정리는\n$$\\lambda_2=\\min_{\\substack{\\mathbf x\\ne0\\\\\\mathbf x\\perp\\mathbf 1}}\\frac{\\sum_{uv\\in E(G)}(x_u-x_v)^2}{\\sum_vx_v^2}$$\n를 준다. 이것은 최소값이 0인 비연결 그래프에서도 성립한다. 실제로 $\\mathbf 1/\\sqrt n$에서 시작하는 정규직교 고유기저를 고르고 그 직교여공간 위에서 최소화하면 된다.",
+   "statement": "조건 $\\lambda_2>0$은 connected graph와 disconnected graph를 구별하고, 그 크기는 더 많은 정보를 준다. vertex가 $n\\ge2$개인 그래프에 대해 spectral theorem은\n$$\\lambda_2=\\min_{\\substack{\\mathbf x\\ne0\\\\\\mathbf x\\perp\\mathbf 1}}\\frac{\\sum_{uv\\in E(G)}(x_u-x_v)^2}{\\sum_vx_v^2}$$\n를 준다. 이것은 최소값이 0인 disconnected graph에서도 성립한다. 실제로 $\\mathbf 1/\\sqrt n$에서 시작하는 정규직교 고유기저를 고르고 그 직교여공간 위에서 최소화하면 된다.",
    "source": {
     "loc": "§12.5",
     "page": 139
@@ -490,8 +490,8 @@
    "id": "ex-12.18",
    "kind": "example",
    "label": "Example 12.18",
-   "name": "한 모서리로 이어진 두 조밀한 부분",
-   "statement": "$r\\ge2$일 때 $K_r$의 서로소인 두 사본을 잡고, 첫째의 한 꼭짓점과 둘째의 한 꼭짓점을 잇는다. 첫 완전그래프의 모든 꼭짓점에 좌표 1을, 둘째의 모든 꼭짓점에 좌표 $-1$을 준다. 이 벡터는 좌표 합이 0이고 노름의 제곱이 $2r$이다. 라플라스 이차형식에 기여하는 것은 잇는 모서리뿐이고, 그 기여는 $(1-(-1))^2=4$이다. 따라서\n$$0<\\lambda_2\\le\\frac{4}{2r}=\\frac2r$$\n이다. 각 부분은 아주 조밀하지만 그래프는 두 부분 사이에 좁은 연결을 가진다. 작은 레일리 몫이 고유값을 정확히 계산하지 않고도 이 연결을 잡아낸다. 비교하자면 $K_{2r}$ 하나의 둘째 라플라스 고유값은 $2r$이다.",
+   "name": "한 edge로 이어진 두 조밀한 부분",
+   "statement": "$r\\ge2$일 때 $K_r$의 서로소인 두 사본을 잡고, 첫째의 한 vertex와 둘째의 한 vertex를 잇는다. 첫 complete graph의 모든 vertex에 좌표 1을, 둘째의 모든 vertex에 좌표 $-1$을 준다. 이 벡터는 좌표 합이 0이고 노름의 제곱이 $2r$이다. Laplacian quadratic form에 기여하는 것은 잇는 edge뿐이고, 그 기여는 $(1-(-1))^2=4$이다. 따라서\n$$0<\\lambda_2\\le\\frac{4}{2r}=\\frac2r$$\n이다. 각 부분은 아주 조밀하지만 그래프는 두 부분 사이에 좁은 연결을 가진다. 작은 Rayleigh quotient이 eigenvalue를 정확히 계산하지 않고도 이 연결을 잡아낸다. 비교하자면 $K_{2r}$ 하나의 둘째 Laplacian eigenvalue는 $2r$이다.",
    "source": {
     "loc": "§12.5",
     "page": 139
@@ -506,7 +506,7 @@
    "kind": "remark",
    "label": "Remark",
    "name": "성긴 절단은 작은 $\\lambda_2$를 강제한다",
-   "statement": "같은 계산이 공집합도 전체도 아닌 모든 꼭짓점 집합 $S$에 대해 된다. $s=|S|$, $t=n-s$로 두고 $S$ 위에는 좌표 $t$를, $S$ 밖에는 $-s$를 준다. 좌표 합은 0이고\n$$\\lambda_2\\le\\frac{e_G(S,V(G)\\setminus S)\\,n^2}{st^2+ts^2}=\\frac{n\\,e_G(S,V(G)\\setminus S)}{st}$$\n이다. 따라서 두 쪽의 크기에 비해 모서리가 적은 절단은 작은 고유값을 강제한다. 고유벡터를 거꾸로 성긴 절단으로 바꾸는 것은 더 깊은 방향으로, 스펙트럼 그래프 이론의 Cheeger 부등식으로 발전한다.",
+   "statement": "같은 계산이 공집합도 전체도 아닌 모든 vertex set $S$에 대해 된다. $s=|S|$, $t=n-s$로 두고 $S$ 위에는 좌표 $t$를, $S$ 밖에는 $-s$를 준다. 좌표 합은 0이고\n$$\\lambda_2\\le\\frac{e_G(S,V(G)\\setminus S)\\,n^2}{st^2+ts^2}=\\frac{n\\,e_G(S,V(G)\\setminus S)}{st}$$\n이다. 따라서 두 쪽의 크기에 비해 edge가 적은 절단은 작은 eigenvalue를 강제한다. eigenvector를 거꾸로 성긴 절단으로 바꾸는 것은 더 깊은 방향으로, 스펙트럼 그래프 이론의 Cheeger 부등식으로 발전한다.",
    "source": {
     "loc": "§12.5",
     "page": 140
@@ -520,7 +520,7 @@
    "id": "prop-12.19",
    "kind": "proposition",
    "label": "Proposition 12.19",
-   "statement": "$A$가 $G$의 인접행렬이면 $(A^k)_{i,j}$는 $i$에서 $j$로 가는 길이 $k$인 걷기의 수이다.",
+   "statement": "$A$가 $G$의 adjacency matrix이면 $(A^k)_{i,j}$는 $i$에서 $j$로 가는 길이 $k$인 walk의 수이다.",
    "source": {
     "loc": "§12.6",
     "page": 140
@@ -532,12 +532,12 @@
     "steps": [
      {
       "id": "s1",
-      "md": "$k=0$인 경우는 $A^0=I$에서 따른다(길이 0인 걷기는 $i=j$일 때 하나뿐이다)."
+      "md": "$k=0$인 경우는 $A^0=I$에서 따른다(길이 0인 walk는 $i=j$일 때 하나뿐이다)."
      },
      {
       "id": "s2",
-      "md": "귀납 단계: 항등식 $(A^{k+1})_{i,j}=\\sum_v(A^k)_{i,v}A_{v,j}$는 길이 $k+1$인 걷기를 처음 $k$개 모서리(이것이 $i$에서 $v$로 가는 길이 $k$ 걷기)와 마지막 모서리 $vj$로 나누어 센다.",
-      "why": "$A_{v,j}=1$인 것은 $vj$가 모서리일 때뿐이므로, 합은 마지막에서 둘째 꼭짓점 $v$별로 걷기를 분류한 것이다."
+      "md": "귀납 단계: 항등식 $(A^{k+1})_{i,j}=\\sum_v(A^k)_{i,v}A_{v,j}$는 길이 $k+1$인 walk를 처음 $k$개 edge(이것이 $i$에서 $v$로 가는 길이 $k$ walk)와 마지막 edge $vj$로 나누어 센다.",
+      "why": "$A_{v,j}=1$인 것은 $vj$가 edge일 때뿐이므로, 합은 마지막에서 둘째 vertex $v$별로 walk를 분류한 것이다."
      }
     ]
    }
@@ -559,7 +559,7 @@
     "steps": [
      {
       "id": "s1",
-      "md": "스펙트럼 정리에 의해 열이 $A$의 단위 고유벡터인 직교행렬 $U$를 고른다. 그러면 $A^k=U\\operatorname{diag}(\\mu_1^k,\\dots,\\mu_n^k)U^T$이므로\n$$(A^k)_{i,j}=\\sum_{\\ell=1}^nU_{i,\\ell}U_{j,\\ell}\\mu_\\ell^k$$\n이다. 따라서 $c_\\ell=U_{i,\\ell}U_{j,\\ell}$로 잡으면 된다."
+      "md": "spectral theorem에 의해 열이 $A$의 단위 eigenvector인 직교행렬 $U$를 고른다. 그러면 $A^k=U\\operatorname{diag}(\\mu_1^k,\\dots,\\mu_n^k)U^T$이므로\n$$(A^k)_{i,j}=\\sum_{\\ell=1}^nU_{i,\\ell}U_{j,\\ell}\\mu_\\ell^k$$\n이다. 따라서 $c_\\ell=U_{i,\\ell}U_{j,\\ell}$로 잡으면 된다."
      }
     ]
    }
@@ -568,8 +568,8 @@
    "id": "rem-ch12-closed-walks",
    "kind": "remark",
    "label": "Remark",
-   "name": "닫힌 걷기와 대각합",
-   "statement": "특히 시작 꼭짓점을 지정한 길이 $k$인 닫힌 걷기의 수는\n$$\\sum_{i\\in[n]}(A^k)_{i,i}=\\operatorname{tr}(A^k)=\\sum_{i\\in[n]}\\mu_i^k$$\n이다.",
+   "name": "closed walk와 trace",
+   "statement": "특히 시작 vertex를 지정한 길이 $k$인 closed walk의 수는\n$$\\sum_{i\\in[n]}(A^k)_{i,i}=\\operatorname{tr}(A^k)=\\sum_{i\\in[n]}\\mu_i^k$$\n이다.",
    "source": {
     "loc": "§12.6",
     "page": 140
@@ -583,7 +583,7 @@
    "id": "thm-12.21",
    "kind": "theorem",
    "label": "Theorem 12.21",
-   "statement": "그래프 $G$가 이분그래프일 필요충분조건은 그 스펙트럼 $\\mu_1\\ge\\cdots\\ge\\mu_n$이 0에 대해 대칭인 것이다.",
+   "statement": "그래프 $G$가 bipartite graph일 필요충분조건은 그 스펙트럼 $\\mu_1\\ge\\cdots\\ge\\mu_n$이 0에 대해 대칭인 것이다.",
    "source": {
     "loc": "§12.6",
     "page": 141
@@ -595,20 +595,20 @@
     "steps": [
      {
       "id": "s1",
-      "md": "$G$가 분할 $S\\cup T$를 가진 이분그래프라 하고 $S=[s]$, $T=[n]\\setminus[s]$로 두자. 그러면\n$$A=\\begin{pmatrix}0&W\\\\W^T&0\\end{pmatrix}$$\n이다."
+      "md": "$G$가 분할 $S\\cup T$를 가진 bipartite graph라 하고 $S=[s]$, $T=[n]\\setminus[s]$로 두자. 그러면\n$$A=\\begin{pmatrix}0&W\\\\W^T&0\\end{pmatrix}$$\n이다."
      },
      {
       "id": "s2",
-      "md": "$\\binom{\\mathbf x}{\\mathbf y}$가 고유값 $\\mu$의 고유벡터이면\n$$\\mu\\begin{pmatrix}\\mathbf x\\\\\\mathbf y\\end{pmatrix}=A\\begin{pmatrix}\\mathbf x\\\\\\mathbf y\\end{pmatrix}=\\begin{pmatrix}W\\mathbf y\\\\W^T\\mathbf x\\end{pmatrix}$$\n이다. 따라서\n$$A\\begin{pmatrix}\\mathbf x\\\\-\\mathbf y\\end{pmatrix}=\\begin{pmatrix}-W\\mathbf y\\\\W^T\\mathbf x\\end{pmatrix}=-\\mu\\begin{pmatrix}\\mathbf x\\\\-\\mathbf y\\end{pmatrix}$$\n이다."
+      "md": "$\\binom{\\mathbf x}{\\mathbf y}$가 eigenvalue $\\mu$의 eigenvector이면\n$$\\mu\\begin{pmatrix}\\mathbf x\\\\\\mathbf y\\end{pmatrix}=A\\begin{pmatrix}\\mathbf x\\\\\\mathbf y\\end{pmatrix}=\\begin{pmatrix}W\\mathbf y\\\\W^T\\mathbf x\\end{pmatrix}$$\n이다. 따라서\n$$A\\begin{pmatrix}\\mathbf x\\\\-\\mathbf y\\end{pmatrix}=\\begin{pmatrix}-W\\mathbf y\\\\W^T\\mathbf x\\end{pmatrix}=-\\mu\\begin{pmatrix}\\mathbf x\\\\-\\mathbf y\\end{pmatrix}$$\n이다."
      },
      {
       "id": "s3",
-      "md": "사상 $(\\mathbf x,\\mathbf y)\\mapsto(\\mathbf x,-\\mathbf y)$는 $\\mu$와 $-\\mu$의 고유공간 사이의 가역 선형사상이다. 따라서 두 고유값의 중복도가 같고 스펙트럼은 대칭이다."
+      "md": "사상 $(\\mathbf x,\\mathbf y)\\mapsto(\\mathbf x,-\\mathbf y)$는 $\\mu$와 $-\\mu$의 고유공간 사이의 가역 선형사상이다. 따라서 두 eigenvalue의 중복도가 같고 스펙트럼은 대칭이다."
      },
      {
       "id": "s4",
-      "md": "거꾸로 스펙트럼이 대칭이라 하자. 그러면 모든 홀수 $k$에 대해 $\\sum_{i\\in[n]}\\mu_i^k=0$이다. 따라서 홀수 길이의 닫힌 걷기가 없고, 특히 홀수 길이의 사이클이 없다. 그러므로 그래프는 이분그래프이다.",
-      "why": "$\\mu$와 $-\\mu$가 같은 중복도로 나타나므로 홀수 거듭제곱이 짝지어 상쇄된다. 닫힌 걷기의 수는 $\\operatorname{tr}(A^k)=\\sum\\mu_i^k$이고, 홀수 사이클이 없는 그래프는 이분그래프이다."
+      "md": "거꾸로 스펙트럼이 대칭이라 하자. 그러면 모든 홀수 $k$에 대해 $\\sum_{i\\in[n]}\\mu_i^k=0$이다. 따라서 홀수 길이의 closed walk가 없고, 특히 홀수 길이의 cycle이 없다. 그러므로 그래프는 bipartite graph다.",
+      "why": "$\\mu$와 $-\\mu$가 같은 중복도로 나타나므로 홀수 거듭제곱이 짝지어 상쇄된다. closed walk의 수는 $\\operatorname{tr}(A^k)=\\sum\\mu_i^k$이고, odd cycle이 없는 그래프는 bipartite graph다."
      }
     ]
    }
@@ -627,12 +627,12 @@
     "steps": [
      {
       "id": "s1",
-      "md": "$U$가 $r$-클릭의 꼭짓점 집합이면 벡터 $\\mathbf x=r^{-1}\\mathbf 1_U$는 $Q_G(\\mathbf x)=\\binom r2\\frac1{r^2}=\\frac12(1-\\frac1r)$을 준다. 따라서 최대값은 적어도 이만큼이다."
+      "md": "$U$가 $r$-클릭의 vertex set이면 벡터 $\\mathbf x=r^{-1}\\mathbf 1_U$는 $Q_G(\\mathbf x)=\\binom r2\\frac1{r^2}=\\frac12(1-\\frac1r)$을 준다. 따라서 최대값은 적어도 이만큼이다."
      },
      {
       "id": "s2",
-      "md": "반대 부등식을 위해 임의의 가능한 벡터 $\\mathbf x$를 잡자. 그 지지집합이 클릭이 아니라고 하고 지지집합 안의 이웃하지 않는 꼭짓점 $i,j$를 고른다. $a_i=\\sum_{\\ell\\in N(i)}x_\\ell$, $a_j=\\sum_{\\ell\\in N(j)}x_\\ell$로 둔다. $a_i\\ge a_j$이면 $j$의 모든 질량을 $i$로 옮긴다: $x'_i=x_i+x_j$, $x'_j=0$으로 두고 다른 좌표는 그대로 둔다. $ij\\notin E(G)$이므로\n$$Q_G(\\mathbf x')-Q_G(\\mathbf x)=x_j(a_i-a_j)\\ge0$$\n이다. $a_j>a_i$이면 반대 방향으로 질량을 옮긴다.",
-      "why": "$Q_G$에서 $x_i$가 들어간 항은 $x_ia_i$, $x_j$가 들어간 항은 $x_ja_j$이고, $ij$가 모서리가 아니므로 $x_ix_j$ 항은 없다. 옮긴 뒤에는 $(x_i+x_j)a_i$가 되고 $a_i,a_j$는 $x_i,x_j$에 의존하지 않는다."
+      "md": "반대 부등식을 위해 임의의 가능한 벡터 $\\mathbf x$를 잡자. 그 지지집합이 클릭이 아니라고 하고 지지집합 안의 이웃하지 않는 vertex $i,j$를 고른다. $a_i=\\sum_{\\ell\\in N(i)}x_\\ell$, $a_j=\\sum_{\\ell\\in N(j)}x_\\ell$로 둔다. $a_i\\ge a_j$이면 $j$의 모든 질량을 $i$로 옮긴다: $x'_i=x_i+x_j$, $x'_j=0$으로 두고 다른 좌표는 그대로 둔다. $ij\\notin E(G)$이므로\n$$Q_G(\\mathbf x')-Q_G(\\mathbf x)=x_j(a_i-a_j)\\ge0$$\n이다. $a_j>a_i$이면 반대 방향으로 질량을 옮긴다.",
+      "why": "$Q_G$에서 $x_i$가 들어간 항은 $x_ia_i$, $x_j$가 들어간 항은 $x_ja_j$이고, $ij$가 edge가 아니므로 $x_ix_j$ 항은 없다. 옮긴 뒤에는 $(x_i+x_j)a_i$가 되고 $a_i,a_j$는 $x_i,x_j$에 의존하지 않는다."
      },
      {
       "id": "s3",
@@ -652,7 +652,7 @@
    "kind": "remark",
    "label": "Remark",
    "name": "Motzkin–Straus에서 Turán 상한으로",
-   "statement": "다음 정리는 Turán 정리의 약한 형태 $e(G)\\le(1-1/\\omega(G))n^2/2$를 함의한다. 정확한 값 $t_r(n)$이나 극값 그래프는 주지 않는다.\n\n$G$에 모서리가 없으면 아래 상한들은 자명하다. 그렇지 않으면 스펙트럼 반지름이 $\\mu_1$인 연결 성분을 고른다. Perron–Frobenius 정리는 이 성분에 지지된 음이 아닌 고유벡터 $\\mathbf u$를 준다. $\\sum_iu_i=1$이 되게 정규화한다. $\\mathbf u^TA\\mathbf u=2Q_G(\\mathbf u)$이므로 Motzkin–Straus 정리에서\n$$\\mu_1\\|\\mathbf u\\|^2=\\mathbf u^TA\\mathbf u\\le1-\\frac1{\\omega(G)}$$\n이다. Cauchy–Schwarz에 의해 $\\|\\mathbf u\\|^2\\ge1/n$이므로\n$$\\mu_1\\le n\\Big(1-\\frac1{\\omega(G)}\\Big),\\qquad\\omega(G)\\ge\\frac n{n-\\mu_1}$$\n이다. $\\mu_1\\ge2e(G)/n$과 합치면 Turán 상한 $e(G)\\le(1-\\frac1{\\omega(G)})\\frac{n^2}2$를 얻는다.",
+   "statement": "다음 정리는 Turán 정리의 약한 형태 $e(G)\\le(1-1/\\omega(G))n^2/2$를 함의한다. 정확한 값 $t_r(n)$이나 극값 그래프는 주지 않는다.\n\n$G$에 edge가 없으면 아래 상한들은 자명하다. 그렇지 않으면 spectral radius가 $\\mu_1$인 connected component를 고른다. Perron–Frobenius 정리는 이 성분에 지지된 음이 아닌 eigenvector $\\mathbf u$를 준다. $\\sum_iu_i=1$이 되게 정규화한다. $\\mathbf u^TA\\mathbf u=2Q_G(\\mathbf u)$이므로 Motzkin–Straus 정리에서\n$$\\mu_1\\|\\mathbf u\\|^2=\\mathbf u^TA\\mathbf u\\le1-\\frac1{\\omega(G)}$$\n이다. Cauchy–Schwarz에 의해 $\\|\\mathbf u\\|^2\\ge1/n$이므로\n$$\\mu_1\\le n\\Big(1-\\frac1{\\omega(G)}\\Big),\\qquad\\omega(G)\\ge\\frac n{n-\\mu_1}$$\n이다. $\\mu_1\\ge2e(G)/n$과 합치면 Turán 상한 $e(G)\\le(1-\\frac1{\\omega(G)})\\frac{n^2}2$를 얻는다.",
    "source": {
     "loc": "§12.7",
     "page": 141
@@ -668,7 +668,7 @@
    "kind": "theorem",
    "label": "Theorem 12.23",
    "name": "Hoffman 상한",
-   "statement": "$G$를 $d>0$인 $d$-정규 그래프, $\\mu_n$을 $A_G$의 가장 작은 고유값이라 하자. 그러면\n$$\\alpha(G)\\le\\frac{-\\mu_nn}{d-\\mu_n}$$\n이다.",
+   "statement": "$G$를 $d>0$인 $d$-regular graph, $\\mu_n$을 $A_G$의 가장 작은 eigenvalue이라 하자. 그러면\n$$\\alpha(G)\\le\\frac{-\\mu_nn}{d-\\mu_n}$$\n이다.",
    "source": {
     "loc": "§12.8",
     "page": 142
@@ -681,8 +681,8 @@
     "steps": [
      {
       "id": "s1",
-      "md": "$S$를 크기 $\\alpha(G)$인 독립집합이라 하자. $G$는 $d>0$이므로 모서리를 가진다. $d$-정규 그래프에서는 $\\bar d(S)=d$이고 $L=dI-A$이므로 $\\lambda_n=d-\\mu_n$이다.",
-      "why": "원문: \"이 일반화는 Hoffman 상한도 증명한다: $d$-정규 그래프에서 $\\bar d(S)=d$이고 $\\lambda_n=d-\\mu_n$이다.\""
+      "md": "$S$를 크기 $\\alpha(G)$인 independent set이라 하자. $G$는 $d>0$이므로 edge를 가진다. $d$-regular graph에서는 $\\bar d(S)=d$이고 $L=dI-A$이므로 $\\lambda_n=d-\\mu_n$이다.",
+      "why": "원문: \"이 일반화는 Hoffman 상한도 증명한다: $d$-regular graph에서 $\\bar d(S)=d$이고 $\\lambda_n=d-\\mu_n$이다.\""
      },
      {
       "id": "s2",
@@ -696,7 +696,7 @@
    "kind": "example",
    "label": "Example 12.24",
    "name": "$C_5$에서의 Hoffman 상한",
-   "statement": "사이클 $C_5$는 2-정규이다. 사이클의 스펙트럼에서\n$$\\mu_{\\min}(C_5)=2\\cos\\Big(\\frac{4\\pi}5\\Big)=-\\frac{1+\\sqrt5}2$$\n이다. 따라서 Hoffman 상한은\n$$\\alpha(C_5)\\le\\frac{5(1+\\sqrt5)/2}{2+(1+\\sqrt5)/2}=\\sqrt5$$\n를 준다. 독립수는 정수이므로 $\\alpha(C_5)\\le2$이다. 거리가 2인 두 꼭짓점이 독립집합을 이루므로 실제로 $\\alpha(C_5)=2$이다. 따라서\n$$\\chi(C_5)\\ge\\Big\\lceil\\frac5{\\alpha(C_5)}\\Big\\rceil=3$$\n이고, 흔한 3-색칠이 $\\chi(C_5)=3$을 보여 준다.",
+   "statement": "cycle $C_5$는 2-regular다. cycle의 스펙트럼에서\n$$\\mu_{\\min}(C_5)=2\\cos\\Big(\\frac{4\\pi}5\\Big)=-\\frac{1+\\sqrt5}2$$\n이다. 따라서 Hoffman 상한은\n$$\\alpha(C_5)\\le\\frac{5(1+\\sqrt5)/2}{2+(1+\\sqrt5)/2}=\\sqrt5$$\n를 준다. independence number는 정수이므로 $\\alpha(C_5)\\le2$이다. 거리가 2인 두 vertex가 independent set을 이루므로 실제로 $\\alpha(C_5)=2$이다. 따라서\n$$\\chi(C_5)\\ge\\Big\\lceil\\frac5{\\alpha(C_5)}\\Big\\rceil=3$$\n이고, 흔한 3-색칠이 $\\chi(C_5)=3$을 보여 준다.",
    "source": {
     "loc": "§12.8",
     "page": 143
@@ -710,8 +710,8 @@
    "id": "not-ch12-dbar",
    "kind": "notation",
    "label": "Notation",
-   "name": "집합의 평균 차수 $\\bar d(S)$",
-   "statement": "공집합이 아닌 꼭짓점 집합 $S$에 대해 $$\\bar d(S):=\\frac1{|S|}\\sum_{v\\in S}d_G(v)$$로 $S$의 꼭짓점들의 $G$에서의 평균 차수를 쓴다. (이것은 유도 부분그래프의 평균 차수 $d_{\\mathrm{av}}(G[S])$가 아니다. 그것은 $S$가 독립이면 0이다.) 다음의 비정규 그래프로의 일반화가 Hoffman 상한도 증명한다: $d$-정규 그래프에서 $\\bar d(S)=d$이고 $\\lambda_n=d-\\mu_n$이다.",
+   "name": "집합의 average degree $\\bar d(S)$",
+   "statement": "공집합이 아닌 vertex set $S$에 대해 $$\\bar d(S):=\\frac1{|S|}\\sum_{v\\in S}d_G(v)$$로 $S$의 vertex들의 $G$에서의 average degree를 쓴다. (이것은 induced subgraph의 average degree $d_{\\mathrm{av}}(G[S])$가 아니다. 그것은 $S$가 독립이면 0이다.) 다음의 irregular graph로의 일반화가 Hoffman 상한도 증명한다: $d$-regular graph에서 $\\bar d(S)=d$이고 $\\lambda_n=d-\\mu_n$이다.",
    "source": {
     "loc": "§12.8",
     "page": 143
@@ -722,7 +722,7 @@
    "kind": "theorem",
    "label": "Theorem 12.25",
    "name": "Godsil–Newman, 2008",
-   "statement": "$G$가 모서리를 적어도 하나 가지고 $S$가 $G$의 공집합이 아닌 독립집합이면\n$$|S|\\le n\\Big(1-\\frac{\\bar d(S)}{\\lambda_n}\\Big)$$\n이다.",
+   "statement": "$G$가 edge를 적어도 하나 가지고 $S$가 $G$의 공집합이 아닌 independent set이면\n$$|S|\\le n\\Big(1-\\frac{\\bar d(S)}{\\lambda_n}\\Big)$$\n이다.",
    "source": {
     "loc": "§12.8",
     "page": 143
@@ -736,12 +736,12 @@
     "steps": [
      {
       "id": "s1",
-      "md": "Courant–Fischer 정리에 의해 $\\lambda_n=\\max_{\\mathbf x\\ne0}\\frac{\\mathbf x^TL\\mathbf x}{\\mathbf x^T\\mathbf x}$이다. $S$를 독립집합, $d(S)=\\sum_{v\\in S}d(v)$라 하고 벡터 $$\\mathbf x=\\mathbf 1_S-\\frac{|S|}n\\mathbf 1$$을 생각한다. $G$에 모서리가 있고 $S$가 독립이므로 $S\\ne V(G)$이고, 따라서 $\\mathbf x\\ne0$이다."
+      "md": "Courant–Fischer 정리에 의해 $\\lambda_n=\\max_{\\mathbf x\\ne0}\\frac{\\mathbf x^TL\\mathbf x}{\\mathbf x^T\\mathbf x}$이다. $S$를 independent set, $d(S)=\\sum_{v\\in S}d(v)$라 하고 벡터 $$\\mathbf x=\\mathbf 1_S-\\frac{|S|}n\\mathbf 1$$을 생각한다. $G$에 edge가 있고 $S$가 독립이므로 $S\\ne V(G)$이고, 따라서 $\\mathbf x\\ne0$이다."
      },
      {
       "id": "s2",
-      "md": "$S$가 독립집합이고 $L\\mathbf 1=0$이므로\n$$\\mathbf x^TL\\mathbf x=\\mathbf 1_S^TL\\mathbf 1_S=\\sum_{ij\\in E}((\\mathbf 1_S)_i-(\\mathbf 1_S)_j)^2=d(S)=\\bar d(S)|S|$$\n이다.",
-      "why": "항 $((\\mathbf 1_S)_i-(\\mathbf 1_S)_j)^2$은 한 끝만 $S$에 있는 모서리에서 1이고, 독립이므로 $S$에 붙은 모든 모서리가 그렇다. 그 수가 $d(S)$이다."
+      "md": "$S$가 independent set이고 $L\\mathbf 1=0$이므로\n$$\\mathbf x^TL\\mathbf x=\\mathbf 1_S^TL\\mathbf 1_S=\\sum_{ij\\in E}((\\mathbf 1_S)_i-(\\mathbf 1_S)_j)^2=d(S)=\\bar d(S)|S|$$\n이다.",
+      "why": "항 $((\\mathbf 1_S)_i-(\\mathbf 1_S)_j)^2$은 한 끝만 $S$에 있는 edge에서 1이고, 독립이므로 $S$에 붙은 모든 edge가 그렇다. 그 수가 $d(S)$이다."
      },
      {
       "id": "s3",
@@ -759,7 +759,7 @@
    "kind": "theorem",
    "label": "Theorem 12.26",
    "name": "Hoffman, 1970",
-   "statement": "$G$가 모서리를 적어도 하나 가지면 $$\\chi(G)\\ge1+\\frac{\\mu_1}{-\\mu_n}$$이다.",
+   "statement": "$G$가 edge를 적어도 하나 가지면 $$\\chi(G)\\ge1+\\frac{\\mu_1}{-\\mu_n}$$이다.",
    "source": {
     "loc": "§12.8",
     "page": 144
@@ -767,22 +767,22 @@
    "uses": [
     "lem-12.28"
    ],
-   "notes": "앞에서 $\\lfloor\\mu_1\\rfloor+1$이 채색수의 상한임을 보였다. 정규그래프에서는 Hoffman 상한이 $\\chi(G)\\ge n/\\alpha(G)$를 통해 채색수의 하한을 준다. 이 정리는 비정규 그래프에서의 하한이며, 어떤 의미에서 \"이분그래프이면 $\\mu_1=-\\mu_n$\"의 일반화이다.",
+   "notes": "앞에서 $\\lfloor\\mu_1\\rfloor+1$이 chromatic number의 상한임을 보였다. regular graph에서는 Hoffman 상한이 $\\chi(G)\\ge n/\\alpha(G)$를 통해 chromatic number의 하한을 준다. 이 정리는 irregular graph에서의 하한이며, 어떤 의미에서 \"bipartite graph이면 $\\mu_1=-\\mu_n$\"의 일반화이다.",
    "proof": {
     "steps": [
      {
       "id": "s1",
-      "md": "$k=\\chi(G)\\ge2$로 두고 적절한 $k$-색칠을 고정한다. 모든 색 부류는 공집합이 아니다. 꼭짓점 순서를 바꿔 $A_G$를\n$$\\begin{pmatrix}0&M_{1,2}&\\cdots&M_{1,k}\\\\M_{1,2}^T&0&\\cdots&M_{2,k}\\\\\\cdots&\\cdots&\\cdots&\\cdots\\\\M_{1,k}^T&M_{2,k}^T&\\cdots&0\\end{pmatrix}$$\n로 쓸 수 있다. 각 블록은 각 색 부류에 대응한다."
+      "md": "$k=\\chi(G)\\ge2$로 두고 적절한 $k$-색칠을 고정한다. 모든 색 부류는 공집합이 아니다. vertex 순서를 바꿔 $A_G$를\n$$\\begin{pmatrix}0&M_{1,2}&\\cdots&M_{1,k}\\\\M_{1,2}^T&0&\\cdots&M_{2,k}\\\\\\cdots&\\cdots&\\cdots&\\cdots\\\\M_{1,k}^T&M_{2,k}^T&\\cdots&0\\end{pmatrix}$$\n로 쓸 수 있다. 각 block은 각 색 부류에 대응한다."
      },
      {
       "id": "s2",
       "md": "앞의 보조정리에 의해 $(k-1)\\mu_n+\\mu_1\\le0$이다.",
-      "why": "대각 블록이 영행렬이므로 $\\lambda_{\\max}(M_{i,i})=0$이다."
+      "why": "대각 block이 영행렬이므로 $\\lambda_{\\max}(M_{i,i})=0$이다."
      },
      {
       "id": "s3",
-      "md": "$G$에 모서리가 있으므로 $A_G\\ne0$이고 대각합이 0이므로 $\\mu_n<0$이다. 따라서 $1+\\frac{\\mu_1}{-\\mu_n}\\le k=\\chi(G)$이다.",
-      "why": "고유값의 합이 대각합 0이고 $A_G\\ne0$이면 고유값이 모두 0일 수 없으므로 음의 고유값이 있다."
+      "md": "$G$에 edge가 있으므로 $A_G\\ne0$이고 trace가 0이므로 $\\mu_n<0$이다. 따라서 $1+\\frac{\\mu_1}{-\\mu_n}\\le k=\\chi(G)$이다.",
+      "why": "eigenvalue의 합이 trace 0이고 $A_G\\ne0$이면 eigenvalue가 모두 0일 수 없으므로 음의 eigenvalue가 있다."
      }
     ]
    }
@@ -791,7 +791,7 @@
    "id": "prop-12.27",
    "kind": "proposition",
    "label": "Proposition 12.27",
-   "statement": "$A=\\begin{pmatrix}B&C\\\\C^T&D\\end{pmatrix}$가 대칭행렬이면 $\\lambda_{\\min}(A)+\\lambda_{\\max}(A)\\le\\lambda_{\\max}(B)+\\lambda_{\\max}(D)$이다. 여기서 $\\lambda_{\\min}(M)$, $\\lambda_{\\max}(M)$은 $M$의 가장 작은·가장 큰 고유값이다.",
+   "statement": "$A=\\begin{pmatrix}B&C\\\\C^T&D\\end{pmatrix}$가 대칭행렬이면 $\\lambda_{\\min}(A)+\\lambda_{\\max}(A)\\le\\lambda_{\\max}(B)+\\lambda_{\\max}(D)$이다. 여기서 $\\lambda_{\\min}(M)$, $\\lambda_{\\max}(M)$은 $M$의 가장 작은·가장 큰 eigenvalue이다.",
    "source": {
     "loc": "§12.8",
     "page": 144
@@ -803,12 +803,12 @@
     "steps": [
      {
       "id": "s1",
-      "md": "$\\mathbf x$를 고유값 $\\lambda_{\\max}(A)$의 $A$의 단위 고유벡터라 하고 $\\mathbf x=\\binom{\\mathbf w}{\\mathbf z}$로 쓴다. $\\mathbf z=0$이면 $\\lambda_{\\max}(A)\\le\\lambda_{\\max}(B)$이고, 다른 블록에 지지된 단위벡터가 $\\lambda_{\\min}(A)\\le\\lambda_{\\max}(D)$를 준다. $\\mathbf w=0$인 경우도 마찬가지다. 그러므로 두 노름이 모두 양수라고 하자.",
-      "why": "$\\mathbf z=0$이면 $\\lambda_{\\max}(A)=\\mathbf w^TB\\mathbf w\\le\\lambda_{\\max}(B)$. 둘째 블록의 단위 고유벡터 $\\mathbf v$로 $\\binom0{\\mathbf v}$를 잡으면 레일리 몫이 $\\lambda_{\\max}(D)$이고 이것은 $\\lambda_{\\min}(A)$ 이상이다."
+      "md": "$\\mathbf x$를 eigenvalue $\\lambda_{\\max}(A)$의 $A$의 단위 eigenvector라 하고 $\\mathbf x=\\binom{\\mathbf w}{\\mathbf z}$로 쓴다. $\\mathbf z=0$이면 $\\lambda_{\\max}(A)\\le\\lambda_{\\max}(B)$이고, 다른 block에 지지된 단위벡터가 $\\lambda_{\\min}(A)\\le\\lambda_{\\max}(D)$를 준다. $\\mathbf w=0$인 경우도 마찬가지다. 그러므로 두 노름이 모두 양수라고 하자.",
+      "why": "$\\mathbf z=0$이면 $\\lambda_{\\max}(A)=\\mathbf w^TB\\mathbf w\\le\\lambda_{\\max}(B)$. 둘째 block의 단위 eigenvector $\\mathbf v$로 $\\binom0{\\mathbf v}$를 잡으면 Rayleigh quotient이 $\\lambda_{\\max}(D)$이고 이것은 $\\lambda_{\\min}(A)$ 이상이다."
      },
      {
       "id": "s2",
-      "md": "$$\\mathbf y=\\begin{pmatrix}\\frac{\\|\\mathbf z\\|}{\\|\\mathbf w\\|}\\mathbf w\\\\-\\frac{\\|\\mathbf w\\|}{\\|\\mathbf z\\|}\\mathbf z\\end{pmatrix}$$로 두자. 이것은 단위벡터이고 레일리 몫이 $\\mathbf y^TA\\mathbf y\\ge\\lambda_{\\min}(A)$를 만족한다."
+      "md": "$$\\mathbf y=\\begin{pmatrix}\\frac{\\|\\mathbf z\\|}{\\|\\mathbf w\\|}\\mathbf w\\\\-\\frac{\\|\\mathbf w\\|}{\\|\\mathbf z\\|}\\mathbf z\\end{pmatrix}$$로 두자. 이것은 단위벡터이고 Rayleigh quotient이 $\\mathbf y^TA\\mathbf y\\ge\\lambda_{\\min}(A)$를 만족한다."
      },
      {
       "id": "s3",
@@ -822,7 +822,7 @@
    "id": "lem-12.28",
    "kind": "lemma",
    "label": "Lemma 12.28",
-   "statement": "$M=\\begin{pmatrix}M_{1,1}&M_{1,2}&\\cdots&M_{1,k}\\\\M_{1,2}^T&M_{2,2}&\\cdots&M_{2,k}\\\\\\cdots&\\cdots&\\cdots&\\cdots\\\\M_{1,k}^T&M_{2,k}^T&\\cdots&M_{k,k}\\end{pmatrix}$이 블록으로 나뉜 대칭행렬이고 $k\\ge2$이면\n$$(k-1)\\lambda_{\\min}(M)+\\lambda_{\\max}(M)\\le\\sum_i\\lambda_{\\max}(M_{i,i})$$\n이다.",
+   "statement": "$M=\\begin{pmatrix}M_{1,1}&M_{1,2}&\\cdots&M_{1,k}\\\\M_{1,2}^T&M_{2,2}&\\cdots&M_{2,k}\\\\\\cdots&\\cdots&\\cdots&\\cdots\\\\M_{1,k}^T&M_{2,k}^T&\\cdots&M_{k,k}\\end{pmatrix}$이 block으로 나뉜 대칭행렬이고 $k\\ge2$이면\n$$(k-1)\\lambda_{\\min}(M)+\\lambda_{\\max}(M)\\le\\sum_i\\lambda_{\\max}(M_{i,i})$$\n이다.",
    "source": {
     "loc": "§12.8",
     "page": 145
@@ -835,17 +835,17 @@
     "steps": [
      {
       "id": "s1",
-      "md": "$k=2$이면 명제 12.27이 바로 이 보조정리이다. $k$에 대한 귀납법을 쓴다. $M$의 처음 $k-1$개 블록 행·열로 이루어진 행렬을 $B$라 하자:\n$$B=\\begin{pmatrix}M_{1,1}&\\cdots&M_{1,k-1}\\\\\\cdots&\\cdots&\\cdots\\\\M_{1,k-1}^T&\\cdots&M_{k-1,k-1}\\end{pmatrix}.$$"
+      "md": "$k=2$이면 명제 12.27이 바로 이 보조정리이다. $k$에 대한 귀납법을 쓴다. $M$의 처음 $k-1$개 block 행·열로 이루어진 행렬을 $B$라 하자:\n$$B=\\begin{pmatrix}M_{1,1}&\\cdots&M_{1,k-1}\\\\\\cdots&\\cdots&\\cdots\\\\M_{1,k-1}^T&\\cdots&M_{k-1,k-1}\\end{pmatrix}.$$"
      },
      {
       "id": "s2",
-      "md": "Cauchy 끼워넣기 정리는 $\\lambda_{\\min}(B)\\ge\\lambda_{\\min}(M)$을 함의한다.",
-      "why": "$B$는 $M$의 주부분행렬이고, 행과 열을 하나씩 지울 때마다 가장 작은 고유값은 줄지 않는다($\\beta_{n-1}\\ge\\alpha_n$)."
+      "md": "Cauchy interlacing theorem은 $\\lambda_{\\min}(B)\\ge\\lambda_{\\min}(M)$을 함의한다.",
+      "why": "$B$는 $M$의 주부분행렬이고, 행과 열을 하나씩 지울 때마다 가장 작은 eigenvalue는 줄지 않는다($\\beta_{n-1}\\ge\\alpha_n$)."
      },
      {
       "id": "s3",
-      "md": "두 블록 명제와 귀납 가정에 의해\n$$\\begin{aligned}\\lambda_{\\min}(M)+\\lambda_{\\max}(M)&\\le\\lambda_{\\max}(B)+\\lambda_{\\max}(M_{k,k})\\\\&\\le-(k-2)\\lambda_{\\min}(B)+\\sum_{i\\le k-1}\\lambda_{\\max}(M_{i,i})+\\lambda_{\\max}(M_{k,k})\\\\&\\le-(k-2)\\lambda_{\\min}(M)+\\sum_{i\\le k}\\lambda_{\\max}(M_{i,i})\\end{aligned}$$\n이다. 정리하면 보조정리가 된다.",
-      "why": "첫 줄은 $M$을 $B$와 $M_{k,k}$의 두 블록으로 보고 명제 12.27을 쓴 것, 둘째 줄은 $B$에 대한 귀납 가정, 셋째 줄은 앞 단계 $-\\lambda_{\\min}(B)\\le-\\lambda_{\\min}(M)$이다($k\\ge2$)."
+      "md": "두 block 명제와 귀납 가정에 의해\n$$\\begin{aligned}\\lambda_{\\min}(M)+\\lambda_{\\max}(M)&\\le\\lambda_{\\max}(B)+\\lambda_{\\max}(M_{k,k})\\\\&\\le-(k-2)\\lambda_{\\min}(B)+\\sum_{i\\le k-1}\\lambda_{\\max}(M_{i,i})+\\lambda_{\\max}(M_{k,k})\\\\&\\le-(k-2)\\lambda_{\\min}(M)+\\sum_{i\\le k}\\lambda_{\\max}(M_{i,i})\\end{aligned}$$\n이다. 정리하면 보조정리가 된다.",
+      "why": "첫 줄은 $M$을 $B$와 $M_{k,k}$의 두 block으로 보고 명제 12.27을 쓴 것, 둘째 줄은 $B$에 대한 귀납 가정, 셋째 줄은 앞 단계 $-\\lambda_{\\min}(B)\\le-\\lambda_{\\min}(M)$이다($k\\ge2$)."
      }
     ]
    }
@@ -854,8 +854,8 @@
    "id": "ex-12.29",
    "kind": "example",
    "label": "Example 12.29",
-   "name": "정사각형의 네 생성나무",
-   "statement": "$G=C_4$이고 모서리가 $12,23,34,41$이라 하자. 생성나무는 모서리가 셋이므로 사이클에서 모서리 하나를 지워 얻어야 한다. 네 선택 각각이 길을 남기므로 생성나무를 준다. 따라서 $\\tau(C_4)=4$이고, 그중 정확히 셋이 모서리 $12$를 포함한다. 이 마지막 관찰은 전기 회로를 도입한 뒤 다시 다룬다.",
+   "name": "정사각형의 네 spanning tree",
+   "statement": "$G=C_4$이고 edge가 $12,23,34,41$이라 하자. spanning tree는 edge가 셋이므로 cycle에서 edge 하나를 지워 얻어야 한다. 네 선택 각각이 길을 남기므로 spanning tree를 준다. 따라서 $\\tau(C_4)=4$이고, 그중 정확히 셋이 edge $12$를 포함한다. 이 마지막 관찰은 electric circuit을 도입한 뒤 다시 다룬다.",
    "source": {
     "loc": "§12.9",
     "page": 145
@@ -866,7 +866,7 @@
    "kind": "remark",
    "label": "Remark 12.30",
    "name": "선형대수의 두 사실",
-   "statement": "$G$를 꼭짓점 집합이 $[n]$인 그래프라 하고, $L_i(G)$를 $L_G$에서 $i$번째 행과 $i$번째 열을 지워 얻은 행렬이라 하자. 두 표준 행렬식 항등식을 쓴다.\n1. (Cauchy–Binet 공식) $P$가 $m\\times N$, $Q$가 $N\\times m$ 행렬이고 $N\\ge m$이면\n$$\\det(PQ)=\\sum_{\\substack{S\\subseteq[N]\\\\|S|=m}}\\det(P[:,S])\\det(Q[S,:])$$\n이다. 여기서 $P[:,S]$는 $S$로 첨자 붙은 $P$의 열만, $Q[S,:]$는 $S$로 첨자 붙은 $Q$의 행만 남긴 것이다. 특히 $\\det(PP^T)=\\sum_{|S|=m}\\det(P[:,S])^2$이다.\n2. (주소행렬식) $n\\times n$ 행렬 $M$에 대해\n$$\\det(M+tI)=\\sum_{k=0}^nt^{n-k}\\sum_{\\substack{J\\subseteq[n]\\\\|J|=k}}\\det M[J,J]$$\n이다. 여기서 $M[J,J]$는 행과 열이 $J$인 주부분행렬이고, 빈 소행렬식은 1이다. $M+tI$의 각 열을 $M$의 열에 단위벡터의 $t$배를 더한 것으로 쓰고 다중선형으로 전개하면 나온다. 특히 $t$의 계수는 크기 $n-1$인 $n$개 주소행렬식의 합이다.",
+   "statement": "$G$를 vertex set이 $[n]$인 그래프라 하고, $L_i(G)$를 $L_G$에서 $i$번째 행과 $i$번째 열을 지워 얻은 행렬이라 하자. 두 표준 행렬식 항등식을 쓴다.\n1. (Cauchy–Binet 공식) $P$가 $m\\times N$, $Q$가 $N\\times m$ 행렬이고 $N\\ge m$이면\n$$\\det(PQ)=\\sum_{\\substack{S\\subseteq[N]\\\\|S|=m}}\\det(P[:,S])\\det(Q[S,:])$$\n이다. 여기서 $P[:,S]$는 $S$로 첨자 붙은 $P$의 열만, $Q[S,:]$는 $S$로 첨자 붙은 $Q$의 행만 남긴 것이다. 특히 $\\det(PP^T)=\\sum_{|S|=m}\\det(P[:,S])^2$이다.\n2. (주소행렬식) $n\\times n$ 행렬 $M$에 대해\n$$\\det(M+tI)=\\sum_{k=0}^nt^{n-k}\\sum_{\\substack{J\\subseteq[n]\\\\|J|=k}}\\det M[J,J]$$\n이다. 여기서 $M[J,J]$는 행과 열이 $J$인 주부분행렬이고, 빈 소행렬식은 1이다. $M+tI$의 각 열을 $M$의 열에 단위벡터의 $t$배를 더한 것으로 쓰고 다중선형으로 전개하면 나온다. 특히 $t$의 계수는 크기 $n-1$인 $n$개 주소행렬식의 합이다.",
    "source": {
     "loc": "§12.9",
     "page": 146
@@ -876,8 +876,8 @@
    "id": "thm-12.31",
    "kind": "theorem",
    "label": "Theorem 12.31",
-   "name": "행렬–나무 정리",
-   "statement": "$G$를 $[n]$ 위의 연결 그래프라 하고 $0=\\lambda_1\\le\\lambda_2\\le\\cdots\\le\\lambda_n$을 그 라플라스 행렬의 고유값이라 하자. 모든 $i\\in[n]$에 대해 생성나무의 수 $\\tau(G)$는\n$$\\tau(G)=\\det L_i(G)=\\frac1n\\prod_{j=2}^n\\lambda_j$$\n를 만족한다.",
+   "name": "Matrix–Tree theorem",
+   "statement": "$G$를 $[n]$ 위의 connected graph라 하고 $0=\\lambda_1\\le\\lambda_2\\le\\cdots\\le\\lambda_n$을 그 Laplacian matrix의 eigenvalue이라 하자. 모든 $i\\in[n]$에 대해 spanning tree의 수 $\\tau(G)$는\n$$\\tau(G)=\\det L_i(G)=\\frac1n\\prod_{j=2}^n\\lambda_j$$\n를 만족한다.",
    "source": {
     "loc": "§12.9",
     "page": 146
@@ -890,17 +890,17 @@
     "steps": [
      {
       "id": "s1",
-      "md": "$G$의 모서리에 임의로 방향을 주고 $\\widetilde B$를 부호 있는 결합행렬이라 하자. 명제 12.8에 의해 $\\widetilde B\\widetilde B^T=L$이다. $\\widetilde B$에서 $i$번째 행을 지운 것을 $\\widetilde B_i$라 하면 $\\widetilde B_i\\widetilde B_i^T=L_i$이다. Remark 12.30의 Cauchy–Binet 공식에 의해\n$$\\det L_i=\\sum_{\\substack{S\\subseteq E(G)\\\\|S|=n-1}}\\det(\\widetilde B_i[:,S])^2$$\n이다."
+      "md": "$G$의 edge에 임의로 방향을 주고 $\\widetilde B$를 signed incidence matrix이라 하자. 명제 12.8에 의해 $\\widetilde B\\widetilde B^T=L$이다. $\\widetilde B$에서 $i$번째 행을 지운 것을 $\\widetilde B_i$라 하면 $\\widetilde B_i\\widetilde B_i^T=L_i$이다. Remark 12.30의 Cauchy–Binet 공식에 의해\n$$\\det L_i=\\sum_{\\substack{S\\subseteq E(G)\\\\|S|=n-1}}\\det(\\widetilde B_i[:,S])^2$$\n이다."
      },
      {
       "id": "s2",
-      "md": "$S$가 생성나무가 아니면 $|S|=n-1$이므로 $S$는 사이클을 포함하고, 대응하는 열들은 일차종속이다. 따라서 그 항은 0이다.",
-      "why": "꼭짓점 $n$개, 모서리 $n-1$개인 비순환 그래프는 나무이다. 사이클을 따라 돌며 방향에 맞춰 $\\pm1$을 곱해 열을 더하면 영벡터가 된다."
+      "md": "$S$가 spanning tree가 아니면 $|S|=n-1$이므로 $S$는 cycle을 포함하고, 대응하는 열들은 일차종속이다. 따라서 그 항은 0이다.",
+      "why": "vertex $n$개, edge $n-1$개인 acyclic 그래프는 트리이다. cycle을 따라 돌며 방향에 맞춰 $\\pm1$을 곱해 열을 더하면 영벡터가 된다."
      },
      {
       "id": "s3",
-      "md": "$S$가 생성나무이면 $i$를 뿌리로 하고, 나머지 꼭짓점을 각 꼭짓점이 그 부모보다 앞에 오도록 늘어놓는다. 각 나무 모서리를 그 자식 꼭짓점의 순서로 늘어놓으면 $\\widetilde B_i[:,S]$는 대각 성분이 $\\pm1$인 삼각행렬이다. 따라서 그 항은 정확히 생성나무일 때 1이고 아니면 0이므로 $\\det L_i=\\tau(G)$이다.",
-      "why": "자식 $v$의 모서리 열은 행 $v$와 부모 행에만 영이 아닌 성분을 가지며, 부모는 $v$보다 뒤에 있거나 지워진 뿌리 $i$이다. 그래서 행 $v$보다 위쪽 성분은 모두 0이다."
+      "md": "$S$가 spanning tree이면 $i$를 뿌리로 하고, 나머지 vertex를 각 vertex가 그 부모보다 앞에 오도록 늘어놓는다. 각 트리 edge를 그 자식 vertex의 순서로 늘어놓으면 $\\widetilde B_i[:,S]$는 대각 성분이 $\\pm1$인 삼각행렬이다. 따라서 그 항은 정확히 spanning tree일 때 1이고 아니면 0이므로 $\\det L_i=\\tau(G)$이다.",
+      "why": "자식 $v$의 edge 열은 행 $v$와 부모 행에만 영이 아닌 성분을 가지며, 부모는 $v$보다 뒤에 있거나 지워진 뿌리 $i$이다. 그래서 행 $v$보다 위쪽 성분은 모두 0이다."
      },
      {
       "id": "s4",
@@ -914,7 +914,7 @@
    "kind": "remark",
    "label": "Remark",
    "name": "Cayley 공식과 $C_4$의 확인",
-   "statement": "$K_n$의 라플라스 행렬은 고유값 $0,n,n,\\dots,n$을 가진다. 따라서 행렬–나무 정리는 Cayley 공식을 준다: 꼭짓점 집합 $[n]$ 위의 꼭짓점에 이름 붙은 나무는 $n^{n-2}$개이다.\n\n예 12.29의 정사각형에서 행과 열 4를 지우면\n$$L_4(C_4)=\\begin{pmatrix}2&-1&0\\\\-1&2&-1\\\\0&-1&2\\end{pmatrix},\\qquad\\det L_4(C_4)=4$$\n이다. 같은 말로, 영이 아닌 라플라스 고유값은 $2,2,4$이고 $\\tau(C_4)=2\\cdot2\\cdot4/4=4$이다.",
+   "statement": "$K_n$의 Laplacian matrix는 eigenvalue $0,n,n,\\dots,n$을 가진다. 따라서 Matrix–Tree theorem은 Cayley 공식을 준다: vertex set $[n]$ 위의 vertex에 이름 붙은 트리는 $n^{n-2}$개이다.\n\n예 12.29의 정사각형에서 행과 열 4를 지우면\n$$L_4(C_4)=\\begin{pmatrix}2&-1&0\\\\-1&2&-1\\\\0&-1&2\\end{pmatrix},\\qquad\\det L_4(C_4)=4$$\n이다. 같은 말로, 영이 아닌 Laplacian eigenvalue는 $2,2,4$이고 $\\tau(C_4)=2\\cdot2\\cdot4/4=4$이다.",
    "source": {
     "loc": "§12.9",
     "page": 147
@@ -929,8 +929,8 @@
    "id": "def-ch12-weighted",
    "kind": "definition",
    "label": "Definition",
-   "name": "가중 라플라스 행렬과 가중 나무 수",
-   "statement": "각 모서리 $e$에 양의 가중치 $c_e$를 준다. $c_e$를 **전도도**(conductance)라 부른다(전기적 의미는 다음 절에서 설명한다). **가중 라플라스 행렬** $L=L(G;c)$는\n$$(L\\mathbf x)_v=\\sum_{u:uv\\in E(G)}c_{uv}(x_v-x_u)$$\n로 정의한다. 생성나무 $T$에 대해 $w(T)=\\prod_{e\\in T}c_e$로 두고\n$$\\tau(G;c)=\\sum_{T\\text{ 생성나무}}w(T)$$\n라 하자. 모든 $c_e=1$이면 이 정의들은 보통의 라플라스 행렬과 생성나무의 수가 된다.",
+   "name": "weighted Laplacian matrix와 weighted tree count",
+   "statement": "각 edge $e$에 양의 가중치 $c_e$를 준다. $c_e$를 **conductance**라 부른다(전기적 의미는 다음 절에서 설명한다). **weighted Laplacian matrix** $L=L(G;c)$는\n$$(L\\mathbf x)_v=\\sum_{u:uv\\in E(G)}c_{uv}(x_v-x_u)$$\n로 정의한다. spanning tree $T$에 대해 $w(T)=\\prod_{e\\in T}c_e$로 두고\n$$\\tau(G;c)=\\sum_{T\\text{ spanning tree}}w(T)$$\n라 하자. 모든 $c_e=1$이면 이 정의들은 보통의 Laplacian matrix와 spanning tree의 수가 된다.",
    "source": {
     "loc": "§12.10",
     "page": 147
@@ -940,8 +940,8 @@
    "id": "thm-12.32",
    "kind": "theorem",
    "label": "Theorem 12.32",
-   "name": "가중 행렬–나무 정리",
-   "statement": "$G$가 양의 모서리 전도도를 가진 연결 그래프이고 $L_r$이 가중 라플라스 행렬에서 행과 열 $r$을 지워 얻은 것이면 $$\\tau(G;c)=\\det L_r$$이다.",
+   "name": "weighted Matrix–Tree theorem",
+   "statement": "$G$가 양의 edge conductance를 가진 connected graph이고 $L_r$이 weighted Laplacian matrix에서 행과 열 $r$을 지워 얻은 것이면 $$\\tau(G;c)=\\det L_r$$이다.",
    "source": {
     "loc": "§12.10",
     "page": 147
@@ -955,11 +955,11 @@
     "steps": [
      {
       "id": "s1",
-      "md": "부호 있는 결합행렬의 열 $e$에 $\\sqrt{c_e}$를 곱한다. 결과 행렬과 그 전치의 곱이 가중 라플라스 행렬이다."
+      "md": "signed incidence matrix의 열 $e$에 $\\sqrt{c_e}$를 곱한다. 결과 행렬과 그 전치의 곱이 weighted Laplacian matrix다."
      },
      {
       "id": "s2",
-      "md": "앞의 증명처럼 행 $r$을 지운 뒤 Cauchy–Binet 공식을 쓴다. $n-1$개 모서리의 집합은 생성나무 $T$일 때만 0이 아닌 값을 기여하고, 그때 그 행렬식의 제곱은 $\\prod_{e\\in T}c_e$이다."
+      "md": "앞의 증명처럼 행 $r$을 지운 뒤 Cauchy–Binet 공식을 쓴다. $n-1$개 edge의 집합은 spanning tree $T$일 때만 0이 아닌 값을 기여하고, 그때 그 행렬식의 제곱은 $\\prod_{e\\in T}c_e$이다."
      }
     ]
    }
@@ -969,7 +969,7 @@
    "kind": "example",
    "label": "Example",
    "name": "가중 정사각형",
-   "statement": "$C_4$의 모서리 $12,23,34,41$에 각각 전도도 $c_1,c_2,c_3,c_4$를 준다. 예 12.29의 네 나무에서\n$$\\tau(C_4;c)=c_2c_3c_4+c_1c_3c_4+c_1c_2c_4+c_1c_2c_3$$\n이다. 전기 회로가 개별 모서리의 이 합에 대한 기여가 가중 라플라스 행렬과 어떻게 관련되는지 설명할 것이다.",
+   "statement": "$C_4$의 edge $12,23,34,41$에 각각 conductance $c_1,c_2,c_3,c_4$를 준다. 예 12.29의 네 트리에서\n$$\\tau(C_4;c)=c_2c_3c_4+c_1c_3c_4+c_1c_2c_4+c_1c_2c_3$$\n이다. electric circuit이 개별 edge의 이 합에 대한 기여가 weighted Laplacian matrix와 어떻게 관련되는지 설명할 것이다.",
    "source": {
     "loc": "§12.10",
     "page": 147
@@ -983,8 +983,8 @@
    "id": "def-ch12-electrical",
    "kind": "definition",
    "label": "Definition",
-   "name": "전기 회로: 저항, 오옴의 법칙, 단위 흐름",
-   "statement": "$G$를 앞 절처럼 양의 전도도 $c_e$를 가진 연결 그래프라 하자. 모서리 $e$의 **저항**은 $r_e=1/c_e$이다. 전위 $\\phi:V(G)\\to\\mathbb R$가 주어지면 오옴의 법칙은 방향 모서리 $uv$에 전류\n$$i(uv)=c_{uv}(\\phi(u)-\\phi(v))$$\n를 준다. 키르히호프의 마디 법칙은 공급점과 배출점이 아닌 모든 꼭짓점에서 알짜 전류가 0이라는 것이다. 가중 라플라스 행렬은 이제 직접적인 해석을 가진다:\n$$(L\\phi)(v)=\\sum_{u:uv\\in E(G)}c_{uv}(\\phi(v)-\\phi(u)).$$\n곧 $(L\\phi)(v)$는 $v$를 떠나는 알짜 전류이다. 고정된 방향에 대해 읽는 모서리 위의 함수 $i$에 대해, $v$에서의 알짜 유출을 $i^*(v)$로 쓴다. **단위 $s,t$-흐름**은 $i^*(s)=1$, $i^*(t)=-1$, 다른 곳에서 $i^*(v)=0$인 함수이다. 전류는 고정된 방향에 대해 음일 수도 있다. 다음 장의 흐름과 달리 공급점과 배출점을 가진다.",
+   "name": "electric circuit: 저항, 오옴의 법칙, unit flow",
+   "statement": "$G$를 앞 절처럼 양의 conductance $c_e$를 가진 connected graph라 하자. edge $e$의 **저항**은 $r_e=1/c_e$이다. 전위 $\\phi:V(G)\\to\\mathbb R$가 주어지면 오옴의 법칙은 방향 edge $uv$에 전류\n$$i(uv)=c_{uv}(\\phi(u)-\\phi(v))$$\n를 준다. 키르히호프의 node 법칙은 공급점과 배출점이 아닌 모든 vertex에서 알짜 전류가 0이라는 것이다. weighted Laplacian matrix는 이제 직접적인 해석을 가진다:\n$$(L\\phi)(v)=\\sum_{u:uv\\in E(G)}c_{uv}(\\phi(v)-\\phi(u)).$$\n곧 $(L\\phi)(v)$는 $v$를 떠나는 알짜 전류이다. 고정된 방향에 대해 읽는 edge 위의 함수 $i$에 대해, $v$에서의 알짜 유출을 $i^*(v)$로 쓴다. **단위 $s,t$-흐름**은 $i^*(s)=1$, $i^*(t)=-1$, 다른 곳에서 $i^*(v)=0$인 함수이다. 전류는 고정된 방향에 대해 음일 수도 있다. 다음 장의 흐름과 달리 공급점과 배출점을 가진다.",
    "source": {
     "loc": "§12.11",
     "page": 148
@@ -997,8 +997,8 @@
    "id": "def-12.33",
    "kind": "definition",
    "label": "Definition 12.33",
-   "name": "유효저항",
-   "statement": "서로 다른 꼭짓점 $s,t$에 대해 $s$에 전류 1단위를 넣고 $t$에서 빼낸다. 그 결과로 생기는 전압 강하가 **유효저항**(effective resistance)\n$$R_{\\mathrm{eff}}(s,t)=\\phi(s)-\\phi(t)$$\n이다. 이것은 모든 전위에 상수를 더해도 변하지 않는다. 같은 말로, $\\mathbf b_{st}=\\mathbf e_s-\\mathbf e_t$이고 $L$이 가중 라플라스 행렬이면\n$$R_{\\mathrm{eff}}(s,t)=\\mathbf b_{st}^TL^+\\mathbf b_{st}$$\n이다. 여기서 $\\mathbf e_v$는 $v$의 좌표 단위벡터이고, $L^+$는 Moore–Penrose 역행렬로 상수 벡터에서 0이고 $\\mathbf 1^\\perp$ 위에서 $L$의 역과 같다.",
+   "name": "effective resistance",
+   "statement": "서로 다른 vertex $s,t$에 대해 $s$에 전류 1단위를 넣고 $t$에서 빼낸다. 그 결과로 생기는 전압 강하가 **effective resistance**\n$$R_{\\mathrm{eff}}(s,t)=\\phi(s)-\\phi(t)$$\n이다. 이것은 모든 전위에 상수를 더해도 변하지 않는다. 같은 말로, $\\mathbf b_{st}=\\mathbf e_s-\\mathbf e_t$이고 $L$이 weighted Laplacian matrix이면\n$$R_{\\mathrm{eff}}(s,t)=\\mathbf b_{st}^TL^+\\mathbf b_{st}$$\n이다. 여기서 $\\mathbf e_v$는 $v$의 좌표 단위벡터이고, $L^+$는 Moore–Penrose 역행렬로 상수 벡터에서 0이고 $\\mathbf 1^\\perp$ 위에서 $L$의 역과 같다.",
    "source": {
     "loc": "§12.11",
     "page": 148
@@ -1011,8 +1011,8 @@
    "id": "ex-12.34",
    "kind": "example",
    "label": "Example 12.34",
-   "name": "직렬, 병렬, 그리고 사이클",
-   "statement": "회로가 양 끝이 $s$와 $t$인 길이면 단위 전류가 모든 모서리를 지나므로 저항이 더해진다: $$R_{\\mathrm{eff}}(s,t)=\\sum_er_e.$$\n회로가 전체 저항이 $R_1,\\dots,R_k$인 내부적으로 서로소인 $s,t$-길 $P_1,\\dots,P_k$로 이루어지면, 전압 강하는 모두에 공통이고 전류가 더해지므로 전도도가 더해진다: $$R_{\\mathrm{eff}}(s,t)=\\Big(\\sum_{j=1}^k\\frac1{R_j}\\Big)^{-1}.$$\n단위 저항 사이클의 두 꼭짓점은 사이클을 길이 $a$와 $b$인 두 길로 나눈다. 이 길들은 병렬이므로 $$R_{\\mathrm{eff}}=\\Big(\\frac1a+\\frac1b\\Big)^{-1}=\\frac{ab}{a+b}$$이다. 특히 $C_n$의 이웃한 꼭짓점의 유효저항은 $(n-1)/n$이다.",
+   "name": "직렬, 병렬, 그리고 cycle",
+   "statement": "회로가 양 끝이 $s$와 $t$인 길이면 단위 전류가 모든 edge를 지나므로 저항이 더해진다: $$R_{\\mathrm{eff}}(s,t)=\\sum_er_e.$$\n회로가 전체 저항이 $R_1,\\dots,R_k$인 내부적으로 서로소인 $s,t$-길 $P_1,\\dots,P_k$로 이루어지면, 전압 강하는 모두에 공통이고 전류가 더해지므로 conductance가 더해진다: $$R_{\\mathrm{eff}}(s,t)=\\Big(\\sum_{j=1}^k\\frac1{R_j}\\Big)^{-1}.$$\n단위 저항 cycle의 두 vertex는 cycle을 길이 $a$와 $b$인 두 길로 나눈다. 이 길들은 병렬이므로 $$R_{\\mathrm{eff}}=\\Big(\\frac1a+\\frac1b\\Big)^{-1}=\\frac{ab}{a+b}$$이다. 특히 $C_n$의 이웃한 vertex의 effective resistance는 $(n-1)/n$이다.",
    "source": {
     "loc": "§12.11",
     "page": 148
@@ -1026,7 +1026,7 @@
    "kind": "example",
    "label": "Example 12.35",
    "name": "정사각형을 지나는 단위 전류",
-   "statement": "예 12.29의 정사각형에서 모든 모서리의 저항을 1로 준다. 병렬인 길 $12$와 $1432$에서 $$R_{\\mathrm{eff}}(1,2)=\\Big(1+\\frac13\\Big)^{-1}=\\frac34$$이다. 전위 $\\phi(1)=\\frac34$, $\\phi(2)=0$, $\\phi(3)=\\frac14$, $\\phi(4)=\\frac12$가 화살표에 적힌 전류를 준다: $12$에 $3/4$, $1432$를 따라 $1/4$. 전류는 $3,4$에서 보존되고, $1$에서의 알짜 유출은 $3/4+1/4=1$이다. 전압 강하는 요구대로 $3/4$이다.",
+   "statement": "예 12.29의 정사각형에서 모든 edge의 저항을 1로 준다. 병렬인 길 $12$와 $1432$에서 $$R_{\\mathrm{eff}}(1,2)=\\Big(1+\\frac13\\Big)^{-1}=\\frac34$$이다. 전위 $\\phi(1)=\\frac34$, $\\phi(2)=0$, $\\phi(3)=\\frac14$, $\\phi(4)=\\frac12$가 화살표에 적힌 전류를 준다: $12$에 $3/4$, $1432$를 따라 $1/4$. 전류는 $3,4$에서 보존되고, $1$에서의 알짜 유출은 $3/4+1/4=1$이다. 전압 강하는 요구대로 $3/4$이다.",
    "source": {
     "loc": "§12.11",
     "page": 149
@@ -1053,7 +1053,7 @@
    "kind": "theorem",
    "label": "Theorem 12.36",
    "name": "Dirichlet 원리와 Thomson 원리",
-   "statement": "서로 다른 꼭짓점 $s,t$에 대해\n$$\\frac1{R_{\\mathrm{eff}}(s,t)}=\\min\\{\\mathcal E(\\phi):\\phi(s)=1,\\ \\phi(t)=0\\},\\qquad R_{\\mathrm{eff}}(s,t)=\\min\\{\\mathcal E(i):i\\text{는 단위 }s,t\\text{-흐름}\\}$$\n이다. 최소화하는 것은 전기적 전위와 전류이다.",
+   "statement": "서로 다른 vertex $s,t$에 대해\n$$\\frac1{R_{\\mathrm{eff}}(s,t)}=\\min\\{\\mathcal E(\\phi):\\phi(s)=1,\\ \\phi(t)=0\\},\\qquad R_{\\mathrm{eff}}(s,t)=\\min\\{\\mathcal E(i):i\\text{는 단위 }s,t\\text{-흐름}\\}$$\n이다. 최소화하는 것은 전기적 전위와 전류이다.",
    "source": {
     "loc": "§12.11",
     "page": 149
@@ -1076,12 +1076,12 @@
      },
      {
       "id": "s3",
-      "md": "전압 1에서 $s$를 떠나는 전체 전류는 유효 전도도 $1/R_{\\mathrm{eff}}$이고, 부분합(summation by parts)이 $\\mathcal E(\\phi_*)$에 같은 값을 준다.",
+      "md": "전압 1에서 $s$를 떠나는 전체 전류는 유효 conductance $1/R_{\\mathrm{eff}}$이고, 부분합(summation by parts)이 $\\mathcal E(\\phi_*)$에 같은 값을 준다.",
       "why": "$\\mathcal E(\\phi_*)=\\phi_*^TL\\phi_*=\\sum_v\\phi_*(v)(L\\phi_*)(v)=\\phi_*(s)(L\\phi_*)(s)=(L\\phi_*)(s)$이고, 전위를 $R_{\\mathrm{eff}}$배하면 단위 전류가 되므로 $(L\\phi_*)(s)=1/R_{\\mathrm{eff}}$이다."
      },
      {
       "id": "s4",
-      "md": "쌍대 명제를 위해 $\\psi_*=R_{\\mathrm{eff}}(s,t)\\phi_*$로 두면 그 전류 $i_*$는 단위 흐름이다. 다른 단위 흐름을 $i_*+z$로 쓰면 모든 꼭짓점에서 $z^*(v)=0$이다. 에너지의 교차항은\n$$2\\sum_{uv\\in E(G)}(\\psi_*(u)-\\psi_*(v))z(uv)=2\\sum_v\\psi_*(v)z^*(v)=0$$\n이다. 여기서 각 모서리 $uv$는 고정된 방향으로 $u$에서 $v$로 읽는다."
+      "md": "dual 명제를 위해 $\\psi_*=R_{\\mathrm{eff}}(s,t)\\phi_*$로 두면 그 전류 $i_*$는 unit flow이다. 다른 unit flow를 $i_*+z$로 쓰면 모든 vertex에서 $z^*(v)=0$이다. 에너지의 교차항은\n$$2\\sum_{uv\\in E(G)}(\\psi_*(u)-\\psi_*(v))z(uv)=2\\sum_v\\psi_*(v)z^*(v)=0$$\n이다. 여기서 각 edge $uv$는 고정된 방향으로 $u$에서 $v$로 읽는다."
      },
      {
       "id": "s5",
@@ -1095,8 +1095,8 @@
    "id": "thm-12.37",
    "kind": "theorem",
    "label": "Theorem 12.37",
-   "name": "왕복 시간 항등식",
-   "statement": "**단순 무작위 걷기**에서는 매 걸음마다 현재 꼭짓점의 이웃 중 하나로 균등하게 옮긴다. 가중치 없는 연결 그래프 위의 이 걷기에서 $s$에서 출발해 $t$에 처음 닿는 데 걸리는 기대 시간을 $H_{st}$라 하자. $G$의 모서리가 $m$개이면 $$H_{st}+H_{ts}=2mR_{\\mathrm{eff}}(s,t)$$이다.",
+   "name": "commute time 항등식",
+   "statement": "**단순 무작위 walk**에서는 매 걸음마다 현재 vertex의 이웃 중 하나로 균등하게 옮긴다. 가중치 없는 connected graph 위의 이 walk에서 $s$에서 출발해 $t$에 처음 닿는 데 걸리는 기대 시간을 $H_{st}$라 하자. $G$의 edge가 $m$개이면 $$H_{st}+H_{ts}=2mR_{\\mathrm{eff}}(s,t)$$이다.",
    "source": {
     "loc": "§12.11",
     "page": 150
@@ -1105,14 +1105,14 @@
     "def-12.33",
     "ex-12.34"
    ],
-   "notes": "원문은 이 항등식을 응용으로 기록할 뿐 증명하지 않는다. 확률적 유도는 Doyle–Snell [DS84]에 있다. $C_n$의 이웃한 꼭짓점에서는 위의 전기 계산이 왕복 시간 $2n(n-1)/n=2(n-1)$을 준다."
+   "notes": "원문은 이 항등식을 응용으로 기록할 뿐 증명하지 않는다. 확률적 유도는 Doyle–Snell [DS84]에 있다. $C_n$의 이웃한 vertex에서는 위의 전기 계산이 commute time $2n(n-1)/n=2(n-1)$을 준다."
   },
   {
    "id": "def-ch12-random-tree",
    "kind": "definition",
    "label": "Definition",
-   "name": "가중 무작위 생성나무",
-   "statement": "양의 전도도 $c_e$가 있을 때 무작위 생성나무 $T$를\n$$\\Pr(T)=\\frac{w(T)}{\\tau(G;c)},\\qquad w(T)=\\prod_{e\\in T}c_e$$\n로 고른다. 정리 12.32는 분모를 $\\det L_r$로 나타낸다. 모든 전도도가 1이면 모든 생성나무가 같은 확률을 가진다.",
+   "name": "weighted random spanning tree",
+   "statement": "양의 conductance $c_e$가 있을 때 random spanning tree $T$를\n$$\\Pr(T)=\\frac{w(T)}{\\tau(G;c)},\\qquad w(T)=\\prod_{e\\in T}c_e$$\n로 고른다. 정리 12.32는 분모를 $\\det L_r$로 나타낸다. 모든 conductance가 1이면 모든 spanning tree가 같은 확률을 가진다.",
    "source": {
     "loc": "§12.12",
     "page": 150
@@ -1127,7 +1127,7 @@
    "kind": "example",
    "label": "Example 12.38",
    "name": "정사각형",
-   "statement": "예 12.29에서 $C_4$의 네 생성나무 중 셋이 모서리 $12$를 포함한다. 예 12.35는 그 두 끝 사이의 유효저항을 계산했다. 둘을 합치면 $$\\Pr(12\\in T)=\\frac34=R_{\\mathrm{eff}}(1,2)$$이다. 다음 정리가 두 계산이 일치하는 이유를 설명한다.",
+   "statement": "예 12.29에서 $C_4$의 네 spanning tree 중 셋이 edge $12$를 포함한다. 예 12.35는 그 두 끝 사이의 effective resistance를 계산했다. 둘을 합치면 $$\\Pr(12\\in T)=\\frac34=R_{\\mathrm{eff}}(1,2)$$이다. 다음 정리가 두 계산이 일치하는 이유를 설명한다.",
    "source": {
     "loc": "§12.12",
     "page": 150
@@ -1142,8 +1142,8 @@
    "id": "thm-12.39",
    "kind": "theorem",
    "label": "Theorem 12.39",
-   "name": "Kirchhoff의 유효저항 공식",
-   "statement": "가중 연결 그래프의 모서리 $e=uv$에 대해 $$\\Pr(e\\in T)=c_eR_{\\mathrm{eff}}(u,v)$$이다.",
+   "name": "Kirchhoff의 effective resistance 공식",
+   "statement": "가중 connected graph의 edge $e=uv$에 대해 $$\\Pr(e\\in T)=c_eR_{\\mathrm{eff}}(u,v)$$이다.",
    "source": {
     "loc": "§12.12",
     "page": 150
@@ -1157,11 +1157,11 @@
     "steps": [
      {
       "id": "s1",
-      "md": "가중 나무 열거식을 두 가지로 미분한다. 정의에서 $$c_e\\frac{\\partial}{\\partial c_e}\\log\\tau(G;c)=\\frac{\\sum_{T\\ni e}\\prod_{a\\in T}c_a}{\\sum_T\\prod_{a\\in T}c_a}=\\Pr(e\\in T)$$이다."
+      "md": "가중 트리 열거식을 두 가지로 미분한다. 정의에서 $$c_e\\frac{\\partial}{\\partial c_e}\\log\\tau(G;c)=\\frac{\\sum_{T\\ni e}\\prod_{a\\in T}c_a}{\\sum_T\\prod_{a\\in T}c_a}=\\Pr(e\\in T)$$이다."
      },
      {
       "id": "s2",
-      "md": "한편 각 모서리 $a$에 방향을 주고 $\\mathbf b_a$를 부호 있는 결합행렬의 그 열이라 하되 $\\mathbf b_e=\\mathbf e_u-\\mathbf e_v$가 되게 방향을 준다. 축소 라플라스 행렬을 $L_r=\\sum_ac_a\\mathbf b'_a\\mathbf b'^T_a$로 쓴다. 여기서 $\\mathbf b'_a$는 $\\mathbf b_a$에서 뿌리 좌표를 지운 것이다. 정리 12.32에 의해 $\\det L_r=\\tau(G;c)>0$이므로 $L_r$은 가역이다.",
+      "md": "한편 각 edge $a$에 방향을 주고 $\\mathbf b_a$를 signed incidence matrix의 그 열이라 하되 $\\mathbf b_e=\\mathbf e_u-\\mathbf e_v$가 되게 방향을 준다. 축소 Laplacian matrix를 $L_r=\\sum_ac_a\\mathbf b'_a\\mathbf b'^T_a$로 쓴다. 여기서 $\\mathbf b'_a$는 $\\mathbf b_a$에서 뿌리 좌표를 지운 것이다. 정리 12.32에 의해 $\\det L_r=\\tau(G;c)>0$이므로 $L_r$은 가역이다.",
       "why": "$c_e\\frac{\\partial}{\\partial c_e}\\prod_{a\\in T}c_a$는 $e\\in T$이면 $\\prod_{a\\in T}c_a$, 아니면 0이다."
      },
      {
@@ -1170,7 +1170,7 @@
      },
      {
       "id": "s4",
-      "md": "이 이차형식을 확인하는 일이 남았다. $\\boldsymbol\\psi'=L_r^{-1}\\mathbf b'_e$로 두고 $\\psi(r)=0$으로 $V(G)$ 위의 전위 $\\psi$로 늘린다. $r$이 아닌 모든 꼭짓점 $w$에서 $L\\psi$의 $w$번째 좌표는 $L_r\\boldsymbol\\psi'$의 것과 같으므로 $(L\\psi)(w)=\\mathbf b_e(w)$이다. $\\mathbf 1^TL=\\mathbf 0$이므로 $L\\psi$의 좌표 합은 0이고 $\\mathbf b_e$의 좌표 합도 0이다. 따라서 $r$에서도 $L\\psi=\\mathbf b_e$이다.",
+      "md": "이 quadratic form을 확인하는 일이 남았다. $\\boldsymbol\\psi'=L_r^{-1}\\mathbf b'_e$로 두고 $\\psi(r)=0$으로 $V(G)$ 위의 전위 $\\psi$로 늘린다. $r$이 아닌 모든 vertex $w$에서 $L\\psi$의 $w$번째 좌표는 $L_r\\boldsymbol\\psi'$의 것과 같으므로 $(L\\psi)(w)=\\mathbf b_e(w)$이다. $\\mathbf 1^TL=\\mathbf 0$이므로 $L\\psi$의 좌표 합은 0이고 $\\mathbf b_e$의 좌표 합도 0이다. 따라서 $r$에서도 $L\\psi=\\mathbf b_e$이다.",
       "why": "$\\psi(r)=0$이므로 $L\\psi$의 $w$번째 좌표에서 $r$ 열은 기여하지 않는다."
      },
      {
@@ -1184,8 +1184,8 @@
    "id": "rem-ch12-foster",
    "kind": "remark",
    "label": "Remark",
-   "name": "모든 모서리에 대한 합",
-   "statement": "항등식을 모든 모서리에 대해 더하면 유용한 확인식을 얻는다:\n$$\\sum_{e\\in E(G)}c_eR_{\\mathrm{eff}}(e)=\\sum_e\\Pr(e\\in T)=|V(G)|-1.$$\n따라서 $c_eR_{\\mathrm{eff}}(e)$는 모서리가 무작위 생성나무에 얼마나 자주 나타나는지를 잰다. 다리(bridge)의 포함 확률은 1이다. 고정된 $c_e$에서 유효저항이 작을수록 포함 확률이 작다.",
+   "name": "모든 edge에 대한 합",
+   "statement": "항등식을 모든 edge에 대해 더하면 유용한 확인식을 얻는다:\n$$\\sum_{e\\in E(G)}c_eR_{\\mathrm{eff}}(e)=\\sum_e\\Pr(e\\in T)=|V(G)|-1.$$\n따라서 $c_eR_{\\mathrm{eff}}(e)$는 edge가 random spanning tree에 얼마나 자주 나타나는지를 잰다. 다리(bridge)의 포함 확률은 1이다. 고정된 $c_e$에서 effective resistance가 작을수록 포함 확률이 작다.",
    "source": {
     "loc": "§12.12",
     "page": 151
@@ -1203,8 +1203,8 @@
     {
      "id": "p-ch12-matrices",
      "title": "그래프를 행렬로 적기",
-     "goal": "그래프와 인접행렬, 결합행렬, 차수행렬, 라플라스 행렬을 나란히 놓고 비교한다. 각 행렬에서 꼭짓점과 모서리가 어느 행과 열에 대응하는지 확인한다.",
-     "takeaway": "인접행렬 $A$에서는 두 꼭짓점이 이웃하면 해당 성분이 1이다. 부호 있는 결합행렬 $\\widetilde B$에서는 각 모서리의 꼬리에 $-1$, 머리에 $+1$을 적는다. 차수행렬 $D$의 대각성분은 각 꼭짓점의 차수다. 라플라스 행렬은 $L=D-A$로 정의한다.",
+     "goal": "그래프와 adjacency matrix, incidence matrix, degree matrix, Laplacian matrix를 나란히 놓고 비교한다. 각 행렬에서 vertex와 edge가 어느 행과 열에 대응하는지 확인한다.",
+     "takeaway": "adjacency matrix $A$에서는 두 vertex가 이웃하면 해당 성분이 1이다. signed incidence matrix $\\widetilde B$에서는 각 edge의 꼬리에 $-1$, 머리에 $+1$을 적는다. degree matrix $D$의 대각성분은 각 vertex의 degree다. Laplacian matrix는 $L=D-A$로 정의한다.",
      "about": [
       "def-12.1",
       "def-12.2",
@@ -1710,10 +1710,10 @@
         ],
         "frames": [
          {
-          "caption": "그래프 $G$의 인접행렬 $A$에서 각 행과 열은 꼭짓점 하나에 대응한다."
+          "caption": "그래프 $G$의 adjacency matrix $A$에서 각 행과 열은 vertex 하나에 대응한다."
          },
          {
-          "caption": "꼭짓점 $3$에 해당하는 행에서 이웃 $1,2,4$에 해당하는 칸에만 1이 있다.",
+          "caption": "vertex $3$에 해당하는 행에서 이웃 $1,2,4$에 해당하는 칸에만 1이 있다.",
           "highlight": {
            "accent": [
             "v3",
@@ -1727,7 +1727,7 @@
           }
          },
          {
-          "caption": "모서리 $34$ 하나가 두 성분 $A_{3,4}=A_{4,3}=1$에 함께 표시된다. 따라서 $A$는 대칭행렬이다.",
+          "caption": "edge $34$ 하나가 두 성분 $A_{3,4}=A_{4,3}=1$에 함께 표시된다. 따라서 $A$는 대칭행렬이다.",
           "highlight": {
            "accent": [
             "e4",
@@ -1737,7 +1737,7 @@
           }
          },
          {
-          "caption": "$ij$는 모서리가 아니므로 대응하는 성분은 0이다. 즉 $A_{1,4}=0$이다.",
+          "caption": "$ij$는 edge가 아니므로 대응하는 성분은 0이다. 즉 $A_{1,4}=0$이다.",
           "highlight": {
            "red": [
             "m1_4",
@@ -1749,7 +1749,7 @@
          }
         ]
        },
-       "explains": "인접행렬의 $i$행에서 1이 적힌 열을 찾으면 꼭짓점 $i$의 이웃을 알 수 있다. 각 모서리는 주대각선을 기준으로 대칭인 두 칸에 표시된다."
+       "explains": "adjacency matrix의 $i$행에서 1이 적힌 열을 찾으면 vertex $i$의 이웃을 알 수 있다. 각 edge는 주대각선을 기준으로 대칭인 두 칸에 표시된다."
       },
       {
        "type": "statement",
@@ -2266,10 +2266,10 @@
         ],
         "frames": [
          {
-          "caption": "그래프 $G$의 모서리에 방향을 정했다. 부호 있는 결합행렬 $\\widetilde B$에서는 각 열이 모서리 하나에 대응한다."
+          "caption": "그래프 $G$의 edge에 방향을 정했다. signed incidence matrix $\\widetilde B$에서는 각 열이 edge 하나에 대응한다."
          },
          {
-          "caption": "모서리 $e_3: 2\\to3$의 열을 보자. 출발점 $2$의 행에는 $-1$을, 도착점 $3$의 행에는 $+1$을 적는다.",
+          "caption": "edge $e_3: 2\\to3$의 열을 보자. 출발점 $2$의 행에는 $-1$을, 도착점 $3$의 행에는 $+1$을 적는다.",
           "highlight": {
            "accent": [
             "e3",
@@ -2282,7 +2282,7 @@
           }
          },
          {
-          "caption": "꼭짓점 $3$의 행에서는 이 꼭짓점에 닿는 모서리 $e_2,e_3,e_4$에만 $\\pm1$이 적힌다. 0이 아닌 성분이 세 개이므로 차수는 3이다.",
+          "caption": "vertex $3$의 행에서는 이 vertex에 닿는 edge $e_2,e_3,e_4$에만 $\\pm1$이 적힌다. 0이 아닌 성분이 세 개이므로 degree는 3이다.",
           "highlight": {
            "accent": [
             "v3",
@@ -2297,7 +2297,7 @@
          }
         ]
        },
-       "explains": "결합행렬의 한 열을 보면 모서리의 꼬리($-1$)와 머리($+1$)를 알 수 있다. 한 행을 보면 해당 꼭짓점에 어떤 모서리가 닿는지 알 수 있다."
+       "explains": "incidence matrix의 한 열을 보면 edge의 꼬리($-1$)와 머리($+1$)를 알 수 있다. 한 행을 보면 해당 vertex에 어떤 edge가 닿는지 알 수 있다."
       },
       {
        "type": "statement",
@@ -2354,7 +2354,7 @@
         ],
         "frames": [
          {
-          "caption": "차수행렬 $D$의 대각선에는 각 꼭짓점의 차수 $2,2,3,1$을 적는다.",
+          "caption": "degree matrix $D$의 대각선에는 각 vertex의 degree $2,2,3,1$을 적는다.",
           "highlight": [
            "r1c1",
            "r2c2",
@@ -2363,7 +2363,7 @@
           ]
          },
          {
-          "caption": "여기서 인접행렬 $A$를 빼 보자.",
+          "caption": "여기서 adjacency matrix $A$를 빼 보자.",
           "rows": [
            [
             "0",
@@ -2392,7 +2392,7 @@
           ]
          },
          {
-          "caption": "$L=D-A$에서 대각성분은 각 꼭짓점의 차수이고, 서로 이웃하는 두 꼭짓점에 해당하는 성분은 $-1$이다. 따라서 각 행의 합은 0이다.",
+          "caption": "$L=D-A$에서 대각성분은 각 vertex의 degree이고, 서로 이웃하는 두 vertex에 해당하는 성분은 $-1$이다. 따라서 각 행의 합은 0이다.",
           "rows": [
            [
             "2",
@@ -2427,7 +2427,7 @@
          }
         ]
        },
-       "explains": "라플라스 행렬은 대각선에 차수, 이웃 자리에 $-1$을 둔 행렬이며 모든 행의 합이 0이다."
+       "explains": "Laplacian matrix는 대각선에 degree, 이웃 자리에 $-1$을 둔 행렬이며 모든 행의 합이 0이다."
       },
       {
        "type": "statement",
@@ -2445,9 +2445,9 @@
     },
     {
      "id": "p-ch12-eigen-on-vertices",
-     "title": "고유벡터의 성분을 꼭짓점에 적어 보기",
-     "goal": "벡터의 각 성분을 꼭짓점에 적어 보자. $A\\mathbf x$의 각 성분이 이웃에 적힌 값의 합이라는 사실을 이용해 고유벡터인지 확인한다.",
-     "takeaway": "인접행렬을 곱하면 $(A\\mathbf x)_i=\\sum_{j\\sim i}x_j$이다. 모든 꼭짓점에서 이웃 값의 합이 자기 값의 $\\mu$배이고 $\\mathbf x\\ne0$이면 $\\mathbf x$는 고유값 $\\mu$에 대응하는 고유벡터다. 라플라스 행렬 $L$을 곱할 때는 자기 값에서 각 이웃의 값을 뺀 차이를 모두 더한다.",
+     "title": "eigenvector의 성분을 vertex에 적어 보기",
+     "goal": "벡터의 각 성분을 vertex에 적어 보자. $A\\mathbf x$의 각 성분이 이웃에 적힌 값의 합이라는 사실을 이용해 eigenvector인지 확인한다.",
+     "takeaway": "adjacency matrix를 곱하면 $(A\\mathbf x)_i=\\sum_{j\\sim i}x_j$이다. 모든 vertex에서 이웃 값의 합이 자기 값의 $\\mu$배이고 $\\mathbf x\\ne0$이면 $\\mathbf x$는 eigenvalue $\\mu$에 대응하는 eigenvector다. Laplacian matrix $L$을 곱할 때는 자기 값에서 각 이웃의 값을 뺀 차이를 모두 더한다.",
      "about": [
       "ex-12.6",
       "thm-12.5",
@@ -2501,7 +2501,7 @@
         ],
         "frames": [
          {
-          "caption": "$P_3$의 꼭짓점에 벡터 $\\mathbf x=(1,\\sqrt2,1)$의 성분을 하나씩 적는다.",
+          "caption": "$P_3$의 vertex에 벡터 $\\mathbf x=(1,\\sqrt2,1)$의 성분을 하나씩 적는다.",
           "labels": {
            "1": "$1$",
            "2": "$\\sqrt2$",
@@ -2509,7 +2509,7 @@
           }
          },
          {
-          "caption": "$A\\mathbf x$를 구하려면 각 꼭짓점에 **이웃들의 값을 더한 결과**를 적는다. 예를 들어 $2$에서 이웃 값의 합은 $1+1=2$이다.",
+          "caption": "$A\\mathbf x$를 구하려면 각 vertex에 **이웃들의 값을 더한 결과**를 적는다. 예를 들어 $2$에서 이웃 값의 합은 $1+1=2$이다.",
           "labels": {
            "1": "$\\sqrt2$",
            "2": "$2$",
@@ -2526,7 +2526,7 @@
           }
          },
          {
-          "caption": "새 값이 모든 꼭짓점에서 원래 값의 $\\sqrt2$배가 된다. 따라서 $\\sqrt2$는 고유값이고 $\\mathbf x$는 그에 대응하는 고유벡터다.",
+          "caption": "새 값이 모든 vertex에서 원래 값의 $\\sqrt2$배가 된다. 따라서 $\\sqrt2$는 eigenvalue이고 $\\mathbf x$는 그에 대응하는 eigenvector다.",
           "labels": {
            "1": "$\\sqrt2\\cdot1$",
            "2": "$\\sqrt2\\cdot\\sqrt2$",
@@ -2534,7 +2534,7 @@
           }
          },
          {
-          "caption": "라플라스 행렬을 곱하면 $(L\\mathbf x)_i=\\sum_{j\\sim i}(x_i-x_j)$이다. $\\mathbf x=(1,0,-1)$이면 $L\\mathbf x=\\mathbf x$이므로 고유값이 1이다.",
+          "caption": "Laplacian matrix를 곱하면 $(L\\mathbf x)_i=\\sum_{j\\sim i}(x_i-x_j)$이다. $\\mathbf x=(1,0,-1)$이면 $L\\mathbf x=\\mathbf x$이므로 eigenvalue가 1이다.",
           "labels": {
            "1": "$1$",
            "2": "$0$",
@@ -2550,7 +2550,7 @@
           }
          },
          {
-          "caption": "상수 벡터 $(1,1,1)$에서는 이웃과의 차가 모두 0이다. 따라서 $L\\mathbf 1=\\mathbf 0$이고 고유값은 0이다.",
+          "caption": "상수 벡터 $(1,1,1)$에서는 이웃과의 차가 모두 0이다. 따라서 $L\\mathbf 1=\\mathbf 0$이고 eigenvalue는 0이다.",
           "labels": {
            "1": "$1$",
            "2": "$1$",
@@ -2559,7 +2559,7 @@
          }
         ]
        },
-       "explains": "인접행렬 $A$를 곱하면 각 꼭짓점의 값이 이웃들의 값을 더한 결과로 바뀐다. 처음 벡터가 영벡터가 아니고 계산 결과가 처음 벡터의 상수배라면 처음 벡터는 고유벡터다."
+       "explains": "adjacency matrix $A$를 곱하면 각 vertex의 값이 이웃들의 값을 더한 결과로 바뀐다. 처음 벡터가 영벡터가 아니고 계산 결과가 처음 벡터의 상수배라면 처음 벡터는 eigenvector다."
       },
       {
        "type": "figure",
@@ -2627,7 +2627,7 @@
          }
         ]
        },
-       "explains": "행렬의 $i$행과 벡터의 내적이 그래프에서 꼭짓점 $i$의 이웃 합이다."
+       "explains": "행렬의 $i$행과 벡터의 내적이 그래프에서 vertex $i$의 이웃 합이다."
       },
       {
        "type": "statement",
@@ -2649,7 +2649,7 @@
        "type": "question",
        "id": "q14",
        "kind": "truefalse",
-       "prompt": "$G$가 $d$-정규이면 $A$의 가장 큰 고유값은 $d$이고 $L$의 가장 작은 고유값은 0이다.",
+       "prompt": "$G$가 $d$-regular라면 $A$의 가장 큰 eigenvalue는 $d$이고 $L$의 가장 작은 eigenvalue는 0이다.",
        "key": "O",
        "answer": "상수 벡터에서 이웃 값의 합은 자기 값의 $d$배이므로 $\\mu=d$이다. 또 $L=dI-A$에 따라 $d-d=0$이다."
       }
@@ -2658,8 +2658,8 @@
     {
      "id": "p-ch12-model-spectra",
      "title": "네 가지 그래프의 스펙트럼 비교하기",
-     "goal": "$C_n$와 $P_n$에서는 파동 모양의 고유벡터를, $K_n$와 $K_{a,b}$에서는 각 부분에서 값이 일정한 벡터를 이용해 스펙트럼을 구한다.",
-     "takeaway": "$C_n$에서 파동 $\\cos(2\\pi jk/n)$에 대응하는 고유값은 $\\mu=2\\cos(2\\pi j/n)$이다. $P_n$에서는 양 끝 바깥의 값이 0인 정상파 $\\sin(jk\\pi/(n+1))$를 쓴다. $K_n$의 고유값은 $n-1$과 $-1$이고, $K_{a,b}$의 고유값은 $\\pm\\sqrt{ab}$이고, 0의 중복도는 $a+b-2$이다.",
+     "goal": "$C_n$와 $P_n$에서는 파동 모양의 eigenvector를, $K_n$와 $K_{a,b}$에서는 각 부분에서 값이 일정한 벡터를 이용해 스펙트럼을 구한다.",
+     "takeaway": "$C_n$에서 파동 $\\cos(2\\pi jk/n)$에 대응하는 eigenvalue는 $\\mu=2\\cos(2\\pi j/n)$이다. $P_n$에서는 양 끝 바깥의 값이 0인 정상파 $\\sin(jk\\pi/(n+1))$를 쓴다. $K_n$의 eigenvalue는 $n-1$과 $-1$이고, $K_{a,b}$의 eigenvalue는 $\\pm\\sqrt{ab}$이고, 0의 중복도는 $a+b-2$이다.",
      "about": [
       "ex-12.7"
      ],
@@ -3039,7 +3039,7 @@
         ],
         "frames": [
          {
-          "caption": "$j=0$이면 상수 벡터가 된다. 두 이웃의 값을 더하면 자기 값의 두 배이므로 가장 큰 고유값은 $\\mu=2$이다.",
+          "caption": "$j=0$이면 상수 벡터가 된다. 두 이웃의 값을 더하면 자기 값의 두 배이므로 가장 큰 eigenvalue는 $\\mu=2$이다.",
           "params": {
            "j": 0
           }
@@ -3051,20 +3051,20 @@
           }
          },
          {
-          "caption": "$j=2$이면 파동이 한 바퀴에 두 주기를 이룬다. 이웃한 값의 차이가 커지면서 고유값 $\\mu$가 작아져 $\\mu=0$이 된다.",
+          "caption": "$j=2$이면 파동이 한 바퀴에 두 주기를 이룬다. 이웃한 값의 차이가 커지면서 eigenvalue $\\mu$가 작아져 $\\mu=0$이 된다.",
           "params": {
            "j": 2
           }
          },
          {
-          "caption": "$j=4$이면 이웃한 꼭짓점의 부호가 $(+,-,+,\\dots)$처럼 번갈아 나타나므로 $\\mu=-2$이다. 짝수 사이클이 이분그래프라는 사실과도 연결된다.",
+          "caption": "$j=4$이면 이웃한 vertex의 부호가 $(+,-,+,\\dots)$처럼 번갈아 나타나므로 $\\mu=-2$이다. even cycle이 bipartite graph라는 사실과도 연결된다.",
           "params": {
            "j": 4
           }
          }
         ]
        },
-       "explains": "사이클에서 각 꼭짓점의 두 이웃 값을 더하면 자기 값의 $2\\cos(2\\pi j/n)$배가 된다. 따라서 이 파동은 고유벡터다. 그림의 순서대로 주파수가 높아질수록 고유값은 작아진다."
+       "explains": "cycle에서 각 vertex의 두 이웃 값을 더하면 자기 값의 $2\\cos(2\\pi j/n)$배가 된다. 따라서 이 파동은 eigenvector다. 그림의 순서대로 주파수가 높아질수록 eigenvalue는 작아진다."
       },
       {
        "type": "figure",
@@ -3298,13 +3298,13 @@
         ],
         "frames": [
          {
-          "caption": "$P_5$에서 $x_k=\\sin(jk\\pi/6)$을 생각하자. 양 끝 바로 바깥에 값이 0인 점을 하나씩 더 두면 원래의 모든 꼭짓점에서 $x_{k-1}+x_{k+1}=\\mu x_k$가 성립한다.",
+          "caption": "$P_5$에서 $x_k=\\sin(jk\\pi/6)$을 생각하자. 양 끝 바로 바깥에 값이 0인 점을 하나씩 더 두면 원래의 모든 vertex에서 $x_{k-1}+x_{k+1}=\\mu x_k$가 성립한다.",
           "params": {
            "j": 1
           }
          },
          {
-          "caption": "$j=2$이면 중간에 마디가 하나 생긴다. 양 끝이 고정된 줄에서 볼 수 있는 정상파와 같은 모양이다.",
+          "caption": "$j=2$이면 중간에 node가 하나 생긴다. 양 끝이 고정된 줄에서 볼 수 있는 정상파와 같은 모양이다.",
           "params": {
            "j": 2
           }
@@ -3317,7 +3317,7 @@
          }
         ]
        },
-       "explains": "길에서는 양 끝 밖에 값 0인 점을 두면 사이클과 같은 점화식이 성립한다. 그래서 고유벡터는 양 끝이 고정된 줄의 정상파다."
+       "explains": "길에서는 양 끝 밖에 값 0인 점을 두면 cycle과 같은 점화식이 성립한다. 그래서 eigenvector는 양 끝이 고정된 줄의 정상파다."
       },
       {
        "type": "figure",
@@ -3403,7 +3403,7 @@
         "vertexShape": "dot",
         "frames": [
          {
-          "caption": "$K_{2,3}$의 위쪽 두 꼭짓점에는 $x$을, 아래쪽 세 꼭짓점에는 $y$를 적는다. 위쪽에서는 이웃들의 합이 $3y$이고 아래쪽에서는 $2x$이다.",
+          "caption": "$K_{2,3}$의 위쪽 두 vertex에는 $x$을, 아래쪽 세 vertex에는 $y$를 적는다. 위쪽에서는 이웃들의 합이 $3y$이고 아래쪽에서는 $2x$이다.",
           "labels": {
            "a1": "$x$",
            "a2": "$x$",
@@ -3467,7 +3467,7 @@
           }
          },
          {
-          "caption": "위쪽 두 값은 $1,-1$로, 아래쪽은 모두 0으로 두자. 각 부분의 합이 0이므로 모든 꼭짓점에서 이웃 값의 합도 0이다. 고유값 0에 대응하는 일차독립인 고유벡터를 $a+b-2=3$개 찾을 수 있다.",
+          "caption": "위쪽 두 값은 $1,-1$로, 아래쪽은 모두 0으로 두자. 각 부분의 합이 0이므로 모든 vertex에서 이웃 값의 합도 0이다. eigenvalue 0에 대응하는 일차독립인 eigenvector를 $a+b-2=3$개 찾을 수 있다.",
           "labels": {
            "a1": "$1$",
            "a2": "$-1$",
@@ -3486,15 +3486,15 @@
          }
         ]
        },
-       "explains": "완전이분그래프에서 각 부분의 값이 일정한 고유벡터로부터 고유값 $\\pm\\sqrt{ab}$를 얻는다. 각 부분의 값의 합이 0인 영벡터가 아닌 벡터는 고유값 0에 대응한다."
+       "explains": "complete bipartite graph에서 각 부분의 값이 일정한 eigenvector로부터 eigenvalue $\\pm\\sqrt{ab}$를 얻는다. 각 부분의 값의 합이 0인 영벡터가 아닌 벡터는 eigenvalue 0에 대응한다."
       },
       {
        "type": "table",
        "id": "tb18",
        "head": [
         "그래프",
-        "인접 스펙트럼",
-        "라플라스 스펙트럼"
+        "adjacency spectrum",
+        "Laplacian spectrum"
        ],
        "rows": [
         [
@@ -3529,15 +3529,15 @@
        "type": "question",
        "id": "q20",
        "kind": "open",
-       "prompt": "$K_4$에서 $(1,-1,0,0)$이 고유값 $-1$의 고유벡터임을 이웃 합으로 확인하라.",
-       "answer": "꼭짓점 1에서 이웃들의 합은 $-1+0+0=-1=(-1)\\cdot1$이고, 꼭짓점 2에서는 $1+0+0=1=(-1)(-1)$이며, 꼭짓점 3과 4에서는 $1-1+0=0$이다. 모두 원래 값의 $-1$배다."
+       "prompt": "$K_4$에서 $(1,-1,0,0)$이 eigenvalue $-1$의 eigenvector임을 이웃 합으로 확인하라.",
+       "answer": "vertex 1에서 이웃들의 합은 $-1+0+0=-1=(-1)\\cdot1$이고, vertex 2에서는 $1+0+0=1=(-1)(-1)$이며, vertex 3과 4에서는 $1-1+0=0$이다. 모두 원래 값의 $-1$배다."
       }
      ]
     },
     {
      "id": "p-ch12-quadratic-forms",
-     "title": "$\\widetilde B\\widetilde B^T=L$과 이차형식",
-     "goal": "부호 있는 결합행렬에 그 전치행렬을 곱하면 라플라스 행렬이 된다. 이 행렬의 이차형식이 모서리 양 끝의 값의 차를 제곱해 모두 더한 값임을 확인하고, 인접행렬의 이차형식으로 모서리를 세는 방법도 살펴본다.",
+     "title": "$\\widetilde B\\widetilde B^T=L$과 quadratic form",
+     "goal": "signed incidence matrix에 그 전치행렬을 곱하면 Laplacian matrix가 된다. 이 행렬의 quadratic form이 edge 양 끝의 값의 차를 제곱해 모두 더한 값임을 확인하고, adjacency matrix의 quadratic form으로 edge를 세는 방법도 살펴본다.",
      "takeaway": "$\\mathbf x^TL\\mathbf x=\\sum_{ij\\in E}(x_i-x_j)^2\\ge0$. $\\mathbf 1_{S_1}^TA\\mathbf 1_{S_2}=e_G(S_1,S_2)$.",
      "about": [
       "prop-12.8",
@@ -3612,7 +3612,7 @@
         "vertexShape": "circle",
         "frames": [
          {
-          "caption": "꼭짓점마다 값 $\\mathbf x=(2,0,1,-1)$을 적는다.",
+          "caption": "vertex마다 값 $\\mathbf x=(2,0,1,-1)$을 적는다.",
           "labels": {
            "1": "$2$",
            "2": "$0$",
@@ -3621,7 +3621,7 @@
           }
          },
          {
-          "caption": "각 모서리에 양 끝점의 값의 차를 제곱한 $(x_i-x_j)^2$를 적는다.",
+          "caption": "각 edge에 양 끝점의 값의 차를 제곱한 $(x_i-x_j)^2$를 적는다.",
           "labels": {
            "1": "$2$",
            "2": "$0$",
@@ -3655,7 +3655,7 @@
           }
          },
          {
-          "caption": "모든 모서리에서 양 끝의 값이 같으면 합은 0이다. 값의 차이가 커질수록 에너지도 커진다.",
+          "caption": "모든 edge에서 양 끝의 값이 같으면 합은 0이다. 값의 차이가 커질수록 에너지도 커진다.",
           "labels": {
            "1": "$1$",
            "2": "$1$",
@@ -3669,7 +3669,7 @@
          }
         ]
        },
-       "explains": "$\\mathbf x^TL\\mathbf x$는 모서리마다 양 끝 값의 차를 제곱해 더한 것이다. 그래서 음수가 될 수 없다."
+       "explains": "$\\mathbf x^TL\\mathbf x$는 edge마다 양 끝 값의 차를 제곱해 더한 것이다. 그래서 음수가 될 수 없다."
       },
       {
        "type": "statement",
@@ -3734,7 +3734,7 @@
             }
            },
            {
-            "caption": "$(\\widetilde B\\widetilde B^T)_{2,3}$은 $2$행과 $3$행의 내적이다. 두 행에서 모두 0이 아닌 열은 두 꼭짓점을 잇는 $e_3$뿐이므로 $(-1)(+1)=-1$이다.",
+            "caption": "$(\\widetilde B\\widetilde B^T)_{2,3}$은 $2$행과 $3$행의 내적이다. 두 행에서 모두 0이 아닌 열은 두 vertex를 잇는 $e_3$뿐이므로 $(-1)(+1)=-1$이다.",
             "highlight": {
              "accent": [
               "r2",
@@ -3879,7 +3879,7 @@
           }
          },
          {
-          "caption": "한 끝점이 $S_1$에, 다른 끝점이 $S_2$에 있는 모서리를 센다. $12,13,34$는 한 번씩 세지만 두 끝점이 모두 교집합에 있는 $23$은 두 번 센다.",
+          "caption": "한 끝점이 $S_1$에, 다른 끝점이 $S_2$에 있는 edge를 센다. $12,13,34$는 한 번씩 세지만 두 끝점이 모두 교집합에 있는 $23$은 두 번 센다.",
           "style": {
            "1": {
             "fill": "red"
@@ -3936,7 +3936,7 @@
          }
         ]
        },
-       "explains": "$\\mathbf 1_{S_1}^TA\\mathbf 1_{S_2}$는 한 끝이 $S_1$, 다른 끝이 $S_2$에 있는 모서리를 세는데, 두 끝이 모두 겹친 곳에 있는 모서리는 두 번 센다."
+       "explains": "$\\mathbf 1_{S_1}^TA\\mathbf 1_{S_2}$는 한 끝이 $S_1$, 다른 끝이 $S_2$에 있는 edge를 세는데, 두 끝이 모두 겹친 곳에 있는 edge는 두 번 센다."
       },
       {
        "type": "statement",
@@ -4007,7 +4007,7 @@
           ],
           "frames": [
            {
-            "caption": "행 $S_1$과 열 $S_2$로 이루어진 블록의 성분을 더하면 $1+1+1+1+1=5$이다.",
+            "caption": "행 $S_1$과 열 $S_2$로 이루어진 block의 성분을 더하면 $1+1+1+1+1=5$이다.",
             "highlight": {
              "accent": [
               "blk",
@@ -4028,9 +4028,9 @@
     },
     {
      "id": "p-ch12-rayleigh",
-     "title": "레일리 몫과 Courant–Fischer",
-     "goal": "벡터의 방향에 따라 레일리 몫이 어떻게 변하는지 살펴보고 최댓값과 최솟값이 각각 어떤 고유값인지 확인한다. 이어 Courant–Fischer 정리로 그 사이의 고유값도 구한다.",
-     "takeaway": "레일리 몫은 고유값들의 가중평균이다. $k$번째로 큰 고유값을 구하려면 각 $k$차원 부분공간에서 레일리 몫의 최솟값을 구한 뒤 그중 가장 큰 값을 택한다.",
+     "title": "Rayleigh quotient과 Courant–Fischer",
+     "goal": "벡터의 방향에 따라 Rayleigh quotient이 어떻게 변하는지 살펴보고 최댓값과 최솟값이 각각 어떤 eigenvalue인지 확인한다. 이어 Courant–Fischer 정리로 그 사이의 eigenvalue도 구한다.",
+     "takeaway": "Rayleigh quotient은 eigenvalue들의 가중평균이다. $k$번째로 큰 eigenvalue를 구하려면 각 $k$차원 부분공간에서 Rayleigh quotient의 최솟값을 구한 뒤 그중 가장 큰 값을 택한다.",
      "about": [
       "def-12.10",
       "thm-12.11"
@@ -4219,13 +4219,13 @@
         ],
         "frames": [
          {
-          "caption": "$K_2$의 $A=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$을 보자. 단위벡터 $\\mathbf x=(\\cos\\theta,\\sin\\theta)$의 방향을 바꾸면서 레일리 몫을 계산한다.",
+          "caption": "$K_2$의 $A=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$을 보자. 단위벡터 $\\mathbf x=(\\cos\\theta,\\sin\\theta)$의 방향을 바꾸면서 Rayleigh quotient을 계산한다.",
           "params": {
            "th": 0.3
           }
          },
          {
-          "caption": "빨간색으로 표시한 고유벡터 $(1,1)/\\sqrt2$ 방향에서 레일리 몫이 최대가 된다. 그 값은 가장 큰 고유값 $1$이다.",
+          "caption": "빨간색으로 표시한 eigenvector $(1,1)/\\sqrt2$ 방향에서 Rayleigh quotient이 최대가 된다. 그 값은 가장 큰 eigenvalue $1$이다.",
           "params": {
            "th": 0.785
           },
@@ -4237,7 +4237,7 @@
           }
          },
          {
-          "caption": "파란색으로 표시한 $(1,-1)/\\sqrt2$ 방향에서는 레일리 몫이 최소가 된다. 그 값은 가장 작은 고유값 $-1$이다.",
+          "caption": "파란색으로 표시한 $(1,-1)/\\sqrt2$ 방향에서는 Rayleigh quotient이 최소가 된다. 그 값은 가장 작은 eigenvalue $-1$이다.",
           "params": {
            "th": 2.356
           },
@@ -4250,7 +4250,7 @@
          }
         ]
        },
-       "explains": "단위벡터를 돌리면 레일리 몫이 가장 큰 고유값과 가장 작은 고유값 사이를 오가며, 극값은 고유벡터 방향에서 나온다."
+       "explains": "단위벡터를 돌리면 Rayleigh quotient이 가장 큰 eigenvalue와 가장 작은 eigenvalue 사이를 오가며, 극값은 eigenvector 방향에서 나온다."
       },
       {
        "type": "statement",
@@ -4292,14 +4292,14 @@
           ],
           "frames": [
            {
-            "caption": "$\\mathbf x=\\sum a_i\\mathbf p^i$를 고유벡터로 풀면 레일리 몫은 고유값의 **가중평균**이다(가중치 $a_i^2$, 합 1).",
+            "caption": "$\\mathbf x=\\sum a_i\\mathbf p^i$를 eigenvector로 풀면 Rayleigh quotient은 eigenvalue의 **가중평균**이다(가중치 $a_i^2$, 합 1).",
             "highlight": [
              "q",
              "s"
             ]
            },
            {
-            "caption": "$\\mathbf x\\in V_k=\\langle\\mathbf p^1,\\dots,\\mathbf p^k\\rangle$이면 가중평균에 쓰이는 고유값이 모두 $\\alpha_k$ 이상이므로 평균도 $\\alpha_k$ 이상이다.",
+            "caption": "$\\mathbf x\\in V_k=\\langle\\mathbf p^1,\\dots,\\mathbf p^k\\rangle$이면 가중평균에 쓰이는 eigenvalue가 모두 $\\alpha_k$ 이상이므로 평균도 $\\alpha_k$ 이상이다.",
             "labels": {
              "s": "\\sum_{i\\le k}\\alpha_ia_i^2"
             },
@@ -4309,7 +4309,7 @@
             ]
            },
            {
-            "caption": "$\\mathbf x\\in\\langle\\mathbf p^k,\\dots,\\mathbf p^n\\rangle$이면 사용한 고유값이 모두 $\\alpha_k$ 이하이므로 평균도 $\\alpha_k$ 이하이다. 두 공간의 차원을 더한 값이 $k+(n-k+1)>n$이므로 어떤 $k$차원 부분공간 $V$도 이 공간과 영벡터 이외의 벡터를 공유한다.",
+            "caption": "$\\mathbf x\\in\\langle\\mathbf p^k,\\dots,\\mathbf p^n\\rangle$이면 사용한 eigenvalue가 모두 $\\alpha_k$ 이하이므로 평균도 $\\alpha_k$ 이하이다. 두 공간의 차원을 더한 값이 $k+(n-k+1)>n$이므로 어떤 $k$차원 부분공간 $V$도 이 공간과 영벡터 이외의 벡터를 공유한다.",
             "labels": {
              "s": "\\sum_{i\\ge k}\\alpha_ia_i^2",
              "r": "\\le"
@@ -4330,13 +4330,13 @@
   },
   {
    "id": "pt-ch12-largest",
-   "title": "12.2–12.3 가장 큰 고유값, 끼워넣기, 색칠",
+   "title": "12.2–12.3 가장 큰 eigenvalue, 끼워넣기, 색칠",
    "pages": [
     {
      "id": "p-ch12-spectral-radius",
-     "title": "가장 큰 고유값 $\\mu_1$은 왜 평균 차수와 최대 차수 사이에 있을까?",
-     "goal": "상수 벡터의 레일리 몫으로 하한을, 고유벡터에서 절댓값이 가장 큰 좌표로 상한을 구한다. 등호가 성립할 때 어떤 조건에서 정규그래프가 되는지 살펴본다.",
-     "takeaway": "$d_{\\mathrm{av}}\\le\\mu_1\\le\\Delta$이다. 하한은 $\\mathbf 1$의 레일리 몫으로 얻는다. 상한을 구할 때는 이웃 값의 합이 그 꼭짓점의 차수와 최대 좌표의 곱을 넘지 않는다는 사실을 쓴다.",
+     "title": "가장 큰 eigenvalue $\\mu_1$은 왜 average degree와 maximum degree 사이에 있을까?",
+     "goal": "상수 벡터의 Rayleigh quotient으로 하한을, eigenvector에서 절댓값이 가장 큰 좌표로 상한을 구한다. 등호가 성립할 때 어떤 조건에서 regular graph가 되는지 살펴본다.",
+     "takeaway": "$d_{\\mathrm{av}}\\le\\mu_1\\le\\Delta$이다. 하한은 $\\mathbf 1$의 Rayleigh quotient으로 얻는다. 상한을 구할 때는 이웃 값의 합이 그 vertex의 degree와 최대 좌표의 곱을 넘지 않는다는 사실을 쓴다.",
      "about": [
       "lem-12.12",
       "lem-12.13",
@@ -4409,7 +4409,7 @@
         "vertexShape": "dot",
         "frames": [
          {
-          "caption": "$G$의 차수는 $2,2,3,1$이므로 $d_{\\mathrm{av}}=2$이고 $\\Delta=3$이다. 직접 계산한 가장 큰 고유값 $\\mu_1\\approx2.17$은 두 값 사이에 있다.",
+          "caption": "$G$의 degree는 $2,2,3,1$이므로 $d_{\\mathrm{av}}=2$이고 $\\Delta=3$이다. 직접 계산한 가장 큰 eigenvalue $\\mu_1\\approx2.17$은 두 값 사이에 있다.",
           "labels": {
            "1": "$d=2$",
            "2": "$d=2$",
@@ -4418,7 +4418,7 @@
           }
          },
          {
-          "caption": "$\\mu_1$에 대응하는 고유벡터의 최대 좌표를 1로 맞췄다. 그림에서는 모든 좌표가 양수이고 차수가 큰 꼭짓점에서 값도 크다.",
+          "caption": "$\\mu_1$에 대응하는 eigenvector의 최대 좌표를 1로 맞췄다. 그림에서는 모든 좌표가 양수이고 degree가 큰 vertex에서 값도 크다.",
           "labels": {
            "1": "$0.85$",
            "2": "$0.85$",
@@ -4441,7 +4441,7 @@
           }
          },
          {
-          "caption": "좌표가 가장 큰 꼭짓점 $3$에서는 각 이웃의 값이 $u_3$ 이하이므로 $\\mu_1\\cdot u_3=u_1+u_2+u_4\\le3\\cdot u_3$이다. 따라서 $\\mu_1\\le d(3)\\le\\Delta$이다.",
+          "caption": "좌표가 가장 큰 vertex $3$에서는 각 이웃의 값이 $u_3$ 이하이므로 $\\mu_1\\cdot u_3=u_1+u_2+u_4\\le3\\cdot u_3$이다. 따라서 $\\mu_1\\le d(3)\\le\\Delta$이다.",
           "labels": {
            "1": "$0.85$",
            "2": "$0.85$",
@@ -4461,7 +4461,7 @@
          }
         ]
        },
-       "explains": "$\\mu_1$의 고유벡터에서 값이 가장 큰 꼭짓점을 보면, 이웃 합이 차수 × 최대값을 넘을 수 없어 $\\mu_1\\le\\Delta$이다."
+       "explains": "$\\mu_1$의 eigenvector에서 값이 가장 큰 vertex를 보면, 이웃 합이 degree × 최대값을 넘을 수 없어 $\\mu_1\\le\\Delta$이다."
       },
       {
        "type": "statement",
@@ -4500,7 +4500,7 @@
           "vertexShape": "dot",
           "frames": [
            {
-            "caption": "$\\mu_1=\\Delta$이면 식 (12.1)에서 등호가 성립한다. 최대 좌표를 갖는 꼭짓점의 차수는 $\\Delta$이고 그 이웃들도 모두 같은 최댓값을 갖는다.",
+            "caption": "$\\mu_1=\\Delta$이면 식 (12.1)에서 등호가 성립한다. 최대 좌표를 갖는 vertex의 degree는 $\\Delta$이고 그 이웃들도 모두 같은 최댓값을 갖는다.",
             "highlight": [
              "1"
             ],
@@ -4524,7 +4524,7 @@
             }
            },
            {
-            "caption": "그래프가 연결되어 있으므로 같은 논증을 모든 꼭짓점에 적용할 수 있다. 고유벡터는 상수 벡터이고 모든 꼭짓점의 차수는 $\\Delta$이므로 정규그래프다.",
+            "caption": "그래프가 연결되어 있으므로 같은 논증을 모든 vertex에 적용할 수 있다. eigenvector는 상수 벡터이고 모든 vertex의 degree는 $\\Delta$이므로 regular graph다.",
             "highlight": [
              "1",
              "2",
@@ -4551,8 +4551,8 @@
     },
     {
      "id": "p-ch12-interlacing",
-     "title": "꼭짓점을 하나 지우면 고유값은 어떻게 달라질까?",
-     "goal": "Cauchy 끼워넣기 정리를 $P_4\\to P_3$의 스펙트럼으로 보고, 가장 큰 고유값이 부분그래프에서 커지지 않음을 이해한다.",
+     "title": "vertex를 하나 지우면 eigenvalue는 어떻게 달라질까?",
+     "goal": "Cauchy interlacing theorem을 $P_4\\to P_3$의 스펙트럼으로 보고, 가장 큰 eigenvalue가 subgraph에서 커지지 않음을 이해한다.",
      "takeaway": "$\\alpha_1\\ge\\beta_1\\ge\\alpha_2\\ge\\cdots\\ge\\beta_{n-1}\\ge\\alpha_n$. 특히 $\\mu_1(G[S])\\le\\mu_1(G)$.",
      "about": [
       "thm-12.14",
@@ -4789,10 +4789,10 @@
         },
         "frames": [
          {
-          "caption": "$P_4$의 고유값은 $\\alpha_k=2\\cos(k\\pi/5)$이다. 크기순으로 나열하면 약 $1.62,\\ 0.62,\\ -0.62,\\ -1.62$이다."
+          "caption": "$P_4$의 eigenvalue는 $\\alpha_k=2\\cos(k\\pi/5)$이다. 크기순으로 나열하면 약 $1.62,\\ 0.62,\\ -0.62,\\ -1.62$이다."
          },
          {
-          "caption": "끝 꼭짓점을 하나 지우면 $P_3$이 되고 고유값은 $\\beta_k=\\sqrt2,0,-\\sqrt2$로 바뀐다.",
+          "caption": "끝 vertex를 하나 지우면 $P_3$이 되고 eigenvalue는 $\\beta_k=\\sqrt2,0,-\\sqrt2$로 바뀐다.",
           "show": [
            "B"
           ]
@@ -4813,7 +4813,7 @@
          }
         ]
        },
-       "explains": "꼭짓점 하나를 지운 뒤의 고유값을 크기순으로 나열하면 각각 원래의 연속한 두 고유값 사이에 놓인다. 양 끝값과 같을 수도 있다."
+       "explains": "vertex 하나를 지운 뒤의 eigenvalue를 크기순으로 나열하면 각각 원래의 연속한 두 eigenvalue 사이에 놓인다. 양 끝값과 같을 수도 있다."
       },
       {
        "type": "figure",
@@ -4876,14 +4876,14 @@
         ],
         "frames": [
          {
-          "caption": "꼭짓점 $1$을 지우면 인접행렬에서 $1$행과 $1$열을 지우게 된다.",
+          "caption": "vertex $1$을 지우면 adjacency matrix에서 $1$행과 $1$열을 지우게 된다.",
           "dim": [
            "r1",
            "c1"
           ]
          },
          {
-          "caption": "남은 주부분행렬 $B$가 $P_3$(꼭짓점 $2,3,4$)의 인접행렬이다.",
+          "caption": "남은 주부분행렬 $B$가 $P_3$(vertex $2,3,4$)의 adjacency matrix다.",
           "dim": [
            "r1",
            "c1"
@@ -4896,7 +4896,7 @@
          }
         ]
        },
-       "explains": "꼭짓점을 지우는 것은 인접행렬에서 같은 번호의 행과 열을 지우는 것, 곧 주부분행렬을 취하는 것이다."
+       "explains": "vertex를 지우는 것은 adjacency matrix에서 같은 번호의 행과 열을 지우는 것, 곧 주부분행렬을 취하는 것이다."
       },
       {
        "type": "statement",
@@ -4933,7 +4933,7 @@
           ],
           "frames": [
            {
-            "caption": "$B$의 레일리 몫은 벡터의 첫 좌표에 0을 덧붙여 계산한 $A$의 레일리 몫과 같다.",
+            "caption": "$B$의 Rayleigh quotient은 벡터의 첫 좌표에 0을 덧붙여 계산한 $A$의 Rayleigh quotient과 같다.",
             "highlight": [
              "b",
              "mx"
@@ -4960,9 +4960,9 @@
     },
     {
      "id": "p-ch12-wilf-pf",
-     "title": "Wilf의 색칠수 상한 $\\chi\\le\\lfloor\\mu_1\\rfloor+1$과 Perron–Frobenius 정리",
-     "goal": "탐욕 색칠의 상한에서 $\\Delta$를 $\\mu_1$로 바꾸는 Wilf의 논증을 살펴본다. 이어 연결 그래프에서 가장 큰 고유값에 대응하는 고유벡터의 모든 좌표를 양수로 고를 수 있음을 알아본다.",
-     "takeaway": "차수가 $\\lfloor\\mu_1\\rfloor$ 이하인 꼭짓점을 지워도 끼워넣기 정리에 따라 가장 큰 고유값은 원래의 $\\mu_1$을 넘지 않는다. 따라서 귀납법으로 $\\lfloor\\mu_1\\rfloor+1$색이면 충분하다. 연결 그래프에서는 $\\mu_1$에 대응하는 고유벡터를 모든 좌표가 양수가 되도록 고를 수 있다.",
+     "title": "Wilf의 chromatic number 상한 $\\chi\\le\\lfloor\\mu_1\\rfloor+1$과 Perron–Frobenius 정리",
+     "goal": "greedy coloring의 상한에서 $\\Delta$를 $\\mu_1$로 바꾸는 Wilf의 논증을 살펴본다. 이어 connected graph에서 가장 큰 eigenvalue에 대응하는 eigenvector의 모든 좌표를 양수로 고를 수 있음을 알아본다.",
+     "takeaway": "degree가 $\\lfloor\\mu_1\\rfloor$ 이하인 vertex를 지워도 interlacing theorem에 따라 가장 큰 eigenvalue는 원래의 $\\mu_1$을 넘지 않는다. 따라서 귀납법으로 $\\lfloor\\mu_1\\rfloor+1$색이면 충분하다. connected graph에서는 $\\mu_1$에 대응하는 eigenvector를 모든 좌표가 양수가 되도록 고를 수 있다.",
      "about": [
       "thm-12.15",
       "thm-12.16",
@@ -5093,10 +5093,10 @@
         },
         "frames": [
          {
-          "caption": "$K_4$에 잎 세 개를 붙였다. $\\Delta=6$이므로 최대 차수를 이용하면 일곱 색이면 충분하다. 그런데 $\\mu_1\\approx3.27$이므로 Wilf 정리를 적용하면 $\\lfloor\\mu_1\\rfloor+1=4$색이면 된다."
+          "caption": "$K_4$에 잎 세 개를 붙였다. $\\Delta=6$이므로 maximum degree를 이용하면 일곱 색이면 충분하다. 그런데 $\\mu_1\\approx3.27$이므로 Wilf 정리를 적용하면 $\\lfloor\\mu_1\\rfloor+1=4$색이면 된다."
          },
          {
-          "caption": "$d_{\\mathrm{av}}\\le\\mu_1$이므로 차수 $\\le\\lfloor\\mu_1\\rfloor=3$인 꼭짓점이 있다. 잎 $5$(차수 1)를 뺀다. 끼워넣기에 의해 남은 그래프의 $\\mu_1$은 커지지 않는다.",
+          "caption": "$d_{\\mathrm{av}}\\le\\mu_1$이므로 degree $\\le\\lfloor\\mu_1\\rfloor=3$인 vertex가 있다. 잎 $5$(degree 1)를 뺀다. 끼워넣기에 의해 남은 그래프의 $\\mu_1$은 커지지 않는다.",
           "highlight": {
            "accent": [
             "5",
@@ -5105,7 +5105,7 @@
           }
          },
          {
-          "caption": "이 과정을 반복하면 $K_4$만 남는다($\\mu_1=3$). 각 꼭짓점의 차수가 3이므로 계속 지울 수 있다. 이제 지운 순서의 역순으로 꼭짓점을 되돌리며 색칠한다.",
+          "caption": "이 과정을 반복하면 $K_4$만 남는다($\\mu_1=3$). 각 vertex의 degree가 3이므로 계속 지울 수 있다. 이제 지운 순서의 역순으로 vertex를 되돌리며 색칠한다.",
           "hide": [
            "leaves"
           ]
@@ -5158,7 +5158,7 @@
          }
         ]
        },
-       "explains": "차수가 $\\lfloor\\mu_1\\rfloor$ 이하인 꼭짓점을 차례로 빼고 거꾸로 칠하면 $\\lfloor\\mu_1\\rfloor+1$색으로 충분하다. 차수 큰 꼭짓점 하나가 $\\Delta$를 키워도 $\\mu_1$은 별로 커지지 않는다."
+       "explains": "degree가 $\\lfloor\\mu_1\\rfloor$ 이하인 vertex를 차례로 빼고 거꾸로 칠하면 $\\lfloor\\mu_1\\rfloor+1$색으로 충분하다. degree 큰 vertex 하나가 $\\Delta$를 키워도 $\\mu_1$은 별로 커지지 않는다."
       },
       {
        "type": "statement",
@@ -5230,14 +5230,14 @@
           ],
           "frames": [
            {
-            "caption": "꼭짓점 $1$을 지우면 인접행렬에서 $1$행과 $1$열을 지우게 된다.",
+            "caption": "vertex $1$을 지우면 adjacency matrix에서 $1$행과 $1$열을 지우게 된다.",
             "dim": [
              "r1",
              "c1"
             ]
            },
            {
-            "caption": "남은 주부분행렬 $B$가 $P_3$(꼭짓점 $2,3,4$)의 인접행렬이다.",
+            "caption": "남은 주부분행렬 $B$가 $P_3$(vertex $2,3,4$)의 adjacency matrix다.",
             "dim": [
              "r1",
              "c1"
@@ -5319,7 +5319,7 @@
         "vertexShape": "dot",
         "frames": [
          {
-          "caption": "그래프가 연결되어 있으면 $\\mu_1$에 대응하는 고유벡터를 모든 좌표가 양수가 되도록 고를 수 있다.",
+          "caption": "그래프가 연결되어 있으면 $\\mu_1$에 대응하는 eigenvector를 모든 좌표가 양수가 되도록 고를 수 있다.",
           "labels": {
            "1": "$0.85$",
            "2": "$0.85$",
@@ -5342,7 +5342,7 @@
           }
          },
          {
-          "caption": "$\\mu_2\\approx0.31$에 대응하는 고유벡터는 첫 번째 고유벡터와 직교하므로 양수와 음수인 좌표가 모두 있다. 빨강은 양수, 파랑은 음수다.",
+          "caption": "$\\mu_2\\approx0.31$에 대응하는 eigenvector는 첫 번째 eigenvector와 직교하므로 양수와 음수인 좌표가 모두 있다. 빨강은 양수, 파랑은 음수다.",
           "labels": {
            "1": "$-0.45$",
            "2": "$-0.45$",
@@ -5366,7 +5366,7 @@
          }
         ]
        },
-       "explains": "연결 그래프의 가장 큰 고유값에는 모든 좌표가 양수인 고유벡터가 있다. 다른 고유값에 대응하는 고유벡터는 이 벡터와 직교하므로 양수와 음수인 좌표를 모두 갖는다."
+       "explains": "connected graph의 가장 큰 eigenvalue에는 모든 좌표가 양수인 eigenvector가 있다. 다른 eigenvalue에 대응하는 eigenvector는 이 벡터와 직교하므로 양수와 음수인 좌표를 모두 갖는다."
       },
       {
        "type": "statement",
@@ -5385,13 +5385,13 @@
   },
   {
    "id": "pt-ch12-laplacian-walks",
-   "title": "12.4–12.7 라플라스 연결도, 걷기, 클리크",
+   "title": "12.4–12.7 Laplacian connectivity, walk, clique",
    "pages": [
     {
      "id": "p-ch12-algebraic-connectivity",
      "title": "$\\lambda_2>0$이면 왜 그래프가 연결되어 있을까?",
-     "goal": "라플라스 행렬의 고유값 0에 대응하는 벡터가 각 연결 성분에서 일정하다는 사실을 이용해 둘째 고유값으로 연결성을 판정한다.",
-     "takeaway": "$L\\mathbf x=0$이 성립할 필요충분조건은 모든 모서리에서 $x_i=x_j$인 것이다. 즉 각 연결 성분에서 값이 일정해야 한다. 따라서 고유값 0의 중복도는 연결 성분의 수이고, $\\lambda_2>0$일 때 그리고 그때에만 그래프가 연결된다.",
+     "goal": "Laplacian matrix의 eigenvalue 0에 대응하는 벡터가 각 connected component에서 일정하다는 사실을 이용해 둘째 eigenvalue로 connectivity를 판정한다.",
+     "takeaway": "$L\\mathbf x=0$이 성립할 필요충분조건은 모든 edge에서 $x_i=x_j$인 것이다. 즉 각 connected component에서 값이 일정해야 한다. 따라서 eigenvalue 0의 중복도는 connected component의 수이고, $\\lambda_2>0$일 때 그리고 그때에만 그래프가 연결된다.",
      "about": [
       "lem-12.17",
       "def-ch12-algebraic-connectivity"
@@ -5476,7 +5476,7 @@
         ],
         "frames": [
          {
-          "caption": "그래프가 끊어져 있다면 성분 $\\{1,2,3\\}$에 1을, 나머지 성분에 0을 적어 보자. 모든 모서리에서 양 끝점의 값이 같으므로 $L\\mathbf x=0$이다.",
+          "caption": "그래프가 끊어져 있다면 성분 $\\{1,2,3\\}$에 1을, 나머지 성분에 0을 적어 보자. 모든 edge에서 양 끝점의 값이 같으므로 $L\\mathbf x=0$이다.",
           "labels": {
            "1": "$1$",
            "2": "$1$",
@@ -5497,7 +5497,7 @@
           }
          },
          {
-          "caption": "상수 벡터 $\\mathbf 1$과 일차독립인 고유벡터가 하나 더 고유값 0에 대응하므로 $\\lambda_2=0$이다.",
+          "caption": "상수 벡터 $\\mathbf 1$과 일차독립인 eigenvector가 하나 더 eigenvalue 0에 대응하므로 $\\lambda_2=0$이다.",
           "labels": {
            "1": "$0$",
            "2": "$0$",
@@ -5515,7 +5515,7 @@
           }
          },
          {
-          "caption": "모서리 $35$를 추가해 두 성분을 잇는다. 이제 $\\sum(x_i-x_j)^2=0$이 성립하려면 새 모서리를 포함한 모든 모서리에서 양 끝점의 값이 같아야 한다.",
+          "caption": "edge $35$를 추가해 두 성분을 잇는다. 이제 $\\sum(x_i-x_j)^2=0$이 성립하려면 새 edge를 포함한 모든 edge에서 양 끝점의 값이 같아야 한다.",
           "show": [
            "35"
           ],
@@ -5529,7 +5529,7 @@
           }
          },
          {
-          "caption": "한 꼭짓점의 값이 $c$이면 길을 따라 이어진 모든 꼭짓점의 값도 $c$다. 따라서 0의 고유공간에는 상수 벡터만 남고 $\\lambda_2>0$이다.",
+          "caption": "한 vertex의 값이 $c$이면 길을 따라 이어진 모든 vertex의 값도 $c$다. 따라서 0의 고유공간에는 상수 벡터만 남고 $\\lambda_2>0$이다.",
           "show": [
            "35"
           ],
@@ -5556,7 +5556,7 @@
          }
         ]
        },
-       "explains": "라플라스의 0-고유벡터는 모든 모서리에서 양 끝 값이 같은 벡터, 곧 성분마다 상수인 벡터이다."
+       "explains": "Laplacian의 0-eigenvector는 모든 edge에서 양 끝 값이 같은 벡터, 곧 성분마다 상수인 벡터이다."
       },
       {
        "type": "figure",
@@ -5645,7 +5645,7 @@
         ],
         "frames": [
          {
-          "caption": "연결 성분별로 꼭짓점에 번호를 매기면 $L$은 블록 대각행렬이 된다. 각 블록에 상수 벡터를 곱하면 영벡터가 나온다.",
+          "caption": "connected component별로 vertex에 번호를 매기면 $L$은 block 대각행렬이 된다. 각 block에 상수 벡터를 곱하면 영벡터가 나온다.",
           "highlight": {
            "red": [
             "G1"
@@ -5671,7 +5671,7 @@
          }
         ]
        },
-       "explains": "비연결 그래프의 라플라스 행렬은 성분별 블록 대각이고, 블록마다 상수 벡터가 0-고유벡터를 준다."
+       "explains": "disconnected graph의 Laplacian matrix는 성분별 block 대각이고, block마다 상수 벡터가 0-eigenvector를 준다."
       },
       {
        "type": "statement",
@@ -5693,10 +5693,10 @@
     },
     {
      "id": "p-ch12-narrow-cut",
-     "title": "두 부분을 잇는 모서리가 적을 때 $\\lambda_2$의 상한",
+     "title": "두 부분을 잇는 edge가 적을 때 $\\lambda_2$의 상한",
      "layer": "example",
-     "goal": "꼭짓점을 두 집합으로 나누고 각 집합에 서로 다른 상숫값을 주어 만든 시험 벡터로 $\\lambda_2$의 상한을 구한다.",
-     "takeaway": "상수 벡터에 직교하는 벡터 중 레일리 몫의 최솟값이 $\\lambda_2$다. $S$ 안에는 $t$를, 밖에는 $-s$를 적은 벡터를 대입하면 $\\lambda_2\\le n\\,e(S,\\bar S)/(st)$이다.",
+     "goal": "vertex를 두 집합으로 나누고 각 집합에 서로 다른 상숫값을 주어 만든 시험 벡터로 $\\lambda_2$의 상한을 구한다.",
+     "takeaway": "상수 벡터에 직교하는 벡터 중 Rayleigh quotient의 최솟값이 $\\lambda_2$다. $S$ 안에는 $t$를, 밖에는 $-s$를 적은 벡터를 대입하면 $\\lambda_2\\le n\\,e(S,\\bar S)/(st)$이다.",
      "about": [
       "rem-ch12-lambda2-min",
       "ex-12.18",
@@ -5846,7 +5846,7 @@
         ],
         "frames": [
          {
-          "caption": "$K_4$ 두 개를 모서리 하나로 이었다. 왼쪽에 $+1$, 오른쪽에 $-1$을 적으면 좌표의 합은 0이고 노름의 제곱은 $2r=8$이다.",
+          "caption": "$K_4$ 두 개를 edge 하나로 이었다. 왼쪽에 $+1$, 오른쪽에 $-1$을 적으면 좌표의 합은 0이고 노름의 제곱은 $2r=8$이다.",
           "labels": {
            "1": "$+$",
            "2": "$+$",
@@ -5885,7 +5885,7 @@
           }
          },
          {
-          "caption": "같은 쪽의 두 꼭짓점을 잇는 모서리에서는 $(x_u-x_v)^2$가 0이다. 두 쪽을 잇는 다리에서만 $(1-(-1))^2=4$가 된다.",
+          "caption": "같은 쪽의 두 vertex를 잇는 edge에서는 $(x_u-x_v)^2$가 0이다. 두 쪽을 잇는 다리에서만 $(1-(-1))^2=4$가 된다.",
           "labels": {
            "1": "$+$",
            "2": "$+$",
@@ -5930,7 +5930,7 @@
           }
          },
          {
-          "caption": "레일리 몫이 $4/8=1/2$이므로 $\\lambda_2\\le2/r=0.5$이다. 실제로 계산하면 $\\lambda_2\\approx0.35$이다. 두 부분을 모두 이은 $K_8$이었다면 $\\lambda_2=8$이다.",
+          "caption": "Rayleigh quotient이 $4/8=1/2$이므로 $\\lambda_2\\le2/r=0.5$이다. 실제로 계산하면 $\\lambda_2\\approx0.35$이다. 두 부분을 모두 이은 $K_8$이었다면 $\\lambda_2=8$이다.",
           "labels": {
            "4-5": "$4$"
           },
@@ -5942,7 +5942,7 @@
          }
         ]
        },
-       "explains": "두 덩어리에 $+1$, $-1$을 주면 다리 하나만 이차형식에 기여하므로 레일리 몫이 작고, 따라서 $\\lambda_2$가 작다."
+       "explains": "두 덩어리에 $+1$, $-1$을 주면 다리 하나만 quadratic form에 기여하므로 Rayleigh quotient이 작고, 따라서 $\\lambda_2$가 작다."
       },
       {
        "type": "statement",
@@ -5963,9 +5963,9 @@
     },
     {
      "id": "p-ch12-walks",
-     "title": "$A^k$의 성분으로 걷기의 수 구하기",
-     "goal": "그래프 위에서 걷기를 하나씩 따라가며, $A^k$의 성분이 길이 $k$인 걷기의 수와 같다는 것을 확인한다. 이어 대각합이 고유값의 $k$제곱을 모두 더한 값과 같다는 것을 살펴본다.",
-     "takeaway": "$(A^k)_{i,j}$는 $i$에서 $j$로 가는 길이 $k$인 걷기의 수이다. 대각성분을 모두 더한 $\\operatorname{tr}A^k=\\sum\\mu_i^k$는 시작 꼭짓점을 지정한 길이 $k$인 닫힌 걷기의 수이다.",
+     "title": "$A^k$의 성분으로 walk의 수 구하기",
+     "goal": "그래프 위에서 walk를 하나씩 따라가며, $A^k$의 성분이 길이 $k$인 walk의 수와 같다는 것을 확인한다. 이어 trace가 eigenvalue의 $k$제곱을 모두 더한 값과 같다는 것을 살펴본다.",
+     "takeaway": "$(A^k)_{i,j}$는 $i$에서 $j$로 가는 길이 $k$인 walk의 수이다. 대각성분을 모두 더한 $\\operatorname{tr}A^k=\\sum\\mu_i^k$는 시작 vertex를 지정한 길이 $k$인 closed walk의 수이다.",
      "about": [
       "prop-12.19",
       "prop-12.20",
@@ -6038,7 +6038,7 @@
         "vertexShape": "circle",
         "frames": [
          {
-          "caption": "$1$에서 $2$로 가는 길이 3인 걷기는 모두 3개다. 다음 단계에서 하나씩 확인한다.",
+          "caption": "$1$에서 $2$로 가는 길이 3인 walk는 모두 3개다. 다음 단계에서 하나씩 확인한다.",
           "highlight": {
            "accent": [
             "1"
@@ -6049,7 +6049,7 @@
           }
          },
          {
-          "caption": "걷기 1: $1\\to2\\to1\\to2$",
+          "caption": "walk 1: $1\\to2\\to1\\to2$",
           "highlight": {
            "accent": [
             "12"
@@ -6061,7 +6061,7 @@
           }
          },
          {
-          "caption": "걷기 2: $1\\to2\\to3\\to2$",
+          "caption": "walk 2: $1\\to2\\to3\\to2$",
           "highlight": {
            "accent": [
             "12",
@@ -6074,7 +6074,7 @@
           }
          },
          {
-          "caption": "걷기 3: $1\\to3\\to1\\to2$",
+          "caption": "walk 3: $1\\to3\\to1\\to2$",
           "highlight": {
            "accent": [
             "13",
@@ -6088,7 +6088,7 @@
          }
         ]
        },
-       "explains": "$1$에서 출발해 $2$에 도착하는 길이 3인 걷기를 하나씩 따라가 보자. 그 개수는 $(A^3)_{1,2}$와 같다."
+       "explains": "$1$에서 출발해 $2$에 도착하는 길이 3인 walk를 하나씩 따라가 보자. 그 개수는 $(A^3)_{1,2}$와 같다."
       },
       {
        "type": "figure",
@@ -6136,13 +6136,13 @@
         "left": "A=",
         "frames": [
          {
-          "caption": "$1$에서 $2$로 가는 길이 1인 걷기는 $1\\to2$ 하나이므로 $A_{1,2}=1$이다.",
+          "caption": "$1$에서 $2$로 가는 길이 1인 walk는 $1\\to2$ 하나이므로 $A_{1,2}=1$이다.",
           "highlight": [
            "r1c2"
           ]
          },
          {
-          "caption": "$(A^2)_{1,2}=\\sum_vA_{1,v}A_{v,2}$는 중간 꼭짓점 $v$를 거쳐 가는 걷기를 모두 더한 것이다. 이 그래프에서는 $v=3$을 거치는 $1\\to3\\to2$ 하나뿐이다. 한편 대각성분은 $(A^2)_{i,i}=d(i)$이다.",
+          "caption": "$(A^2)_{1,2}=\\sum_vA_{1,v}A_{v,2}$는 중간 vertex $v$를 거쳐 가는 walk를 모두 더한 것이다. 이 그래프에서는 $v=3$을 거치는 $1\\to3\\to2$ 하나뿐이다. 한편 대각성분은 $(A^2)_{i,i}=d(i)$이다.",
           "rows": [
            [
             "2",
@@ -6182,7 +6182,7 @@
           }
          },
          {
-          "caption": "$(A^3)_{1,2}=3$은 위에서 하나씩 확인한 세 걷기에 해당한다. 또한 $(A^3)_{1,1}=2$인데, 이는 $1$에서 출발해 삼각형을 한 바퀴 돌고 돌아오는 두 방향의 닫힌 걷기에 해당한다.",
+          "caption": "$(A^3)_{1,2}=3$은 위에서 하나씩 확인한 세 walk에 해당한다. 또한 $(A^3)_{1,1}=2$인데, 이는 $1$에서 출발해 삼각형을 한 바퀴 돌고 돌아오는 두 방향의 closed walk에 해당한다.",
           "rows": [
            [
             "2",
@@ -6220,7 +6220,7 @@
          }
         ]
        },
-       "explains": "$A$를 한 번 더 곱하면 지금까지 센 각 걷기의 끝에서 한 걸음 더 갈 수 있는 경우를 모두 세게 된다."
+       "explains": "$A$를 한 번 더 곱하면 지금까지 센 각 walk의 끝에서 한 걸음 더 갈 수 있는 경우를 모두 세게 된다."
       },
       {
        "type": "statement",
@@ -6253,9 +6253,9 @@
     },
     {
      "id": "p-ch12-bipartite",
-     "title": "이분그래프의 스펙트럼은 왜 0을 중심으로 대칭일까?",
-     "goal": "이분그래프에서 한쪽 부분의 좌표만 부호를 바꾸면 부호가 반대인 고유값을 얻는다. 역방향은 홀수 길이의 닫힌 걷기를 세어 증명한다.",
-     "takeaway": "이분그래프에서 고유벡터를 $(\\mathbf x,\\mathbf y)\\mapsto(\\mathbf x,-\\mathbf y)$와 같이 바꾸면 고유값도 $\\mu\\leftrightarrow-\\mu$로 대응한다. 반대로 스펙트럼이 대칭이면 홀수 $k$에 대해 $\\operatorname{tr}A^k=0$이므로 홀수 사이클이 없다.",
+     "title": "bipartite graph의 스펙트럼은 왜 0을 중심으로 대칭일까?",
+     "goal": "bipartite graph에서 한쪽 부분의 좌표만 부호를 바꾸면 부호가 반대인 eigenvalue를 얻는다. 역방향은 홀수 길이의 closed walk를 세어 증명한다.",
+     "takeaway": "bipartite graph에서 eigenvector를 $(\\mathbf x,\\mathbf y)\\mapsto(\\mathbf x,-\\mathbf y)$와 같이 바꾸면 eigenvalue도 $\\mu\\leftrightarrow-\\mu$로 대응한다. 반대로 스펙트럼이 대칭이면 홀수 $k$에 대해 $\\operatorname{tr}A^k=0$이므로 odd cycle이 없다.",
      "about": [
       "thm-12.21"
      ],
@@ -6504,10 +6504,10 @@
         },
         "frames": [
          {
-          "caption": "$P_4$의 꼭짓점을 홀수 번째와 짝수 번째로 나누었다. 가장 큰 고유값에 대응하는 고유벡터는 $(\\mathbf x,\\mathbf y)$이다."
+          "caption": "$P_4$의 vertex를 홀수 번째와 짝수 번째로 나누었다. 가장 큰 eigenvalue에 대응하는 eigenvector는 $(\\mathbf x,\\mathbf y)$이다."
          },
          {
-          "caption": "짝수 번째 좌표의 부호만 바꿔 $(\\mathbf x,-\\mathbf y)$를 만든다. 홀수 번째 꼭짓점에서는 이웃 값의 합만 부호가 바뀌고, 짝수 번째 꼭짓점에서는 자기 값만 부호가 바뀐다. 따라서 새 고유값은 $-\\mu$이다.",
+          "caption": "짝수 번째 좌표의 부호만 바꿔 $(\\mathbf x,-\\mathbf y)$를 만든다. 홀수 번째 vertex에서는 이웃 값의 합만 부호가 바뀌고, 짝수 번째 vertex에서는 자기 값만 부호가 바뀐다. 따라서 새 eigenvalue는 $-\\mu$이다.",
           "hide": [
            "Bb",
            "mu"
@@ -6519,7 +6519,7 @@
          }
         ]
        },
-       "explains": "이분그래프의 한쪽에서만 좌표의 부호를 바꾸자. 그쪽에서는 이웃 값의 합이 그대로이고, 반대쪽에서는 이웃 값의 합만 부호가 바뀐다. 따라서 고유값 $\\mu$에 대응하는 벡터로부터 고유값 $-\\mu$에 대응하는 벡터를 얻는다."
+       "explains": "bipartite graph의 한쪽에서만 좌표의 부호를 바꾸자. 그쪽에서는 이웃 값의 합이 그대로이고, 반대쪽에서는 이웃 값의 합만 부호가 바뀐다. 따라서 eigenvalue $\\mu$에 대응하는 벡터로부터 eigenvalue $-\\mu$에 대응하는 벡터를 얻는다."
       },
       {
        "type": "figure",
@@ -6595,7 +6595,7 @@
            -2.2,
            -0.4
           ],
-          "text": "$C_5$ (홀수 사이클)",
+          "text": "$C_5$ (odd cycle)",
           "labelPos": "e",
           "color": "gray"
          },
@@ -6776,7 +6776,7 @@
           }
          },
          {
-          "caption": "$C_5$의 스펙트럼 $2,\\ 0.62^{(2)},\\ -1.62^{(2)}$은 0을 중심으로 대칭이 아니다. 실제로 $\\sum\\mu_i^5\\ne0$이다. 사이클을 한 바퀴 돌면 길이가 5인 닫힌 걷기가 생긴다.",
+          "caption": "$C_5$의 스펙트럼 $2,\\ 0.62^{(2)},\\ -1.62^{(2)}$은 0을 중심으로 대칭이 아니다. 실제로 $\\sum\\mu_i^5\\ne0$이다. cycle을 한 바퀴 돌면 길이가 5인 closed walk가 생긴다.",
           "highlight": {
            "red": [
             "b0",
@@ -6789,7 +6789,7 @@
          }
         ]
        },
-       "explains": "짝수 사이클의 스펙트럼은 0에 대해 대칭이지만 홀수 사이클은 그렇지 않다."
+       "explains": "even cycle의 스펙트럼은 0에 대해 대칭이지만 odd cycle은 그렇지 않다."
       },
       {
        "type": "statement",
@@ -6898,7 +6898,7 @@
           ],
           "frames": [
            {
-            "caption": "꼭짓점을 $\\{1,3\\}$, $\\{2,4\\}$ 순서로 배열하면 각 부분 안에는 모서리가 없어 대각 블록이 0이다. 모서리는 두 블록 $W$와 $W^T$에만 표시된다.",
+            "caption": "vertex를 $\\{1,3\\}$, $\\{2,4\\}$ 순서로 배열하면 각 부분 안에는 edge가 없어 대각 block이 0이다. edge는 두 block $W$와 $W^T$에만 표시된다.",
             "highlight": {
              "accent": [
               "W"
@@ -6926,10 +6926,10 @@
     },
     {
      "id": "p-ch12-motzkin-straus",
-     "title": "Motzkin–Straus 정리와 클리크 위의 확률분포",
+     "title": "Motzkin–Straus 정리와 clique 위의 확률분포",
      "layer": "example",
-     "goal": "꼭짓점에 배분한 확률질량을 옮겨 가며 가장 큰 클리크에 균등하게 나눌 때 $Q_G$가 최대가 됨을 보인다. 이어 Turán 상한을 구한다.",
-     "takeaway": "지지집합 안에 이웃하지 않는 두 꼭짓점이 있으면 이웃들의 질량 합이 큰 쪽으로 질량을 옮겨도 $Q_G$가 줄지 않는다. 이 과정을 반복해 지지집합을 클리크로 만들면 $\\max Q_G=\\frac12(1-\\frac1\\omega)$을 얻는다.",
+     "goal": "vertex에 배분한 확률질량을 옮겨 가며 가장 큰 clique에 균등하게 나눌 때 $Q_G$가 최대가 됨을 보인다. 이어 Turán 상한을 구한다.",
+     "takeaway": "지지집합 안에 이웃하지 않는 두 vertex가 있으면 이웃들의 질량 합이 큰 쪽으로 질량을 옮겨도 $Q_G$가 줄지 않는다. 이 과정을 반복해 지지집합을 clique로 만들면 $\\max Q_G=\\frac12(1-\\frac1\\omega)$을 얻는다.",
      "about": [
       "thm-12.22",
       "rem-ch12-ms-turan"
@@ -7010,7 +7010,7 @@
           }
          },
          {
-          "caption": "$2$와 $4$가 이웃하지 않으므로 지지집합은 클리크가 아니다. 두 꼭짓점의 이웃에 놓인 질량을 각각 더해 비교하면 $a_2=x_1+x_3=\\frac12\\ge a_4=x_3=\\frac14$이다.",
+          "caption": "$2$와 $4$가 이웃하지 않으므로 지지집합은 clique가 아니다. 두 vertex의 이웃에 놓인 질량을 각각 더해 비교하면 $a_2=x_1+x_3=\\frac12\\ge a_4=x_3=\\frac14$이다.",
           "labels": {
            "1": "$\\tfrac14$",
            "2": "$\\tfrac14$",
@@ -7049,7 +7049,7 @@
           }
          },
          {
-          "caption": "이제 지지집합 $\\{1,2,3\\}$은 클리크다. 세 꼭짓점에 각각 $\\frac13$씩 나누는 것이 가장 좋다. 이때 $Q_G=\\binom32\\frac19=\\frac13=\\frac12(1-\\frac13)$이고 $\\omega=3$이다.",
+          "caption": "이제 지지집합 $\\{1,2,3\\}$은 clique다. 세 vertex에 각각 $\\frac13$씩 나누는 것이 가장 좋다. 이때 $Q_G=\\binom32\\frac19=\\frac13=\\frac12(1-\\frac13)$이고 $\\omega=3$이다.",
           "labels": {
            "1": "$\\tfrac13$",
            "2": "$\\tfrac13$",
@@ -7071,7 +7071,7 @@
          }
         ]
        },
-       "explains": "이웃하지 않는 두 꼭짓점 중 이웃들의 질량 합이 큰 쪽으로 질량을 모아도 $Q_G$는 줄지 않는다. 이 과정을 반복하면 질량이 클리크 위에 모인다. 그 안에서는 균등하게 나눌 때 최댓값을 얻는다."
+       "explains": "이웃하지 않는 두 vertex 중 이웃들의 질량 합이 큰 쪽으로 질량을 모아도 $Q_G$는 줄지 않는다. 이 과정을 반복하면 질량이 clique 위에 모인다. 그 안에서는 균등하게 나눌 때 최댓값을 얻는다."
       },
       {
        "type": "statement",
@@ -7110,7 +7110,7 @@
           ],
           "frames": [
            {
-            "caption": "$x_i$가 들어간 항은 $x_ia_i$뿐이다. $ij$가 모서리가 아니므로 $x_ix_j$ 항이 없기 때문이다. $x_j$도 마찬가지다.",
+            "caption": "$x_i$가 들어간 항은 $x_ia_i$뿐이다. $ij$가 edge가 아니므로 $x_ix_j$ 항이 없기 때문이다. $x_j$도 마찬가지다.",
             "highlight": [
              "o"
             ]
@@ -7154,7 +7154,7 @@
           ],
           "frames": [
            {
-            "caption": "지지집합이 클리크이면 서로 다른 모든 꼭짓점 쌍이 모서리다. 따라서 $Q_G$는 질량의 합을 제곱한 값에서 각 질량의 제곱합을 빼고 2로 나눈 값이다.",
+            "caption": "지지집합이 clique이면 서로 다른 모든 vertex 쌍이 edge다. 따라서 $Q_G$는 질량의 합을 제곱한 값에서 각 질량의 제곱합을 빼고 2로 나눈 값이다.",
             "highlight": [
              "Q",
              "h"
@@ -7184,13 +7184,13 @@
   },
   {
    "id": "pt-ch12-hoffman-trees",
-   "title": "12.8–12.10 Hoffman 상한과 생성나무",
+   "title": "12.8–12.10 Hoffman 상한과 spanning tree",
    "pages": [
     {
      "id": "p-ch12-hoffman",
-     "title": "Hoffman 상한: 독립수와 가장 작은 고유값",
+     "title": "Hoffman 상한: independence number와 가장 작은 eigenvalue",
      "goal": "$\\alpha(G)\\le\\frac{-\\mu_nn}{d-\\mu_n}$을 $C_5$와 Petersen 그래프에서 확인한 뒤 시험 벡터 $\\mathbf 1_S-s\\mathbf 1$을 이용해 증명한다.",
-     "takeaway": "독립집합 $S$에 대해 시험 벡터 $\\mathbf 1_S-\\frac{|S|}n\\mathbf 1$을 택한다. 라플라스 행렬의 레일리 몫은 $\\lambda_n$ 이하이므로 이를 정리하면 $|S|\\le n(1-\\bar d(S)/\\lambda_n)$을 얻는다.",
+     "takeaway": "independent set $S$에 대해 시험 벡터 $\\mathbf 1_S-\\frac{|S|}n\\mathbf 1$을 택한다. Laplacian matrix의 Rayleigh quotient은 $\\lambda_n$ 이하이므로 이를 정리하면 $|S|\\le n(1-\\bar d(S)/\\lambda_n)$을 얻는다.",
      "about": [
       "thm-12.23",
       "ex-12.24",
@@ -7209,13 +7209,13 @@
         "vertexShape": "dot",
         "frames": [
          {
-          "caption": "Petersen 그래프는 3-정규 그래프이고 스펙트럼은 $3,\\ 1^{(5)},\\ (-2)^{(4)}$이다. 계산한 최소 고유값은 $\\mu_{10}=-2.00$이다."
+          "caption": "Petersen 그래프는 3-regular graph이고 스펙트럼은 $3,\\ 1^{(5)},\\ (-2)^{(4)}$이다. 계산한 최소 eigenvalue는 $\\mu_{10}=-2.00$이다."
          },
          {
           "caption": "Hoffman: $\\alpha\\le\\frac{-\\mu_nn}{d-\\mu_n}=\\frac{2\\cdot10}{3+2}=4$."
          },
          {
-          "caption": "크기가 4인 독립집합 $\\{3,5,6,7\\}$이 있으므로 상한이 정확하다. 따라서 $\\alpha=4$이고 $\\chi\\ge10/4$이다. 색칠수는 정수이므로 $\\chi\\ge3$이다.",
+          "caption": "크기가 4인 independent set $\\{3,5,6,7\\}$이 있으므로 상한이 정확하다. 따라서 $\\alpha=4$이고 $\\chi\\ge10/4$이다. chromatic number는 정수이므로 $\\chi\\ge3$이다.",
           "highlight": [
            "3",
            "5",
@@ -7225,7 +7225,7 @@
          }
         ]
        },
-       "explains": "Petersen 그래프에서 Hoffman 상한 4가 정확히 독립수와 같다."
+       "explains": "Petersen 그래프에서 Hoffman 상한 4가 정확히 independence number와 같다."
       },
       {
        "type": "statement",
@@ -7250,7 +7250,7 @@
         "vertexShape": "dot",
         "frames": [
          {
-          "caption": "$C_5$에서 가장 작은 고유값 $\\mu_5=-\\frac{1+\\sqrt5}2\\approx-1.62$에 대응하는 고유벡터를 보자. 서로 이웃한 꼭짓점에서 값의 부호가 어떻게 바뀌는지 살펴보자.",
+          "caption": "$C_5$에서 가장 작은 eigenvalue $\\mu_5=-\\frac{1+\\sqrt5}2\\approx-1.62$에 대응하는 eigenvector를 보자. 서로 이웃한 vertex에서 값의 부호가 어떻게 바뀌는지 살펴보자.",
           "labels": {
            "1": "$0.69$",
            "2": "$-0.11$",
@@ -7277,10 +7277,10 @@
           }
          },
          {
-          "caption": "홀수 사이클에서는 모든 이웃의 부호가 번갈아 나타날 수 없으므로 최소 고유값이 $-2$보다 크다. Hoffman 상한에 따르면 $\\alpha\\le\\frac{5\\cdot1.62}{2+1.62}=\\sqrt5\\approx2.24$이고 독립수는 정수이므로 $\\alpha\\le2$이다."
+          "caption": "odd cycle에서는 모든 이웃의 부호가 번갈아 나타날 수 없으므로 최소 eigenvalue가 $-2$보다 크다. Hoffman 상한에 따르면 $\\alpha\\le\\frac{5\\cdot1.62}{2+1.62}=\\sqrt5\\approx2.24$이고 independence number는 정수이므로 $\\alpha\\le2$이다."
          },
          {
-          "caption": "거리가 2인 두 꼭짓점 $\\{1,3\\}$은 서로 이웃하지 않는다. 따라서 $\\alpha(C_5)=2$이고 앞의 상한과 합치면 $\\chi\\ge\\lceil5/2\\rceil=3$이다.",
+          "caption": "거리가 2인 두 vertex $\\{1,3\\}$은 서로 이웃하지 않는다. 따라서 $\\alpha(C_5)=2$이고 앞의 상한과 합치면 $\\chi\\ge\\lceil5/2\\rceil=3$이다.",
           "highlight": [
            "1",
            "3"
@@ -7288,7 +7288,7 @@
          }
         ]
        },
-       "explains": "$C_5$의 가장 작은 고유값 $-1.62$가 Hoffman 상한 $\\sqrt5$를 주고, 정수로 내리면 $\\alpha(C_5)=2$이다.",
+       "explains": "$C_5$의 가장 작은 eigenvalue $-1.62$가 Hoffman 상한 $\\sqrt5$를 주고, 정수로 내리면 $\\alpha(C_5)=2$이다.",
        "layer": "example"
       },
       {
@@ -7323,7 +7323,7 @@
           "vertexShape": "dot",
           "frames": [
            {
-            "caption": "독립집합을 $S=\\{1,3\\}$로 두고 $s=|S|/n=\\frac25$이라 하자. 시험 벡터 $\\mathbf x=\\mathbf 1_S-s\\mathbf 1$은 $S$ 안에서 $\\frac35$, 밖에서 $-\\frac25$의 값을 갖는다.",
+            "caption": "independent set을 $S=\\{1,3\\}$로 두고 $s=|S|/n=\\frac25$이라 하자. 시험 벡터 $\\mathbf x=\\mathbf 1_S-s\\mathbf 1$은 $S$ 안에서 $\\frac35$, 밖에서 $-\\frac25$의 값을 갖는다.",
             "labels": {
              "1": "$\\tfrac35$",
              "2": "$-\\tfrac25$",
@@ -7350,7 +7350,7 @@
             }
            },
            {
-            "caption": "모든 좌표에서 같은 상수를 빼도 두 좌표의 차이는 변하지 않으므로 $\\mathbf x^TL\\mathbf x=\\mathbf 1_S^TL\\mathbf 1_S$이다. 양 끝점의 값이 1만큼 다른 모서리는 $S$에 닿는 모서리이고 그 수는 $d(S)=4$이다.",
+            "caption": "모든 좌표에서 같은 상수를 빼도 두 좌표의 차이는 변하지 않으므로 $\\mathbf x^TL\\mathbf x=\\mathbf 1_S^TL\\mathbf 1_S$이다. 양 끝점의 값이 1만큼 다른 edge는 $S$에 닿는 edge이고 그 수는 $d(S)=4$이다.",
             "labels": {
              "1-2": "$1$",
              "2-3": "$1$",
@@ -7376,7 +7376,7 @@
             }
            },
            {
-            "caption": "$\\mathbf x^T\\mathbf x=2\\cdot\\frac9{25}+3\\cdot\\frac4{25}=\\frac65=n(s-s^2)$이므로 레일리 몫을 계산하면 $\\lambda_n\\ge\\frac{4}{6/5}=\\frac{10}3$이다. 실제 값은 $\\lambda_5\\approx3.62$이다."
+            "caption": "$\\mathbf x^T\\mathbf x=2\\cdot\\frac9{25}+3\\cdot\\frac4{25}=\\frac65=n(s-s^2)$이므로 Rayleigh quotient을 계산하면 $\\lambda_n\\ge\\frac{4}{6/5}=\\frac{10}3$이다. 실제 값은 $\\lambda_5\\approx3.62$이다."
            }
           ]
          }
@@ -7388,8 +7388,8 @@
     {
      "id": "p-ch12-hoffman-chromatic",
      "title": "Hoffman: $\\chi\\ge1+\\mu_1/(-\\mu_n)$",
-     "goal": "색 부류 순서로 놓은 인접행렬의 대각 블록이 0이라는 것에서 채색수의 스펙트럼 하한을 얻는다.",
-     "takeaway": "$k$색으로 칠한 뒤 같은 색끼리 꼭짓점을 모으면 $A$는 대각 블록이 모두 0인 $k\\times k$ 블록 행렬이 된다. 따라서 $(k-1)\\mu_n+\\mu_1\\le0$이다.",
+     "goal": "색 부류 순서로 놓은 adjacency matrix의 대각 block이 0이라는 것에서 chromatic number의 스펙트럼 하한을 얻는다.",
+     "takeaway": "$k$색으로 칠한 뒤 같은 색끼리 vertex를 모으면 $A$는 대각 block이 모두 0인 $k\\times k$ block 행렬이 된다. 따라서 $(k-1)\\mu_n+\\mu_1\\le0$이다.",
      "about": [
       "thm-12.26",
       "prop-12.27",
@@ -7429,11 +7429,11 @@
         ],
         "frames": [
          {
-          "caption": "$C_5$를 세 색으로 칠하면 그림의 색 부류 $\\{1,3\\},\\{2,4\\},\\{5\\}$을 얻는다. 같은 부류 안에는 모서리가 없다."
+          "caption": "$C_5$를 세 색으로 칠하면 그림의 색 부류 $\\{1,3\\},\\{2,4\\},\\{5\\}$을 얻는다. 같은 부류 안에는 edge가 없다."
          }
         ]
        },
-       "explains": "적절한 색칠의 색 부류는 독립집합이다."
+       "explains": "적절한 색칠의 색 부류는 independent set이다."
       },
       {
        "type": "figure",
@@ -7532,7 +7532,7 @@
         ],
         "frames": [
          {
-          "caption": "같은 색의 꼭짓점끼리 모아 배열하면 대각 블록이 모두 $0$이므로 $\\lambda_{\\max}(M_{i,i})=0$이다.",
+          "caption": "같은 색의 vertex끼리 모아 배열하면 대각 block이 모두 $0$이므로 $\\lambda_{\\max}(M_{i,i})=0$이다.",
           "highlight": {
            "red": [
             "B1"
@@ -7546,11 +7546,11 @@
           }
          },
          {
-          "caption": "보조정리 12.28에 따라 $(k-1)\\mu_n+\\mu_1\\le0$이다. $C_5$에서는 $1+\\frac{2}{1.62}\\approx2.24$이고 색칠수는 정수이므로 $\\chi\\ge3$이다."
+          "caption": "보조정리 12.28에 따라 $(k-1)\\mu_n+\\mu_1\\le0$이다. $C_5$에서는 $1+\\frac{2}{1.62}\\approx2.24$이고 chromatic number는 정수이므로 $\\chi\\ge3$이다."
          }
         ]
        },
-       "explains": "같은 색의 꼭짓점끼리 모으면 인접행렬의 대각 블록이 모두 0이 된다. 이 성질을 이용하면 $(k-1)\\mu_n+\\mu_1\\le0$을 얻는다."
+       "explains": "같은 색의 vertex끼리 모으면 adjacency matrix의 대각 block이 모두 0이 된다. 이 성질을 이용하면 $(k-1)\\mu_n+\\mu_1\\le0$을 얻는다."
       },
       {
        "type": "statement",
@@ -7599,7 +7599,7 @@
           ],
           "frames": [
            {
-            "caption": "$\\mathbf x=\\binom{\\mathbf w}{\\mathbf z}$는 가장 큰 고유값에 대응하는 고유벡터다. 두 블록에 서로 다른 계수를 곱하고 아래쪽 부호를 바꿔 단위벡터 $\\mathbf y$를 만든다. 이 벡터에 대해 $\\mathbf y^TA\\mathbf y\\ge\\lambda_{\\min}$이다.",
+            "caption": "$\\mathbf x=\\binom{\\mathbf w}{\\mathbf z}$는 가장 큰 eigenvalue에 대응하는 eigenvector다. 두 block에 서로 다른 계수를 곱하고 아래쪽 부호를 바꿔 단위벡터 $\\mathbf y$를 만든다. 이 벡터에 대해 $\\mathbf y^TA\\mathbf y\\ge\\lambda_{\\min}$이다.",
             "highlight": [
              "l",
              "le",
@@ -7607,14 +7607,14 @@
             ]
            },
            {
-            "caption": "더하면 비대각 블록 $C$의 항이 정확히 상쇄되고 대각 블록 $B,D$의 항만 남는다.",
+            "caption": "더하면 비대각 block $C$의 항이 정확히 상쇄되고 대각 block $B,D$의 항만 남는다.",
             "highlight": [
              "xy",
              "r"
             ]
            },
            {
-            "caption": "두 대각 블록에 각각 $\\mathbf w^TB\\mathbf w\\le\\lambda_{\\max}(B)\\|\\mathbf w\\|^2$와 같은 부등식을 적용하면 합이 $\\lambda_{\\max}(B)+\\lambda_{\\max}(D)$를 넘지 않는다.",
+            "caption": "두 대각 block에 각각 $\\mathbf w^TB\\mathbf w\\le\\lambda_{\\max}(B)\\|\\mathbf w\\|^2$와 같은 부등식을 적용하면 합이 $\\lambda_{\\max}(B)+\\lambda_{\\max}(D)$를 넘지 않는다.",
             "labels": {
              "r": "\\lambda_{\\max}(B)+\\lambda_{\\max}(D)"
             },
@@ -7643,16 +7643,16 @@
        "type": "question",
        "id": "q90",
        "kind": "open",
-       "prompt": "이분그래프($k=2$)에서 이 정리는 무엇을 말하는가?",
-       "answer": "$\\chi=2\\ge1+\\mu_1/(-\\mu_n)$이므로 $\\mu_1\\le-\\mu_n$이다. 이분그래프의 스펙트럼은 0을 중심으로 대칭이어서 실제로 $\\mu_1=-\\mu_n$가 성립한다."
+       "prompt": "bipartite graph($k=2$)에서 이 정리는 무엇을 말하는가?",
+       "answer": "$\\chi=2\\ge1+\\mu_1/(-\\mu_n)$이므로 $\\mu_1\\le-\\mu_n$이다. bipartite graph의 스펙트럼은 0을 중심으로 대칭이어서 실제로 $\\mu_1=-\\mu_n$가 성립한다."
       }
      ]
     },
     {
      "id": "p-ch12-matrix-tree",
-     "title": "행렬–나무 정리",
-     "goal": "$C_4$의 생성나무 네 개를 직접 그린다. 라플라스 행렬에서 같은 번호의 행과 열을 하나씩 지운 뒤 행렬식을 구해 이 개수와 같은지 확인하고, 일반적인 경우를 증명한다.",
-     "takeaway": "$\\tau(G)=\\det L_i=\\frac1n\\prod_{j\\ge2}\\lambda_j$이다. $L_i=\\widetilde B_i\\widetilde B_i^T$에 Cauchy–Binet 공식을 적용하면 생성나무에 해당하는 부분행렬의 행렬식은 $\\pm1$이고 사이클을 포함하면 0이다.",
+     "title": "Matrix–Tree theorem",
+     "goal": "$C_4$의 spanning tree 네 개를 직접 그린다. Laplacian matrix에서 같은 번호의 행과 열을 하나씩 지운 뒤 행렬식을 구해 이 개수와 같은지 확인하고, 일반적인 경우를 증명한다.",
+     "takeaway": "$\\tau(G)=\\det L_i=\\frac1n\\prod_{j\\ge2}\\lambda_j$이다. $L_i=\\widetilde B_i\\widetilde B_i^T$에 Cauchy–Binet 공식을 적용하면 spanning tree에 해당하는 부분행렬의 행렬식은 $\\pm1$이고 cycle을 포함하면 0이다.",
      "about": [
       "ex-12.29",
       "rem-12.30",
@@ -7773,7 +7773,7 @@
          }
         ]
        },
-       "explains": "$C_4$에서 모서리 하나를 지우면 길이 된다. 지울 모서리를 고르는 방법이 네 가지이므로 생성나무도 네 개다. 점선은 지운 모서리를, 주황색은 모서리 $12$를 나타낸다."
+       "explains": "$C_4$에서 edge 하나를 지우면 길이 된다. 지울 edge를 고르는 방법이 네 가지이므로 spanning tree도 네 개다. 점선은 지운 edge를, 주황색은 edge $12$를 나타낸다."
       },
       {
        "type": "statement",
@@ -7827,7 +7827,7 @@
         "left": "L(C_4)=",
         "frames": [
          {
-          "caption": "$C_4$의 라플라스 행렬은 각 행의 합이 0이므로 $\\det L=0$이다. 생성나무를 세려면 여기서 같은 번호의 행과 열을 하나씩 지운다."
+          "caption": "$C_4$의 Laplacian matrix는 각 행의 합이 0이므로 $\\det L=0$이다. spanning tree를 세려면 여기서 같은 번호의 행과 열을 하나씩 지운다."
          },
          {
           "caption": "행 $4$와 열 $4$를 지운다.",
@@ -7837,7 +7837,7 @@
           ]
          },
          {
-          "caption": "남은 $3\\times3$ 행렬의 행렬식은 $2(4-1)+1\\cdot(-2)=4$로 생성나무의 수와 같다. 어느 번호 $i$를 골라도 결과는 같다.",
+          "caption": "남은 $3\\times3$ 행렬의 행렬식은 $2(4-1)+1\\cdot(-2)=4$로 spanning tree의 수와 같다. 어느 번호 $i$를 골라도 결과는 같다.",
           "dim": [
            "r4",
            "c4"
@@ -7858,7 +7858,7 @@
          }
         ]
        },
-       "explains": "라플라스 행렬에서 같은 번호의 행과 열을 하나씩 지우면 남은 행렬의 행렬식은 4다. 직접 그려 본 생성나무의 수와 일치한다."
+       "explains": "Laplacian matrix에서 같은 번호의 행과 열을 하나씩 지우면 남은 행렬의 행렬식은 4다. 직접 그려 본 spanning tree의 수와 일치한다."
       },
       {
        "type": "statement",
@@ -7922,7 +7922,7 @@
             }
            },
            {
-            "caption": "열들이 일차종속이므로 $\\det=0$이다. 따라서 사이클이 포함된 $S$에 해당하는 항은 합에 영향을 주지 않는다.",
+            "caption": "열들이 일차종속이므로 $\\det=0$이다. 따라서 cycle이 포함된 $S$에 해당하는 항은 합에 영향을 주지 않는다.",
             "highlight": {
              "blue": [
               "c3"
@@ -7994,7 +7994,7 @@
           ],
           "frames": [
            {
-            "caption": "생성나무 $\\{12,23,34\\}$에서 $i=4$를 뿌리로 정한다. 모서리가 자식에서 부모로 향하도록 방향을 주면 $1\\to2\\to3\\to4$가 된다.",
+            "caption": "spanning tree $\\{12,23,34\\}$에서 $i=4$를 뿌리로 정한다. edge가 자식에서 부모로 향하도록 방향을 주면 $1\\to2\\to3\\to4$가 된다.",
             "highlight": {
              "accent": [
               "4"
@@ -8002,7 +8002,7 @@
             }
            },
            {
-            "caption": "모서리를 자식 순서(1의 모서리 $a$, 2의 $b$, 3의 $c$)로 놓으면, 열 $a$는 행 $1$(자식)과 그 뒤의 행 $2$(부모)에만 성분이 있다.",
+            "caption": "edge를 자식 순서(1의 edge $a$, 2의 $b$, 3의 $c$)로 놓으면, 열 $a$는 행 $1$(자식)과 그 뒤의 행 $2$(부모)에만 성분이 있다.",
             "highlight": {
              "accent": [
               "a",
@@ -8068,7 +8068,7 @@
          }
         ]
        },
-       "explains": "자식 순서로 놓은 나무의 결합행렬 블록은 대각 성분 $\\pm1$인 삼각행렬이라 행렬식이 $\\pm1$이다.",
+       "explains": "자식 순서로 놓은 트리의 incidence matrix block은 대각 성분 $\\pm1$인 삼각행렬이라 행렬식이 $\\pm1$이다.",
        "layer": "rigor"
       },
       {
@@ -8080,17 +8080,17 @@
        "type": "question",
        "id": "q99",
        "kind": "open",
-       "prompt": "$K_4$의 생성나무는 몇 개인가? 라플라스 고유값으로 계산하라.",
-       "answer": "$K_4$의 라플라스 고유값은 $0,4,4,4$이므로 $\\tau=\\frac14\\cdot4^3=16=4^{4-2}$."
+       "prompt": "$K_4$의 spanning tree는 몇 개인가? Laplacian eigenvalue로 계산하라.",
+       "answer": "$K_4$의 Laplacian eigenvalue는 $0,4,4,4$이므로 $\\tau=\\frac14\\cdot4^3=16=4^{4-2}$."
       }
      ]
     },
     {
      "id": "p-ch12-weighted-trees",
-     "title": "가중 생성나무 세기",
+     "title": "가중 spanning tree 세기",
      "layer": "example",
-     "goal": "모서리에 전도도를 주면 같은 행렬식이 나무 무게의 합을 준다는 것을 $C_4$에서 확인한다.",
-     "takeaway": "$\\tau(G;c)=\\sum_T\\prod_{e\\in T}c_e=\\det L_r(G;c)$이다. 결합행렬에서 각 모서리에 해당하는 열에 $\\sqrt{c_e}$를 곱하면 앞의 증명을 그대로 적용할 수 있다.",
+     "goal": "edge에 conductance를 주면 같은 행렬식이 트리 무게의 합을 준다는 것을 $C_4$에서 확인한다.",
+     "takeaway": "$\\tau(G;c)=\\sum_T\\prod_{e\\in T}c_e=\\det L_r(G;c)$이다. incidence matrix에서 각 edge에 해당하는 열에 $\\sqrt{c_e}$를 곱하면 앞의 증명을 그대로 적용할 수 있다.",
      "about": [
       "def-ch12-weighted",
       "thm-12.32",
@@ -8224,7 +8224,7 @@
          }
         ]
        },
-       "explains": "각 생성나무의 무게는 그 나무에 속한 모서리들의 전도도를 모두 곱한 값이다. 네 나무의 무게를 더하면 $\\tau(C_4;c)$이다."
+       "explains": "각 spanning tree의 무게는 그 트리에 속한 edge들의 conductance를 모두 곱한 값이다. 네 트리의 무게를 더하면 $\\tau(C_4;c)$이다."
       },
       {
        "type": "statement",
@@ -8277,7 +8277,7 @@
         ],
         "frames": [
          {
-          "caption": "가중 라플라스 행렬의 대각성분은 그 꼭짓점에 닿는 모서리들의 전도도를 더한 값이다. 이웃한 두 꼭짓점에 해당하는 성분은 $-c_{uv}$이다.",
+          "caption": "weighted Laplacian matrix의 대각성분은 그 vertex에 닿는 edge들의 conductance를 더한 값이다. 이웃한 두 vertex에 해당하는 성분은 $-c_{uv}$이다.",
           "highlight": {
            "accent": [
             "r1"
@@ -8285,7 +8285,7 @@
           }
          },
          {
-          "caption": "$4$행과 같은 번호의 열을 지우면 남은 행렬의 행렬식은 $c_1c_2c_3+c_4(c_1c_2+c_1c_3+c_2c_3)$이다. 네 생성나무의 무게를 더한 값과 같다.",
+          "caption": "$4$행과 같은 번호의 열을 지우면 남은 행렬의 행렬식은 $c_1c_2c_3+c_4(c_1c_2+c_1c_3+c_2c_3)$이다. 네 spanning tree의 무게를 더한 값과 같다.",
           "dim": [
            "r4",
            "c4"
@@ -8293,7 +8293,7 @@
          }
         ]
        },
-       "explains": "가중 라플라스 행렬에서 같은 번호의 행과 열을 지우면 남은 행렬의 행렬식이 모든 생성나무의 무게를 더한 값과 같다."
+       "explains": "weighted Laplacian matrix에서 같은 번호의 행과 열을 지우면 남은 행렬의 행렬식이 모든 spanning tree의 무게를 더한 값과 같다."
       },
       {
        "type": "statement",
@@ -8317,14 +8317,14 @@
   },
   {
    "id": "pt-ch12-electrical",
-   "title": "12.11–12.12 전기 회로와 무작위 생성나무",
+   "title": "12.11–12.12 electric circuit과 random spanning tree",
    "pages": [
     {
      "id": "p-ch12-electrical",
-     "title": "전기 회로: 전위, 전류, 유효저항",
+     "title": "electric circuit: 전위, 전류, effective resistance",
      "layer": "example",
-     "goal": "라플라스 행렬을 전위 벡터에 곱하면 각 꼭짓점에서 나가는 전류와 들어오는 전류의 차이를 구할 수 있다. 정사각형 회로에 단위 전류를 흘려 전위와 전류, 유효저항을 계산한다.",
-     "takeaway": "옴의 법칙에 따르면 $i(uv)=c_{uv}(\\phi(u)-\\phi(v))$이다. $(L\\phi)(v)$은 꼭짓점 $v$에서 나가는 전류의 합에서 들어오는 전류의 합을 뺀 값이다. $R_{\\mathrm{eff}}(s,t)$은 단위 전류를 흘릴 때 두 점 사이의 전위차다. 직렬에서는 저항을 더하고 병렬에서는 저항의 역수를 더한다.",
+     "goal": "Laplacian matrix를 전위 벡터에 곱하면 각 vertex에서 나가는 전류와 들어오는 전류의 차이를 구할 수 있다. 정사각형 회로에 단위 전류를 흘려 전위와 전류, effective resistance를 계산한다.",
+     "takeaway": "옴의 법칙에 따르면 $i(uv)=c_{uv}(\\phi(u)-\\phi(v))$이다. $(L\\phi)(v)$은 vertex $v$에서 나가는 전류의 합에서 들어오는 전류의 합을 뺀 값이다. $R_{\\mathrm{eff}}(s,t)$은 단위 전류를 흘릴 때 두 점 사이의 전위차다. 직렬에서는 저항을 더하고 병렬에서는 저항의 역수를 더한다.",
      "about": [
       "def-ch12-electrical",
       "def-12.33",
@@ -8570,10 +8570,10 @@
         },
         "frames": [
          {
-          "caption": "모든 모서리의 저항이 1인 정사각형 회로에서 $1$로 단위 전류를 흘려보내고 $2$에서 빼낸다."
+          "caption": "모든 edge의 저항이 1인 정사각형 회로에서 $1$로 단위 전류를 흘려보내고 $2$에서 빼낸다."
          },
          {
-          "caption": "$1\\to2$로 가는 두 길 중 한 모서리로 곧장 가면 저항이 1이고, 나머지 세 모서리를 따라 $1432$로 돌아가면 저항이 3이다. 두 길은 병렬이므로 $R_{\\mathrm{eff}}=(1+\\frac13)^{-1}=\\frac34$이다.",
+          "caption": "$1\\to2$로 가는 두 길 중 한 edge로 곧장 가면 저항이 1이고, 나머지 세 edge를 따라 $1432$로 돌아가면 저항이 3이다. 두 길은 병렬이므로 $R_{\\mathrm{eff}}=(1+\\frac13)^{-1}=\\frac34$이다.",
           "highlight": {
            "accent": [
             "e12"
@@ -8586,13 +8586,13 @@
           }
          },
          {
-          "caption": "각 꼭짓점의 전위를 적으면 $\\phi(1)=\\frac34,\\ \\phi(4)=\\frac12,\\ \\phi(3)=\\frac14,\\ \\phi(2)=0$이다.",
+          "caption": "각 vertex의 전위를 적으면 $\\phi(1)=\\frac34,\\ \\phi(4)=\\frac12,\\ \\phi(3)=\\frac14,\\ \\phi(2)=0$이다.",
           "show": [
            "phi"
           ]
          },
          {
-          "caption": "각 모서리의 저항이 1이므로 옴의 법칙에 따라 전류는 전위차와 같다. 직선에는 $\\frac34$, 우회로의 각 모서리에는 $\\frac14$가 흐른다.",
+          "caption": "각 edge의 저항이 1이므로 옴의 법칙에 따라 전류는 전위차와 같다. 직선에는 $\\frac34$, 우회로의 각 edge에는 $\\frac14$가 흐른다.",
           "show": [
            "phi",
            "cur"
@@ -8613,7 +8613,7 @@
          }
         ]
        },
-       "explains": "단위 전류는 저항이 작은 길로 더 많이 흐른다. 정사각형에서 $1\\to2$의 유효저항은 $\\frac34$이다."
+       "explains": "단위 전류는 저항이 작은 길로 더 많이 흐른다. 정사각형에서 $1\\to2$의 effective resistance는 $\\frac34$이다."
       },
       {
        "type": "statement",
@@ -9015,20 +9015,20 @@
           ]
          },
          {
-          "caption": "병렬로 연결하면 양 끝의 전위차가 같고 각 경로의 전류가 더해지므로 $R_{\\mathrm{eff}}=(\\frac1{R_1}+\\frac1{R_2}+\\frac1{R_3})^{-1}$이다.",
+          "caption": "병렬로 연결하면 양 끝의 전위차가 같고 각 path의 전류가 더해지므로 $R_{\\mathrm{eff}}=(\\frac1{R_1}+\\frac1{R_2}+\\frac1{R_3})^{-1}$이다.",
           "show": [
            "par"
           ]
          },
          {
-          "caption": "사이클의 두 꼭짓점을 잇는 두 길의 길이를 $a$와 $b$라 하자. 두 길이 병렬로 연결되므로 $R_{\\mathrm{eff}}=\\frac{ab}{a+b}$이다. 두 꼭짓점이 이웃하면 $a=1,b=n-1$이므로 유효저항은 $\\frac{n-1}n$이다.",
+          "caption": "cycle의 두 vertex를 잇는 두 길의 길이를 $a$와 $b$라 하자. 두 길이 병렬로 연결되므로 $R_{\\mathrm{eff}}=\\frac{ab}{a+b}$이다. 두 vertex가 이웃하면 $a=1,b=n-1$이므로 effective resistance는 $\\frac{n-1}n$이다.",
           "show": [
            "cyc"
           ]
          }
         ]
        },
-       "explains": "직렬에서는 저항이, 병렬에서는 전도도가 더해진다."
+       "explains": "직렬에서는 저항이, 병렬에서는 conductance가 더해진다."
       },
       {
        "type": "statement",
@@ -9046,8 +9046,8 @@
      "id": "p-ch12-energy",
      "title": "Dirichlet 원리와 Thomson 원리에서 에너지가 최소가 되는 조건",
      "layer": "example",
-     "goal": "슬라이더로 흐름과 전위를 바꿔 보자. 단위 흐름 중에서는 실제 전류가, 경계값이 같은 전위 중에서는 실제 전위가 에너지를 최소화한다는 사실을 확인한다.",
-     "takeaway": "단위 흐름의 에너지 최솟값은 $R_{\\mathrm{eff}}$이고 양 끝의 전위를 1과 0으로 고정했을 때 전위 에너지의 최솟값은 $1/R_{\\mathrm{eff}}$이다. 두 경우 모두 교차항이 0이므로 최솟값에서 벗어난 만큼의 에너지가 따로 더해진다.",
+     "goal": "슬라이더로 흐름과 전위를 바꿔 보자. unit flow 중에서는 실제 전류가, 경계값이 같은 전위 중에서는 실제 전위가 에너지를 최소화한다는 사실을 확인한다.",
+     "takeaway": "unit flow의 에너지 최솟값은 $R_{\\mathrm{eff}}$이고 양 끝의 전위를 1과 0으로 고정했을 때 전위 에너지의 최솟값은 $1/R_{\\mathrm{eff}}$이다. 두 경우 모두 교차항이 0이므로 최솟값에서 벗어난 만큼의 에너지가 따로 더해진다.",
      "about": [
       "def-ch12-energy",
       "thm-12.36",
@@ -9262,7 +9262,7 @@
         ],
         "frames": [
          {
-          "caption": "단위 전류를 두 길로 나누어 보자. 직선으로 $a$만큼 보내면 우회로의 세 모서리에는 각각 $1-a$만큼 흐른다.",
+          "caption": "단위 전류를 두 길로 나누어 보자. 직선으로 $a$만큼 보내면 우회로의 세 edge에는 각각 $1-a$만큼 흐른다.",
           "params": {
            "a": 0.5
           }
@@ -9286,7 +9286,7 @@
          }
         ]
        },
-       "explains": "단위 흐름을 바꾸어 가며 에너지를 계산하면 실제 회로에 흐르는 전류에서 최솟값을 얻는다. 이 최솟값은 유효저항과 같다."
+       "explains": "unit flow를 바꾸어 가며 에너지를 계산하면 실제 회로에 흐르는 전류에서 최솟값을 얻는다. 이 최솟값은 effective resistance와 같다."
       },
       {
        "type": "statement",
@@ -9377,7 +9377,7 @@
             }
            },
            {
-            "caption": "에너지가 최소일 때 각 내부 꼭짓점의 전위는 이웃 전위의 평균과 같다. 따라서 $\\phi(4)=\\frac{1+\\phi(3)}2$와 $\\phi(3)=\\frac{\\phi(4)+0}2$를 연립하면 두 전위는 각각 $\\frac23,\\frac13$이다.",
+            "caption": "에너지가 최소일 때 각 내부 vertex의 전위는 이웃 전위의 평균과 같다. 따라서 $\\phi(4)=\\frac{1+\\phi(3)}2$와 $\\phi(3)=\\frac{\\phi(4)+0}2$를 연립하면 두 전위는 각각 $\\frac23,\\frac13$이다.",
             "labels": {
              "1": "$1$",
              "2": "$0$",
@@ -9420,10 +9420,10 @@
     },
     {
      "id": "p-ch12-kirchhoff",
-     "title": "무작위 생성나무와 유효저항",
+     "title": "random spanning tree와 effective resistance",
      "layer": "example",
-     "goal": "무작위 생성나무가 특정 모서리를 포함할 확률은 그 모서리의 전도도와 양 끝점 사이의 유효저항을 곱한 값이다. 이 Kirchhoff 공식을 정사각형과 $G$에서 확인한다.",
-     "takeaway": "각 모서리에 대해 $\\Pr(e\\in T)=c_eR_{\\mathrm{eff}}(e)$이다. 모든 모서리에 걸쳐 이 확률을 더하면 $n-1$이고, 다리는 모든 생성나무에 포함되므로 확률이 1이다.",
+     "goal": "random spanning tree가 특정 edge를 포함할 확률은 그 edge의 conductance와 양 끝점 사이의 effective resistance를 곱한 값이다. 이 Kirchhoff 공식을 정사각형과 $G$에서 확인한다.",
+     "takeaway": "각 edge에 대해 $\\Pr(e\\in T)=c_eR_{\\mathrm{eff}}(e)$이다. 모든 edge에 걸쳐 이 확률을 더하면 $n-1$이고, 다리는 모든 spanning tree에 포함되므로 확률이 1이다.",
      "about": [
       "def-ch12-random-tree",
       "ex-12.38",
@@ -9544,7 +9544,7 @@
          }
         ]
        },
-       "explains": "정사각형의 네 생성나무 중 셋이 모서리 $12$를 포함하므로 확률 $\\frac34$인데, 이것은 $R_{\\mathrm{eff}}(1,2)$와 같다."
+       "explains": "정사각형의 네 spanning tree 중 셋이 edge $12$를 포함하므로 확률 $\\frac34$인데, 이것은 $R_{\\mathrm{eff}}(1,2)$와 같다."
       },
       {
        "type": "statement",
@@ -9593,7 +9593,7 @@
           ],
           "frames": [
            {
-            "caption": "생성나무 열거식을 $c_e$에 대해 로그 미분하면 $e$을 포함하는 나무의 비율을 구할 수 있다.",
+            "caption": "spanning tree 열거식을 $c_e$에 대해 로그 미분하면 $e$을 포함하는 트리의 비율을 구할 수 있다.",
             "highlight": [
              "pr",
              "d"
@@ -9684,7 +9684,7 @@
         "vertexShape": "circle",
         "frames": [
          {
-          "caption": "$G$의 모든 모서리에서 전도도를 1로 두었다. 삼각형의 한 모서리와 나머지 두 모서리로 이루어진 길은 병렬이므로 $R_{\\mathrm{eff}}=\\frac23$이다.",
+          "caption": "$G$의 모든 edge에서 conductance를 1로 두었다. 삼각형의 한 edge와 나머지 두 edge로 이루어진 길은 병렬이므로 $R_{\\mathrm{eff}}=\\frac23$이다.",
           "labels": {
            "12": "$\\tfrac23$",
            "13": "$\\tfrac23$",
@@ -9699,7 +9699,7 @@
           }
          },
          {
-          "caption": "다리 $34$의 양 끝점을 잇는 다른 길이 없으므로 $R_{\\mathrm{eff}}=1$이다. 이 모서리는 모든 생성나무에 포함된다.",
+          "caption": "다리 $34$의 양 끝점을 잇는 다른 길이 없으므로 $R_{\\mathrm{eff}}=1$이다. 이 edge는 모든 spanning tree에 포함된다.",
           "labels": {
            "12": "$\\tfrac23$",
            "13": "$\\tfrac23$",
@@ -9713,7 +9713,7 @@
           }
          },
          {
-          "caption": "확률을 모두 더한 값 $3\\cdot\\tfrac23+1=3=|V|-1$은 생성나무 하나에 들어가는 모서리의 수와 같다.",
+          "caption": "확률을 모두 더한 값 $3\\cdot\\tfrac23+1=3=|V|-1$은 spanning tree 하나에 들어가는 edge의 수와 같다.",
           "labels": {
            "12": "$\\tfrac23$",
            "13": "$\\tfrac23$",
@@ -9723,7 +9723,7 @@
          }
         ]
        },
-       "explains": "모든 모서리에서 $c_eR_{\\mathrm{eff}}(e)$를 더하면 생성나무의 모서리 수 $n-1$이 된다. 다리는 확률 1이다."
+       "explains": "모든 edge에서 $c_eR_{\\mathrm{eff}}(e)$를 더하면 spanning tree의 edge 수 $n-1$이 된다. 다리는 확률 1이다."
       },
       {
        "type": "statement",

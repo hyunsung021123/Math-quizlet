@@ -29,7 +29,7 @@ test('chapter 8: each page has a guided question and its visuals render',()=>{
 test('chapter 8: both parts of the Kuratowski proof retain their own steps',()=>{
   const restore=pages.find(p=>p.id==='p-ch8-kuratowski-restore');
   assert.equal(pages.indexOf(restore),pages.indexOf(proof)+1);
-  for(const [page,topic] of [[proof,/가장 작은 반례의 3-연결성/],[restore,/축약과 귀납법/]]){
+  for(const [page,topic] of [[proof,/가장 작은 반례의 3-connectivity/],[restore,/축약과 귀납법/]]){
     const stops=page.blocks.filter(b=>b.waypoint);
     assert.equal(stops.length,2);
     for(const depth of ['skim','study','rigor']){
