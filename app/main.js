@@ -5,6 +5,7 @@ import * as sync from './store/sync.js';
 import { migrateUnitOnce, v1LastPos } from './store/legacy.js';
 import { md, mdInline, escapeHtml as esc, setRefRenderer } from './render/markup.js';
 import { pageHTML, reviewHTML } from './render/page.js';
+import { chapterEightLinks } from './films/ch8-links.js';
 import { mountFilms } from './films/player.js';
 import { DEPTHS, step, sequence, inSequence } from './depth.js';
 import * as ink from './ink/ink.js';
@@ -25,6 +26,7 @@ if (!DEPTHS.includes(S.depth)) S.depth = 'study';
 const hrefOf = (sid, uid, pid) => `#/${sid}/${uid}/${pid}`;
 // progress/ink keys use keyAs when a unit was archived under a new id (e.g. ch2 → ch2-v1), so nothing recorded is lost
 const keyUid = () => S.keyUid || S.uid;
+const recordPid = () => S.oldPage || cur().page.id;
 const pageKey = (pid) => local.pageKey(S.sid, keyUid(), pid);
 const cur = () => S.flat[S.i];
 
@@ -38,9 +40,9 @@ function entityOf(id) {
 /* ------------------------------------------------------------ boot */
 
 async function boot() {
-  ink.init(() => (S.unit && cur() ? { sid: S.sid, uid: keyUid(), pid: cur().page.id, partPageIds: cur().part.pages.map(p => p.id) } : null));
+  ink.init(() => (S.unit && cur() ? { sid: S.sid, uid: keyUid(), pid: recordPid(), partPageIds: cur().part.pages.map(p => p.id) } : null));
   tutor.init({
-    current: () => (S.unit && cur() ? { sid: S.sid, unit: S.unit, source: S.sources.get(S.sid), flat: S.flat, index: S.i, entityOf, pageKey: pageKey(cur().page.id) } : null),
+    current: () => (S.unit && cur() ? { sid: S.sid, unit: S.unit, source: S.sources.get(S.sid), flat: S.flat, index: S.i, entityOf, pageKey: pageKey(recordPid()) } : null),
     onSupplement: () => { if (S.view === 'page') renderPage(false); },
   });
   sync.start();
@@ -79,9 +81,11 @@ async function route() {
   const integrated=sid==='kim-gt' && uid==='ch8';
   $('depthSeg').hidden=integrated;
   $('reviewBtn').hidden=integrated;
+  S.oldPage = integrated && Object.hasOwn(chapterEightLinks,pid) && !S.flat.some(x=>x.page.id===pid) ? pid : null;
+  if (S.oldPage) pid=chapterEightLinks[S.oldPage].id;
   if (integrated && pid==='~review') {
     const last=local.getLastPos();
-    const target=last?.source===sid && last.unit===uid && S.flat.some(x=>x.page.id===last.page)
+    const target=last?.source===sid && last.unit===uid && (S.flat.some(x=>x.page.id===last.page) || Object.hasOwn(chapterEightLinks,last.page))
       ? last.page : S.flat[0].page.id;
     location.replace(hrefOf(sid,uid,target));
     return;
@@ -141,7 +145,7 @@ function showPage(i) {
   const key = pageKey(x.page.id);
   const pr = local.getProgress(key);
   if (!pr || !pr.seen) local.updateProgress(key, { seen: true });
-  local.setLastPos({ source: S.sid, unit: S.uid, page: x.page.id });
+  local.setLastPos({ source: S.sid, unit: S.uid, page: recordPid() });
   renderPage(true);
   renderRail();
   tutor.onPageChange();
@@ -162,7 +166,7 @@ function renderPage(turned) {
   S.vizCtrls = [];
   const key = pageKey(x.page.id);
   const { html, figures } = pageHTML(x.page, {
-    depth: pageDepth(), entityOf, supplements: local.getSupplements(key), progress: local.getProgress(key) || {},
+    depth: pageDepth(), entityOf, supplements: local.getSupplements(pageKey(recordPid())), progress: local.getProgress(key) || {},
   });
   const banner = S.i === 0
     ? `<div class="unit-banner"><div class="chapter-eyebrow">${esc(sourceLine())}</div><h1 class="chapter-title">${mdInline(S.unit.title)}</h1>` +
@@ -176,11 +180,31 @@ function renderPage(turned) {
     `<article class="card page-card${turned && !reduced() ? ' is-turning' : ''}" data-page="${esc(x.page.id)}">${html}</article></div>`;
   updateNav();
   const card = $('content').querySelector('.card');
-  const films = mountFilms(card);
+  const films = mountFilms(card, S.oldPage ? chapterEightLinks[S.oldPage].start : 0);
   if (films) S.vizCtrls.push(films);
   mountFigures(card, figures);
+  if (S.sid==='kim-gt' && S.uid==='ch8') addOldPageLinks(card,x.page.id);
   ink.attach(card);
   if (turned) window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
+}
+
+// Original ink uses page-relative coordinates. Keep old notes accessible
+// without combining strokes drawn over different pages.
+function addOldPageLinks(card,pid) {
+  function link(id,text) {
+    const p=document.createElement('p'), a=document.createElement('a');
+    a.href=hrefOf(S.sid,S.uid,id);
+    a.textContent=text;
+    p.append(a);
+    card.append(p);
+  }
+  if(S.oldPage) link(pid,'통합 페이지로 돌아가기');
+  for(const [id,target] of Object.entries(chapterEightLinks)) {
+    if(target.id!==pid || id===S.oldPage)continue;
+    const key=pageKey(id);
+    if(local.getPageStrokes(S.sid,keyUid(),id).length || local.getSupplements(key).length || local.getThread(key).length)
+      link(id,'이전 필기와 대화 · '+target.title);
+  }
 }
 
 function sourceLine() {
@@ -456,7 +480,7 @@ function wireStatic() {
     }
     const sd = t.closest('[data-supp-del]');
     if (sd && cur()) {
-      if (confirm('이 보충을 삭제할까요?')) { local.removeSupplement(pageKey(cur().page.id), sd.dataset.suppDel); renderPage(false); }
+      if (confirm('이 보충을 삭제할까요?')) { local.removeSupplement(pageKey(recordPid()), sd.dataset.suppDel); renderPage(false); }
       return;
     }
     const gp = t.closest('[data-goto-page]');

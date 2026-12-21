@@ -34,7 +34,7 @@ export function filmHTML(page) {
 }
 
 // One clock per page. A user pause survives scrolling past another movie.
-export function mountFilms(card) {
+export function mountFilms(card, start=0) {
   const roots = [...card.querySelectorAll('[data-film]')];
   if (!roots.length) return null;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -47,7 +47,7 @@ export function mountFilms(card) {
     const stage=find('.film-stage'), canvas=find('canvas'), play=find('[data-play]');
     const seek=find('input'), speed=find('select'), full=find('[data-full]'), clock=find('[data-time]');
     const ctx=canvas.getContext('2d',{alpha:false});
-    const m={stage, time:0, duration, paused:motion.matches, ratio:0, speed};
+    const m={stage, time:start, duration, paused:motion.matches, ratio:0, speed};
     m.paint=()=>{
       renderFilm(ctx,id,m.time,!document.fullscreenElement);
       seek.style.setProperty('--played', (100*m.time/duration) + '%');

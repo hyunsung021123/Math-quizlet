@@ -26,20 +26,21 @@ test('chapter 8: each page has a guided question and its visuals render',()=>{
   }
 });
 
-test('chapter 8: one film covers all four proof stages and preserves the full proof',()=>{
-  const stops=proof.blocks.filter(b=>b.waypoint);
-  assert.equal(stops.length,4);
-  for(const depth of ['skim','study','rigor']){
-    const {html}=read(proof,depth);
-    assert.equal((html.match(/data-film="/g)||[]).length,1);
-    assert.match(html,/가장 작은 반례의 3-연결성/);
-    assert.match(html,/축약과 귀납법/);
-    for(const b of stops){
-      assert.ok(html.includes('data-block="'+b.id+'"'));
+test('chapter 8: both parts of the Kuratowski proof retain their own steps',()=>{
+  const restore=pages.find(p=>p.id==='p-ch8-kuratowski-restore');
+  assert.equal(pages.indexOf(restore),pages.indexOf(proof)+1);
+  for(const [page,topic] of [[proof,/가장 작은 반례의 3-연결성/],[restore,/축약과 귀납법/]]){
+    const stops=page.blocks.filter(b=>b.waypoint);
+    assert.equal(stops.length,2);
+    for(const depth of ['skim','study','rigor']){
+      const {html}=read(page,depth);
+      assert.equal((html.match(/data-film="/g)||[]).length,1);
+      assert.match(html,topic);
+      for(const b of stops) assert.ok(html.includes('data-block="'+b.id+'"'));
     }
   }
   for(const id of ['restore-preview','test-edge','view-p75-s3','view-p77-s6','view-p77-s7']){
-    assert.ok(proof.blocks.some(b=>b.id===id && b.viz && !b.layer));
+    assert.ok([proof,restore].some(page=>page.blocks.some(b=>b.id===id && b.viz && !b.layer)),id);
   }
 });
 

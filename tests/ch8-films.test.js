@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { pageHTML } from '../app/render/page.js';
 import { lessons, renderFilm } from '../app/films/ch8.js';
+import { chapterEightLinks } from '../app/films/ch8-links.js';
 import { readingPlan } from '../app/render/ch8-reading.js';
 
 test('chapter 8 reading order keeps each annotated block and is independent of the saved depth preference',()=>{
@@ -68,5 +69,12 @@ test('film frames are reconstructible by time, including mid-motion and the last
     for(let t=0;t<=duration;t+=.25)shapes.add(frame(t));
     assert.equal(frame(0),start);
     assert.ok(shapes.size>cues.length,id);
+  }
+});
+
+test('links to merged pages point to existing film sections',()=>{
+  for(const [old,{id,start}] of Object.entries(chapterEightLinks)){
+    assert.ok(!lessons[old.slice(6)],old);
+    assert.ok(lessons[id.slice(6)].sections.some(section=>section.start===start),old);
   }
 });

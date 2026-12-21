@@ -493,5 +493,56 @@ export function guideChapterEight(unit) {
   pages.get('vizing-planar').blocks.unshift(idea('charge-rules','차수가 4인 경우와 5인 경우',R`차수가 4인 점은 처음 전하가 $-2$이므로 네 이웃에서 각각 $1/2$씩 받는다. 차수가 5인 점은 처음 전하가 $-1$이다. 이웃의 차수가 모두 6 이상이면 다섯 곳에서 $1/4$씩 받는다. 차수가 5인 이웃이 있더라도 인접 보조정리에 따라 나머지 네 이웃은 모두 최대 차수이므로 $1/4$씩 네 번 받을 수 있다.`));
   pages.get('tw-dp').blocks.unshift(idea('table-meaning','표의 한 칸은 무슨 뜻일까?',R`마디 $t$까지 처리한 부분에서 독립집합을 하나 고른다. 현재 가방에 속한 점 중 정확히 $S$에 있는 점만 골랐을 때, 독립집합 전체의 크기가 최대 얼마인지 기록한 값이 $F_t(S)$다.`));
   pages.get('girth-discharging').blocks[0].explains = R`꼭짓점과 면의 전하를 더하면 오일러 공식으로 $-12$가 된다. 삼각형의 부족분을 메워 주면 큰 면이 대신 음수가 될 수도 있다. 어느 면에서 전하가 모자라는지 따라가 보자.`;
+  arrangeLessons(unit);
   if ([...pages.values()].some(p=>!p.blocks.some(b=>b.type==='question' && b.hint))) throw new Error('Missing guided question');
+}
+
+// Compose a lesson around a single mathematical question, after the annotated
+// source blocks are generated. Never regenerate block IDs when moving them.
+function arrangeLessons(unit) {
+  const pages = unit.parts.flatMap(part=>part.pages);
+  const original = pages.flatMap(page=>page.blocks.map(b=>b.id)).sort();
+  const join = (key, sources, title, goal, takeaway) => {
+    const id = 'p-ch8-'+key;
+    const part = unit.parts.find(part=>part.pages.some(p=>p.id===id));
+    const index = part.pages.findIndex(p=>p.id===id);
+    const group = part.pages.slice(index,index+sources.length+1);
+    if (sources.some((key,i)=>group[i+1]?.id!=='p-ch8-'+key)) throw Error('Unexpected order at '+id);
+    part.pages.splice(index,group.length,{
+      id,title,goal,takeaway,about:[...new Set(group.flatMap(p=>p.about))],blocks:group.flatMap(p=>p.blocks)
+    });
+  };
+  join('euler',['edge-bound'],'오일러 공식으로 모서리 수를 어떻게 제한할까?',
+    '축약해도 변하지 않는 양을 구한 뒤, 면의 둘레를 세어 식에서 면의 수를 없앤다.',
+    R`연결 평면그래프에서 $n-m+f=2$이다. 단순하고 $n\ge3$이면 $3f\le2m$이므로 $m\le3n-6$이다. 삼각형이 없으면 $m\le2n-4$까지 줄어든다.`);
+  join('triangulate',['tutte','fary'],'휘어진 모서리를 모두 선분으로 그리려면',
+    '삼각분할로 3-연결성을 확보하고, Tutte 정리로 점들의 위치를 정한 뒤 보조 모서리를 지운다.',
+    '꼭짓점이 넷 이상인 단순 평면그래프를 삼각분할로 보강하면 3-연결이다. Tutte 정리로 평면 직선 그림을 얻고 추가한 모서리만 지우면 Fáry 정리가 따른다.');
+  join('tw-dp',['tw-example'],'오각형의 독립집합을 가방으로 계산하기',
+    '어떤 점을 골랐는지 잊어도 되는 순간과, 그때까지 고른 개수를 표에 남기는 방법을 살펴본다.',
+    R`가방 안의 선택이 같은 경우에는 독립집합이 더 큰 쪽만 남긴다. 오각형에서는 $\alpha(C_5)=2$다.`);
+  join('six-colors',['five-colors'],'여섯 색에서 다섯 색으로',
+    '차수 5인 점을 지웠다가 다시 넣을 때 다섯 이웃이 모두 다른 색을 쓴 경우를 해결한다.',
+    '한 쌍의 이웃이 같은 Kempe 사슬에 속하면 그 사슬을 따라 만든 사이클이 다른 쌍을 분리한다. 한쪽에서만 색을 바꿔 가운데 점에 쓸 색을 비운다.');
+  join('girth',['girth-discharging'],'3색 증명에서 왜 10-면을 따질까?',
+    '전하가 모자랄 수 있는 10-면이 최소 반례에는 없음을 보인다.',
+    '길이 4부터 9까지의 사이클이 없는 단순 평면그래프는 세 색으로 칠할 수 있다. 방전 계산의 예외가 되는 10-면은 경계를 지우고 다시 칠할 수 있다.');
+  const part=unit.parts.find(p=>p.id==='pt-ch8-minors');
+  const proof=part.pages.find(p=>p.id==='p-ch8-kuratowski-proof');
+  const pivot=proof.blocks.findIndex(b=>b.id==='route-shrink');
+  if(pivot<0)throw Error('Missing contraction step');
+  proof.title='Kuratowski ① 가장 작은 반례는 왜 3-연결일까?';
+  proof.goal='한 점이나 두 점에서 갈라지면 더 작은 그래프에 대한 결과로 반례를 배제할 수 있다.';
+  proof.takeaway='절단점이 없으므로 두 점에서 갈라지는 각 조각에 두 점을 잇는 길이 있다. 이 길을 임시 모서리로 바꾸면 더 작은 그래프를 얻고, 다시 끼워 넣으면 원래 그래프에서 금지된 세분을 찾는다.';
+  const second=['lem-8.30','rem-8.31'];
+  proof.about=proof.about.filter(k=>!second.includes(k));
+  part.pages.splice(part.pages.indexOf(proof)+1,0,{
+    id:'p-ch8-kuratowski-restore',layer:'core',about:[...second,'thm-8.32'],
+    title:'Kuratowski ② 축약한 점을 어떻게 다시 나눌까?',
+    goal:'3-연결성으로 이웃의 순서를 읽고, 금지된 세분이 없다는 가정으로 두 점의 자리를 정한다.',
+    takeaway:'축약한 점을 지워도 2-연결이므로 그 자리의 경계는 사이클이다. 두 종류의 이웃이 엇갈리거나 공통 이웃이 셋이면 금지된 세분이 생긴다. 따라서 복원에 필요한 구역이 있다.',
+    blocks:proof.blocks.splice(pivot)
+  });
+  const after=unit.parts.flatMap(part=>part.pages.flatMap(page=>page.blocks.map(b=>b.id))).sort();
+  if(JSON.stringify(original)!==JSON.stringify(after))throw Error('Chapter 8 block mismatch');
 }
