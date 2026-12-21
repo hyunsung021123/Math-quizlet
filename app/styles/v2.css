@@ -37,7 +37,22 @@ body.tutor-open .tutor-btn{ background:var(--primary); color:#fff; }
 .page-goal{ margin-top:6px; color:var(--ink-soft); font-size:.92rem; line-height:1.65; }
 .page-blocks{ display:flex; flex-direction:column; gap:14px; }
 
-/* Chapter 8 — diagrams and subtitles share a quiet paper background. */
+/* Chapter 8 — one film with its written argument. */
+#depthSeg[hidden], #reviewBtn[hidden] { display:none; }
+.film-notes { margin:24px 0 26px; display:grid; grid-template-columns:minmax(0,1fr); gap:21px; }
+.film-section h3 { margin:0 0 6px; line-height:1.45; }
+.film-section h3 button { width:100%; display:flex; align-items:baseline; gap:10px; justify-content:space-between; background:transparent; border:none; color:var(--reading-accent); font:650 1.02rem/1.55 var(--sans); cursor:pointer; text-align:left; letter-spacing:-.018em; padding:0; }
+.film-section time { font:500 .78rem/1.5 var(--mono); color:#647283; white-space:nowrap; }
+.film-section time::before { content:'▶'; font:normal .65rem var(--sans); margin-right:5px; }
+.film-section button[aria-current=time] time, .film-section button:hover time {color:#186da6;}
+.film-section button:hover span { text-decoration:underline; text-underline-offset:3px; }
+.film-section .prose { line-height:1.82; font-size:1.01rem; }
+.film-section .md-display { overflow:auto; font-size:.96em; }
+@media(max-width:600px){
+  .film-section .prose {font-size:.96rem;}
+  .film-section h3 button {font-size:.97rem;}
+  .film-notes {margin-top:18px;gap:18px;}
+}
 .proof-film { margin:0 auto 20px; width:100%; color:#283c52; }
 .film-stage { background:#f6f7f9; border-radius:14px; overflow:hidden; }
 .film-stage canvas { display:block; width:100%; height:auto; cursor:pointer; touch-action:pan-y; }

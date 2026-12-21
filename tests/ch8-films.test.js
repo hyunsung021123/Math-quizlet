@@ -5,7 +5,7 @@ import { pageHTML } from '../app/render/page.js';
 import { lessons, renderFilm } from '../app/films/ch8.js';
 import { readingPlan } from '../app/render/ch8-reading.js';
 
-test('chapter 8 reading order keeps each annotated block and opens all details in rigor',()=>{
+test('chapter 8 reading order keeps each annotated block and is independent of the saved depth preference',()=>{
   const unit=JSON.parse(readFileSync(new URL('../content/kim-gt/ch8.json',import.meta.url)));
   const entities=new Map(unit.entities.map(e=>[e.id,e]));
   for(const page of unit.parts.flatMap(s=>s.pages)){
@@ -13,12 +13,12 @@ test('chapter 8 reading order keeps each annotated block and opens all details i
     assert.ok(groups,page.id);
     const notes=groups.filter(g=>g.title);
     assert.ok(notes.length>0,page.id);
-    for(const depth of ['study','rigor']){
+    for(const depth of ['skim','study','rigor']){
       const {html}=pageHTML(page,{depth,entityOf:id=>entities.get(id)});
       const ids=[...html.matchAll(/data-block="([^"]+)"/g)].map(match=>match[1]);
       assert.deepEqual(ids.sort(),page.blocks.map(b=>b.id).sort(),page.id);
       const open=html.match(/class="fold reading-fold"><button[^>]+aria-expanded="true"/g)||[];
-      assert.equal(open.length,depth==='study'?0:notes.length,page.id);
+      assert.equal(open.length,0,page.id);
       assert.ok(!html.includes('class="takeaway"'));
     }
   }
@@ -32,7 +32,16 @@ test('each chapter 8 page opens with an original short, independent of the step 
     const {html,figures}=pageHTML(page,{depth:'study',entityOf:id=>entities.get(id)});
     const clips=[...html.matchAll(/data-film="([^"]+)"/g)].map(m=>m[1]);
     assert.equal(clips[0],page.id.slice(6));
-    assert.equal(clips.length,page.id==='p-ch8-kuratowski-proof'?5:1);
+    assert.equal(clips.length,1);
+    const {sections,duration}=lessons[clips[0]];
+    assert.ok(sections.length>=2 && sections[0].start===0);
+    for(const [i,s] of sections.entries()){
+      assert.ok(s.start<duration && (!i || s.start>sections[i-1].start));
+      assert.ok(html.includes('data-film-time="'+s.start+'"'));
+      assert.ok(html.includes(s.heading));
+      assert.ok(s.body.length>25);
+    }
+    assert.ok(html.indexOf('class="film-notes"')<html.indexOf('class="page-blocks"'));
     assert.ok(figures.every(v=>!v.autoplay));
     seen.push(...clips);
   }

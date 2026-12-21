@@ -1,5 +1,6 @@
 // Self-contained animated lessons. All geometry is evaluated at an absolute
 // time in seconds, so scrubbing and replaying never depend on a previous frame.
+import { sectionsFor } from './ch8-sections.js';
 export const lessons = {};
 const TAU=2*Math.PI, O=[500,271], B='#f6f7f9', W='#223449', L='#66798e', D='#aebcc9',
  A='#2473ad', Y='#c26521', G='#258069', R='#c14058', V='#7957ac', palette=[A,Y,G,V,R];
@@ -21,10 +22,10 @@ const at=(pts,u)=>{
 };
 function lesson(id,title,script,draw) {
  const cues=script.trim().split('\n').map(s=>s.trim().replace('|','\n'));
- lessons[id]={id,title,cues,draw,duration:cues.length*4};
+ lessons[id]={id,title,cues,draw,sections:sectionsFor(id),duration:cues.length*4};
 }
 export function renderFilm(ctx,id,time,embedded=false){
- const {title,cues,draw,duration}=lessons[id];
+ const {sections,cues,draw,duration}=lessons[id];
  const t=Math.min(duration-.0001,Math.max(0,time)),i=Math.floor(t/4),s=t/4-i;
  const alpha=(x,f)=>{ctx.save();ctx.globalAlpha*=clamp(x);f();ctx.restore();};
  function label([x,y],txt,c=W,size=34,style='sans',align='center'){
@@ -74,9 +75,11 @@ export function renderFilm(ctx,id,time,embedded=false){
  ctx.save();ctx.scale(ctx.canvas.width/1000,ctx.canvas.height/620);
  ctx.lineJoin=ctx.lineCap='round';
  ctx.fillStyle=B;ctx.fillRect(0,0,1000,620);
- if(!embedded)label([36,36],title,A,29,'sans','left');
+ const heading=sections.findLast(section=>t>=section.start).heading;
+ label([31,40],heading,A,embedded && ctx.canvas.clientWidth>530 ? 28 : 35,'sans','left');
  ctx.save();
- if(embedded)ctx.translate(0,-22);
+ ctx.translate(50,42);
+ ctx.scale(.9,.9);
  draw({ctx,t,i,s,step,show,label,math,disk,point,nodes,path,trace,edge,fill,alpha,halo,cross});
  ctx.restore();
  const lines=cues[i].split('\n');
@@ -88,167 +91,86 @@ export function renderFilm(ctx,id,time,embedded=false){
  return cues[i];
 }
 
-lesson('kuratowski-proof','축약을 풀 때 무엇이 문제일까?',`
-모서리 xy를 줄여 두 점을 하나로 합치자.
-점이 하나 줄었다.|이 작은 그래프부터 그려 보자.
-이제 z를 다시 x와 y로 나눠야 한다.|어느 선을 어느 쪽으로 돌려줄까?
-파란 선은 x로, 주황 선은 y로 간다.|두 색이 한쪽씩 모여 있어 서로 만나지 않는다.
-아래 두 점이 반대쪽에 연결된 경우를 보자.|축약한 그림은 똑같다.
-그런데 다시 나누면 두 선이 만난다.|점을 옮기면 해결될까?
-파란 길이 왼쪽 위와 오른쪽 아래를 잇는다.|이 길을 따라 안쪽이 두 쪽으로 갈린다.
-주황색 두 점은 서로 다른 쪽에 있다.|안을 어떻게 돌아가도 파란 길을 건너야 한다.
-그래서 경계를 한 바퀴 따라가 본다.|두 색이 번갈아 나오는지가 관건이다.
-이렇게 엇갈리면 K₃,₃의 세분이 생긴다.|증명에선 바로 이 경우를 배제한다.`,
-({t,step,alpha,edge,point,trace,path,fill,cross,math,label,disk})=>{
- const p=[[296,116],[704,116],[704,426],[296,426]], alt=t>=17.4;
- const k=1-step(.5,3)+step(11.6,14.5)-step(16,17.4)+step(20,22.6);
- const x=[500-89*k,271],y=[500+89*k,271+47*Math.sin(Math.PI*step(22.6,24.5))];
- const col=j=>(j===0||j===(alt?2:3))?A:Y;
- const u=step(24,26.6),v=step(28,30.7),z=step(32,35.5);
- const split=step(17.5,19);
- const hue=j=>alt&&j>1&&split<.5?L:col(j);
- const a=[p[0],x,p[2]], b=[p[1],y,p[3]];
- const foot=271+155*89/293;
- fill(p,A,.035);path(closed(p),L,5);
- if(alt){fill([...a,p[3]],A,.13*u);fill([...a,p[1]],Y,.13*u);}
- const colorize=1-step(3.5,5)+step(8.4,10.5)-step(16,17.4)+step(17.5,19);
- p.forEach((q,j)=>{
-   const h=col(j)===A?x:y;
-   edge(h,q,D,6);
-   alpha(colorize*(!alt||j<2?1:split)*(col(j)===A?1:1-.85*u+.85*v),()=>edge(h,q,hue(j),7));
- });
- if(alt){trace(a,u,A,10);trace(b,v,Y,9);}
- edge(x,y,t<4?Y:W,9);
- if(k<.16)point(O,W,'z',28);
- else {point(x,A,'x',27);point(y,Y,'y',27);}
- trace(closed(p),z,W,8);
- p.forEach((q,j)=>{
-   point(q,L,'',19);alpha(colorize,()=>point(q,hue(j),'',19));
-   if(t>=32)alpha(step(32+j*.8,32.6+j*.8),()=>math([q[0]+(q[0]<500?-52:52),q[1]],'abcd'[j],col(j),41));
- });
- if(alt&&t>=22&&t<24.1){
-   const d=y[1]-271, a0=(155*178+115*d)/(293*(310-d));
-   cross([411+293*a0,271+155*a0],step(22,22.7));
- }
- if(t>=29.7)cross([500,foot],step(29.7,30.3)*(1-step(35.5,36.2)));
- if(t>36){
-   alpha(step(36,37),()=>{
-     label([134,271],'{ x, b, d }',G,34);
-     label([866,271],'{ y, a, c }',V,34);
-     [x,p[1],p[3]].forEach(q=>disk(q,34,G,4));
-     [y,p[0],p[2]].forEach(q=>disk(q,34,V,4));
+// One continuous argument: a minimal counterexample, its connectivity,
+// and the cyclic order that lets us undo a contraction.
+lesson('kuratowski-proof','Kuratowski 정리의 증명',`
+K₅와 K₃,₃의 세분이 없는데도 그릴 수 없는|가장 작은 그래프 G가 있다고 하자.
+모서리 하나를 줄였다가 되살리고 싶다.|두 점으로 나눌 때 이웃의 순서가 문제가 된다.
+3-연결이면 순서를 알 수 있다.|먼저 한 점에서 갈라진다고 해 보자.
+작은 조각들은 각각 그릴 수 있다.|한 점에서 붙이면 G도 그려지니 절단점은 없다.
+이번엔 두 점 x, y를 지워 조각이 나뉘었다.|x에만 붙은 조각이 있다면 x가 절단점이다.
+어느 조각을 거쳐도 x에서 y로 갈 수 있다.|그 길을 점선 하나로 대신해 보자.
+점선을 넣어 모두 그려지면 두 점을 맞춰 붙인다.|그러니 적어도 한쪽은 그릴 수 없다.
+그림처럼 길을 선 하나로 바꾸면 더 작아진다.|더 작은 비평면 그래프엔 금지된 세분이 있다.
+점선을 썼다면 아까 그 길로 바꾸면 된다.|G에도 그 세분이 생긴다. 분리쌍도 불가능하다.
+이제 G는 3-연결이다. 이 성질이 유지되도록|실제 모서리 xy를 한 점 z로 줄이자.
+금지된 세분은 축약으로 새로 생기지 않는다.|귀납 가정으로 작은 그래프를 먼저 그린다.
+z를 지워도 2-연결이므로 경계는 사이클이다.|이제 이웃을 순서대로 읽을 수 있다.
+이웃이 번갈아 나오면 K₃,₃의 세분이 생긴다.|공통 이웃이 셋이면 K₅의 세분이 생긴다.
+둘 다 없으니 y의 이웃은 한 구역에 모인다.|그쪽으로 y를 조금만 옮기자.
+교차 없이 xy를 되살렸다.|그릴 수 없다던 G가 그려졌으니 반례는 없다.`,
+d=>{
+ const {t,i,step,point,edge,path,nodes,fill,trace,label,alpha,disk}=d;
+ // The same pair and boundary recur at the start, contraction and conclusion.
+ if(i<2||i>=9){
+   const p=ring(5,183,O,-Math.PI/2);
+   const alt=i===12, x=[0,3,4],y=[1,2],z=blend(O,[573,286],i<2?1-step(3.8,5.8)+step(6,7.8):1-step(37,39.3)+step(51.8,54.8));
+   const merged=i>=10&&i<=11 || i<2&&t>5.45&&t<6.7;
+   path(closed(p),L);
+   if(alt){
+     const common=t>=50;
+     const q=common?x:[1,4],r=[562,286];
+     x.forEach(j=>edge(O,p[j],A,6));
+     q.forEach(j=>edge(r,p[j],Y,6));
+     edge(O,r,W,6);point(O,A,'x',22);point(r,Y,'y',22);
+     nodes(p);x.forEach(j=>point(p[j],A,'',16));q.forEach(j=>disk(p[j],common?23:16,Y,common?5:0));
+     label([813,264],common?'K₅':'K₃,₃',W,50);
+     return;
+   }
+   if(i>=13)fill([O,...p.slice(0,4)],Y,.19);
+   const show=1-step(44,45.4)+step(51.95,53.2);
+   alpha(show,()=>{
+     x.forEach(j=>edge(O,p[j],merged?L:A,6));
+     y.forEach(j=>edge(z,p[j],merged?L:Y,6));
+     edge(O,z,W,8);
+     if(merged)point(O,W,'z',26);
+     else {point(O,A,'x',23);point(z,Y,'y',23);}
    });
+   if(i===11)trace(closed(p),step(45,47.7),A);
+   nodes(p,L);
+   if(!merged||i===11){x.forEach(j=>point(p[j],A,'',16));y.forEach(j=>point(p[j],Y,'',16));}
+   if(i===0)label([793,265],'G ?',W,40);
+   if(i===10)label([790,264],'G / xy',W,40);
+   return;
  }
-})
-lesson('one-pin','왜 절단점부터 없앨까?',`
-가장 작은 반례에 절단점 v가 있다고 하자.
-v에서 나눠 보자. 두 조각 모두 더 작다.|그러니 각각 교차 없이 그릴 수 있다.
-두 그림에서 v가 바깥으로 오게 한 다음|그 점만 맞춰 보자.
-원래 그래프가 그대로 그려졌다.|한 점에서 갈라졌다면 반례일 수 없다.
-이 결론을 어디에 쓸까?|이번에는 x와 y에서 갈라진 조각을 보자.
-위 조각이 x에만 붙었다면 x를 지우는 순간|혼자 떨어져 버린다. 방금 배제한 경우다.
-그러니 y에도 닿는다. 조각 안을 지나|x에서 y까지 실제로 갈 수 있다.`,
-({t,step,show,edge,path,point,nodes,fill,trace,alpha,math,halo})=>{
- if(t<16){
-  for(const d of [-1,1]){
-   const gap=(step(3,6)-step(9,11.6))*107;
-   const v=[500+d*gap,270], c=d<0?A:Y;
-   const p=[v,[v[0]+d*184,120],[v[0]+d*287,270],[v[0]+d*184,420]];
-   fill(p,c);path(closed(p),c);edge(v,p[2],c);
-   nodes(p.slice(1),c);point(v,W,'v',26);
-  }
-  halo(O,step(12,15),G);
- }else{
-  const x=[228,270],y=[772,270],a=[415,140],b=[585,140],m=[500,216];
-  const lower=[x,[415,406],[585,406],y],cut=show(20,24);
-  path(lower.slice(1),L);path(lower.slice(0,2),L,5,1-cut);nodes(lower.slice(1,-1),L);
-  path([x,a],A,6,1-cut);path([a,b,m,a],A,6);
-  edge(b,y,A,6,step(24,25));
-  trace([x,a,b,y],step(25,27.6),G,10);
-  nodes([a,b,m],A);alpha(1-cut,()=>point(x,W,'x',27));point(y,W,'y',27);
-  alpha(cut,()=>{math([228,270],'×',R,50);math([500,103],'D',A);});
+ if(i<4){
+   const gap=124*(step(8.4,11.5)-step(12.1,14.8));
+   for(const sign of [-1,1]){
+     const v=[500+sign*gap,271],c=sign<0?A:Y;
+     const q=[v,[v[0]+sign*180,114],[v[0]+sign*286,271],[v[0]+sign*180,420]];
+     fill(q,c);path(closed(q),c);edge(v,q[2],c);nodes(q.slice(1),c);point(v,W,'v',25);
+   }
+   return;
  }
-})
-lesson('two-pin','모서리 하나를 빌려 쓰는 이유',`
-두 조각을 따로 그렸다고 하자.|이제 x와 y 양쪽을 다 맞춰야 한다.
-그런데 한 점이 고리 안에, 한 점이 밖에 있다.|다른 조각을 어느 쪽에 붙일까?
-처음부터 점선 xy를 넣고 그려 보자.|그릴 수 있다면 두 점은 같은 면에 놓인다.
-전부 이렇게 그려지면 G까지 그려진다.|반례라면 적어도 한쪽은 그릴 수 없다.
-그쪽만 남기고 나머지를 떼자.|모서리 세 개 대신 하나만 남았다.
-더 작은 비평면 그래프에는 금지된 세분이 있다.|그 세분에 점선이 들어 있다면?
-떼어 둔 세 모서리를 제자리에 넣는다.|다른 조각을 지나니 겹칠 걱정이 없다.
-결국 원래 그래프에도 그 세분이 있다.|두 점에서 갈라져도 반례가 될 수 없다.`,
-({t,step,edge,path,point,trace,alpha,fill,nodes,cross,math,label})=>{
- const k=step(7.8,10),d=step(11.7,14)-step(16,19)+step(24,26.8);
- const x=blend([320,238],[246,266],k),y=blend([738,238],[754,266],k);
- const p=[[148,238],[320,88],[492,238],[320,382]].map((q,j)=>blend(q,[[320,172],[500,93],[680,172],[500,214]][j],k));
- const h=1-step(7.6,8.2)+step(9.8,10.4);
- alpha(h,()=>{fill(p,A);path(closed(p),A);edge(x,p[0],A);edge(y,p[2],A);nodes(p,A);});
- if(t<8){trace([x,y],step(4,6),R);cross(p[2],step(5,6));}
- const l=blend([248,406],x,d),r=blend([752,406],y,d);
- const q=[l,[378,443],[622,443],r];
- alpha(1-.7*show(18,25),()=>{path(q,Y,6);nodes(q.slice(1,3),Y);point(l,Y,'x',22);point(r,Y,'y',22);});
- if(t>24)trace(q,step(24.6,27.4),G,9);
- edge(x,y,W,5,step(9.8,11.4)*(1-step(14,15)+step(16,17)-step(25.6,27)),true);
- point(x,W,'x',25);point(y,W,'y',25);
- if(t>19&&t<24)label([500,322],'3 → 1',Y,36);
- if(t>=16)label([866,139],'가정',L,28);
- function show(a,b){return step(a,a+1)-step(b,b+1);}
+ const x=[220,268],y=[780,268],a=[382,122],b=[618,122];
+ const bottom=[x,[372,414],[628,414],y];
+ const cut=step(16.6,17.5)-step(18.8,19.6);
+ const detour=step(21.6,23.7)-step(32,35.2);
+ path([a,b],A);edge(a,x,A,6,1-cut);edge(b,y,A,6,step(19.6,20.4));
+ alpha(1-detour*.85,()=>{path(bottom.slice(1),L,5);edge(x,bottom[1],L,5,1-cut);nodes(bottom.slice(1,-1),L);});nodes([a,b],A);
+ alpha(1-cut,()=>point(x,W,'x',26));point(y,W,'y',26);
+ if(cut>0)alpha(cut,()=>label(x,'×',R,55));
+ if(i>=5){
+   alpha(1-.8*detour,()=>path(bottom,Y,7));
+   edge(x,y,W,6,detour,true);
+   if(i===5)trace(bottom,step(20,21.8),Y,7);
+   if(i===6){fill([x,a,b,y],A,.12);fill(bottom,Y,.11);path(bottom,Y,6,step(24,26.5));}
+   if(i===7)label([500,335],'3 → 1',W,40);
+   if(i===8)trace(bottom,step(32,35.4),G,9);
+   point(x,W,'x',26);point(y,W,'y',26);
+ }
 })
 
-lesson('shrink','축약하면 금지된 세분이 생길까?',`
-작은 그래프에 귀납 가정을 쓰려면|축약해도 금지된 세분이 없어야 한다.
-가장 까다로운 경우를 보자.|축약한 점 z가 K₅의 네 길을 잇고 있다.
-축약을 풀었더니 x와 y가 두 길씩 맡았다.|이제 네 길이 한 점에 모이지 않는다.
-왼쪽 두 점을 잇는 길과|오른쪽 두 점을 잇는 길을 지워 보자.
-세 점씩 두 무리로 나누면|반대편 세 점과 모두 이어져 있다.
-이번에는 K₃,₃의 세분이 남았다.|원래 금지된 세분이 없다는 가정과 모순이다.`,
-({t,step,point,edge,path,alpha,disk,math})=>{
- const k=step(8,10.5),u=step(15.5,19.6),p=[[242,122],[242,422],[758,122],[758,422],[500-108*k,198],[500+108*k,198]];
- const a=[0,1,5],b=[2,3,4];
- const pts=p.map((q,j)=>{const v=blend(q,[(a.includes(j)?286:714),122+150*Math.max(a.indexOf(j),b.indexOf(j))],u); if(j===4)v[1]-=96*Math.sin(Math.PI*u); return v;});
- const link=(i,j,c,w=5)=>edge(pts[i],pts[j],c,w);
- for(const l of a)for(const r of b)link(l,r,l===5||r===4?Y:L);
- // Crossing edges in this abstract drawing are not additional vertices.
- alpha(1-step(12,14.8),()=>{link(0,1,R);link(2,3,R);});
- if(t>=19)for(let j=0;j<3;j++)for(const r of b)edge(pts[a[j]],pts[r],G,7,step(19+j*1.3,20+j*1.3));
- pts.forEach((q,j)=>point(q,t<16?(j<4?W:Y):(a.includes(j)?A:Y),['a','b','c','d','x','y'][j],24));
- if(k<.1)point(pts[4],Y,'z',26);
-})
-lesson('restore','왜 3-연결까지 가야 할까?',`
-축약한 점 z를 지우고|이웃들이 있던 자리를 따라가 보자.
-3-연결 그래프에서 한 점을 빼도 2-연결이다.|그래서 이 면의 경계는 사이클 하나다.
-x를 가운데 놓고 이웃들에게 선을 긋자.|빈자리가 세 구역으로 나뉜다.
-y의 이웃이 이 구역 안에 다 모였다면|y를 이쪽으로 조금만 옮기면 된다.
-만약 다른 구역에도 이웃이 있다면?|경계에서 두 색이 번갈아 나온다.
-경계의 네 길에 가운데 다섯 선을 더하면|K₃,₃의 세분이다. 이 경우는 불가능하다.
-공통 이웃이 셋인 경우도 보자.|경계가 세 점을 서로 잇고 둘 다 세 점에 닿는다.
-xy까지 있으니 K₅의 세분이다.|두 경우가 다 막혀서 y를 놓을 자리가 남는다.`,
-({t,step,alpha,trace,path,edge,fill,point,nodes,disk,math})=>{
- const p=ring(9,190,O,-Math.PI/3),q=[0,3,6],y=[565,271];
- const k=step(12,14),j=t<16?[1,2]:t<24?[1,5]:q;
- path(closed(p),D,5);trace(closed(p),step(3.8,7.6),L);
- alpha(1-step(.9,3),()=>{[0,1,2,3,6].forEach(n=>edge(O,p[n],L));point(O,W,'z',26);});
- alpha(step(7.8,8.5),()=>{
-   for(let h=0;h<3;h++){
-     const a=h*3;
-     fill([O,...[0,1,2,3].map(m=>p[(m+a)%9])],h===0?Y:A,h===0&&t<16?.22:.07);
-     trace([O,p[a]],step(8+h*.92,9+h*.92),A,7);
-   }
-   const r=blend(O,y,k);
-   if(t>=12){
-     j.forEach((a,m)=>edge(r,p[a],Y,6,step((t<16?12:t<24?16:24)+m*.4,(t<16?13.2:t<24?17.4:25.2)+m*.4)));
-     edge(O,r,W,6);point(r,Y,'y',22);
-   }
-   point(O,A,'x',23);
- });
- nodes(p,L,10);
- if(t>=8)q.forEach(a=>point(p[a],A,'',16));
- if(t>=11)j.forEach(a=>disk(p[a],t<24?15:23,Y,t<24?0:5));
- if(t>=16)trace(closed(p),step(t<24?17:25,t<24?22:30),W,5);
- if(t>=20&&t<24)math([818,270],'K₃,₃',Y,46);
- if(t>=28)math([818,270],'K₅',Y,46);
-})
 
 // Embeddings, cuts and counting.
 lesson('planar','한 번 교차하면 비평면일까?',`
@@ -301,20 +223,59 @@ lesson('faces','선을 하나 더 그으면 면도 늘까?',`
  label([817,270],t<14?'2면':'3면',t<14?A:Y,44);
  if(t>14){label([500,196],'위',A);label([500,350],'아래',Y);}
 })
-lesson('dual','한 모서리의 두 쪽을 따라가면',`
-삼각형의 안과 밖에 점을 하나씩 찍자.
-첫 번째 변을 건너며 두 점을 잇는다.
-다른 두 변을 건너도 같은 두 점을 잇는다.|쌍대에서는 평행한 모서리가 세 개 생긴다.
-이번에는 안에 짧은 가지를 달자.|이 가지 양쪽은 여전히 같은 면이다.
-그래서 가지를 건너면 출발한 점으로 온다.|쌍대에서는 루프 하나가 된다.`,
-({step,t,path,trace,edge,point,nodes,alpha})=>{
- const p=[[387,108],[578,400],[196,400]],a=[387,288],b=[799,270];
- path(closed(p));nodes(p);
- const top=curve(a,b,[126,-27],[737,21]),bottom=curve(a,b,[398,535],[812,466]);
- trace([a,b],step(4,6.7),A);trace(top,step(7.6,9.6),A);trace(bottom,step(9.6,11.7),A);
- const end=blend(p[2],[330,318],step(12,14.7));edge(p[2],end,W,6);point(end);
- const loop=curve(a,a,[241,261],[307,416]);trace(loop,step(16,19.2),Y,7);
- alpha(step(.2,2.5),()=>{point(a,A,'u',20);point(b,A,'v',20);});
+lesson('dual','쌍대 그래프와 면의 길이',`
+삼각형의 안과 밖에 점을 하나씩 놓는다.|안쪽 면은 u, 바깥 면은 v로 표시한다.
+세 변을 하나씩 건너며 두 점을 잇자.|같은 두 점 사이에 모서리가 세 개 생긴다.
+여기서 안쪽으로 짧은 가지를 하나 뻗으면|새로운 면이 생길까?
+가지를 건너도 여전히 안쪽 면이다.|그래서 쌍대에서는 제자리로 돌아오는 루프가 된다.
+이제 안쪽 면의 경계를 따라가 보자.|삼각형의 세 변을 한 번씩 지난다.
+가지에서는 끝까지 갔다가 되돌아온다.|한 모서리를 두 번 지나니 길이는 5다.
+바깥 면의 경계에는 가지가 없다.|세 변을 한 번씩 지나니 길이는 3이다.
+쌍대에서 다시 세어 보자.|안쪽 점에는 세 선의 끝과 루프의 두 끝이 닿는다.
+각 면의 길이가 쌍대 꼭짓점의 차수와 같다.|두 차수를 더하면 5 + 3 = 8이다.
+원래 모서리 네 개를 양쪽에서 한 번씩 셌다.|그래서 어느 그림에서나 합은 모서리 수의 두 배다.`,
+({t,step,trace,path,edge,point,nodes,alpha,label,fill,disk,halo})=>{
+ const p=[[308,123],[525,409],[91,409]],end=[250,332],a=[323,291],b=[653,245];
+ const top=curve(a,b,[-65,42],[505,0]),bottom=curve(a,b,[386,532],[655,533]);
+ const loop=curve(a,a,[145,251],[238,443]);
+ const dual=1-.91*(step(15.5,16.5)-step(27.6,28.6));
+ fill(p,A,.055);path(closed(p),L,6);
+ const tip=blend(p[2],end,step(8,10.4));
+ edge(p[2],tip,W,6);
+ alpha(dual,()=>{
+   trace([a,b],step(3,4.6),A,6);trace(top,step(4.5,6),A,6);trace(bottom,step(6,7.6),A,6);
+   trace(loop,step(12,15),Y,7);
+   alpha(step(.2,1.5),()=>point(a,A,'u',21));
+   alpha(step(1.5,2.8),()=>point(b,A,'v',21));
+ });
+ if(t>=16 && t<28){
+   const inside=[[121,393],[308,153],[495,393],[121,393]];
+   trace(inside,step(16,19.7),A,8);
+   trace([[123,389],[250,318],[268,334],[145,396]],step(20,23.6),Y,7);
+   trace([[308,94],[555,425],[61,425],[308,94]],step(24,27.8),G,7);
+ }
+ nodes(p,W);if(t>8)point(tip,W);
+ if(t>=16){
+   const side=t<28?'안쪽 면':'점 u의 차수';
+   label([805,144],side,A,30);
+   const k=t<20?Math.floor(3*step(16,19.7)):3;
+   label([805,200],t<20?String(k):t<21.6?'3 + 1': '3 + 2 = 5',W,37);
+ }
+ if(t>=24){
+   label([805,275],t<28?'바깥 면':'점 v의 차수',G,30);
+   label([805,329],String(Math.floor(3*step(24,27.8))),W,37);
+ }
+ if(t>=28){
+   halo(a,step(28,31.8),Y);halo(b,step(32,34.8),G);
+   if(t>=32)label([799,420],t<36?'5 + 3 = 8':'8 = 2 × 4',W,38);
+ }
+ if(t>=36){
+   const e=[...p.map((v,j)=>[v,p[(j+1)%3]]),[p[2],end]];
+   e.forEach(([v,w],j)=>{
+     const q=blend(v,w,.5),h=Math.atan2(w[1]-v[1],w[0]-v[0]);
+     for(const d of [-1,1])disk(orbit(q,15,h+d*Math.PI/2),8*step(36+j*.73,36.6+j*.73),Y);
+   });
+ }
 })
 lesson('cycle-bond','끊은 선 하나를 되살려 보자',`
 사각형에서 왼쪽 위 점을 떼어 내려고|그 점에 닿는 두 변을 끊었다.
@@ -403,7 +364,7 @@ lesson('minors','어떤 점까지 없애도 될까?',`
 한 모서리 중간에 점을 더 찍었다.|새 점에서 갈림길이 생겼을까?
 아니다. 쭉 따라가면 같은 두 점이 만난다.|이렇게 늘인 그래프가 세분이다.
 이번엔 양 끝에서 다른 길도 뻗어 나간다.|두 갈림점을 합쳐 보자.
-네 길이 한 점으로 모였다.|이런 축약까지 허용해서 얻는 것이 마이너다.`,
+네 길이 한 점으로 모였다.|점과 선을 지우거나 축약해서 얻는 게 마이너다.`,
 ({t,step,point,edge,trace,path,nodes,label})=>{
  const k=step(9.5,13),a=[335+165*k,270],b=[665-165*k,270];
  const p=[[153,107],[153,433],[847,107],[847,433]];
@@ -448,7 +409,7 @@ lesson('triangulate','면 하나를 둘로 나누면',`
  p.forEach((q,j)=>point(q,W,'abcd'[j],22));
 })
 lesson('tutte','이웃의 평균에 점을 놓으면',`
-모든 점이 한곳에 모이면|어느 점도 이웃에게 끌려가지 않는다.
+모든 점이 한곳에 모여도|각 점은 이웃들의 평균에 놓인다.
 그래서 바깥의 세 점은 움직이지 않게 잡는다.
 안쪽 점만 세 이웃의 평균으로 옮겨 보자.|한쪽으로 당기는 힘이 점점 약해진다.
 평균에 도착하면 세 힘의 합이 0이다.|이것이 Tutte 그림에서 한 점의 조건이다.`,
@@ -774,11 +735,165 @@ lesson('girth','왜 하필 열 점을 지울까?',`
 열 점을 빼고 나머지를 먼저 칠하자.|각 점에서 바깥 이웃은 딱 하나다.
 그래서 세 색 중 적어도 두 색이 남는다.|여기서는 바깥 점이 모두 주황색이다.
 남은 두 색을 번갈아 칠하면|열 번째 점도 첫 점과 색이 다르다.
-점마다 남은 두 색이 달라도 될까?|짝수 사이클의 목록 색칠이 그 답을 준다.`,d=>tenFace(d,false))
+그런데 점마다 남은 두 색이 달라도 될까?`,d=>tenFace(d,false))
 lesson('girth-discharging','전하 1이 모자라는 곳',`
 열 변을 가진 면은 전하 4로 시작한다.|바로 옆 삼각형마다 1씩 보내야 한다.
 세 곳에 보내고 나니 1이 남았다.
 넷째까지는 괜찮다.|다섯째에 보내면 1이 모자란다.
 열 점이 모두 차수 3이라면|꼭짓점에서도 전하를 받을 수 없다.
 그런데 바로 이 배치는 지웠다가 칠할 수 있다.|그래서 가장 작은 반례에는 없다.
-다른 경우에도 전하가 모두 0 이상이라면|전체 합이 −12일 수 없다.`,d=>tenFace(d,true))
+다른 경우에도 전하가 모두 0 이상이면|전체 합이 −12일 수 없다.`,d=>tenFace(d,true))
+
+// These conclusions extend the running example to the next claim on the page.
+function finish(id,script,draw){
+ const film=lessons[id],start=film.duration,first=film.draw;
+ film.cues.push(...script.trim().split('\n').map(s=>s.trim().replace('|','\n')));
+ film.duration=4*film.cues.length;
+ film.draw=d=>d.t<start?first(d):draw(d);
+}
+finish('k5-k33',`
+K₅도 오각형을 따라가면 현이 다섯 개 남는다.
+한쪽에는 서로 엇갈리지 않게 두 개까지만 들어간다.|안과 밖을 합쳐도 하나가 남는다.`,
+({t,step,point,path,nodes,trace,label,edge})=>{
+ const p=ring(5,147,[352,284]);
+ path(closed(p));trace([p[2],p[0],p[3]],step(16,19.8),A);
+ for(const [j,m] of [[0,3],[1,4]]){
+   const a=-Math.PI/2+TAU*m/5,b=-Math.PI/2+TAU/5+(m===4?TAU:0);
+   const q=[p[1],...Array.from({length:51},(_,k)=>orbit([352,284],182+10*j,b+(a-b)*(.025+.95*k/50))),p[m]];
+   trace(q,step(19.7+j,20.7+j),Y);
+ }
+ nodes(p);trace([p[2],p[4]],step(22,23.5),R);
+ label([758,266],t<20?'K₅':'2 + 2 < 5',W,44);
+})
+finish('euler',`
+처음부터 세 조각이었다면 두 선을 더 그어 잇는다.|서로 다른 조각을 잇는 선은 면을 나누지 않는다.
+더 그은 선 둘을 빼면 값이 2만큼 커진다.|성분이 c개라면 답은 1 더하기 c다.`,
+({step,t,edge,nodes,label})=>{
+ const p=[[189,223],[499,223],[809,223]];
+ const k=step(16.5,18)-step(20,21.6),l=step(18,19.6)-step(21.6,23.2);
+ edge(p[0],p[1],A,7,k);edge(p[1],p[2],Y,7,l);nodes(p,W,16);
+ label([500,355],t<20?'3 − 2 + 1 = 2':'3 − 0 + 1 = 4',W,43);
+})
+finish('edge-bound',`
+삼각형마저 없다면 면마다 네 변 이상이 필요하다.|모서리 수의 상한도 더 작아진다.`,
+({step,path,trace,nodes,label})=>{
+ const p=ring(4,160,[277,268],Math.PI/4);
+ path(closed(p));trace(closed(p),step(20,23),A);nodes(p);
+ label([700,219],'4f ≤ 2m',A,44);label([700,317],'m ≤ 2n − 4',W,44);
+})
+finish('outerplanar',`
+K₂,₃은 다섯 점을 모두 지나는 사이클부터 없다.|양쪽을 번갈아 다니면 길이가 짝수이기 때문이다.`,
+({step,edge,trace,nodes,label})=>{
+ const p=[[178,264],[548,264]],q=[[363,105],[363,264],[363,423]];
+ for(const a of p)for(const b of q)edge(a,b,L);
+ trace([p[0],q[0],p[1],q[2],p[0]],step(16,19.4),G);
+ nodes(p,A,19);nodes(q,Y,19);label([779,263],'4 ≠ 5',W,48);
+})
+finish('kuratowski',`
+이 아홉 길을 하나씩 줄이면 K₃,₃이 남는다.|이번엔 마이너의 관점에서 본 것이다.
+평면에 그린 그래프는 줄여도 평면에 그릴 수 있다.|K₅나 K₃,₃이 남으면 처음부터 불가능했다.`,
+({step,path,point,nodes,label,edge})=>{
+ const a=[0,1,2].map(j=>[193,117+j*146]),b=a.map(([x,y])=>[807,y]);
+ const u=step(20,24),v=step(24,27);
+ for(let j=0;j<9;j++){
+  const p=a[Math.floor(j/3)],q=b[j%3];
+  edge(p,q,A,5);point(blend(p,q,[.44,.23,.77,.28,.64,.2,.8,.26,.54][j]*(1-u)),Y,'',13*(1-u));
+ }
+ nodes(a,A,18);nodes(b,Y,18);label([500,451],v>.3?'K₅  /  K₃,₃':'K₃,₃',W,34);
+})
+finish('triangulate',`
+이렇게 삼각형으로 채우면 네 점 이상일 때|어느 두 점을 빼도 연결이 끊기지 않는다.
+이제 3-연결을 가정하는 Tutte 정리로|모든 모서리를 선분으로 그릴 수 있다.`,
+({t,step,path,nodes,point,edge,trace,alpha,label})=>{
+ const o=[336,312],p=ring(3,187,o);
+ path(closed(p));p.forEach(q=>edge(o,q,L));
+ nodes(p);point(o,A);
+ const u=step(16.4,18)-step(19.5,21);
+ alpha(u,()=>{edge(p[0],p[1],B,10);edge(p[0],p[2],B,10);p.forEach(q=>edge(o,q,B,10));point(o,B,'',15);point(p[0],B,'',15);});
+ trace([p[1],p[2]],u,G);nodes(p.slice(1));
+ label([753,255],t<20?'K₄':'3-연결',A,45);
+})
+finish('tree-decomp',`
+가장 큰 가방에 점이 셋 들어 있다.|여기서 1을 뺀 2가 이 분해의 너비다.`,
+d=>{bags(d,false);d.label([257,266],'3 − 1 = 2',W,39);})
+finish('tw-dp',`
+두 표를 합칠 때는 한 가지 더 조심하자.|가방에서 고른 점은 양쪽에서 모두 셌다.
+겹친 점의 수만큼 한 번 빼야 한다.`,
+({step,edge,nodes,point,label})=>{
+ const k=step(17,21);
+ const a=[176,260],b=[344,260],c=[656,260],e=[824,260],p=[388,151],q=[612,369];
+ const l=blend(p,O,k),r=blend(q,O,k);
+ edge(a,b);edge(b,l);edge(r,c);edge(c,e);
+ nodes([a,e],G,21);nodes([b,c],L,20);
+ point(l,Y,'v',24);point(r,Y,'v',24);
+ label([500,430],k===1?'2 + 2 − 1 = 3':'2 + 2',W,40);
+})
+finish('tait',`
+거꾸로 한 면을 00으로 정하고 선을 건너 보자.|건널 때마다 모서리 번호를 자리별로 더한다.
+세 선을 한 바퀴 돌면 각 자리가 두 번씩 바뀐다.|다시 처음 면의 색으로 돌아왔다.`,
+({t,step,edge,fill,label,point,trace})=>{
+ const p=ring(3,185),c=[A,Y,V];
+ for(let j=0;j<3;j++){
+  const r=Array.from({length:30},(_,h)=>orbit(O,185,-Math.PI/2+TAU*(j+h/29)/3));
+  fill([O,...r],c[j],.19);edge(O,p[j],c[j],8);
+  if(t>=16+j*1.9)label(orbit(O,122,-Math.PI/2+TAU*(j+.5)/3),['00','01','10'][j],W,36);
+ }
+ trace(Array.from({length:100},(_,i)=>orbit(O,70,-Math.PI/6+TAU*i/99)),step(16,22.4),G);
+ point(O);label([831,263],t>=22?'00':'mod 2',W,39);
+})
+finish('vizing-planar',`
+모든 점이 이처럼 0 이상으로 끝난다면|전체 전하가 음수일 수 없다.
+따라서 처음의 반례는 없다.|최대 차수만큼의 색이면 충분하다.`,
+({step,t,label,point,alpha,edge})=>{
+ const p=ring(7,142,[299,274],0);
+ p.forEach((q,j)=>{edge([299,274],q);point(q,j===0?Y:A,j===0?3:8,23);});
+ point([299,274],G,0,25);
+ label([733,202],'2m − 6n < 0',W,41);
+ alpha(step(20,23),()=>label([733,294],'Σ ≥ 0',R,45));
+ if(t>=24)label([733,385],'χ′ = Δ',G,46);
+})
+finish('five-choosable',`
+이 방법으로 경계의 두 색을 미리 정해도 된다고|보이면, 다섯 색씩 주어진 경우도 풀린다.`,
+({point,edge,path,step,disk})=>{
+ const p=ring(4,162,O);
+ path(closed(p));edge(p[0],p[2]);
+ p.forEach((q,j)=>{
+   point(q,palette[j],j+1,22);
+   palette.forEach((c,k)=>disk([q[0]+(k-2)*31,q[1]+(j===2?-1:1)*49],9*step(20+k*.45,21+k*.45),c));
+ });
+})
+finish('girth',`
+이웃한 두 점의 목록이 다르면 한쪽에만 있는|색부터 쓴다. 마지막 점은 그 색을 걱정할 필요가 없다.
+목록이 전부 같아도 짝수라서 번갈아 칠할 수 있다.|따라서 지운 열 점을 모두 다시 칠할 수 있다.`,
+({t,step,path,point,disk,label})=>{
+ const p=ring(10,163,[360,274]);
+ path(closed(p));
+ p.forEach((q,j)=>{
+   const u=step(20+j*.33,20.6+j*.33);
+   point(q,j===0&&t<24?Y:j%2?G:A,'',18*u);
+ });
+ label([768,215],t<24?'첫 점  { 1, 2 }':'첫 점  { 1, 3 }',W,31);
+ label([768,294],'끝 점  { 1, 3 }',W,31);
+})
+finish('cycle-bond',`
+왜 본드일 때만 사이클 하나가 될까?|쌍대의 사이클을 따라 경계를 그어 보자.
+경계를 넘는 모서리를 다 끊으면 안팎이 갈린다.|하나만 되살려도 다시 이어진다.`,
+({t,step,edge,nodes,trace,point,path,alpha,fill})=>{
+ const p=ring(5,89),q=ring(5,196),c=ring(40,142,O,-Math.PI/2+Math.PI/5);
+ path(closed(p));path(closed(q));nodes(p,W);nodes(q,W);
+ fill(c,A,.07);trace(closed(c),step(20,23.4),A,7);
+ for(let j=0;j<5;j++){
+   edge(p[j],q[j],D,4,1,true);
+   edge(p[j],q[j],j===0&&t>=26?G:Y,6,1-step(23.3,24.8)+(j===0?step(26,27.4):0));
+   point(p[j]);point(q[j]);
+ }
+})
+finish('tutte',`
+모든 안쪽 점에 이 조건을 동시에 적용한다.|3-연결이면 위치가 하나로 정해지고 교차도 없다.`,
+({step,edge,path,nodes,point})=>{
+ const p=ring(3,202,[500,304]),q=ring(3,40.4,[500,304],Math.PI/2);
+ const v=q.map((a,j)=>blend(orbit(a,30,j*2.4),a,step(16,19)));
+ path(closed(p));path(closed(v),A);
+ v.forEach((a,j)=>{edge(a,p[(j+1)%3],L);edge(a,p[(j+2)%3],L);});
+ nodes(p,W,17);nodes(v,A,15);
+})

@@ -76,6 +76,16 @@ async function route() {
   try {
     if (S.sid !== sid || S.uid !== uid) await openUnit(sid, uid);
   } catch (e) { return showLoadError(e); }
+  const integrated=sid==='kim-gt' && uid==='ch8';
+  $('depthSeg').hidden=integrated;
+  $('reviewBtn').hidden=integrated;
+  if (integrated && pid==='~review') {
+    const last=local.getLastPos();
+    const target=last?.source===sid && last.unit===uid && S.flat.some(x=>x.page.id===last.page)
+      ? last.page : S.flat[0].page.id;
+    location.replace(hrefOf(sid,uid,target));
+    return;
+  }
   if (pid === '~review') { S.view = 'review'; return renderReview(); }
   S.view = 'page';
   let i = pid ? S.flat.findIndex(x => x.page.id === pid) : -1;
@@ -140,6 +150,11 @@ function showPage(i) {
 
 function stripMd(s) { return String(s || '').replace(/\$+([^$]*)\$+/g, '$1').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1'); }
 
+// Chapter 8 always follows the complete page sequence. Preserve preferences for other units.
+function pageDepth() {
+  return S.sid==='kim-gt' && S.uid==='ch8' ? 'study' : S.depth;
+}
+
 function renderPage(turned) {
   const x = cur();
   if (!x) return;
@@ -147,21 +162,20 @@ function renderPage(turned) {
   S.vizCtrls = [];
   const key = pageKey(x.page.id);
   const { html, figures } = pageHTML(x.page, {
-    depth: S.depth, entityOf, supplements: local.getSupplements(key), progress: local.getProgress(key) || {},
+    depth: pageDepth(), entityOf, supplements: local.getSupplements(key), progress: local.getProgress(key) || {},
   });
   const banner = S.i === 0
     ? `<div class="unit-banner"><div class="chapter-eyebrow">${esc(sourceLine())}</div><h1 class="chapter-title">${mdInline(S.unit.title)}</h1>` +
       (S.unit.summary ? `<div class="chapter-goal prose">${md(S.unit.summary)}</div>` : '') +
       (S.unit.origin && S.unit.origin.kind === 'v1-migrated' ? `<p class="origin-note">V1 형식에서 옮긴 단원입니다(카드 한 장 = 한 페이지). V2 파이프라인으로 다시 만들면 교체됩니다.</p>` : '') + `</div>`
     : '';
-  const outside = !inSequence(x.page, S.depth) ? `<span class="dc-off" title="현재 깊이(훑기)의 기본 순서에 없는 페이지">순서 밖</span>` : '';
+  const outside = !inSequence(x.page, pageDepth()) ? `<span class="dc-off" title="현재 깊이(훑기)의 기본 순서에 없는 페이지">순서 밖</span>` : '';
   $('content').innerHTML =
     `<div class="deck">${banner}<div class="deck-context"><span class="dc-chapter">${mdInline(S.unit.title)}</span><span class="dc-sep">·</span>` +
     `<span class="dc-section">${mdInline(x.part.title)}</span>${outside}</div>` +
     `<article class="card page-card${turned && !reduced() ? ' is-turning' : ''}" data-page="${esc(x.page.id)}">${html}</article></div>`;
   updateNav();
   const card = $('content').querySelector('.card');
-  mountProofRoute(card);
   const films = mountFilms(card);
   if (films) S.vizCtrls.push(films);
   mountFigures(card, figures);
@@ -175,37 +189,6 @@ function sourceLine() {
 }
 
 let vizMod = null;
-// Stay in this page and keep its drawing frames, answers and ink intact.
-function mountProofRoute(card) {
-  const nav = card.querySelector('.proof-route');
-  if (!nav) return;
-  const buttons = [...nav.querySelectorAll('button')];
-  const blocks = new Map([...card.querySelectorAll('[data-block]')].map(el => [el.dataset.block, el]));
-  const targets = buttons.map(b => blocks.get(b.dataset.waypoint));
-  const line = () => nav.getBoundingClientRect().bottom + 12;
-  function update() {
-    const y = line();
-    const index = Math.max(0, targets.findLastIndex(el => el.getBoundingClientRect().top <= y));
-    buttons.forEach((button, i) => {
-      if (index === i) button.setAttribute('aria-current', 'step');
-      else button.removeAttribute('aria-current');
-    });
-  }
-  buttons.forEach((button, i) => button.addEventListener('click', () => {
-    const offset = parseFloat(getComputedStyle(nav).top) + nav.offsetHeight + 8;
-    window.scrollBy({top: targets[i].getBoundingClientRect().top - offset, behavior: 'instant'});
-    update();
-  }));
-  const observer = new ResizeObserver(update);
-  observer.observe(card);
-  window.addEventListener('scroll', update, {passive:true});
-  S.vizCtrls.push({destroy() {
-    observer.disconnect();
-    window.removeEventListener('scroll', update);
-  }});
-  update();
-}
-
 async function mountFigures(card, figures) {
   if (!figures.length) return;
   try { vizMod = vizMod || await import('./viz/index.js'); }
@@ -250,7 +233,7 @@ function renderRail() {
     const list = active
       ? `<ol class="rail-pages">${pages.map(({ pg, pr }) => {
           const isCur = cur().page.id === pg.id;
-          const cls = [isCur && 'cur', pr.seen && 'seen', pr.ok && 'ok', pr.flag && 'flag', !inSequence(pg, S.depth) && 'off'].filter(Boolean).join(' ');
+          const cls = [isCur && 'cur', pr.seen && 'seen', pr.ok && 'ok', pr.flag && 'flag', !inSequence(pg, pageDepth()) && 'off'].filter(Boolean).join(' ');
           return `<li><button type="button" class="${cls}" data-goto-page="${esc(pg.id)}">${pr.ok ? '✓ ' : ''}${pr.flag ? '⚑ ' : ''}${mdInline(pg.title)}</button></li>`;
         }).join('')}</ol>`
       : '';
@@ -279,7 +262,7 @@ function updateNav() {
   nav.hidden = false;
   $('reviewBtn').setAttribute('aria-pressed', 'false');
   $('reviewBtn').classList.remove('is-on');
-  const seq = sequence(S.flat, S.depth);
+  const seq = sequence(S.flat, pageDepth());
   let pos = seq.indexOf(S.i);
   if (pos < 0) pos = seq.filter(j => j < S.i).length - 0.5;
   const n = seq.length;
@@ -289,7 +272,7 @@ function updateNav() {
   $('deckThumb').style.left = pct + '%';
   $('deckBar').setAttribute('aria-valuemax', n);
   $('deckBar').setAttribute('aria-valuenow', Math.floor(pos) + 1);
-  const prev = step(S.flat, S.i, -1, S.depth), next = step(S.flat, S.i, 1, S.depth);
+  const prev = step(S.flat, S.i, -1, pageDepth()), next = step(S.flat, S.i, 1, pageDepth());
   $('navPrev').disabled = prev < 0;
   const nu = next < 0 ? nextUnit() : null;
   $('navNext').disabled = next < 0 && !nu;
@@ -297,7 +280,7 @@ function updateNav() {
 }
 
 function go(dir) {
-  const j = step(S.flat, S.i, dir, S.depth);
+  const j = step(S.flat, S.i, dir, pageDepth());
   if (j >= 0) return navigate(S.flat[j].page.id);
   if (dir > 0) { const nu = nextUnit(); if (nu) location.hash = hrefOf(S.sid, nu.id, ''); }
 }
@@ -405,7 +388,7 @@ function wireStatic() {
   const bar = $('deckBar');
   let scrubbing = false, raf = 0;
   const seekTo = (ev) => {
-    const seq = sequence(S.flat, S.depth);
+    const seq = sequence(S.flat, pageDepth());
     if (!seq.length) return;
     const r = bar.getBoundingClientRect();
     const f = Math.max(0, Math.min(1, (ev.clientX - r.left) / (r.width || 1)));
@@ -481,7 +464,7 @@ function wireStatic() {
     const gpart = t.closest('[data-goto-part]');
     if (gpart) {
       const part = S.unit.parts[+gpart.dataset.gotoPart];
-      const first = part.pages.find(p => inSequence(p, S.depth)) || part.pages[0];
+      const first = part.pages.find(p => inSequence(p, pageDepth())) || part.pages[0];
       navigate(first.id);
     }
   });

@@ -26,13 +26,15 @@ test('chapter 8: each page has a guided question and its visuals render',()=>{
   }
 });
 
-test('chapter 8: four named proof stages and their figures are visible before expanding proofs',()=>{
+test('chapter 8: one film covers all four proof stages and preserves the full proof',()=>{
   const stops=proof.blocks.filter(b=>b.waypoint);
   assert.equal(stops.length,4);
   for(const depth of ['skim','study','rigor']){
     const {html}=read(proof,depth);
+    assert.equal((html.match(/data-film="/g)||[]).length,1);
+    assert.match(html,/가장 작은 반례의 3-연결성/);
+    assert.match(html,/축약과 귀납법/);
     for(const b of stops){
-      assert.ok(html.includes('data-waypoint="'+b.id+'"'));
       assert.ok(html.includes('data-block="'+b.id+'"'));
     }
   }

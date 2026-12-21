@@ -136,8 +136,6 @@ function blockHTML(b, ctx) {
     }
     body = fold(label, body, false, 'layer-fold');
   }
-  if (b.waypoint) body = `<h3 class="stage-heading">${mdInline(b.title)}</h3>` +
-    filmHTML(ctx.filmPage, b.id) + `<div class="prose">${md(b.md)}</div>`;
   return `<section class="blk blk-${b.type} layer-${layer}" data-block="${esc(b.id || '')}">` +
     `<button type="button" class="blk-ask" data-ask="${esc(b.id || '')}" title="이 부분을 튜터에게 묻기" aria-label="튜터에게 묻기">?</button>${body}</section>`;
 }
@@ -149,7 +147,6 @@ function blockHTML(b, ctx) {
 export function pageHTML(page, ctx) {
   ctx.figures = [];
   ctx.pageTitle = page.title;
-  ctx.filmPage = page;
   const plan = readingPlan(page);
   ctx.reading = !!plan;
   ctx.hasRoute = page.blocks.some(b => b.waypoint);
@@ -163,7 +160,7 @@ export function pageHTML(page, ctx) {
   let blocks = plan ? plan.map(group => {
     const html = group.blocks.map(renderBlock).join('');
     if (!group.title) return html;
-    return fold(esc(group.title), `<div class="reading-notes">${html}</div>`, ctx.depth === 'rigor', 'reading-fold');
+    return fold(esc(group.title), `<div class="reading-notes">${html}</div>`, false, 'reading-fold');
   }).join('') : page.blocks.map(renderBlock).join('');
   for (const s of supp) if (!placed.has(s.id)) blocks += `<section class="blk blk-supplement local-supp" data-block="${esc(s.id)}">${suppHTML(s, true)}</section>`;
 
@@ -171,14 +168,11 @@ export function pageHTML(page, ctx) {
   const film = filmHTML(page);
   const goal = page.goal ? `<p class="page-goal">${mdInline(page.goal)}</p>` : '';
   const head = `<header class="page-head"><h2 class="page-title">${mdInline(page.title)}</h2>` +
-    (film ? '' : goal) + '</header>' + (film ? film + goal : '');
+    (film ? '' : goal) + '</header>' + film;
   const foot = (!plan && page.takeaway ? `<div class="takeaway"><span>핵심</span><div>${mdInline(page.takeaway)}</div></div>` : '') +
     `<div class="page-marks"><button type="button" class="mark-btn${pr.ok ? ' is-on' : ''}" data-mark="ok" aria-pressed="${!!pr.ok}">✓ 이해했다</button>` +
     `<button type="button" class="mark-btn flag${pr.flag ? ' is-on' : ''}" data-mark="flag" aria-pressed="${!!pr.flag}">⚑ 다시 보기</button></div>`;
-  const stops = page.blocks.filter(b => b.type === 'box' && b.waypoint);
-  const path = stops.length ? '<nav class="proof-route" aria-label="증명 단계">' +
-    stops.map((b,i) => `<button type="button" data-waypoint="${esc(b.id)}">${i+1} ${esc(b.waypoint)}</button>`).join('') + '</nav>' : '';
-  return { html: head + path + `<div class="page-blocks">${blocks}</div>` + foot, figures: ctx.figures };
+  return { html: head + `<div class="page-blocks">${blocks}</div>` + foot, figures: ctx.figures };
 }
 
 // Review summary: titles, takeaways and statements of the whole unit on one scroll.
