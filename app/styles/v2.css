@@ -75,7 +75,7 @@ body.tutor-open .tutor-btn{ background:var(--primary); color:#fff; }
 .film-text summary:hover,.film-text[open] summary { background:#e4eaf0; color:#214e73; }
 .film-text[open] { padding:10px 0; border-bottom:1px solid var(--line); }
 .film-text button { border:0; padding:7px; width:100%; background:transparent; text-align:left; display:flex; gap:12px; line-height:1.6; word-break:keep-all; font-size:inherit; color:inherit; cursor:pointer; }
-.film-text button span { color:#326d99; font-variant-numeric:tabular-nums; }
+.film-text button span { color:#326d99; font-variant-numeric:tabular-nums; flex:0 0 4ch; white-space:nowrap; }
 .film-text button:hover { color:var(--primary); }
 .blk:has(.proof-film) .blk-ask { top:6px; }
 

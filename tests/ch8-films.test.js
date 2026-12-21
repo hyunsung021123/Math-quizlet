@@ -25,7 +25,7 @@ test('chapter 8 reading order keeps each annotated block and is independent of t
   }
 });
 
-test('each chapter 8 page opens with an original short, independent of the step figures',()=>{
+test('each chapter 8 page opens with one narrated animation, independent of the step figures',()=>{
   const unit=JSON.parse(readFileSync(new URL('../content/kim-gt/ch8.json',import.meta.url)));
   const entities=new Map(unit.entities.map(e=>[e.id,e]));
   const seen=[];
@@ -34,7 +34,10 @@ test('each chapter 8 page opens with an original short, independent of the step 
     const clips=[...html.matchAll(/data-film="([^"]+)"/g)].map(m=>m[1]);
     assert.equal(clips[0],page.id.slice(6));
     assert.equal(clips.length,1);
-    const {sections,duration}=lessons[clips[0]];
+    const {sections,duration,cueStarts}=lessons[clips[0]];
+    const transcript=[...html.matchAll(/data-cue="(\d+)"/g)].map(m=>Number(m[1]));
+    assert.deepEqual(transcript,cueStarts,page.id);
+    for(const section of sections)assert.ok(cueStarts.includes(section.start),section.heading);
     assert.ok(sections.length>=2 && sections[0].start===0);
     for(const [i,s] of sections.entries()){
       assert.ok(s.start<duration && (!i || s.start>sections[i-1].start));
@@ -50,8 +53,13 @@ test('each chapter 8 page opens with an original short, independent of the step 
 });
 
 test('film frames are reconstructible by time, including mid-motion and the last subtitle',()=>{
-  for(const {id,duration,cues} of Object.values(lessons)){
-    assert.ok(duration>=10 && duration<=60,id);
+  for(const {id,duration,cues,cueStarts} of Object.values(lessons)){
+    assert.equal(cueStarts.length,cues.length,id);
+    assert.equal(cueStarts[0],0);
+    for(const [j,start] of cueStarts.entries()){
+      assert.ok(start<(cueStarts[j+1]??duration),id);
+      assert.ok(!/[?？]|해 보자[.]/.test(cues[j]),id+' '+cues[j]);
+    }
     assert.ok(cues.every(c=>c && c.split('\n').length<=2),id);
     const frame=t=>{
       const lines=[];
@@ -62,7 +70,7 @@ test('film frames are reconstructible by time, including mid-motion and the last
         })
       });
       const caption=renderFilm(ctx,id,t);
-      assert.equal(caption,cues[Math.min(cues.length-1,Math.floor(t/4))]);
+      assert.equal(caption,cues[cueStarts.findLastIndex(start=>t>=start)]);
       return JSON.stringify(lines);
     };
     const start=frame(0),shapes=new Set();

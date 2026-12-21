@@ -1,5 +1,8 @@
 # CLAUDE.md
 
+For lecture notes, figures and videos, follow [the Korean editorial rules](AGENTS.md).
+Review the whole chapter for omissions using [the chapter 8 review](docs/v2/kim-gt-ch8-review.md) as an example.
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## What this repo is

@@ -7,7 +7,7 @@ export function filmHTML(page) {
   if (!page.id?.startsWith('p-ch8-')) return '';
   const id=page.id.slice('p-ch8-'.length);
   if (!id || !Object.hasOwn(lessons,id)) return '';
-  const { title, duration, cues, sections } = lessons[id];
+  const { title, duration, cues, cueStarts, sections } = lessons[id];
   return `<figure class="proof-film" data-film="${esc(id)}" aria-label="${esc(title)}">
     <div class="film-stage">
       <canvas width="1500" height="930" role="img" aria-label="${esc(title)}"></canvas>
@@ -20,7 +20,7 @@ export function filmHTML(page) {
       </div>
     </div>
     <details class="film-text"><summary title="자막으로 읽기">자막</summary>
-      ${cues.map((s,j)=>`<button type="button" data-cue="${4*j}"><span>${seconds(4*j)}</span>${esc(s.replace('\n',' '))}</button>`).join('')}
+      ${cues.map((s,j)=>`<button type="button" data-cue="${cueStarts[j]}"><span>${seconds(cueStarts[j])}</span>${esc(s.replace('\n',' '))}</button>`).join('')}
     </details>
   </figure>
   <div class="film-notes" aria-label="영상의 정의와 논증">
