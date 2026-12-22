@@ -39,7 +39,7 @@ export function restore(c,storage){
 export function contextOf(course,cue,extra=''){
   const part=course.parts[cue.part];
   if(course.film)return ['그래프 이론 §'+course.section+' · '+course.title,
-    part.heading,'현재 자막 · '+cue.text.replace('\n',' '),
+    course.statements?.[cue.scene]?.heading??part.heading,'현재 자막 · '+cue.text.replace('\n',' '),
     course.id==='dual'?'위와 아래의 두 삼각형은 한 변을 공유하며 안쪽 두 면의 점은 a, b이고 바깥 면의 점은 c다.'+
       (cue.start>=29?' 위쪽 면 안에 붙인 변의 끝점 x는 차수가 1이다.':''):
       part.cues.slice(Math.max(0,cue.line-2),cue.line).map(row=>row[2]).join(' '),extra].filter(Boolean).join('\n');

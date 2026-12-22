@@ -22,11 +22,23 @@ const at=(pts,u)=>{
  return blend(pts[i],pts[i+1],f-i);
 };
 // A line starts a scene. "+6" adds a six-second caption to that scene.
-// The drawings use four local units per scene, independent of reading time.
+// [source-id title] identifies a statement in the actual subtitle track.
+// ">" illustrates a claim before the next scene. The proof keeps its own
+// four-unit motion clock, and section links include the statement.
 function addScenes(film,script){
+ let intro=false;
  for(const line of script.trim().split('\n')){
-   const [,more,length,words]=line.match(/^(\+?)(\d+) (.+)$/);
-   if(!more)film.sceneStarts.push(film.duration);
+   const [,mode,length,ref,title,words]=line.match(/^([+>]?)(\d+) (?:\[([\w.-]+) ([^\]]+)\] )?(.+)$/);
+   if(mode!=='+'&&!intro)film.sceneStarts.push(film.duration);
+   intro=mode==='>';
+   if(!mode)film.motionStarts.push(film.duration);
+   if(intro&&!statementDrawings[ref])throw Error('Missing statement drawing: '+ref);
+   if(ref){
+     const [kind,n]=ref.split('-');
+     const name={thm:'정리',prop:'명제',lem:'보조정리',cor:'따름정리',conj:'추측'}[kind];
+     const heading=kind==='conj'?title:name+' '+n+' · '+title;
+     film.statements[film.cues.length]={ref,heading};
+   }
    film.cueStarts.push(film.duration);
    film.cues.push(words.replace('|','\n'));
    film.duration+=Number(length);
@@ -34,16 +46,18 @@ function addScenes(film,script){
  film.sections=sectionsFor(film.id,film.sceneStarts);
 }
 function lesson(id,title,script,draw) {
- const film=lessons[id]={id,title,cues:[],cueStarts:[],sceneStarts:[],duration:0,draw};
+ const film=lessons[id]={id,title,cues:[],cueStarts:[],sceneStarts:[],motionStarts:[],statements:{},duration:0,draw};
  addScenes(film,script);
 }
 export function renderFilm(ctx,id,time,embedded=false){
  if(lessons[id].render)return lessons[id].render(ctx,time);
- const {sections,cues,cueStarts,sceneStarts,draw,duration}=lessons[id];
+ const {sections,cues,cueStarts,sceneStarts,motionStarts,statements,draw,duration}=lessons[id];
  const elapsed=Math.min(duration-.0001,Math.max(0,time));
  const cue=cueStarts.findLastIndex(start=>elapsed>=start);
  const i=sceneStarts.findLastIndex(start=>elapsed>=start);
- const s=(elapsed-sceneStarts[i])/((sceneStarts[i+1]??duration)-sceneStarts[i]);
+ const start=motionStarts[i],intro=elapsed<start;
+ const s=clamp((elapsed-start)/((sceneStarts[i+1]??duration)-start));
+ const statement=statements[cue];
  const t=4*(i+s);
  const alpha=(x,f)=>{ctx.save();ctx.globalAlpha*=clamp(x);f();ctx.restore();};
  function label([x,y],txt,c=W,size=34,style='sans',align='center'){
@@ -93,36 +107,131 @@ export function renderFilm(ctx,id,time,embedded=false){
  ctx.save();ctx.scale(ctx.canvas.width/1000,ctx.canvas.height/620);
  ctx.lineJoin=ctx.lineCap='round';
  ctx.fillStyle=B;ctx.fillRect(0,0,1000,620);
- const heading=sections.findLast(section=>elapsed>=section.start).heading;
- label([31,32],heading,W,29,'sans','left');
+ const heading=statement?.heading??sections.findLast(section=>elapsed>=section.start).heading;
+ label([31,32],heading,statement?G:W,29,'sans','left');
  const caption=cues[cue];
  const cueProgress=(elapsed-cueStarts[cue])/((cueStarts[cue+1]??duration)-cueStarts[cue]);
  ctx.save();
  ctx.translate(50,46);
  ctx.scale(.9,.89);
- draw({ctx,t,i,s,cue,cueProgress,caption,step,show,label,math,disk,point,nodes,path,trace,edge,fill,alpha,halo,cross});
+ const paint=intro?statementDrawings[statement.ref]:draw;
+ paint({ctx,t,i,s,cue,cueProgress,caption,step,show,label,math,disk,point,nodes,path,trace,edge,fill,alpha,halo,cross});
  ctx.restore();
  ctx.fillStyle='#112C3B';ctx.fillRect(0,499,1000,121);
  const lines=caption.split('\n');
  ctx.font='600 39px "Coach KR",Pretendard,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
- ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#FAFCFB';
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=statement?'#91F5D9':'#FAFCFB';
  lines.forEach((line,j)=>ctx.fillText(line,500,558+(j-(lines.length-1)/2)*51,950));
  ctx.restore();
  return cues[cue];
 }
 
+// The claim and its illustration share one cue. No click or extra page is
+// required, and seeking to the section starts with the claim.
+const statementDrawings={
+ 'thm-8.10'({cueProgress:s,trace,edge,nodes,label,path,alpha}){
+   const p=[[132,140],[395,140],[395,403],[132,403]],a=[604,270],b=[881,270];
+   const arcs=[75,200,340,465].map(y=>curve(a,b,[648,y],[839,y]));
+   path(closed(p),D);arcs.forEach(q=>path(q,D));
+   trace(closed(p),ease(s*2.2),A,7);
+   arcs.forEach((q,j)=>trace(q,ease((s-.37-j*.095)*5),G,7));
+   nodes(p);nodes([a,b]);
+   label([263,67],'G   ·   cycle',A,34);
+   alpha(ease((s-.35)*4),()=>label([743,67],'G*   ·   bond',G,34));
+ },
+ 'lem-8.15'({cueProgress:s,path,nodes,trace,label,alpha,fill}){
+   const a=[178,264],b=[548,264],p=[[363,105],[363,264],[363,423]];
+   p.forEach(q=>path([a,q,b],L));
+   for(const [j,[u,v]] of [[0,1],[1,2],[2,0]].entries()){
+     const f=[a,p[u],b,p[v],a],k=ease((s-.23*j)*5);
+     if(j<2)fill(f,palette[j],.13*k);
+     trace(f,k,palette[j],6);
+     alpha(k,()=>label([786,163+j*89],j===2?'바깥 면   3, 1':(j?'아래 면   2, 3':'위쪽 면   1, 2'),palette[j],34));
+   }
+   nodes([a,b],A,19);nodes(p,Y,19);
+   p.forEach((q,j)=>label([q[0],q[1]-2],String(j+1),B,25));
+ },
+ 'prop-8.2'({cueProgress:s,edge,path,nodes,label}){
+   const p=ring(5,152,[252,216]),a=ring(6,153,[738,216]);a[0][0]-=52;
+   path(closed(p),L);path(closed(a),L);
+   for(let j=0;j<5;j++)edge(p[j],p[(j+2)%5],A,5,ease((s-.048*j)*5));
+   for(let j=0;j<3;j++)edge(a[j],a[j+3],V,5,ease((s-.38-.09*j)*4));
+   nodes(p,W,15);nodes(a,W,15);
+   label([252,436],'K₅',A,42);label([738,436],'K₃,₃',V,42);
+ },
+ 'cor-8.14'({cueProgress:s,trace,edge,path,nodes,label,alpha}){
+   const a=ring(3,100,[154,254]),b=ring(3,100,[450,254]);
+   const k=ease((s-.32)/.31);
+   for(const p of [a,b]){path(closed(p),L);nodes(p);}
+   trace([a[1],b[2]],k,Y,6);
+   nodes([a[1],b[2]]);
+   label([773,90],'n − m + f = 1 + c',G,38);
+   label([773,190],'6 − 6 + 3 = 1 + 2',W,36);
+   alpha(k,()=>{label([773,272],'변 하나 추가',Y,30);label([773,357],'6 − 7 + 3 = 1 + 1',A,36);});
+   label([300,414],k<1?'c = 2':'c = 1',W,35);
+ },
+ 'thm-8.17'({cueProgress:s,edge,path,nodes,label,alpha}){
+   const p=[[82,68],[412,68],[412,394],[82,394]],k=ease((s-.41)/.23);
+   path(closed(p),L);edge(p[0],p[2],Y,6,1-k);nodes(p);
+   label([744,99],'n ≥ 3',L,34);
+   label([744,177],'m ≤ 3n − 6',A,45);
+   alpha(k,()=>{label([744,295],'삼각형이 없으면',L,33);label([744,375],'m ≤ 2n − 4',G,45);});
+   label([247,458],k<1?'n = 4,  m = 5':'n = 4,  m = 4',W,31);
+ },
+ 'prop-8.19'({cueProgress:s,path,edge,nodes,point,label,trace}){
+   const p=ring(3,183,[240,257]),q=[240,257],r=[[581,250],[926,250]],v=[[753,96],[753,250],[753,404]];
+   path(closed(p),L);for(const a of p)edge(a,q,L);
+   for(const a of r)for(const b of v)edge(a,b,L);
+   trace(closed(p),ease(s*2.4),G);
+   trace([r[0],v[0],r[1],v[2],r[0]],ease((s-.38)*2.3),G);
+   nodes(p);nodes(v);nodes(r);point(q,Y,'',17);point(v[1],Y,'',17);
+   label([240,455],'K₄',W,35);label([753,455],'K₂,₃',W,35);
+ },
+ 'thm-8.45'({cueProgress:s,path,edge,label,point,alpha}){
+   const o=[300,265],p=ring(3,200,o);
+   path(closed(p),L);p.forEach(q=>edge(o,q,L));
+   [...p,o].forEach((q,j)=>{
+     point(q,L,'',18);
+     alpha(ease((s-.15*j)*5),()=>point(q,palette[j],j+1,29));
+   });
+   label([768,164],'K₄',W,45);
+   alpha(ease((s-.4)*3),()=>label([768,275],'χ(K₄) = 4',A,40));
+   alpha(ease((s-.64)*4),()=>label([768,372],'모든 평면 그래프에서 χ ≤ 4',G,28));
+ },
+ 'thm-8.52'({cueProgress:s,path,point,label,alpha}){
+   const p=ring(5,185,[277,248]);
+   path(closed(p),L);
+   p.forEach((q,i)=>{
+     const j=[0,1,0,1,2][i];point(q,W,'',16);
+     alpha(ease((s-.14*i)*6),()=>point(q,palette[j],j+1,26));
+   });
+   label([737,170],'삼각형이 없는 예',L,33);
+   alpha(ease((s-.46)*3),()=>label([737,294],'χ(C₅) = 3',G,43));
+ },
+ 'conj-ch8-hadwiger'({cueProgress:s,edge,point,label,alpha,path}){
+   const p=ring(5,147,[225,229]),q=ring(3,159,[766,252]);
+   path(closed(p),L);
+   p.forEach((v,i)=>{const j=[0,1,0,1,2][i];point(v,palette[j],j+1,24);});
+   label([225,436],'χ(C₅) = 3',W,36);
+   alpha(ease((s-.27)*4),()=>label([491,234],'⇒',L,54));
+   alpha(ease((s-.42)*3),()=>{path(closed(q),G,6);q.forEach(v=>point(v,G,'',17));label([766,436],'K₃ minor',G,37);});
+ }
+};
+
 // The reduction and the constructive induction each have their own goal.
 lesson('kuratowski-proof','Kuratowski 정리의 최소 반례와 3-connectivity',`
-8 K₅와 K₃,₃의 subdivision이 없는데도 planar가 아닌|최소 반례는 3-connected임을 보이자.
-+7 변 수, 그다음 점 수가 최소인 반례를 G라 하자.|여러 성분이면 따로 그릴 수 있어 G는 연결된다.
+8 [lem-8.29 최소 반례의 연결성] K₅와 K₃,₃의 subdivision이 없는 비평면 그래프 중|변 수가 최소이고 그중 점 수도 최소인 G는 3-connected다.
++6 각 성분을 따로 그릴 수 있다면 전체도 그릴 수 있다.|더 작은 반례는 없으므로 G는 연결되어 있다.
 7 점이 넷 이상이고 한두 점을 지워도 연결되면|3-connected라 한다. G에는 점이 넷 이상 있다.
-7 점 v를 지워 연결 성분이 늘어나면|v를 cut vertex라 한다. 그런 v가 있다고 하자.
+7 [lem-8.27 극소 비평면 그래프] 비평면 그래프의 모든 진부분 그래프가 planar이면|그 그래프는 2-connected다. G가 이 조건을 만족한다.
++6 점 v를 지워 연결 성분이 늘어나면|v를 cut vertex라 한다. 그런 v가 있다고 하자.
 7 각 성분에 v와 해당 변을 되붙인 조각이 lobe다.|각각 더 작고 금지된 subdivision도 없어 그릴 수 있다.
-7 v를 바깥에 두고 각 조각을 그려 v에서 붙이면|G를 그린 셈이다. 따라서 cut vertex는 없다.
+7 [lem-8.26 바깥 면 선택] 평면 그림의 각 점에서 변의 순환 순서를 유지하면서|어느 면이든 바깥 면으로 정할 수 있다.
++6 v를 바깥에 두고 각 조각을 그려 v에서 붙이면|G를 그린 셈이다. 따라서 cut vertex는 없다.
 7 이번에는 두 점 x와 y를 지우면 갈라진다고 가정한다.|각 성분에 x와 y를 되붙여 조각들을 만든다.
 7 한 조각이 x에만 닿으면 x가 cut vertex가 된다.|따라서 각 조각에는 x에서 y로 가는 길이 있다.
-7 각 조각에 변 xy가 없으면 임시로 넣는다.|그 변을 바깥에 두고 그리면 x와 y가 같은 면에 놓인다.
-7 모두 그려지면 xy를 맞대고 임시 변만 지우면 된다.|따라서 xy를 넣은 조각 중 하나는 planar가 아니다.
+8 [lem-8.28 두 점에서 나뉜 조각] 비평면 그래프를 가르는 두 점 x, y를 각 조각에 되붙이고|xy까지 넣으면 그중 적어도 한 조각은 비평면이다.
+8 모두 그릴 수 있다면 xy를 바깥에 두고 맞붙인다.|임시 변만 지우면 G가 그려져 가정과 모순이다.
 7 다른 조각의 길 대신 변 하나만 넣었으니 G보다 작다.|그릴 수 없는 그 조각에는 금지된 subdivision이 있다.
 7 임시 변을 쓰지 않았다면 그 subdivision은 이미 G에 있다.|썼다면 임시 변을 떼어 둔 조각의 길로 바꾼다.
 7 길의 내부가 겹치지 않아 G에도 금지된 subdivision이|생긴다. 이 모순으로 G는 3-connected다.`,
@@ -145,13 +254,14 @@ lesson('kuratowski-proof','Kuratowski 정리의 최소 반례와 3-connectivity'
    edge(p[1],p[2],G,7);nodes(p.slice(1),G,16);label([758,249],'3-connected',W,38);return;
  }
  if(i<5){
-   const gap=124*(step(11,12.7)-step(16,18.6)),hide=step(9,10.55)-step(12.6,13.7);
+   const gap=124*(step(11,12.7)-step(18.1,19.6)),hide=step(10.3,11.34)-step(12.6,13.7);
    for(const sign of [-1,1]){
      const v=[500+sign*gap,271],c=sign<0?A:Y;
      const q=[v,[v[0]+sign*180,114],[v[0]+sign*286,271],[v[0]+sign*180,420]];
      fill(q.slice(1),c);path(q.slice(1),c);nodes(q.slice(1),c);
      alpha(1-hide,()=>{q.slice(1).forEach(w=>edge(v,w,c));nodes(q.slice(1),c);point(v,W,'v',25);});
      halo(v,step(14,15.9),c);
+     if(i===4)trace([v,q[1],q[2],q[3],v],step(16,17.92),G,6);
    }
    return;
  }
@@ -187,7 +297,8 @@ lesson('kuratowski-proof','Kuratowski 정리의 최소 반례와 3-connectivity'
  }
 })
 lesson('kuratowski-restore','축약 뒤에 이웃의 순서로 두 점 복원하기',`
-8 3-connected인 최소 반례 G를 그리는 핵심은|xy를 축약해 그린 뒤 두 점을 다시 나누는 것이다.
+7 [lem-8.30 3-connected인 경우] 모든 3-connected 비평면 그래프에는|K₅나 K₃,₃의 subdivision이 부분 그래프로 들어 있다.
++7 대우를 보인다. 두 subdivision이 없는 3-connected|그래프 G를 축약해 그린 뒤 두 점을 다시 나눈다.
 7 네 점이면 K₄라서 바로 그릴 수 있다. 다섯 점부터는|축약 뒤에도 3-connected인 변을 골라 z로 합친다.
 7 축약 뒤 금지된 subdivision이 생긴다면 z를 지난다.|대개 xy를 이용해 원래 길들을 복원할 수 있다.
 +7 예외는 K₅에서 z에 닿는 네 길이 둘씩 갈릴 때다.|그 경우를 갈림점과 그 사이의 길만으로 표시했다.
@@ -248,7 +359,7 @@ lesson('kuratowski-restore','축약 뒤에 이웃의 순서로 두 점 복원하
 
 // Embeddings, cuts and counting.
 lesson('planar','Planar graph와 plane graph',`
-7 평면에 교차 없이 그릴 수 있는 그래프를|planar graph라 한다. 네 점을 모두 이은 K₄로 보자.
+7 평면에 교차 없이 그릴 수 있는 그래프를|planar graph라 한다. K₄가 planar임을 보인다.
 +6 두 변의 내부가 만나면 교차다.|공통 끝점에서 만나는 것은 교차가 아니다.
 6 교차하는 변은 ac와 bd다.|두 끝점 b와 d를 그대로 두고 bd만 다시 그린다.
 7 bd를 사각형 밖으로 돌리면 교차가 사라진다.|이런 그림을 평면 embedding이라 한다.
@@ -266,7 +377,8 @@ lesson('planar','Planar graph와 plane graph',`
  p.forEach((v,j)=>{halo(v,j%2?step(5.8,7.95):step(2.85,4),j%2?Y:G);point(v,W,'abcd'[j],22);});
 })
 lesson('k5-k33','K₃,₃과 K₅에서 교차를 피할 수 없는 이유',`
-7 K₃,₃은 세 점씩 두 편을 나누고 서로 다른 편의|모든 점 쌍을 잇는다. 교차가 불가피함을 보이자.
+>6 [prop-8.2 두 비평면 그래프] K₅와 K₃,₃은 어느 쪽도 평면에|변의 교차 없이 그릴 수 없다.
+7 K₃,₃은 세 점씩 두 편으로 나누고 서로 다른 편의|모든 점 쌍을 이은 그래프다. 먼저 K₃,₃을 보자.
 7 여섯 점을 한 번씩 지나는 cycle을 따라가면|남은 세 변은 이 cycle의 두 점을 잇는 현이다.
 +7 어느 두 현을 골라도 그 끝점이 번갈아 나온다.|같은 쪽에 그리면 두 현은 반드시 만난다.
 6 그래서 첫 현을 안쪽에 그렸다면|두 번째 현은 바깥쪽으로 돌아야 한다.
@@ -291,8 +403,8 @@ lesson('faces','면과 단순 닫힌 곡선',`
 7 평면에서 그래프의 점과 선을 뺀 뒤 남는|각각의 연결된 영역을 면이라 한다.
 6 끝없이 뻗은 영역은 바깥 면이다.|따라서 이 그림의 면은 모두 두 개다.
 7 왼쪽에서 선을 뻗어도 끝을 돌아가면 위아래가 통한다.|이 선은 면을 나누지 않는다.
-6 맞은편까지 이으면 새 선과 위쪽 테두리가 만나|스스로 교차하지 않는 단순 닫힌 곡선이 된다.
-7 단순 닫힌 곡선은 평면을 안과 밖으로 나눈다.|이것이 Jordan curve theorem이다.
+7 [thm-8.5 Jordan 곡선 정리] 단순 닫힌 다각 곡선은 평면을 두 영역으로 나눈다.|하나는 유계이고 다른 하나는 유계가 아니다.
+6 [thm-8.5 Jordan 곡선 정리] 두 영역의 경계는 모두 그 곡선이다.|새 변과 위쪽 테두리가 바로 그런 곡선을 이룬다.
 +5 이제 위아래로 가려면 경계를 지나야 한다.|바깥 면까지 세면 모두 세 면이다.`,
 ({step,fill,trace,path,nodes,point,label,alpha,halo,t})=>{
  const p=ring(8,174,[360,257],0),a=p[4],b=p[0];
@@ -311,15 +423,16 @@ const dualStarts=dualLines.map(([t])=>t);
 lessons.dual={
  id:'dual',title:'쌍대 그래프와 면의 길이 합',duration:dualDuration,
  cues:dualLines.map(([,caption])=>caption),cueStarts:dualStarts,sceneStarts:dualStarts,
- sections:sectionsFor('dual',dualStarts),render:drawDualFilm
+ sections:sectionsFor('dual',dualStarts),statements:{4:{ref:'prop-8.8',heading:'명제 8.8 · 면의 길이 합'}},render:drawDualFilm
 };
 lesson('cycle-bond','Bond와 쌍대 그래프의 cycle',`
-7 점들을 두 편으로 나눌 때 양쪽을 잇는 변 전체를|edge cut이라 한다. a와 나머지 세 점을 나눠 보자.
-7 비어 있지 않은 edge cut 중 하나라도 빼면|더는 절단이 되지 않는 것을 bond라 한다.
+7 점들을 두 편으로 나눌 때 양쪽을 잇는 변 전체가 절단이다.|어떤 절단이 쌍대에서 한 cycle이 되는지 밝힌다.
+7 비어 있지 않은 절단 중 더 작은 비어 있지 않은|절단을 포함하지 않는 것을 bond라 한다.
 +6 ab든 ad든 하나만 되살려도 다시 연결된다.|따라서 두 변은 bond를 이룬다.
 7 이번에는 a와 c를 한편으로 묶는다.|양쪽을 잇는 네 변을 지우면 네 점이 따로 남는다.
 6 한 변을 되살려도 나머지 두 점은 고립되어 있다.|따라서 이 절단은 bond가 아니다.
-7 연결된 평면 그림에서 bond에 대응하는 쌍대 변들은|cycle 하나를 이룬다. 그 역도 성립한다.
+>8 [thm-8.10 Cycle과 쌍대 bond] 연결된 평면 다중그래프에서 변들이 한 cycle을 이룰|필요충분조건은 대응하는 쌍대 변들이 bond를 이루는 것이다.
+7 [thm-8.10 Bond와 쌍대 cycle] 두 그래프를 바꾸면 원래 변들이 bond일 필요충분조건은|쌍대 변들이 한 cycle을 이루는 것이다.
 +7 왼쪽 사각형의 안팎 두 면이 오른쪽의 두 점이다.|ab와 ad의 쌍대 변은 두 점을 잇는 cycle이다.
 +7 반면 네 변을 자르면 쌍대 변은 두 cycle로 나뉜다.|그 이유를 면의 경계를 따라가며 확인하자.
 +7 한 바퀴 돌면 처음 편으로 돌아오므로|어떤 면에서도 양쪽을 건너는 횟수는 짝수다.
@@ -356,16 +469,20 @@ lesson('cycle-bond','Bond와 쌍대 그래프의 cycle',`
  });
 })
 lesson('euler','Euler 공식에서 변의 수의 상한까지',`
-7 연결된 평면 그림에서 점, 변, 면의 수를 n, m, f라 하면|n − m + f = 2다. 이 식으로 변의 수를 제한할 수 있다.
+8 [thm-8.13 Euler 공식으로 변의 수 제한하기] 연결된 평면 다중그래프의 점, 변, 면의 수가|각각 n, m, f이면 n − m + f = 2다.
 7 고리가 아닌 변을 지우고 두 끝을 합치는 것이 축약이다.|점과 변이 하나씩 줄어도 면은 그대로다.
 7 평행한 두 변 중 하나를 더 축약한다.|남은 변의 양 끝이 한 점에 모여 loop가 된다.
 6 loop를 지우면 안팎이 합쳐져 면도 하나 줄어든다.|이번에도 n − m + f는 그대로다.
 7 연결되어 있으면 이렇게 한 점까지 줄일 수 있다.|마지막 값이 1 − 0 + 1이므로 처음 값도 2다.
-6 이제 면의 수 f를 없애려고 면의 길이를 더한다.|변의 안쪽과 바깥쪽을 각각 한 번씩 센다.
+>7 [cor-8.14 연결 성분이 여러 개일 때] 평면 다중그래프의 연결 성분이 c개이면|n − m + f = 1 + c다.
+>8 [thm-8.17 평면 그래프의 변 개수] 점이 n개인 단순 평면 그래프에서 n ≥ 3이면|m ≤ 3n − 6이다. 삼각형이 없으면 m ≤ 2n − 4다.
+7 먼저 연결된 경우에 Euler 공식에서 f를 없앤다.|한 변의 양쪽은 면의 길이에 각각 한 번씩 들어간다.
 6 모든 변은 두 쪽을 가지므로 길이의 합은 2m이다.|같은 면에 두 번 닿아도 두 번 센다.
 7 점이 셋 이상인 연결된 단순 평면 그래프에서는|모든 면의 길이가 3 이상이므로 3f ≤ 2m이다.
 7 Euler 공식에서 얻은 f = 2 − n + m을 대입하면|3(2 − n + m) ≤ 2m이다. 정리하면 m ≤ 3n − 6이다.
-7 따라서 점이 다섯이면 변은 많아야 아홉 개다.|K₅에는 변이 열 개이므로 교차를 피할 수 없다.`,
+7 따라서 점이 다섯이면 변은 많아야 아홉 개다.|K₅에는 변이 열 개이므로 교차를 피할 수 없다.
+7 삼각형이 없으면 모든 면의 길이가 4 이상이다.|4f ≤ 2m에 f = 2 − n + m을 넣으면 m ≤ 2n − 4다.
+7 성분이 여럿이면 새 변으로 성분을 하나씩 잇는다.|삼각형은 생기지 않고 변은 늘어나므로 두 상한은 그대로다.`,
 ({t,step,path,point,label,trace,edge,fill,alpha,disk,nodes})=>{
  const o=[313,250],r=151,arc=u=>orbit(o,r,Math.PI/2+u*TAU);
  const orig=[[142,401],[484,401],[313,99]];
@@ -382,6 +499,24 @@ lesson('euler','Euler 공식에서 변의 수의 상한까지',`
    label([746,246],['3 − 3 + 2','2 − 2 + 2','1 − 1 + 2','1 − 0 + 1'][j],W,46);
    label([746,340],'= 2',G,46);
    alpha(step(16.25,17.8),()=>label([313,229],'한 점, 한 면',G,33));return;
+ }
+ if(t>=40){
+   const p=[[104,107],[454,107],[454,399],[104,399]];
+   if(t<44){
+     path(closed(p),L);trace(closed(p),step(40,41.7),A);nodes(p);
+     label([728,134],'4f ≤ 2m',W,42);
+     alpha(step(41.2,42),()=>label([728,242],'4(2 − n + m) ≤ 2m',A,35));
+     alpha(step(42.4,43.32),()=>label([728,350],'m ≤ 2n − 4',G,41));
+   }else{
+     const q=p.map(([x,y])=>[x*.47+10,y*.73+68]),r=q.map(([x,y])=>[x+298,y]);
+     const k=step(44.5,46.3);
+     for(const pts of [q,r]){path(closed(pts),L);nodes(pts);}
+     trace([q[1],r[0]],k,Y);nodes([q[1],r[0]]);
+     label([797,156],'n = 8',W,38);
+     label([797,250],k<1?'m = 8':'m = 8 + 1',Y,38);
+     alpha(k,()=>label([797,344],'8 ≤ 9 ≤ 12',G,40));
+   }
+   return;
  }
  if(t>=36){
    const p=ring(5,168,o);
@@ -407,9 +542,10 @@ lesson('euler','Euler 공식에서 변의 수의 상한까지',`
 
 lesson('outerplanar','바깥 면의 경계에 모든 점을 놓는 조건',`
 7 교차 없이 그리면서 모든 점을 바깥 면의 경계에|놓을 수 있는 그래프를 outerplanar graph라 한다.
+>7 [prop-8.19 바깥 면에 모두 놓을 수 없는 두 그래프] K₄와 K₂,₃은 둘 다 평면에 교차 없이 그릴 수 있지만,|모든 점을 바깥 면의 경계에 놓을 수는 없다.
 6 네 점을 모두 이은 K₄를 만들려면 ac가 더 필요하다.|바깥으로 돌려 그리면 교차를 피할 수 있다.
 6 대신 b가 바깥 경계에서 빠진다.|다른 방법으로 그려도 네 점을 모두 남길 수는 없다.
-7 K₄는 한 점을 지워도 연결되므로 2-connected다.|따라서 바깥 면의 경계는 하나의 cycle이다.
+7 [lem-8.16 면의 경계] 2-connected인 평면 그래프의 각 면의 경계는|하나의 cycle이다. K₄는 이 조건을 만족한다.
 +7 그 위에 네 점이 모두 있다면 두 대각선은|모두 안에 그려야 하므로 반드시 만난다.`,
 ({step,t,alpha,trace,path,point,fill,cross,halo})=>{
  const p=[[310,270],[500,159],[690,270],[500,420]];
@@ -424,7 +560,7 @@ lesson('outerplanar','바깥 면의 경계에 모든 점을 놓는 조건',`
 })
 lesson('minors','Subdivision과 minor의 차이',`
 7 변의 중간에 차수가 2인 새 점을 원하는 만큼 넣어|얻은 그래프를 원래 그래프의 subdivision이라 한다.
-7 새 점에서는 길이 갈라지지 않는다.|따라서 이 길을 한 변으로 읽으면 원래 그래프가 보인다.
+7 새 점에서는 길이 갈라지지 않는다.|이 점을 없애는 것과 두 갈림점을 합치는 것의 차이를 본다.
 7 점 삭제, 변 삭제, 축약으로 얻은 그래프가 minor다.|축약은 한 변을 없애고 두 끝을 한 점으로 합친다.
 +6 방금 넣은 세 점을 x로 차례로 합치면 원래 그래프다.|따라서 원래 그래프는 이 subdivision의 minor다.
 7 축약은 갈림점 x와 y도 합칠 수 있다.|그러면 차수가 4인 점 z가 생긴다.
@@ -447,7 +583,8 @@ lesson('minors','Subdivision과 minor의 차이',`
  label([500,94],t<8?'subdivision':t<14?'minor':'deg(z) = 4',W,36);
 })
 lesson('kuratowski','Kuratowski 정리와 minor 판정법',`
-7 K₅나 K₃,₃의 subdivision인 부분 그래프를|Kuratowski subgraph라 한다. 교차가 불가피하다.
+6 K₅나 K₃,₃의 subdivision인 부분 그래프를|Kuratowski subgraph라 한다.
++7 [thm-8.32 Kuratowski 정리] 그래프가 평면에 교차 없이 그려질 필요충분조건은|Kuratowski subgraph를 하나도 포함하지 않는 것이다.
 6 K₃,₃의 아홉 변에 새 점을 하나씩 넣는다.|점의 수는 6에서 15로, 변의 수는 9에서 18로 늘어난다.
 7 18은 평면 그래프의 상한 3 × 15 − 6보다 작다.|하지만 두 편의 여섯 점을 잇는 길은 모두 남아 있다.
 7 새 점은 차수가 2라서 선은 남기고 점만 지울 수 있다.|교차 없이 그려진다면 K₃,₃도 그릴 수 있어야 한다.
@@ -466,19 +603,21 @@ lesson('kuratowski','Kuratowski 정리와 minor 판정법',`
  label([500,458],t<7?'K₃,₃':t<8?'n = 15,  m = 18':t<12?'18 ≤ 3 × 15 − 6':t<16?'K₃,₃':'K₅  /  K₃,₃',W,32);
 })
 lesson('triangulate','Fáry 정리와 Tutte의 직선 그림',`
-7 모든 단순 평면 그래프를 선분만으로 교차 없이|그릴 수 있다는 것이 Fáry 정리다.
+6 [thm-8.38 Fáry 정리] 모든 단순 평면 그래프는 변을 모두 선분으로 그리면서|교차가 없도록 점들을 배치할 수 있다.
 7 v를 두 이웃 b, c의 평균 위치에 놓으면|이미 그려 둔 변 bc 위에 겹친다.
-7 av를 더해 바깥 면까지 모두 삼각형으로 만든다.|이런 단순 평면 그래프를 triangulation이라 한다.
-7 점이 넷 이상이면 두 점을 지워도 연결된다.|이 3-connectivity 덕분에 Tutte 정리를 쓸 수 있다.
-6 바깥 세 점은 고정한다.|안쪽의 v에는 이제 세 이웃 a, b, c가 있다.
+8 [lem-8.34 삼각분할로 확장] 점이 셋 이상인 단순 평면 그림은 새 점 없이 변만 더해|모든 면을 삼각형으로 만들 수 있다. 여기서는 av를 더한다.
+7 [lem-8.35 삼각분할의 연결성] 점이 넷 이상인 단순 평면 삼각분할은 3-connected다.|그래서 다음 Tutte 정리를 적용할 수 있다.
+7 [thm-8.36 Tutte 정리] 3-connected인 단순 평면 그래프에서|바깥 경계를 순볼록다각형으로 고정한다.
++8 [thm-8.36 Tutte 정리] 각 내부점을 이웃의 가중평균에 놓는다.|가중치는 미리 양수로 정하고 각 점에서 합이 1이 되게 한다.
++7 [thm-8.36 Tutte 정리] 그러면 내부점의 위치가 유일하게 정해진다.|변을 선분으로 이으면 교차가 없고 모든 면의 경계가 볼록하다.
 6 각 이웃이 거리만큼 v를 자기 쪽으로 당기면|세 힘이 균형을 이루는 자리는 세 이웃의 평균이다.
 6 세 이웃은 한 직선 위에 있지 않다.|따라서 평균은 삼각형 안에 놓인다.
-7 안쪽 점이 여럿이면 평균 조건을 동시에 푼다.|볼록한 면만 남고 교차가 없다는 게 Tutte 정리다.
+7 안쪽 점이 여럿이면 이웃의 위치도 미지수다.|그래서 모든 내부점의 평균 조건을 동시에 푼다.
 6 보조선 av를 지워도 다른 점의 자리는 그대로다.|그러므로 새로 교차가 생기지 않는다.
 7 일반적으로도 먼저 모든 면을 삼각형으로 나눠 그린 뒤|추가한 변만 지우면 원래 그래프의 직선 그림을 얻는다.`,
 ({t,step,point,edge,path,trace,disk,alpha,label,math,fill,halo})=>{
  const a=[347,94],b=[92,418],c=[602,418],p=[a,b,c];
- const sag=step(4,6.6)-step(8,9.3),pull=step(20.8,23.5);
+ const sag=step(4,6.6)-step(8,9.3),pull=step(18.73,19.8);
  const v=blend(blend([266,314],[347,418],sag),[347,310],pull);
  const u=step(.7,3.8),guide=step(9.3,11.5)-step(32,35.5);
  if(t>=28&&t<32){
@@ -503,14 +642,19 @@ lesson('triangulate','Fáry 정리와 Tutte의 직선 그림',`
  p.forEach((q,j)=>{
    if(t>=20&&t<24){const end=blend(v,q,.57*step(20,20.7));edge(v,end,palette[j],7);disk(end,8,palette[j]);}
    if(t>=12&&t<16)halo(q,step(12+j*.83,13.98+j*.83),G);
-   halo(q,step(16+j*.84,17.85+j*.84),A);
+   if(t>=16&&t<17.28)trace([q,p[(j+1)%3]],step(16+j*.39,16.36+j*.39),G,7);
+   halo(q,step(17.3+j*.38,17.97+j*.38),A);
    point(q,W,'abc'[j],20);
  });
  point(v,sag>.9?R:A,'v',21);
  if(t<4)label([798,253],'Fáry',W,40);
  else if(t<8)math([798,253],'(b + c) / 2',W,35);
  else if(t<16)label([798,253],t<12?'triangulation':'3-connected',W,36);
- else if(t<32)math([798,253],'(a + b + c) / 3',W,32);
+ else if(t<20){
+   label([802,149],t<17.28?'바깥 경계 고정':'같은 가중치의 예',L,29);
+   alpha(step(17.27,17.72),()=>math([802,249],'v = (a + b + c) / 3',W,33));
+   alpha(step(18.74,19.73),()=>label([802,348],'유일한 위치',G,32));
+ }else if(t<32)math([798,253],'(a + b + c) / 3',W,32);
  else label([798,253],t<35.5?'보조선 삭제':'직선 그림',G,33);
  if(t>=36){trace(closed(p),step(36,38),G,6);trace([b,v,c],step(38,39.7),G,6);p.forEach((q,j)=>point(q,W,'abc'[j],20));point(v,A,'v',21);}
 })
@@ -531,8 +675,8 @@ function pentagon(d,chosen,{visible=5,links=[],tone=A,part=1,rims=[]}={}){
  });
 }
 lesson('tree-decomp','Tree decomposition과 독립집합',`
-7 서로 이웃하지 않는 점들의 집합을 독립집합이라 한다.|오각형에서 가장 큰 독립집합을 찾으려 한다.
-6 tree decomposition은 그래프를 작은 부분으로 나눠|각 부분에서 독립집합 조건을 확인하게 해 준다.
+7 서로 이웃하지 않는 점들의 집합을 독립집합이라 한다.|오각형에서 부분별로 고른 점들을 합칠 조건을 찾는다.
+7 tree decomposition은 각 부분에서 한 선택을|서로 모순 없이 합칠 수 있게 그래프를 나누는 방법이다.
 6 한 번에 살펴볼 점들의 집합을 bag이라 한다.|세 bag을 트리의 세 자리에 하나씩 놓는다.
 6 모든 점이 적어도 한 bag에 들어가야 한다.|여기서는 2는 A에만, 1은 세 곳에 모두 있다.
 6 각 변의 양 끝도 한 bag에서 만나야 한다.|예를 들어 변 3–4는 B에서 확인한다.
@@ -612,7 +756,8 @@ d=>{
 })
 
 lesson('tw-dp','독립집합의 최대 크기를 표로 계산하기',`
-6 오각형에서 두 점을 고르는 방법은 있다.|세 점은 불가능함을 동적 계획법으로 보인다.
+8 [thm-8.41 최대 독립집합의 크기] nice tree decomposition이 주어지면 각 bag에서|선택별 최댓값을 계산해 최대 독립집합의 크기를 구한다.
++6 오각형에서는 이 방법으로 이웃하지 않는 점을|최대 두 개까지 고를 수 있음을 보인다.
 6 지금까지 고른 점 중 현재 bag에 남은 집합을 S라 한다.|S가 같으면 선택한 총수가 가장 큰 경우만 남긴다.
 6 1, 2, 3을 살핀 뒤 2를 bag에서 뺀다.|2만 골라도, 아무것도 고르지 않아도 S는 공집합이다.
 5 2는 앞으로 살필 4나 5와 이웃하지 않는다.|어느 경우든 앞으로 가능한 선택은 같다.
@@ -696,7 +841,7 @@ d=>{
 })
 
 lesson('six-colors','다섯 색 정리와 켐페 사슬',`
-7 단순 평면 그래프의 점은 다섯 색으로 칠할 수 있다.|이웃과 색이 겹치지 않게 마지막 한 점을 칠하면 된다.
+7 [thm-8.44 다섯 색 정리] 모든 단순 평면 그래프의 점은 다섯 색 이하로|서로 이웃한 점의 색이 다르도록 칠할 수 있다.
 +7 점이 n개이고 n ≥ 3이면 변은 3n − 6개 이하다.|평균 차수가 6보다 작으므로 차수 5 이하인 점 v가 있다.
 6 v를 지운 작은 그래프를 먼저 칠한다.|그러면 v의 이웃에 쓰인 색은 많아야 다섯 가지다.
 6 여섯 색이면 남는 색을 v에 쓰면 된다.|다섯 색으로는 이웃이 다섯 색을 다 쓴 경우만 문제다.
@@ -770,7 +915,8 @@ lesson('six-colors','다섯 색 정리와 켐페 사슬',`
 })
 
 lesson('kempe-flaw','켐페의 네 색 증명에서 빠진 조건',`
-7 켐페는 두 번의 색 교환으로 네 색 정리를 증명하려 했다.|문제는 첫 교환이 두 번째 교환의 범위를 바꾼다는 점이다.
+>6 [thm-8.45 네 색 정리] 모든 단순 평면 그래프의 점은 네 색 이하로|서로 이웃한 점의 색이 다르도록 칠할 수 있다.
+7 켐페는 두 번의 색 교환으로 이 정리를 증명하려 했다.|첫 교환이 두 번째 교환의 범위를 바꾸는 게 문제다.
 +7 두 색만 남겼을 때 한 연결 성분 전체를 바꿔야 한다.|처음에는 오른쪽 두 점만 2와 3으로 이어진다.
 6 먼저 왼쪽 사슬에서 2와 4를 맞바꾼다.|왼쪽에서 두 번째 점이 이제 2를 쓴다.
 6 오른쪽 끝에서 2와 3을 따라가면|방금 2로 바뀐 점까지 세 점이 한 사슬이다.
@@ -817,7 +963,7 @@ lesson('kempe-flaw','켐페의 네 색 증명에서 빠진 조건',`
 })
 lesson('five-choosable','점마다 다른 색 목록과 다섯 색 정리',`
 7 각 점의 목록에서 한 색씩 골라 이웃끼리 다르게|칠하는 것을 list coloring이라 한다.
-+7 어떤 다섯 색을 줘도 가능하면 5-choosable이라 한다.|모든 단순 평면 그래프가 이 성질을 가진다.
++8 [thm-8.47 다섯 색 목록 정리] 단순 평면 그래프의 각 점에 어떤 다섯 색을 주어도|목록 색칠이 가능하다. 이를 5-choosable이라 한다.
 +7 바깥은 고리이고 안쪽 면은 모두 삼각형인 경우부터 본다.|경계에서 이웃하지 않는 두 점을 잇는 변이 현이다.
 7 현을 따라 둘로 나누고 왼쪽을 먼저 칠한다.|오른쪽도 따로 칠하면 현 양 끝의 색이 맞지 않을 수 있다.
 7 그래서 더 강한 명제를 쓴다. 바깥 변 양 끝을 서로 다른|허용색으로 미리 칠해도 나머지를 칠할 수 있다는 것이다.
@@ -864,7 +1010,8 @@ lesson('five-choosable','점마다 다른 색 목록과 다섯 색 정리',`
  if(t>=12&&t<16)label([500,62],'두 조각이 공유하는 색',L,29);
 })
 lesson('tait','테이트 정리와 면 색칠의 변환',`
-7 다리가 없고 모든 점의 차수가 3인 평면 그래프에서|면의 네 색칠과 변의 세 색칠은 서로 바꿀 수 있다.
+8 [thm-8.48 Tait의 동치] 다리가 없고 모든 점의 차수가 3인 평면 그래프에서는|다음 두 색칠 중 하나가 가능하면 다른 하나도 가능하다.
++8 [thm-8.48 Tait의 동치] 하나는 맞닿은 변을 서로 다르게 세 색으로 칠하는 것이고,|다른 하나는 이웃한 면을 서로 다르게 네 색으로 칠하는 것이다.
 +7 한 점에 모인 세 면은 둘씩 변을 공유한다.|따라서 세 면은 모두 다른 색을 쓴다.
 7 네 색을 00, 01, 10, 11로 표시한다. 변 양쪽의 면 색을|자리별로 비교해 같으면 0, 다르면 1을 그 변에 쓴다.
 +6 예를 들어 01과 10은 두 자리가 다 다르므로|두 면 사이의 변은 11을 받는다.
@@ -951,8 +1098,8 @@ lesson('discharging','전하의 합으로 찾는 피할 수 없는 배치',`
  }
 })
 lesson('vizing-lemma','Vizing의 인접 보조정리와 남는 색',`
-7 최대 차수가 D인 단순 그래프에서 변 xy만 빼면 D색으로|변을 칠할 수 있지만, 원래 그래프는 그럴 수 없다고 하자.
-+7 Vizing의 인접 보조정리에 따르면 x에 차수 D인 이웃이|y 말고도 적어도 D − d(y) + 1개 있다.
+7 [lem-8.50 Vizing의 인접 보조정리] 최대 차수가 D인 단순 그래프 G의 변을 D색으로|칠할 수 없지만 xy를 지우면 칠할 수 있다고 하자.
++7 [lem-8.50 Vizing의 인접 보조정리] 그러면 x는 y 외에도 차수가 D인 이웃을|적어도 D − d(y) + 1개 가진다.
 7 D가 5이고 y의 차수가 3이면, y에 닿는 두 변에|1과 2를 썼을 때 3, 4, 5가 남는다.
 7 이 세 색은 모두 x에서 이미 쓰였다.|하나라도 x에서 남았다면 그 색으로 xy를 칠할 수 있다.
 7 y부터 시작해 앞선 이웃에서 남는 색의 변을 따라|x의 이웃을 더한다. 이 열을 multifan이라 한다.
@@ -1001,7 +1148,7 @@ lesson('vizing-lemma','Vizing의 인접 보조정리와 남는 색',`
  }
 })
 lesson('vizing-planar','최대 차수만큼의 색으로 변 칠하기',`
-7 최대 차수 D가 8 이상인 단순 평면 그래프의 변은|서로 맞닿는 변끼리 다르게 D색으로 칠할 수 있다.
+7 [thm-8.51 평면 그래프의 변 색칠] 최대 차수 D가 8 이상인 단순 평면 그래프에서|맞닿은 변을 다르게 칠하는 데 필요한 최소 색 수는 D다.
 +7 D색으로 칠할 수 없는 최소 부분 그래프를 가정한다.|각 점에 차수에서 6을 뺀 전하를 준다.
 +6 D = 8인 예에서 차수 7인 점 x의 전하는 1이다.|이 점의 지출이 1을 넘지 않는 이유를 살핀다.
 7 차수 3인 점 y는 전하가 3 모자라므로|세 이웃에게서 1씩 받는다. 그중 한 이웃이 x다.
@@ -1045,6 +1192,7 @@ lesson('vizing-planar','최대 차수만큼의 색으로 변 칠하기',`
  }
 })
 lesson('hadwiger','오각형의 색수와 완전 그래프 minor',`
+>8 [conj-ch8-hadwiger Hadwiger 추측] Hadwiger는 비어 있지 않은 그래프의 색수가 t이면|그 그래프가 완전 그래프 Kₜ를 minor로 가진다고 추측했다.
 7 이웃한 점을 다르게 칠하는 데 필요한 최소 색 수를|색수 χ(G)라 한다. 오각형은 두 색으로 부족하다.
 5 마지막 점에 세 번째 색을 쓰면 된다.|따라서 오각형의 색수는 정확히 3이다.
 7 점이나 변의 삭제, 변의 축약으로 얻는 그래프를|minor라 한다. 두 변을 축약하면 삼각형이 된다.
@@ -1092,8 +1240,8 @@ d=>{
  }
 })
 lesson('crossing','K₃,₃의 교차수가 1인 이유',`
-7 그래프를 평면에 그릴 때 가능한 교차점 수의|최솟값을 교차수 cr(G)라 한다.
-+6 한 교차점에서는 두 변만 만나게 그린다.|이 K₃,₃ 그림에는 교차점이 세 곳 있다.
+7 세 변이 한 점에서 교차하지 않게 평면에 그릴 때|교차점 수의 최솟값을 교차수 cr(G)라 한다.
++7 K₃,₃의 교차수가 1임을 보인다. 이 그림에는 교차점이|세 곳이지만, 그중 두 곳은 없앨 수 있다.
 6 보라색 변을 바깥으로 돌리면 교차점이 하나만 남는다.|이 그림으로 cr(K₃,₃) ≤ 1을 얻는다.
 6 K₃,₃은 평면 그래프가 아니므로 교차를 피할 수 없다.|어떤 그림에서든 교차점이 하나 이상이다.
 5 한 번은 반드시 필요하고 실제로 한 번이면 충분하다.|따라서 cr(K₃,₃) = 1이다.`,
@@ -1180,8 +1328,9 @@ function tenFace(d){
  });
 }
 lesson('girth','3색 정리의 핵심 사례와 10-면',`
-8 길이 4부터 9까지의 순환이 없는 단순 평면 그래프는|세 색으로 칠할 수 있다. 증명에서 10-면을 살펴본다.
-8 가장 작은 반례를 가정한다. 점에는 차수의 두 배에서|6을 뺀 값, 면에는 길이에서 6을 뺀 값을 준다.
+>6 [thm-8.52 삼각형을 금지한 경우] 삼각형이 없는 모든 단순 평면 그래프는|이웃한 점의 색이 다르도록 세 색 이하로 칠할 수 있다.
+8 [thm-8.53 길이 4부터 9까지의 순환을 금지한 경우] 단순 평면 그래프에 길이 4부터 9까지의 순환이 없으면|삼각형이 있어도 세 색 이하로 칠할 수 있다.
+8 증명에서 길이 10인 면이 왜 문제인지 살펴본다.|최소 반례에서 점에 2d(v) − 6, 면에 ℓ(F) − 6을 준다.
 +8 이 값을 전하라 한다. 차수와 면 길이의 합은 각각 2m이다.|오일러 공식에 따라 전하의 총합은 −12다.
 7 삼각형은 세 변 너머의 면에서 전하를 1씩 받는다.|길이가 10인 면은 처음에 전하가 4뿐이다.
 6 이 면에 삼각형 다섯 개가 한 변씩 건너 붙어 있으면|전하를 5만큼 보내야 해서 1이 모자란다.
@@ -1273,6 +1422,7 @@ finish('k5-k33',`
 })
 
 finish('outerplanar',`
+>7 [lem-8.15 두 점을 잇는 세 길] 같은 두 끝점 외에는 만나지 않는 세 길은 평면을|세 면으로 나눈다. 두 길씩 짝지으면 각 면의 경계가 된다.
 7 두 점과 세 점을 서로 잇는 K₂,₃도 2-connected다.|모두 바깥에 놓이려면 길이 5인 cycle이 필요하다.
 +7 두 편을 번갈아 지나면 짝수 번 만에 돌아온다.|길이 5는 불가능해 K₂,₃도 outerplanar가 아니다.`,
 ({step,edge,trace,nodes,label,halo,t})=>{
@@ -1283,9 +1433,10 @@ finish('outerplanar',`
  label([779,263],t<19.4?'K₂,₃':'4 ≠ 5',W,48);
 })
 finish('kuratowski',`
-7 같은 판정을 minor로도 할 수 있다. 각 길에서|변 하나씩을 축약하면 K₃,₃이 minor로 남는다.
+7 [thm-8.33 Minor를 이용한 평면성 판정] 그래프가 planar일 필요충분조건은|K₅와 K₃,₃ 중 어느 것도 minor로 갖지 않는 것이다.
++6 이 그림에서는 각 길에서 변을 하나씩 축약하면|K₃,₃이 minor로 남는다.
 7 교차 없는 그림에서 변을 따라 두 끝을 합쳐도|교차는 생기지 않는다. 점이나 변을 지워도 마찬가지다.
-+7 따라서 K₅나 K₃,₃을 minor로 가지면 planar가 아니다.|역은 Kuratowski 정리와 앞의 축약에서 따른다.`,
++7 [prop-8.23 금지된 minor] 따라서 K₅나 K₃,₃을 minor로 가지면 planar가 아니다.|역은 Kuratowski 정리와 앞의 축약에서 따른다.`,
 ({t,step,path,point,nodes,label,edge,trace,alpha})=>{
  if(t>=24&&t<26){
    const p=[[200,93],[490,93],[490,395],[200,395]],q=blend(p[1],p[0],step(24.25,25.33));
@@ -1295,7 +1446,7 @@ finish('kuratowski',`
  }
  const a=[[180,87],[180,238],[180,393]],b=[[820,93],[820,278],[820,387]];
  for(let j=0;j<9;j++){
-   const p=a[Math.floor(j/3)],q=b[j%3],u=step(20.5+j*.26,21.5+j*.26);
+   const p=a[Math.floor(j/3)],q=b[j%3],u=step(22.15+j*.15,22.72+j*.15);
    edge(p,q,A,5);
    if(u<1)point(blend(p,q,.218*(1-u)),Y,'',11*(1-u));
  }
@@ -1424,4 +1575,87 @@ finish('cycle-bond',`
  trace(closed(c),step(20,22.45)-end/5,A,7);nodes(c,A,11);
  label([751,206],'쌍대 그래프',L,30);
  label([751,290],end>.8?'열린 길':'cycle',A,43);
+})
+
+finish('faces',`
+8 [lem-8.4 곡선의 양쪽] 단순 닫힌 다각 곡선 C를 따라 충분히 얇은 띠를 두르면|고리 모양이 된다. C를 빼면 왼쪽과 오른쪽 두 조각이 남는다.
+7 [lem-8.4 교점 수의 홀짝] C 위에 없는 점 p에서 꼭짓점을 피해 변을 가로지르는|반직선을 그으면 교점 수의 홀짝은 방향에 무관하다.
+7 [lem-8.4 교점 수의 홀짝] p를 C에 닿지 않게 옮기면 홀짝은 그대로이고,|변 하나를 가로질러 반대쪽으로 옮기면 홀짝이 바뀐다.`,
+({i,s,path,trace,point,edge,label,alpha,disk})=>{
+ const p=[[92,76],[248,76],[248,311],[402,311],[402,76],[548,76],[548,419],[92,419]];
+ const u=(a,b)=>ease((s-a)/(b-a)),side=(y,msg,c=W)=>label([812,y],msg,c,33);
+ if(i===5){
+   path(closed(p),D,45,u(0,.4));
+   for(const sign of [-1,1]){
+     const offsets=[[1,1],[-1,1],[-1,1],[1,1],[1,1],[-1,1],[-1,-1],[1,-1]];
+     const q=p.map(([x,y],j)=>[x+offsets[j][0]*12*sign,y+offsets[j][1]*12*sign]);
+     path(closed(q),sign>0?A:Y,18,u(.38,.81));
+   }
+   path(closed(p),W,4);
+   trace(closed(p),u(.24,.97),W,4);
+   side(119,'곡선 C');
+   alpha(u(.42,.74),()=>{side(236,'한쪽 띠',A);side(319,'다른 쪽 띠',Y);});
+   return;
+ }
+ path(closed(p),W,5);
+ const x=165+(i===7?166*u(.27,.78):0),q=[x,198];
+ const hits=[248,402,548].filter(k=>k>x);
+ const arrow=(a,b,c)=>{
+   const dir=Math.atan2(b[1]-a[1],b[0]-a[0]);
+   edge(a,b,c,4);path([orbit(b,19,dir+2.65),b,orbit(b,19,dir-2.65)],c,4);
+ };
+ if(i===6){
+   arrow(q,[165,12],A);point([165,76],A,'',11);side(126,'1번   ·   홀수',A);
+ }
+ alpha(i===6?u(.32,.63):1,()=>{
+   arrow(q,[648,198],G);
+   hits.forEach(k=>point([k,198],G,'',11));
+   side(244,hits.length===3?'3번   ·   홀수':'2번   ·   짝수',G);
+ });
+ if(i===7)alpha(u(.65,.89),()=>side(356,'한 변을 통과',Y));
+ point(q,Y,'',12);label([x,244],'p',Y,32,'math');
+})
+
+finish('tw-dp',`
+8 [thm-8.41 점화식의 출발점] 잎의 빈 bag에서 0으로 시작한다. 독립인 선택만 남기며|점을 넣거나 빼거나 같은 bag에서 두 표를 합친다.
+7 [thm-8.41 점을 넣고 뺄 때] 점 v를 넣을 때는 v를 고른 경우에만 1을 더한다.|v를 뺄 때는 고른 경우와 안 고른 경우 중 큰 값을 남긴다.
+7 [thm-8.41 두 표를 합칠 때] 같은 bag에서 같은 집합 S를 고른 두 표를 합치면|S가 두 번 세어진다. 두 값의 합에서 S의 크기를 한 번 뺀다.
+7 [thm-8.41 루트에서 읽는 값] 이렇게 잎부터 계산하면 루트의 빈 bag에 적힌 값이|그래프 전체에서 고를 수 있는 독립집합의 최대 크기다.
+8 [thm-8.41 계산 시간] 점이 n개이고 분해의 너비가 r ≥ 1일 때, 분해 트리의|노드가 O(rn)개이면 계산 시간은 O(2^(r+1) r³ n)이다.`,
+({i,s,edge,point,label,alpha,trace})=>{
+ const u=(a,b)=>ease((s-a)/(b-a));
+ const row=(y,txt,c=W,size=36)=>label([500,y],txt,c,size);
+ if(i===16){
+   row(75,'잎의 bag = ∅',L);row(191,'F(∅) = 0',A,44);
+   const p=[[335,345],[500,345],[665,345]];
+   alpha(u(.18,.6),()=>{trace(p,u(.18,.6),L);p.forEach((v,j)=>point(v,j===1?L:G,j+1,26));});
+   alpha(u(.59,.88),()=>row(443,'독립인 선택   { 1, 3 }',G,31));
+ }else if(i===17){
+   const k=u(.47,.69);
+   row(71,'점 v를 추가     ·     이전 표 F₁',A,32);
+   row(157,'v ∉ S     F(S) = F₁(S)',W,34);
+   row(222,'v ∈ S     F(S) = Fᵤ(S ∖ {v}) + 1',G,35);
+   alpha(k,()=>{row(332,'점 v를 제거',A,32);row(413,'F(S) = max { F₁(S), Fᵤ(S ∪ {v}) }',W,35);});
+ }else if(i===18){
+   const a=[240,352],b=[760,352],o=[500,177];
+   for(const [q,c] of [[a,A],[b,V]]){trace([q,o],u(0,.54),c);point(q,c,'S',29);}
+   point(o,G,'S',29);
+   label([240,430],'F₁(S)',A,36);label([760,430],'F₂(S)',V,36);
+   row(68,'F(S) = F₁(S) + F₂(S) − |S|',s>.43?G:W,42);
+   alpha(u(.43,.79),()=>label([500,303],'중복된 |S|만큼 뺀다',G,29));
+ }else if(i===19){
+   const p=[[205,374],[205,237],[205,93]];
+   trace(p,u(.03,.7),A,7);
+   for(const [j,name] of ['잎','표','루트'].entries()){
+     point(p[j],j===2?G:A,'',16);label([108,p[j][1]],name,W,31);
+   }
+   label([648,163],'루트의 bag = ∅',L,36);
+   alpha(u(.3,.74),()=>label([648,273],'F(∅) = α(G)',G,47));
+   alpha(u(.58,.88),()=>label([648,376],'오각형에서는 2',W,33));
+ }else{
+   row(81,'너비 r인 분해    ·    한 bag에 최대 r + 1개',L,32);
+   alpha(u(0,.25),()=>row(180,'표의 수    O(rn)',A,35));
+   alpha(u(.2,.5),()=>row(263,'표마다 최대 2^(r+1)행    ·    한 행에 O(r²)',W,32));
+   alpha(u(.5,.82),()=>row(389,'O(2^(r+1) r³ n)',G,47));
+ }
 })

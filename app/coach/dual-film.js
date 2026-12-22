@@ -4,7 +4,7 @@ export const lines=[
   [3, '각 면을 점으로 바꾸고,'],
   [7, '원래 변마다 양쪽 면에 해당하는\n두 점을 이은 그래프를'],
   [16,'쌍대 그래프 G*라고 한다.'],
-  [19,'면의 길이는 그 면에 놓인 점의 차수와 같다.'],
+  [19,'면의 길이는 그 면에 놓인 점의 차수와 같다.\n평면 다중그래프의 변이 m개면 모든 면의 길이 합은 2m이다.'],
   [29,'위쪽 면에 변을 하나 붙여도,\n새 꼭짓점 x의 차수가 1이면 면은 늘지 않는다.'],
   [34,'경계를 따라가면 x에서 같은 변으로 돌아온다.\n이 변 하나가 같은 면의 길이에 2를 보탠다.'],
   [40,'변의 양쪽이 같은 면이므로 쌍대 변은\na에서 a로 돌아오는 loop다. 두 끝을 모두 센다.'],
@@ -92,7 +92,7 @@ export function drawDualFilm(ctx,time){
   ctx.save();ctx.setTransform(ctx.canvas.width/1000,0,0,ctx.canvas.height/620,0,0);
   ctx.lineCap=ctx.lineJoin='round';
   ctx.fillStyle=paper;ctx.fillRect(0,0,1000,620);
-  label(33,34,t<19?'정의 8.6   ·   쌍대 그래프':t<46?'정의 8.7   ·   면의 길이':'명제 8.8   ·   면의 길이 합',ink,28,700,'left');
+  label(33,34,t<19?'정의 8.6   ·   쌍대 그래프':t<29?'명제 8.8 · 면의 길이 합':t<46?'정의 8.7   ·   면의 길이':'명제 8.8   ·   면의 길이 합',ink,28,700,'left');
   const key=(x,color,s)=>{path([[x,33],[x+44,33]],color,6);label(x+56,34,s,color,27,700,'left');};
   key(755,ink,'G');fade(step(6.6,7.1),()=>key(875,blue,'G*'));
   const counting=step(18.6,19.55);

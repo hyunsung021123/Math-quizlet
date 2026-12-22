@@ -102,7 +102,7 @@ test('progress safely rejects corrupt, stale or out-of-range playback data',()=>
 test('dual film and coach share the exact script, frame clock and artwork',()=>{
   const expected=[
     '평면에 교차 없이 그린 그래프 G에서 각 면을 점으로 바꾸고, 원래 변마다 양쪽 면에 해당하는 두 점을 이은 그래프를 쌍대 그래프 G*라고 한다.',
-    '면의 길이는 그 면에 놓인 점의 차수와 같다. 위쪽 면에 변을 하나 붙여도, 새 꼭짓점 x의 차수가 1이면 면은 늘지 않는다. 경계를 따라가면 x에서 같은 변으로 돌아온다. 이 변 하나가 같은 면의 길이에 2를 보탠다. 변의 양쪽이 같은 면이므로 쌍대 변은 a에서 a로 돌아오는 loop다. 두 끝을 모두 센다. 이 대응을 이용해 변이 m개일 때 모든 면의 길이 합이 2m임을 보인다.'
+    '면의 길이는 그 면에 놓인 점의 차수와 같다. 평면 다중그래프의 변이 m개면 모든 면의 길이 합은 2m이다. 위쪽 면에 변을 하나 붙여도, 새 꼭짓점 x의 차수가 1이면 면은 늘지 않는다. 경계를 따라가면 x에서 같은 변으로 돌아온다. 이 변 하나가 같은 면의 길이에 2를 보탠다. 변의 양쪽이 같은 면이므로 쌍대 변은 a에서 a로 돌아오는 loop다. 두 끝을 모두 센다. 이 대응을 이용해 변이 m개일 때 모든 면의 길이 합이 2m임을 보인다.'
   ];
   assert.deepEqual(paragraphs,expected);
   assert.equal(lessons.dual.cues.join(' ').replaceAll('\n',' '),expected.join(' '));

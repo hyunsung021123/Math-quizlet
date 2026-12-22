@@ -28,9 +28,11 @@ function show(){
   select.value=f.id;
   document.querySelector('a').href='./index.html#'+f.id;
   main.replaceChildren();
-  for(const {start,end,text} of timeline(f).cues){
+  for(const {start,end,text,scene} of timeline(f).cues){
     const heading=document.createElement('h2');
-    heading.textContent=start+'–'+end+'초　'+text.replace('\n',' ');
+    const claim=f.statements[scene];
+    if(claim)heading.style.color='#007B6B';
+    heading.textContent=(claim?claim.heading+'　':'')+start+'–'+end+'초　'+text.replace('\n',' ');
     const strip=document.createElement('section');
     main.append(heading,strip);
     for(const time of [start,(start+end)/2,end-.05]){

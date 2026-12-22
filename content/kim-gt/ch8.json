@@ -361,7 +361,7 @@
    "id": "lem-8.16",
    "kind": "lemma",
    "label": "Lemma 8.16",
-   "statement": ".replace(/([a-zA-Z])그래프/g에서 모든 면의 경계는 그래프의 cycle이다.",
+   "statement": "2-connected plane graph에서 모든 면의 경계는 그래프의 cycle이다.",
    "source": {
     "loc": "§8.1",
     "page": 79
@@ -931,7 +931,7 @@
    "kind": "theorem",
    "label": "Theorem 8.36",
    "name": "Tutte의 용수철 embedding 정리, 1963",
-   "statement": "$H$를 .replace(/([a-zA-Z])그래프/g라 하자. 바깥 면 cycle의 vertex들을 순볼록(strictly convex) 다각형의 vertex에 놓는다. 모든 내부 vertex $v$에 대해 $\\sum_{u\\in N(v)}\\lambda_{vu}=1$인 양수 $\\lambda_{vu}$ ($u\\in N(v)$)를 고른다. 그러면 연립방정식\n$$p(v)=\\sum_{u\\in N(v)}\\lambda_{vu}\\,p(u)$$\n은 내부 vertex의 위치에 대해 유일한 해를 가진다. 모든 edge를 두 끝점을 잇는 선분으로 그리면 모든 면의 경계가 볼록인 평면 그림을 얻는다.",
+   "statement": "$H$를 3-connected plane graph라 하자. 바깥 면 cycle의 vertex들을 순볼록(strictly convex) 다각형의 vertex에 놓는다. 모든 내부 vertex $v$에 대해 $\\sum_{u\\in N(v)}\\lambda_{vu}=1$인 양수 $\\lambda_{vu}$ ($u\\in N(v)$)를 고른다. 그러면 연립방정식\n$$p(v)=\\sum_{u\\in N(v)}\\lambda_{vu}\\,p(u)$$\n은 내부 vertex의 위치에 대해 유일한 해를 가진다. 모든 edge를 두 끝점을 잇는 선분으로 그리면 모든 면의 경계가 볼록인 평면 그림을 얻는다.",
    "source": {
     "loc": "§8.3",
     "page": 85
@@ -957,8 +957,8 @@
    "id": "rem-ch8-convex",
    "kind": "remark",
    "label": "Remark",
-   "name": ".replace(/([a-zA-Z])그래프/g의 convex embedding",
-   "statement": "특히 모든 .replace(/([a-zA-Z])그래프/g는 볼록 직선 embedding을 가진다. 3-connected가 아니어도 직선 그림은 여전히 존재하지만, 일반적으로 모든 면을 볼록하게 할 수는 없다.",
+   "name": "3-connected plane graph의 convex embedding",
+   "statement": "특히 모든 3-connected plane graph는 볼록 직선 embedding을 가진다. 3-connected가 아니어도 직선 그림은 여전히 존재하지만, 일반적으로 모든 면을 볼록하게 할 수는 없다.",
    "source": {
     "loc": "§8.3",
     "page": 85
@@ -1142,7 +1142,7 @@
    "kind": "theorem",
    "label": "Theorem 8.47",
    "name": "Thomassen, 1994",
-   "statement": "모든 planar graph는 5-choosable(5-choosable)하다 [Tho94].",
+   "statement": "모든 planar graph는 5-choosable하다 [Tho94].",
    "source": {
     "loc": "§8.6",
     "page": 91
@@ -10707,7 +10707,7 @@
      "id": "p-ch8-outerplanar",
      "title": "모든 점을 바깥 면에 놓을 수 있을까?",
      "goal": "2-connected graph에서 바깥 면의 경계는 cycle이다. 모든 vertex를 그 위에 놓으려면 $K_{2,3}$에는 없는 Hamiltonian cycle이 필요하다. $K_4$에는 그런 cycle이 있지만 두 대각선이 안에서 만난다.",
-     "takeaway": ".replace(/([a-zA-Z])그래프/g의 각 면은 cycle을 경계로 갖는다(8.16). 따라서 바깥평면 그림의 바깥 면 경계는 Hamiltonian cycle이어야 한다. $K_4$에서는 두 대각선이 안쪽에서 교차하고, $K_{2,3}$에는 Hamiltonian cycle이 없다.",
+     "takeaway": "2-connected plane graph의 각 면은 cycle을 경계로 갖는다(8.16). 따라서 바깥평면 그림의 바깥 면 경계는 Hamiltonian cycle이어야 한다. $K_4$에서는 두 대각선이 안쪽에서 교차하고, $K_{2,3}$에는 Hamiltonian cycle이 없다.",
      "about": [
       "def-8.18",
       "prop-8.19",
@@ -19889,7 +19889,7 @@
         ],
         "frames": [
          {
-          "caption": ".replace(/([a-zA-Z])그래프/g의 바깥 cycle을 회색 볼록 사각형에 고정했다. 안쪽 vertex를 임의로 놓았더니 교차가 16개 생겼다.",
+          "caption": "3-connected plane graph의 바깥 cycle을 회색 볼록 사각형에 고정했다. 안쪽 vertex를 임의로 놓았더니 교차가 16개 생겼다.",
           "hide": [
            "K1",
            "K2",

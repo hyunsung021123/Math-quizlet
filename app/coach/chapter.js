@@ -18,7 +18,7 @@ export const chapter=[
 ].map(([name,...ids],i)=>{
   const section='8.'+(i+1);
   return {name,section,films:ids.map(id=>{
-    const {title,cueStarts,cues,sections,duration}=lessons[id];
+    const {title,cueStarts,cues,sections,duration,statements}=lessons[id];
     const parts=sections.map(({heading,start},k)=>{
       const until=sections[k+1]?.start??duration;
       const rows=[];
@@ -27,7 +27,7 @@ export const chapter=[
       });
       return {name:heading,heading,cues:rows};
     });
-    return {...courseFor(id),section,id,title,parts,film:(ctx,time)=>renderFilm(ctx,id,time)};
+    return {...courseFor(id),section,id,title,parts,statements,film:(ctx,time)=>renderFilm(ctx,id,time)};
   })};
 });
 export const films=chapter.flatMap(g=>g.films);
