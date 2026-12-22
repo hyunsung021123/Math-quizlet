@@ -114,3 +114,14 @@ button.mc-open{margin:4px 0 19px;font-size:16px;padding:11px 18px}
 @media(max-width:600px){
  .mc-film>.mc-body{margin:12px -8px 0;border-radius:6px}
 }
+.mc-tools .mc-full{background:transparent;color:var(--ink);font-size:24px;min-width:28px;padding:0}
+.mc-tools .mc-full:before{display:none}
+.mc-film>.mc-body .mc-media:fullscreen{background:#112c3b;justify-content:center}
+.mc-film>.mc-body .mc-media:fullscreen canvas{width:min(100%,(100dvh - 62px)*1000/620);margin:auto;min-height:0;object-fit:contain}
+.mc-media:fullscreen .mc-tools{margin:0;flex-shrink:0}
+.mc-proof p{margin:12px 0;font-size:16px;line-height:1.75}
+@media(max-width:400px){
+ .mc-film .mc-tools{gap:5px;padding:4px 5px}
+ .mc-film .mc-tools [data-do=play]{min-width:75px;padding:5px}
+ .mc-film .mc-tools [data-do=play]:before{display:none}
+}

@@ -1,13 +1,14 @@
-import {courseFor,mountCoach} from './player.js';
+import {mountCoach} from './player.js';
+import {chapterFilm} from './chapter.js';
 
 // The trigger sits outside the annotated card. Its layout and all legacy
 // film anchors stay in place, including when the tutor is opened.
 export function offerCoach(card,pageId,openTutor){
-  const lesson=courseFor(pageId.replace(/^p-ch8-/,''));
-  if(!lesson)return null;
+  const lesson=chapterFilm(pageId.replace(/^p-ch8-/,''));
+  if(!lesson?.extra)return null;
   const trigger=document.createElement('button');
   trigger.type='button';trigger.className='mc-open';
-  trigger.textContent=lesson.film?'쌍대 그래프 영상 재생':'그림으로 배우기 · '+lesson.title;
+  trigger.textContent='영상과 보충 그림 · '+lesson.title;
   trigger.setAttribute('aria-haspopup','dialog');
   card.before(trigger);
   const dialog=document.createElement('dialog');

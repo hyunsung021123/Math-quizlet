@@ -28,7 +28,7 @@ export function timeline(course){
   };
   return {cues,starts,duration,at};
 }
-const key=c=>'mq:ch8:lecture:'+(c.film?'film-v1:':'v2:')+c.id;
+const key=c=>'mq:ch8:lecture:'+(c.film?'film-v2:':'v2:')+c.id;
 export function restore(c,storage){
   const duration=timeline(c).duration;
   try{
@@ -40,7 +40,9 @@ export function contextOf(course,cue,extra=''){
   const part=course.parts[cue.part];
   if(course.film)return ['그래프 이론 §'+course.section+' · '+course.title,
     part.heading,'현재 자막 · '+cue.text.replace('\n',' '),
-    '위와 아래의 두 삼각형은 한 변을 공유하며 안쪽 두 면의 점은 a, b이고 바깥 면의 점은 c다.',extra].filter(Boolean).join('\n');
+    course.id==='dual'?'위와 아래의 두 삼각형은 한 변을 공유하며 안쪽 두 면의 점은 a, b이고 바깥 면의 점은 c다.'+
+      (cue.start>=29?' 위쪽 면 안에 붙인 변의 끝점 x는 차수가 1이다.':''):
+      part.cues.slice(Math.max(0,cue.line-2),cue.line).map(row=>row[2]).join(' '),extra].filter(Boolean).join('\n');
   return ['그래프 이론 §'+course.section+' · '+course.title,course.definition,course.goal,
     part.heading,...part.cues.slice(0,cue.line+1).map(([, ,s])=>s),
     extra||'현재 설명 · '+cue.text].join('\n');
@@ -183,6 +185,18 @@ export function mountCoach(host,course,{ask,finish,finishLabel='본문으로',st
   }
   listen(play,'click',toggle);
   if(course.film){
+    const media=$('.mc-media');
+    if(media.requestFullscreen && document.fullscreenEnabled){
+      const full=btn($('.mc-tools'),'⛶',async()=>{
+        try{
+          if(document.fullscreenElement)await document.exitFullscreen();
+          else await media.requestFullscreen();
+        }catch{full.hidden=true;}
+      });
+      full.className='mc-full';
+      full.setAttribute('aria-label','전체 화면');
+      listen(media,'fullscreenchange',()=>full.setAttribute('aria-label',document.fullscreenElement?'전체 화면 종료':'전체 화면'));
+    }
     listen(canvas,'click',toggle);
     listen(canvas,'keydown',e=>{
       if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}
@@ -201,10 +215,12 @@ export function mountCoach(host,course,{ask,finish,finishLabel='본문으로',st
 
   const extra=course.extra,aux=$('details canvas'),auxCtx=aux.getContext('2d',{alpha:false});
   const result=$('details [role=status]'),variants=$('.mc-variants');
+  let showExtra,extraContext='';
+  details.hidden=!extra;
+  if(extra){
   $('summary').textContent='보충 · '+extra.title;
   $('details p').textContent=extra.intro;
   aux.setAttribute('aria-label',extra.intro);
-  let showExtra,extraContext='';
   if(extra.sketch){
     let pointer=null,stroke=[];
     aux.classList.add('drawing');
@@ -253,6 +269,17 @@ export function mountCoach(host,course,{ask,finish,finishLabel='본문으로',st
     extra.variants.forEach(([,name],j)=>btn(variants,name,()=>{selected=j;showExtra();}));
   }
   listen(details,'toggle',()=>{resetCopy();if(details.open){pause();showExtra();}});
+  }
+  if(course.proof){
+    const proof=document.createElement('details');
+    proof.className='mc-extra mc-proof';
+    course.proof.forEach((text,i)=>{
+      const item=document.createElement(i?'p':'summary');
+      item.textContent=text;proof.append(item);
+    });
+    details.after(proof);
+    listen(proof,'toggle',()=>{if(proof.open)pause();});
+  }
   listen(askBtn,'click',async()=>{
     pause();
     const note=details.open?[extra.title,extra.intro,extraContext].join('\n'):'';

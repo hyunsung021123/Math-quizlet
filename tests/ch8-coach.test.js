@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {courses,timeline,restore,contextOf} from '../app/coach/player.js';
 import {inspectRoute} from '../app/coach/dual.js';
-import {lines,paragraphs,pairs,drawDualFilm,duration} from '../app/coach/dual-film.js';
+import {lines,paragraphs,pairs,pendant,faceCounts,drawDualFilm,duration} from '../app/coach/dual-film.js';
 import {lessons} from '../app/films/ch8.js';
 import {frame} from '../app/coach/board.js';
 
@@ -102,7 +102,7 @@ test('progress safely rejects corrupt, stale or out-of-range playback data',()=>
 test('dual film and coach share the exact script, frame clock and artwork',()=>{
   const expected=[
     '평면에 교차 없이 그린 그래프 G에서 각 면을 점으로 바꾸고, 원래 변마다 양쪽 면에 해당하는 두 점을 이은 그래프를 쌍대 그래프 G*라고 한다.',
-    '면의 길이는 그 면에 놓인 점의 차수와 같다. 이 대응을 이용해 변이 m개일 때 모든 면의 길이 합이 2m임을 보인다.'
+    '면의 길이는 그 면에 놓인 점의 차수와 같다. 위쪽 면에 변을 하나 붙여도, 새 꼭짓점 x의 차수가 1이면 면은 늘지 않는다. 경계를 따라가면 x에서 같은 변으로 돌아온다. 이 변 하나가 같은 면의 길이에 2를 보탠다. 변의 양쪽이 같은 면이므로 쌍대 변은 a에서 a로 돌아오는 loop다. 두 끝을 모두 센다. 이 대응을 이용해 변이 m개일 때 모든 면의 길이 합이 2m임을 보인다.'
   ];
   assert.deepEqual(paragraphs,expected);
   assert.equal(lessons.dual.cues.join(' ').replaceAll('\n',' '),expected.join(' '));
@@ -120,18 +120,23 @@ test('dual film and coach share the exact script, frame clock and artwork',()=>{
   }
 });
 
-test('each dual edge crosses its primal edge once, and the three degrees are 3, 3, 4',()=>{
+test('each dual edge crosses its primal edge once, including the loop contributing two ends to a',()=>{
   const side=([x,y],[u,v],[a,b])=>(u-x)*(b-y)-(v-y)*(a-x);
   const crosses=([a,b],[c,d])=>side(a,b,c)*side(a,b,d)<0 && side(c,d,a)*side(c,d,b)<0;
   const segments=p=>p.slice(1).map((q,i)=>[p[i],q]);
   const counts=[0,0,0];
-  pairs.forEach(([,ends,path],i)=>{
+  const all=[...pairs,pendant];
+  all.forEach(([,ends,path],i)=>{
     ends.forEach(k=>counts[k]++);
-    pairs.forEach(([edge,,other],j)=>{
+    all.forEach(([edge,,other],j)=>{
       assert.equal(segments(path).filter(s=>crosses(s,edge)).length,Number(i===j));
       if(i<j)assert.ok(!segments(path).some(s=>segments(other).some(r=>crosses(s,r))));
     });
   });
-  assert.deepEqual(counts,[3,3,4]);
-  assert.equal(counts.reduce((a,b)=>a+b),2*pairs.length);
+  assert.deepEqual(faceCounts(34),[3,3,4]);
+  assert.deepEqual(faceCounts(37),[4,3,4]);
+  assert.deepEqual(counts,[5,3,4]);
+  assert.deepEqual(faceCounts(duration),counts);
+  assert.deepEqual(pendant[2][0],pendant[2].at(-1));
+  assert.equal(counts.reduce((a,b)=>a+b),2*all.length);
 });

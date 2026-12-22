@@ -66,7 +66,7 @@ function example(d){
   d.dot(u,d.C.teal,25,'u');
 }
 const parts=[
-  ['쌍대 그래프의 구성',0,4],['면의 길이와 차수',4,5],['면의 길이 합',5,7]
+  ['쌍대 그래프의 구성',0,4],['면의 길이와 차수',4,8],['면의 길이 합',8,10]
 ].map(([heading,from,to])=>({
   name:heading,heading,
   cues:lines.slice(from,to).map(([start,text],i)=>[start,(lines[from+i+1]?.[0]??duration)-start,text])

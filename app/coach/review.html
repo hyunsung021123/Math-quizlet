@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8장 · 자막과 장면 검토</title>
+<style>
+body{margin:0;background:#f2f6f5;color:#193142;font:16px/1.5 system-ui,sans-serif;word-break:keep-all}
+header,main{padding:16px 3vw}
+header{position:sticky;top:0;background:#112c3b;color:white;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+select{max-width:100%;padding:7px;font:inherit}
+a{color:#a1efda}
+h2{font-size:18px;margin:18px 0 4px}
+section{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:36px}
+figure{margin:0}
+canvas{width:100%;display:block}
+figcaption{font-variant-numeric:tabular-nums;color:#49606c}
+@media(max-width:760px){section{grid-template-columns:1fr}header{position:static}}
+</style>
+<header><strong>8장 검토</strong><select aria-label="검토할 영상"></select><a href="./index.html">연속 재생으로 확인</a></header>
+<main></main>
+<script type="module">
+import {films,chapterFilm} from './chapter.js';
+import {timeline} from './player.js';
+const select=document.querySelector('select'),main=document.querySelector('main');
+for(const f of films)select.append(new Option(f.section+'　'+f.title,f.id));
+function show(){
+  const f=chapterFilm(location.hash.slice(1))||films[0];
+  select.value=f.id;
+  document.querySelector('a').href='./index.html#'+f.id;
+  main.replaceChildren();
+  for(const {start,end,text} of timeline(f).cues){
+    const heading=document.createElement('h2');
+    heading.textContent=start+'–'+end+'초　'+text.replace('\n',' ');
+    const strip=document.createElement('section');
+    main.append(heading,strip);
+    for(const time of [start,(start+end)/2,end-.05]){
+      const frame=document.createElement('figure'),label=document.createElement('figcaption');
+      const canvas=document.createElement('canvas');
+      canvas.width=800;canvas.height=496;
+      f.film(canvas.getContext('2d'),time);
+      label.textContent=time.toFixed(2)+'초';
+      frame.append(canvas,label);strip.append(frame);
+    }
+  }
+  window.scrollTo(0,0);
+}
+select.onchange=()=>location.hash=select.value;
+window.addEventListener('hashchange',show);
+await document.fonts.ready;
+show();
+</script>
+</html>

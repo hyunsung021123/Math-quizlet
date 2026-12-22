@@ -15,8 +15,8 @@ const entries = {
   ],
   dual: [
     [0,'정의 8.6 · dual graph','plane multigraph $G$의 각 면 $F$에 dual vertex $F^*$를 하나씩 둔다. 각 edge $e$의 양쪽 면을 $F,H$라 할 때, $e$만 한 번 가로지르는 edge $e^*$로 $F^*$와 $H^*$를 잇는다. $F=H$이면 $e^*$는 loop다.'],
-    [4,'정의 8.7 · face length','면 $F$의 길이 $\\ell(F)$는 그 면의 경계를 이루는 closed walk들의 길이의 합이다. 같은 edge를 두 번 지나면 두 번 센다. 영상에서 $a,b$가 놓인 두 삼각형의 경계 길이는 각각 $3$이고, $c$가 놓인 바깥 면의 경계 길이는 $4$다.'],
-    [5,'명제 8.8 · 면 길이의 합','경계에서 edge를 한 번 지날 때마다 dual vertex에서 edge의 한 끝을 센다. loop는 양 끝을 모두 세므로 $\\ell(F)=d_{G^*}(F^*)$이다. dual에 degree-sum formula를 적용하면 $$\\sum_F\\ell(F)=\\sum_F d_{G^*}(F^*)=2|E(G^*)|=2m.$$']
+    [4,'정의 8.7 · face length','면 $F$의 길이 $\\ell(F)$는 그 면의 경계를 이루는 closed walk들의 길이의 합이다. 같은 edge를 두 번 지나면 두 번 센다. 영상에서 $a,b$가 놓인 두 삼각형의 경계 길이는 각각 $3$이고, $c$가 놓인 바깥 면의 경계 길이는 $4$다. 위쪽 면에 차수가 1인 점 $x$를 붙이면 그 변을 두 번 지나므로 위쪽 면만 길이가 $5$가 된다.'],
+    [8,'명제 8.8 · 면 길이의 합','경계에서 edge를 한 번 지날 때마다 dual vertex에서 edge의 한 끝을 센다. loop는 양 끝을 모두 세므로 $\\ell(F)=d_{G^*}(F^*)$이다. dual에 degree-sum formula를 적용하면 $$\\sum_F\\ell(F)=\\sum_F d_{G^*}(F^*)=2|E(G^*)|=2m.$$']
   ],
   'cycle-bond': [
     [0,'정의 8.9 · bond','bond는 비어 있지 않은 edge cut 중 포함 관계로 극소인 것이다. connected graph에서 $\\delta(S)$가 bond일 필요충분조건은 $G[S]$와 $G[V\\setminus S]$가 모두 connected인 것이다.'],
@@ -24,7 +24,7 @@ const entries = {
     [4,'정리 8.10 · cycle과 bond','connected plane multigraph에서 bond의 dual edge들은 cycle 하나를 이루며 그 역도 성립한다. 각 면의 경계를 돌면 절단의 양쪽을 짝수 번 오가므로 dual에서 절단에 대응하는 edge들은 모든 점에서 짝수 degree를 이룬다. 따라서 이들은 edge를 공유하지 않는 cycle들로 나뉜다. cycle 하나만으로도 안팎을 가르는 절단을 얻으므로 bond에는 cycle이 하나뿐이다. 역으로 cycle의 진부분집합에는 cycle이 없으므로 더 작은 비어 있지 않은 절단도 없다.']
   ],
   euler: [
-    [0,'정의 8.12 · multigraph의 축약','loop가 아닌 edge 하나를 축약할 때 새로 생기는 loop와 parallel edge를 남긴다. 그러면 vertex 수 $n$과 edge 수 $m$은 각각 1씩 줄고 면의 수 $f$는 그대로다.'],
+    [0,'정의 8.12 · Euler 공식과 변의 축약','loop가 아닌 edge 하나를 축약할 때 새로 생기는 loop와 parallel edge를 남긴다. 그러면 vertex 수 $n$과 edge 수 $m$은 각각 1씩 줄고 면의 수 $f$는 그대로다.'],
     [2,'정리 8.13 · Euler’s formula','connected plane multigraph를 점 하나까지 축약하면 남은 loop가 $r$개일 때 면은 $r+1$개다. 따라서 $n-m+f=1-r+(r+1)=2$이다. 성분이 $c$개라면 면을 나누지 않고 성분들을 edge $c-1$개로 이을 수 있으므로 $n-m+f=1+c$이다(8.14).'],
     [5,'명제 8.8 · 면의 수를 없애는 방법','vertex가 셋 이상인 connected simple plane graph에서는 각 face length가 적어도 3이다. 각 edge는 양쪽에서 한 번씩 세므로 $3f\\le\\sum_F\\ell(F)=2m$이다.'],
     [8,'정리 8.17 · edge 수의 상한','$f=2-n+m$을 대입하면 $3(2-n+m)\\le 2m$, 곧 $m\\le 3n-6$이다. 삼각형이 없으면 $4f\\le2m$이므로 $m\\le2n-4$이다. disconnected graph도 성분을 이어 같은 상한을 얻는다.']
@@ -86,8 +86,8 @@ const entries = {
     [2,'정리 8.45 · 네 색 증명에서 빠진 조건','두 번째 교환은 첫 교환을 마친 뒤의 성분 전체에서 해야 한다. 이전 성분에만 교환을 적용하면 인접한 두 점이 모두 2가 될 수 있다. 모든 plane graph가 네 색으로 칠해진다는 결론은 참이지만 이 논증으로는 증명되지 않는다.']
   ],
   'five-choosable': [
-    [0,'정의 8.46 · triangulation과 현','모든 면의 경계가 삼각형인 simple plane graph를 triangulation이라 한다. 바깥 경계가 cycle이고 유계 면만 모두 삼각형이어도 되는 weak triangulation에서는 바깥 경계의 현을 따라 두 조각으로 나눌 수 있다.'],
-    [2,'정리 8.47 · list coloring','바깥 edge의 양 끝을 서로 다른 허용색으로 고정하고, 다른 바깥 점에 세 색 이상, 내부점에 다섯 색 이상의 목록을 주어도 색칠을 완성할 수 있다. 한쪽을 먼저 칠하면 현의 두 끝이 고정되므로 이 강화된 명제를 다른 쪽에 적용한다. 특히 plane graph는 5-choosable하다.']
+    [0,'정의 8.46 · 목록 색칠과 삼각분할의 현','모든 면의 경계가 삼각형인 simple plane graph를 triangulation이라 한다. 바깥 경계가 cycle이고 유계 면만 모두 삼각형이어도 되는 weak triangulation에서는 바깥 경계의 현을 따라 두 조각으로 나눌 수 있다.'],
+    [2,'정리 8.47 · 목록 색칠의 확장','바깥 edge의 양 끝을 서로 다른 허용색으로 고정하고, 다른 바깥 점에 세 색 이상, 내부점에 다섯 색 이상의 목록을 주어도 색칠을 완성할 수 있다. 한쪽을 먼저 칠하면 현의 두 끝이 고정되므로 이 강화된 명제를 다른 쪽에 적용한다. 특히 plane graph는 5-choosable하다.']
   ],
   tait: [
     [0,'정리 8.48 · 면 색의 차이','면의 네 색을 $\\mathbb Z_2^2$의 원소로 표시한다. 각 edge에 양쪽 면 색의 합을 주면, 세 면의 색이 서로 다른 vertex에서 세 edge는 서로 다른 세 비영 원소를 받는다.'],

@@ -3,17 +3,23 @@ body.mc-shell{margin:0;background:#f2f6f5;min-height:100vh}
 .mc-shell .mc-head{height:68px}
 .mc-logo{gap:10px;font-size:21px;letter-spacing:-.04em;font-weight:740}
 .mc-head span{color:var(--sub);font-size:15px;font-weight:600}
-.mc-menu{border-bottom:1px solid #d3dedb;gap:36px;margin:0 0 20px}
-.mc-menu a{color:var(--sub);position:relative;font-size:18px;border-radius:0;padding:14px 1px}
-.mc-menu a[aria-current=page]{color:var(--accent);font-weight:750}
-.mc-menu a[aria-current=page]::after{content:'';position:absolute;bottom:-1px;height:3px;background:currentColor;border-radius:3px;width:100%}
+.mc-shell main,.mc-shell .mc-head{max-width:1000px}
+#mc-picker{width:100%;border:0;border-bottom:1px solid #c6d7d5;color:var(--ink);font:inherit;font-size:21px;font-weight:710;letter-spacing:-.03em;background:transparent;padding:8px 0 12px;margin-bottom:16px;text-overflow:ellipsis;cursor:pointer}
+.mc-shell h2{font-size:22px;margin:32px 0 14px}
+.mc-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 38px;align-items:start;padding-bottom:54px}
+.mc-menu section{border-top:1px solid #c6d7d5;padding:12px 0}
+.mc-menu h3{font-weight:700;font-size:16px;margin:0 0 6px;color:var(--sub)}
+.mc-menu a{width:100%;justify-content:start;font-weight:500;padding:8px 10px;text-align:left}
+.mc-menu a:hover{background:#e6efed}
+.mc-menu a[aria-current=page]{background:#d4eee7;color:#00584f;font-weight:700}
 .mc-menu a[data-done=true]::before{content:'✓';color:var(--accent)}
-@media(max-width:650px){
+.mc-menu time{font-size:14px;font-variant-numeric:tabular-nums;color:var(--sub);margin-left:auto}
+@media(max-width:700px){
  .mc-shell .mc-head,.mc-shell main{padding:0 13px}
- .mc-shell .mc-head{height:58px}
+ .mc-shell .mc-head{height:52px}
  .mc-head span{font-size:13px}
  .mc-logo{font-size:18px;gap:5px}
  .mc-logo svg{width:29px}
- .mc-menu{gap:12px;justify-content:space-between;margin:0 0 5px}
- .mc-menu a{font-size:clamp(13px,3.8vw,16px);padding:10px 0;gap:3px}
+ #mc-picker{font-size:16px;margin-bottom:0}
+ .mc-menu{grid-template-columns:1fr;gap:0}
 }

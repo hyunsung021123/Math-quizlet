@@ -5,10 +5,13 @@ export const lines=[
   [7, '원래 변마다 양쪽 면에 해당하는\n두 점을 이은 그래프를'],
   [16,'쌍대 그래프 G*라고 한다.'],
   [19,'면의 길이는 그 면에 놓인 점의 차수와 같다.'],
-  [29,'이 대응을 이용해 변이 m개일 때'],
-  [35,'모든 면의 길이 합이 2m임을 보인다.']
+  [29,'위쪽 면에 변을 하나 붙여도,\n새 꼭짓점 x의 차수가 1이면 면은 늘지 않는다.'],
+  [34,'경계를 따라가면 x에서 같은 변으로 돌아온다.\n이 변 하나가 같은 면의 길이에 2를 보탠다.'],
+  [40,'변의 양쪽이 같은 면이므로 쌍대 변은\na에서 a로 돌아오는 loop다. 두 끝을 모두 센다.'],
+  [46,'이 대응을 이용해 변이 m개일 때'],
+  [53,'모든 면의 길이 합이 2m임을 보인다.']
 ];
-export const duration=41;
+export const duration=59;
 const text=(a,b)=>lines.slice(a,b).map(([,s])=>s.replace('\n',' ')).join(' ');
 export const paragraphs=[text(0,4),text(4)];
 export const cueAt=time=>Math.max(0,lines.findLastIndex(([start])=>start<=time));
@@ -36,6 +39,13 @@ export const pairs=[
   [[r,b],[1,2],flip(inner)],
   [[b,l],[1,2],flip(outer)]
 ];
+// The pendant edge enters the top face only after the five-edge example.
+// Its dual loop crosses the branch once, without crossing another dual edge.
+const tip=[246,246];
+const loop=[...arc(a,[278,229],[209,205],[211,245]),...arc([211,245],[213,270],[278,277],a).slice(1)];
+export const pendant=[[l,tip],[0,0],loop];
+const all=[...pairs,pendant];
+export const faceCounts=time=>[3+Number(time>=36.1)+Number(time>=38.4),3,4];
 function split([[p,q],,curve]){
   const side=([x,y])=>(x-p[0])*(q[1]-p[1])-(y-p[1])*(q[0]-p[0]);
   const k=curve.findIndex(x=>side(x)*side(curve[0])<=0);
@@ -82,12 +92,19 @@ export function drawDualFilm(ctx,time){
   ctx.save();ctx.setTransform(ctx.canvas.width/1000,0,0,ctx.canvas.height/620,0,0);
   ctx.lineCap=ctx.lineJoin='round';
   ctx.fillStyle=paper;ctx.fillRect(0,0,1000,620);
-  label(33,34,t<19?'정의 8.6   ·   쌍대 그래프':t<29?'정의 8.7   ·   면의 길이':'명제 8.8   ·   면의 길이 합',ink,28,700,'left');
+  label(33,34,t<19?'정의 8.6   ·   쌍대 그래프':t<46?'정의 8.7   ·   면의 길이':'명제 8.8   ·   면의 길이 합',ink,28,700,'left');
   const key=(x,color,s)=>{path([[x,33],[x+44,33]],color,6);label(x+56,34,s,color,27,700,'left');};
   key(755,ink,'G');fade(step(6.6,7.1),()=>key(875,blue,'G*'));
   const counting=step(18.6,19.55);
   const original=1-step(16,17.2)+step(18.65,19.4);
-  ctx.save();ctx.translate(133-158*counting,0);
+  const zoom=window(29,46,1.1);
+  ctx.save();
+  if(zoom){
+    ctx.beginPath();ctx.rect(0,62,652,431);ctx.clip();
+    ctx.translate(323*zoom,265*zoom);ctx.scale(1+1.04*zoom,1+1.04*zoom);
+    ctx.translate(-223*zoom,-221*zoom);
+  }
+  ctx.translate(133-158*counting,0);
   // Face color collapses to the location of the corresponding dual vertex.
   for(const i of [2,1,0]){
     const start=3+i*1.03,p=centers[i];
@@ -106,24 +123,42 @@ export function drawDualFilm(ctx,time){
     pairs.forEach(([base],j)=>path(base,ink,5,.16+.84*step(j===0?1.4:(j-1)*.32,j===0?2.34:(j-1)*.32+.73),true));
     vertices.forEach(p=>dot(p,10,ink));
   });
+  if(t>=29){
+    fade(.75*zoom,()=>region(0,tints[0]));
+    const end=mix(l,tip,step(29.8,31.1));
+    path([l,end],ink,5);dot(end,8,ink);
+    fade(window(31,39.9,.3),()=>{
+      label(tip[0]+17,tip[1]-6,'x',ink,20,700);
+      dot(tip,11+step(31.2,32.9)*4,gold,2);
+    });
+    // Trace inside the same face on opposite sides, around the degree-one tip.
+    const forward=[[126,268],[244,239]],back=[[248,253],[141,275]];
+    const turn=Array.from({length:41},(_,k)=>[246+7*Math.cos(-1.84+Math.PI*k/40),246+7*Math.sin(-1.84+Math.PI*k/40)]);
+    fade(window(34,40.3,.34),()=>{
+      path(forward,tones[0],3.5,step(34.45,36.1),true);
+      path(turn,tones[0],3.5,step(36.1,36.86),true);
+      path(back,tones[0],3.5,step(36.86,38.4),true);
+    });
+  }
   const glow=[0,0,0];
   const results=[0,0,0];
   const flights=[];
-  pairs.forEach(([base,ids,curve],j)=>{
-    const start=7+j*1.74,marked=window(start,start+1.74,.3);
-    const second=29.4+j*1.04,repeat=window(second,second+1.15,.23);
+  all.forEach(([base,ids,curve],j)=>{
+    if(j===5&&t<40)return;
+    const start=j===5?40.1:7+j*1.74,marked=window(start,start+(j===5?4.6:1.74),.3);
+    const second=46.1+j*1.04,repeat=window(second,second+1.15,.23);
     const heat=Math.max(marked,repeat);
     ids.forEach(i=>glow[i]=Math.max(glow[i],heat));
     fade(heat,()=>{path(base,gold,10);base.forEach(p=>dot(p,10,ink));});
-    const f=step(start+.3,start+1.49);
-    fade(t<19?1:.46,()=>path(curve,blue,6,f,true));
+    const f=step(start+.3,start+(j===5?3.72:1.49));
+    fade(t<19||j===5&&t<46?1:.46-.29*zoom,()=>path(curve,blue,6,f,true));
     fade(repeat,()=>path(curve,blue,8));
-    fade(marked*window(start+.75,start+1.68),()=>dot(halves[j][0][0],15,gold,4));
+    if(j!==5)fade(marked*window(start+.75,start+1.68),()=>dot(halves[j][0][0],15,gold,4));
     if(t>=second){
-      const cross=halves[j][0][0];
+      const cross=j===5?[213,253]:halves[j][0][0];
       const k=step(second+.12,second+.99);
       flights.push(()=>ids.forEach((i,n)=>{
-        const goal=[786+100*n,145+j*51];
+        const goal=[786+100*n,137+j*43];
         const p=mix(cross,goal,k);
         p[1]+=(n?1:-1)*Math.sin(Math.PI*k)*38;
         dot(p,13,paper);dot(p,10,tones[i]);
@@ -146,17 +181,33 @@ export function drawDualFilm(ctx,time){
     });
     glow[i]=Math.max(glow[i],active(i));
   }
+  fade(window(43.7,46,.32),()=>{
+    // Separate the two incidences of the loop at a.
+    for(const p of [loop[21],loop[143]]){dot(p,7,paper);dot(p,5,tones[0]);}
+  });
   centers.forEach((p,i)=>{
     const k=step(3.36+1.03*i,4.07+1.03*i);
     if(!k)return;
     fade(glow[i],()=>dot(p,37,tones[i],4));
     dot(p,29*k,paper);dot(p,25*k,tones[i]);
     fade(k,()=>label(p[0],p[1]-1,names[i],paper,32,700));
-    if(t>=29)fade(step(29,29.6),()=>label(p[0]+(i===2?24:0),p[1]+[-54,54,55][i],String(order[i].length),tones[i],33,700));
+    if(t>=46)fade(step(46,46.6),()=>label(p[0]+(i===2?24:0),p[1]+[-54,54,55][i],String(faceCounts(t)[i]),tones[i],33,700));
   });
   ctx.restore();
   fade(counting,()=>{
     path([[660,96],[660,460]],'#D7E2E5',2);
+    fade(window(29,46,.44),()=>{
+      const n=faceCounts(t)[0];
+      label(830,135,t<40?'deg(x) = 1':'loop',t<40?gold:blue,38,700);
+      label(830,219,'위쪽 면의 길이',sub,31);
+      label(830,276,n===3?'3':n===4?'3 + 1 = 4':'3 + 2 = 5',tones[0],40,700);
+      if(t<40){
+        fade(step(34,34.44),()=>label(830,373,t<36.8?'들어갈 때   +1':'돌아올 때   +1',tones[0],29));
+      }else{
+        label(830,362,'점 a의 차수',sub,31);
+        label(830,420,t<43.72?'3 + …':'3 + 2 = 5',blue,40,700);
+      }
+    });
     fade(1-step(28.7,29.25),()=>{
       label(754,135,'면의 길이',sub,28);label(913,135,'차수',sub,28);
       path([[696,170],[965,170]],'#D7E2E5',2);
@@ -170,21 +221,21 @@ export function drawDualFilm(ctx,time){
       });
       label(827,458,'ℓ(F) = deg(F*)',ink,32,700);
     });
-    fade(step(29,29.35),()=>{
-      label(833,91,'m = 5',ink,34,700);
-      for(let j=0;j<5;j++)fade(step(29.45+1.04*j,30.37+1.04*j),()=>{
-        const y=145+j*51;
+    fade(step(46,46.35),()=>{
+      label(833,91,'m = 6',ink,34,700);
+      for(let j=0;j<6;j++)fade(step(46.15+1.04*j,47.07+1.04*j),()=>{
+        const y=137+j*43;
         path([[786,y],[886,y]],blue,5);
         label(714,y,'e',sub,30);label(731,y+9,String(j+1),sub,21);
       });
       flights.forEach(f=>f());
-      fade(step(34.6,35.55),()=>label(826,410,'3 + 3 + 4 = 2 × 5',ink,32,700));
-      fade(step(35.8,37),()=>label(826,463,'∑ ℓ(F) = 2m',tones[0],40,700));
+      fade(step(52.7,53.8),()=>label(826,410,'5 + 3 + 4 = 2 × 6',ink,32,700));
+      fade(step(54,55),()=>label(826,463,'∑ ℓ(F) = 2m',tones[0],40,700));
     });
   });
   // Subtitles are pixels in the movie, including in fullscreen and exports.
   ctx.fillStyle='#112C3B';ctx.fillRect(0,499,1000,121);
-  const group=cue<2?[0,1]:cue>=5?[5,6]:[cue];
+  const group=cue<2?[0,1]:cue>=8?[8,9]:[cue];
   const rows=group.flatMap(i=>lines[i][1].split('\n').map(s=>[i,s]));
   rows.forEach(([i,s],n)=>label(500,rows.length===1?558:532+n*53,s,
     i!==cue?'#C6D7DC':rows.length===1?'#FFFFFF':'#91F5D9',rows.length===1?43:40,600));
