@@ -7,6 +7,7 @@ import { md, mdInline, escapeHtml as esc, setRefRenderer } from './render/markup
 import { pageHTML, reviewHTML } from './render/page.js';
 import { chapterEightLinks } from './films/ch8-links.js';
 import { mountFilms } from './films/player.js';
+import { offerCoach } from "./coach/launch.js";
 import { DEPTHS, step, sequence, inSequence } from './depth.js';
 import * as ink from './ink/ink.js';
 import * as tutor from './tutor/ui.js';
@@ -182,6 +183,10 @@ function renderPage(turned) {
   const card = $('content').querySelector('.card');
   const films = mountFilms(card, S.oldPage ? chapterEightLinks[S.oldPage].start : 0);
   if (films) S.vizCtrls.push(films);
+  if (S.sid==="kim-gt" && S.uid==="ch8" && !S.oldPage) {
+    const coach=offerCoach(card,x.page.id,tutor.open);
+    if (coach) S.vizCtrls.push(coach);
+  }
   mountFigures(card, figures);
   if (S.sid==='kim-gt' && S.uid==='ch8') addOldPageLinks(card,x.page.id);
   ink.attach(card);
