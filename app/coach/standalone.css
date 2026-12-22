@@ -1,16 +1,13 @@
 body.mc-shell{margin:0;background:#f2f6f5;min-height:100vh}
 .mc-shell main,.mc-shell .mc-head{max-width:1192px;margin:0 auto;padding:0 30px}
-.mc-shell .mc-head{height:84px}
+.mc-shell .mc-head{height:68px}
 .mc-logo{gap:10px;font-size:21px;letter-spacing:-.04em;font-weight:740}
 .mc-head span{color:var(--sub);font-size:15px;font-weight:600}
-.mc-menu{border-bottom:1px solid #d3dedb;gap:36px;margin:15px 0 20px}
+.mc-menu{border-bottom:1px solid #d3dedb;gap:36px;margin:0 0 20px}
 .mc-menu a{color:var(--sub);position:relative;font-size:18px;border-radius:0;padding:14px 1px}
 .mc-menu a[aria-current=page]{color:var(--accent);font-weight:750}
 .mc-menu a[aria-current=page]::after{content:'';position:absolute;bottom:-1px;height:3px;background:currentColor;border-radius:3px;width:100%}
 .mc-menu a[data-done=true]::before{content:'✓';color:var(--accent)}
-.mc-finish{border-top:1px solid var(--rule);padding:20px 0 38px}
-.mc-finish h2{margin:0;font-size:22px}
-.mc-finish p{margin:8px 0}
 @media(max-width:650px){
  .mc-shell .mc-head,.mc-shell main{padding:0 13px}
  .mc-shell .mc-head{height:58px}

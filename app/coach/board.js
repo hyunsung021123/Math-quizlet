@@ -1,4 +1,4 @@
-// Logical 720 × 432 board. A frame depends on the step, progress and answers only.
+// Logical 720 × 432 board. Every frame is a pure function of the scene and its progress.
 export const C = {
   ink:'#192f3c', muted:'#5b707d', light:'#cbd8d9', paper:'#f7f9f8', white:'#ffffff',
   teal:'#007d72', blue:'#3164b1', gold:'#b45b0a', red:'#c64348', violet:'#7550a5',
@@ -62,10 +62,10 @@ export function board(ctx) {
   }
   return {ctx,C,line:(p,q,...args)=>path([p,q],...args),path,poly,dot,ring,label,box,fade,lerp,mix,ease};
 }
-export function frame(ctx,lesson,i,t,value,answers) {
+export function frame(ctx,lesson,scene,t) {
   ctx.save();
   ctx.setTransform(ctx.canvas.width/720,0,0,ctx.canvas.height/432,0,0);
   ctx.fillStyle=C.paper;ctx.fillRect(0,0,720,432);
-  lesson.draw(board(ctx),i,clamp(t),value,answers);
+  lesson.draw(board(ctx),scene,clamp(t));
   ctx.restore();
 }
