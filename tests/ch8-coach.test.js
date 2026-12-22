@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {courses,timeline,restore,contextOf} from '../app/coach/player.js';
 import {inspectRoute} from '../app/coach/dual.js';
+import {lines,paragraphs,pairs,drawDualFilm,duration} from '../app/coach/dual-film.js';
+import {lessons} from '../app/films/ch8.js';
 import {frame} from '../app/coach/board.js';
 
 import {buildTutorMessages} from '../shared/tutor-context.js';
@@ -78,14 +80,14 @@ test('the spur exercise checks endpoints, incidence, count, and contacts with a 
   assert.match(inspectRoute([u,[20,30]]),/양 끝/);
 });
 
-test('a tutor question carries the lecture goal and current reasoning, without future cues',()=>{
+test('the film and tutor use the same current caption without future cues',()=>{
   const course=courses[0];
   const sel=contextOf(course,timeline(course).at(8));
-  assert.ok(sel.includes(course.definition)&&sel.includes(course.goal));
-  assert.ok(!sel.includes(course.parts[1].cues[1][2]));
+  assert.ok(sel.includes('원래 변마다 양쪽 면에 해당하는 두 점을 이은 그래프를'));
+  assert.ok(!sel.includes(course.parts[1].cues[0][2]));
   const messages=buildTutorMessages({unit,flat,index:flat.findIndex(x=>x.page.id==='p-ch8-dual'),entityOf,
     selection:{text:sel},intent:'why'}).messages;
-  assert.match(JSON.stringify(messages),/같은 두 점 사이에 세 변/);
+  assert.match(JSON.stringify(messages),/원래 변마다 양쪽 면에 해당하는 두 점/);
 });
 
 test('progress safely rejects corrupt, stale or out-of-range playback data',()=>{
@@ -95,4 +97,41 @@ test('progress safely rejects corrupt, stale or out-of-range playback data',()=>
   assert.deepEqual(restore(c,storage({index:5,answers:{0:1}})),{time:0,done:false});
   assert.deepEqual(restore(c,storage({time:999,done:true})),{time:0,done:true});
   assert.deepEqual(restore(c,storage({time:16.5})),{time:16.5,done:false});
+});
+
+test('dual film and coach share the exact script, frame clock and artwork',()=>{
+  const expected=[
+    '평면에 교차 없이 그린 그래프 G에서 각 면을 점으로 바꾸고, 원래 변마다 양쪽 면에 해당하는 두 점을 이은 그래프를 쌍대 그래프 G*라고 한다.',
+    '면의 길이는 그 면에 놓인 점의 차수와 같다. 이 대응을 이용해 변이 m개일 때 모든 면의 길이 합이 2m임을 보인다.'
+  ];
+  assert.deepEqual(paragraphs,expected);
+  assert.equal(lessons.dual.cues.join(' ').replaceAll('\n',' '),expected.join(' '));
+  assert.equal(lessons.dual.render,drawDualFilm);
+  assert.equal(courses[0].film,drawDualFilm);
+  const movie=timeline(courses[0]);
+  assert.equal(movie.duration,duration);
+  for(const [start,s] of lines){
+    const printed=[];
+    const ctx=new Proxy({canvas:{width:1600,height:992},globalAlpha:1,fillText:str=>printed.push(str)},
+      {get:(obj,key)=>obj[key]??(()=>{})});
+    assert.equal(drawDualFilm(ctx,start),s);
+    assert.equal(movie.at(start).text,s);
+    for(const line of s.split('\n'))assert.ok(printed.includes(line));
+  }
+});
+
+test('each dual edge crosses its primal edge once, and the three degrees are 3, 3, 4',()=>{
+  const side=([x,y],[u,v],[a,b])=>(u-x)*(b-y)-(v-y)*(a-x);
+  const crosses=([a,b],[c,d])=>side(a,b,c)*side(a,b,d)<0 && side(c,d,a)*side(c,d,b)<0;
+  const segments=p=>p.slice(1).map((q,i)=>[p[i],q]);
+  const counts=[0,0,0];
+  pairs.forEach(([,ends,path],i)=>{
+    ends.forEach(k=>counts[k]++);
+    pairs.forEach(([edge,,other],j)=>{
+      assert.equal(segments(path).filter(s=>crosses(s,edge)).length,Number(i===j));
+      if(i<j)assert.ok(!segments(path).some(s=>segments(other).some(r=>crosses(s,r))));
+    });
+  });
+  assert.deepEqual(counts,[3,3,4]);
+  assert.equal(counts.reduce((a,b)=>a+b),2*pairs.length);
 });

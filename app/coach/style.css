@@ -103,3 +103,14 @@ button.mc-open{margin:4px 0 19px;font-size:16px;padding:11px 18px}
  .mqcoach:has([data-playing=true]) .mc-copy p{grid-area:1/1;visibility:hidden;margin:0}
  .mqcoach:has([data-playing=true]) .mc-copy .mc-current{visibility:visible}
 }
+
+/* The dual graph film includes its own synchronized subtitles. */
+.mqcoach.mc-film{max-width:940px;margin:0 auto 20px}
+.mc-film>.mc-body{display:block;border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.mc-film>.mc-body .mc-media{border:none}
+.mc-film>.mc-body canvas{max-width:none;aspect-ratio:1000/620;cursor:pointer}
+.mc-film>.mc-body canvas:focus-visible{outline-offset:-3px}
+.mc-film .mc-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:600px){
+ .mc-film>.mc-body{margin:12px -8px 0;border-radius:6px}
+}

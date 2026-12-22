@@ -28,7 +28,7 @@ export function timeline(course){
   };
   return {cues,starts,duration,at};
 }
-const key=c=>'mq:ch8:lecture:v2:'+c.id;
+const key=c=>'mq:ch8:lecture:'+(c.film?'film-v1:':'v2:')+c.id;
 export function restore(c,storage){
   const duration=timeline(c).duration;
   try{
@@ -38,6 +38,9 @@ export function restore(c,storage){
 }
 export function contextOf(course,cue,extra=''){
   const part=course.parts[cue.part];
+  if(course.film)return ['그래프 이론 §'+course.section+' · '+course.title,
+    part.heading,'현재 자막 · '+cue.text.replace('\n',' '),
+    '위와 아래의 두 삼각형은 한 변을 공유하며 안쪽 두 면의 점은 a, b이고 바깥 면의 점은 c다.',extra].filter(Boolean).join('\n');
   return ['그래프 이론 §'+course.section+' · '+course.title,course.definition,course.goal,
     part.heading,...part.cues.slice(0,cue.line+1).map(([, ,s])=>s),
     extra||'현재 설명 · '+cue.text].join('\n');
@@ -50,6 +53,7 @@ export function mountCoach(host,course,{ask,finish,finishLabel='본문으로',st
   const ac=new AbortController();
   const listen=(el,ev,fn)=>el.addEventListener(ev,fn,{signal:ac.signal});
   host.classList.add('mqcoach');
+  host.classList.toggle('mc-film',!!course.film);
   host.innerHTML=`
     <div class="mc-intro">
       <h2></h2><p class="mc-definition"></p><p class="mc-goal"></p>
@@ -82,6 +86,17 @@ export function mountCoach(host,course,{ask,finish,finishLabel='본문으로',st
   const $=s=>host.querySelector(s);
   const canvas=$('canvas'),ctx=canvas.getContext('2d',{alpha:false});
   const play=$('[data-do=play]'),speed=$('select'),range=$('input'),clock=$('.mc-clock');
+  if(course.film){
+    canvas.width=1600;canvas.height=992;
+    $('.mc-intro').hidden=true;
+    $('.mc-outline').hidden=true;
+    $('article').hidden=true;
+    canvas.setAttribute('aria-describedby','mc-caption');
+    canvas.setAttribute('role','button');canvas.tabIndex=0;
+    const caption=document.createElement('span');
+    caption.id='mc-caption';caption.className='mc-sr';
+    canvas.after(caption);
+  }
   const info=$('.mc-copy'),details=$('details'),askBtn=$('[data-do=ask]');
   const askLabel=ask?'AI에 질문':'질문용 맥락 복사';
   const btn=(el,name,fn)=>{
@@ -120,10 +135,14 @@ export function mountCoach(host,course,{ask,finish,finishLabel='본문으로',st
     if(current?.start!==c.start){
       resetCopy();
       [...info.children].forEach((el,i)=>el.classList.toggle('mc-current',i===c.line));
-      canvas.setAttribute('aria-label',c.text);
+      if(course.film)$('#mc-caption').textContent=c.text;
+      else canvas.setAttribute('aria-label',c.text);
     }
-    if(reduced.matches||(!playing&&state.time===c.start))c.progress=1;
-    if(current?.start!==c.start||current.progress!==c.progress){
+    if(course.film){
+      if(current?.time!==state.time)course.film(ctx,state.time);
+      c.time=state.time;
+    }else if(reduced.matches||(!playing&&state.time===c.start))c.progress=1;
+    if(!course.film&&(current?.start!==c.start||current.progress!==c.progress)){
       frame(ctx,course,c.scene,c.progress);
     }
     current=c;
@@ -131,7 +150,10 @@ export function mountCoach(host,course,{ask,finish,finishLabel='본문으로',st
     const time=fmt(state.time)+' / '+fmt(duration);
     if(clock.textContent!==time){clock.textContent=time;range.setAttribute('aria-valuetext',time);}
     const label=playing?'일시 정지':state.time===duration?'다시 재생':state.time===0?'강의 재생':'이어 보기';
-    if(play.textContent!==label){play.textContent=label;play.dataset.playing=playing;}
+    if(play.textContent!==label){
+      play.textContent=label;play.dataset.playing=playing;
+      if(course.film)canvas.setAttribute('aria-label',course.title+' · '+label);
+    }
   }
   function seek(time){
     state.time=Math.min(duration,Math.max(0,time));
@@ -160,6 +182,12 @@ export function mountCoach(host,course,{ask,finish,finishLabel='본문으로',st
     raf=requestAnimationFrame(tick);
   }
   listen(play,'click',toggle);
+  if(course.film){
+    listen(canvas,'click',toggle);
+    listen(canvas,'keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}
+    });
+  }
   listen(range,'input',()=>{seek(Number(range.value));save();});
   listen(document,'visibilitychange',()=>{if(document.hidden)pause();});
   listen(window,'pagehide',save);
@@ -242,5 +270,5 @@ export function mountCoach(host,course,{ask,finish,finishLabel='본문으로',st
   });
   render();
   document.fonts?.ready.then(()=>{if(!ac.signal.aborted){current=null;render();}});
-  return {destroy(){save();ac.abort();cancelAnimationFrame(raf);clearTimeout(copyTimer);host.replaceChildren();}};
+  return {play(){if(!playing)toggle();},destroy(){save();ac.abort();cancelAnimationFrame(raf);clearTimeout(copyTimer);host.replaceChildren();}};
 }

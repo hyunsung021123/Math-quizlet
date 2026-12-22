@@ -1,5 +1,6 @@
 // Self-contained animated lessons. All geometry is evaluated at an absolute
 // time in seconds, so scrubbing and replaying never depend on a previous frame.
+import {lines as dualLines,duration as dualDuration,drawDualFilm} from '../coach/dual-film.js';
 import { sectionsFor } from './ch8-sections.js';
 export const lessons = {};
 const TAU=2*Math.PI, O=[500,271], B='#f6f7f9', W='#223449', L='#66798e', D='#aebcc9',
@@ -37,6 +38,7 @@ function lesson(id,title,script,draw) {
  addScenes(film,script);
 }
 export function renderFilm(ctx,id,time,embedded=false){
+ if(lessons[id].render)return lessons[id].render(ctx,time);
  const {sections,cues,cueStarts,sceneStarts,draw,duration}=lessons[id];
  const elapsed=Math.min(duration-.0001,Math.max(0,time));
  const cue=cueStarts.findLastIndex(start=>elapsed>=start);
@@ -289,64 +291,12 @@ lesson('faces','선을 하나 더 그으면 면도 늘까?',`
  label([817,270],t<14?'2면':'3면',t<14?A:Y,44);
  if(t>14){label([500,196],'위',A);label([500,350],'아래',Y);}
 })
-lesson('dual','dual graph와 face length',`
-6 어느 면들이 변을 사이에 두고 만나는지 나타내려고|각 면에 점을 하나씩 둔다.
-+6 삼각형의 안쪽 면을 나타내는 점이 u이고|바깥 면을 나타내는 점이 v다.
-8 원래 변마다 양쪽 면의 점을 한 번씩 이은 그래프를|쌍대 그래프(dual graph)라고 한다.
-+7 원래 변 하나만 한 번 가로지르는 새 변이 dual edge다.|삼각형의 세 변에 대응해 u와 v 사이에 세 변이 생긴다.
-6 안쪽으로 짧은 가지를 뻗어도 끝을 돌아갈 수 있다.|가지 양쪽은 같은 면이다.
-7 양 끝이 같은 점인 변을 loop라 한다.|가지에 대응하는 dual edge는 u에서 u로 가는 loop다.
-7 한 면의 경계를 모두 돌 때 변을 지나는 총횟수를|그 면의 길이(face length)라 한다.
-+6 안쪽 경계를 따라가면 삼각형의 세 변을 한 번씩 지난다.
-8 가지에서는 한쪽을 따라갔다가 반대쪽으로 돌아온다.|한 edge를 두 번 지나므로 안쪽 face length는 5다.
-6 바깥 면에서는 삼각형의 세 변만 지난다.|따라서 바깥 face length는 3이다.
-6 한 점에 닿는 변의 끝을 모두 센 수가 그 점의 degree다.
-+7 u에는 세 변의 끝이 하나씩, loop의 끝이 두 개 닿는다.|따라서 u의 degree도 5다.
-8 경계에서 한 번 지날 때마다 dual edge의 끝을 센다.|그래서 면의 길이는 dual vertex의 degree와 같다.
-8 edge 양쪽이 같은 면이어도 각각 한 번씩 센다.|그래서 모든 face length를 더하면 edge 수의 두 배다.`,
-({t,step,trace,path,edge,point,nodes,alpha,label,fill,disk,halo})=>{
- const p=[[308,123],[525,409],[91,409]],end=[250,332],a=[323,291],b=[653,245];
- const top=curve(a,b,[-65,42],[505,0]),bottom=curve(a,b,[386,532],[655,533]);
- const loop=curve(a,a,[145,251],[238,443]);
- const dual=1-.91*(step(15.5,16.5)-step(27.6,28.6));
- fill(p,A,.055);path(closed(p),L,6);
- const tip=blend(p[2],end,step(8,10.4));
- edge(p[2],tip,W,6);
- alpha(dual,()=>{
-   trace([a,b],step(3,4.6),A,6);trace(top,step(4.5,6),A,6);trace(bottom,step(6,7.6),A,6);
-   trace(loop,step(12,15),Y,7);
-   alpha(step(.2,1.5),()=>point(a,A,'u',21));
-   alpha(step(1.5,2.8),()=>point(b,A,'v',21));
- });
- if(t>=16 && t<28){
-   const inside=[[121,393],[308,153],[495,393],[121,393]];
-   trace(inside,step(16,19.7),A,8);
-   trace([[123,389],[250,318],[268,334],[145,396]],step(20,23.6),Y,7);
-   trace([[308,94],[555,425],[61,425],[308,94]],step(24,27.8),G,7);
- }
- nodes(p,W);if(t>8)point(tip,W);
- if(t>=16){
-   const side=t<28?'안쪽 면':'점 u의 degree';
-   label([805,144],side,A,30);
-   const k=t<20?Math.floor(3*step(16,19.7)):3;
-   label([805,200],t<20?String(k):t<21.6?'3 + 1': '3 + 2 = 5',W,37);
- }
- if(t>=24){
-   label([805,275],t<28?'바깥 면':'점 v의 degree',G,30);
-   label([805,329],String(Math.floor(3*step(24,27.8))),W,37);
- }
- if(t>=28){
-   halo(a,step(28,31.8),Y);halo(b,step(32,34.8),G);
-   if(t>=32)label([799,420],t<36?'5 + 3 = 8':'8 = 2 × 4',W,38);
- }
- if(t>=36){
-   const e=[...p.map((v,j)=>[v,p[(j+1)%3]]),[p[2],end]];
-   e.forEach(([v,w],j)=>{
-     const q=blend(v,w,.5),h=Math.atan2(w[1]-v[1],w[0]-v[0]);
-     for(const d of [-1,1])disk(orbit(q,15,h+d*Math.PI/2),8*step(36+j*.73,36.6+j*.73),Y);
-   });
- }
-})
+const dualStarts=dualLines.map(([t])=>t);
+lessons.dual={
+ id:'dual',title:'쌍대 그래프와 면의 길이 합',duration:dualDuration,
+ cues:dualLines.map(([,caption])=>caption),cueStarts:dualStarts,sceneStarts:dualStarts,
+ sections:sectionsFor('dual',dualStarts),render:drawDualFilm
+};
 lesson('cycle-bond','끊은 선 하나를 되살려 보자',`
 7 점들을 두 편으로 나눴을 때 서로 다른 편을 잇는|모든 변의 집합을 edge cut이라 한다.
 +6 연결된 그래프에서 꼭 필요한 변만 잘랐는지는|하나씩 되살려 보면 알 수 있다.

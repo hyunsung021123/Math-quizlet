@@ -47,9 +47,9 @@ export function mountFilms(card, start=0) {
     const stage=find('.film-stage'), canvas=find('canvas'), play=find('[data-play]');
     const seek=find('input'), speed=find('select'), full=find('[data-full]'), clock=find('[data-time]');
     const ctx=canvas.getContext('2d',{alpha:false});
-    const m={stage, time:start, duration, paused:motion.matches, ratio:0, speed};
+    const m={stage, time:start, duration, paused:motion.matches||id==='dual', ratio:0, speed};
     m.paint=()=>{
-      renderFilm(ctx,id,m.time,!document.fullscreenElement);
+      const caption=renderFilm(ctx,id,m.time,!document.fullscreenElement);
       seek.style.setProperty('--played', (100*m.time/duration) + '%');
       const section=sections.findLastIndex(x=>x.start<=m.time);
       if(current!==section){
@@ -57,6 +57,7 @@ export function mountFilms(card, start=0) {
         jumps.forEach((b,j)=>b.setAttribute('aria-current', j===section?'time':'false'));
         canvas.setAttribute('aria-label', sections[current].heading);
       }
+      if(id==='dual' && canvas.getAttribute('aria-label')!==caption)canvas.setAttribute('aria-label',caption);
       seek.value=m.time;
       clock.textContent=seconds(m.time)+' / '+seconds(duration);
       seek.setAttribute('aria-valuetext',clock.textContent);

@@ -15,8 +15,8 @@ const entries = {
   ],
   dual: [
     [0,'정의 8.6 · dual graph','plane multigraph $G$의 각 면 $F$에 dual vertex $F^*$를 하나씩 둔다. 각 edge $e$의 양쪽 면을 $F,H$라 할 때, $e$만 한 번 가로지르는 edge $e^*$로 $F^*$와 $H^*$를 잇는다. $F=H$이면 $e^*$는 loop다.'],
-    [4,'정의 8.7 · face length','면 $F$의 길이 $\\ell(F)$는 그 면의 경계를 이루는 closed walk들의 길이의 합이다. 같은 edge를 두 번 지나면 두 번 센다. 영상에서 안쪽 면은 $3+2=5$, 바깥 면은 $3$이다.'],
-    [7,'명제 8.8 · 면 길이의 합','경계에서 edge를 한 번 지날 때마다 dual vertex에서 edge의 한 끝을 센다. loop는 양 끝을 모두 세므로 $\\ell(F)=d_{G^*}(F^*)$이다. dual에 degree-sum formula를 적용하면 $$\\sum_F\\ell(F)=\\sum_F d_{G^*}(F^*)=2|E(G^*)|=2m.$$']
+    [4,'정의 8.7 · face length','면 $F$의 길이 $\\ell(F)$는 그 면의 경계를 이루는 closed walk들의 길이의 합이다. 같은 edge를 두 번 지나면 두 번 센다. 영상에서 $a,b$가 놓인 두 삼각형의 경계 길이는 각각 $3$이고, $c$가 놓인 바깥 면의 경계 길이는 $4$다.'],
+    [5,'명제 8.8 · 면 길이의 합','경계에서 edge를 한 번 지날 때마다 dual vertex에서 edge의 한 끝을 센다. loop는 양 끝을 모두 세므로 $\\ell(F)=d_{G^*}(F^*)$이다. dual에 degree-sum formula를 적용하면 $$\\sum_F\\ell(F)=\\sum_F d_{G^*}(F^*)=2|E(G^*)|=2m.$$']
   ],
   'cycle-bond': [
     [0,'정의 8.9 · bond','bond는 비어 있지 않은 edge cut 중 포함 관계로 극소인 것이다. connected graph에서 $\\delta(S)$가 bond일 필요충분조건은 $G[S]$와 $G[V\\setminus S]$가 모두 connected인 것이다.'],

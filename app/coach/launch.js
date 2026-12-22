@@ -7,7 +7,7 @@ export function offerCoach(card,pageId,openTutor){
   if(!lesson)return null;
   const trigger=document.createElement('button');
   trigger.type='button';trigger.className='mc-open';
-  trigger.textContent='그림으로 배우기 · '+lesson.title;
+  trigger.textContent=lesson.film?'쌍대 그래프 영상 재생':'그림으로 배우기 · '+lesson.title;
   trigger.setAttribute('aria-haspopup','dialog');
   card.before(trigger);
   const dialog=document.createElement('dialog');
@@ -31,6 +31,7 @@ export function offerCoach(card,pageId,openTutor){
       ask(text){close();openTutor({text,blockId:null});}
     });
     dialog.scrollTop=0;
+    if(lesson.film)ctrl.play();
   };
   return {destroy(){stop();dialog.remove();trigger.remove();}};
 }
